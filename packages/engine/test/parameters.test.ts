@@ -177,9 +177,20 @@ describe("parameters 2027 (voorlopig)", () => {
     }
     expect(s[3]!.bedrag).toBe(5791);
   });
-  it("maximale zorgtoeslag zoals geraamd in de VWS-begroting 2027 (tabel 77)", () => {
-    expect(Math.round(zorgtoeslag(0, false, 0, p27))).toBe(1680);
-    expect(Math.round(zorgtoeslag(0, true, 0, p27))).toBe(3223);
+  it("officiële bedragen van de Belastingdienst (Fiscale informatie 2027, D-103)", () => {
+    const k = p27.heffingskortingen;
+    expect(k.algemeen.staffel[0]!.bedrag).toBe(3164);
+    expect(k.algemeen.staffelAow[0]!.bedrag).toBe(1585);
+    expect(k.arbeid.staffel.map((x) => x.vanaf)).toEqual([0, 12438, 26865, 47784]);
+    expect(k.combinatie.maximum).toBe(2927);
+    expect(k.combinatie.maximumAow).toBe(1466);
+    expect(p27.eigenWoning.hillenAftrek).toBe(67.067);
+    expect(p27.eigenWoning.forfait.villataks.vanaf).toBe(1370000);
+    expect(p27.box3.heffingsvrijVermogen).toBe(60098);
+  });
+  it("maximale zorgtoeslag met de standaardpremie 2027: € 140 en € 270 per maand, zoals de Belastingdienst (D-103)", () => {
+    expect(Math.floor(zorgtoeslag(0, false, 0, p27) / 12)).toBe(140);
+    expect(Math.floor(zorgtoeslag(0, true, 0, p27) / 12)).toBe(270);
     // Boven het maximale toetsingsinkomen zou de zorgtoeslag onder € 24 per jaar komen.
     const z = p27.toeslagen.zorgtoeslag;
     expect(zorgtoeslag(z.maxToetsingsinkomen.alleenstaand, false, 0, p27)).toBeCloseTo(24, 0);
@@ -192,7 +203,6 @@ describe("parameters 2027 (voorlopig)", () => {
       p27.toeslagen.kindgebondenBudget.bron,
       p27.uitkeringen.bron,
       p27.bijstand.bron,
-      p27.zorg.bron,
       p27.kinderbijslag.bron,
     ]) {
       expect(bron).toMatch(/Raming:/);

@@ -183,7 +183,10 @@ Voorstellen 11 en 12 van 2 november 2026 (D-073).
 - [x] 2027 volgens het plan dat de Tweede Kamer op 12 november aannam: derde en vierde nota van wijziging, amendementen 42 en 80 (D-083)
 - [x] Pagina "Belastingplan 2027" zonder routes; tekst over het aangenomen plan op de pagina, de home, Jouw situatie en het deelplaatje
 - [x] Correctie in D-082: het verschil met "Wie gaat erop vooruit" komt alleen door de indeling in groepen
-- [ ] Na de stemming in de Eerste Kamer (december) en de officiële bedragen van de heffingskortingen: ramingen vervangen
+- [x] Officiële bedragen van de Belastingdienst (Fiscale informatie 2027): heffingskortingen, eigen woning, box 3; ook zorgtoeslag, zorgpremie en huurtoeslag (8 december, D-103)
+- [ ] Na de stemming in de Eerste Kamer (15 december): status bijwerken; bij verwerping 2027 terug naar de wet zonder het plan
+- [ ] Later in december: AOW (SVB), bijstand en vermogensgrens bijstand (normenbrief), kinderbijslag (SVB), kindgebonden budget en vermogensgrens zorgtoeslag (Dienst Toeslagen), tabel kinderopvangtoeslag, ABP-premie, AOW-franchise lijfrente
+- [ ] Huurtoeslag 2027: de inkomensvrijstelling voor kinderen en de vermogensgrens nakijken (nog ramingen); de pagina van Volkshuisvesting noemt ook "voordeel sparen en beleggen € 5.674", nagaan wat dat voor de vermogenstoets betekent
 
 ## Fase 32: noot over box 3 — klaar
 
@@ -213,7 +216,7 @@ Voorstellen 11 en 12 van 2 november 2026 (D-073).
 - [x] Vermogensgrens bijstand (E8)
 - [x] AOW-vakantiegeld per halfjaar (E9)
 - [ ] SVB-bedragen vakantiegeld 2026 nakijken (nu uit MAX Vandaag en Knab; svb.nl was niet bereikbaar)
-- [ ] December: vermogensgrens bijstand 2027 en huurgrens jongeren 2027 (nu ramingen)
+- [ ] December: vermogensgrens bijstand 2027 (nu raming); huurgrens jongeren 2027 is officieel (D-103)
 
 ## Fase 38: Jouw situatie na de expertreview — klaar
 

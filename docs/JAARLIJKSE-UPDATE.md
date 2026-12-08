@@ -19,6 +19,8 @@ Vaste regels voor de ramingen:
 | Vermogensgrens bijstand                         | grens van dit jaar (wordt per 1 januari geïndexeerd)                          | december                   |
 | Huurgrens jongeren (huurtoeslag)                | × tabelcorrectiefactor, net als de huurgrens                                  | eind november              |
 
+Begin december staan de meeste belastingbedragen al op de site van de Belastingdienst, in de "Fiscale informatie" van het nieuwe jaar (`https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin<jaar>/...`): hoofdstuk 21 (heffingskortingen), 10 (eigen woning, met het forfait en de Wet Hillen) en 13 (box 3). De huurtoeslagparameters staan op volkshuisvestingnederland.nl; de standaardpremie en de bijdrage Zvw in de Staatscourant. Let op (D-103): een hogere inflatiecorrectie in een nota van wijziging hoeft niet voor alle bedragen te gelden, en de huurtoeslaggrenzen stijgen met inflatie of huurontwikkeling, niet altijd met de tabelcorrectiefactor. Controleer of een tabel aansluit; ook een officiële pagina kan een typefout hebben.
+
 `npm run valideer` toont alle ramingen, zodat je ze kunt vervangen als de officiële bedragen er zijn. De site laat dan "Wat verandert er?" zien, met een duidelijke melding dat het voorlopig is en welke bedragen nog ontbreken: op de pagina van de verkiezing of het Belastingplan als stap 1 als die pagina dat jaar als basispad heeft, anders op Jouw situatie (D-064). Kalibratie en bevolking hoeven dan nog niet.
 
 Zijn alle bedragen definitief, werk dan het bestand af volgens de stappen hieronder, zet `status: definitief` en haal de `toelichting` weg.
