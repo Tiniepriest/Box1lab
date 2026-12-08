@@ -1087,3 +1087,15 @@ Op verzoek van de eigenaar (8 december 2026): het vakje "loon per maand" sloot n
 - Het vakje heet "Terug van de Belastingdienst" of "Bijbetalen aan de Belastingdienst" (alleen het forfait, of de Hillen-aftrek die afloopt), per maand; in werkelijkheid via de aangifte of maandelijks via een voorlopige aanslag. Onder de vakjes: "Samen is dit het bedrag hierboven", met de extra's over twaalf maanden verdeeld.
 
 Geen rekenregel veranderd: golden gelijk, geen nieuwe `MODEL_VERSIE`.
+
+### D-102 Rekenhulp voor de eigen pensioenpremie
+
+Op verzoek van de eigenaar (8 december 2026), net als de rekenhulp voor de hypotheekrente (D-075). Raakt ook de open vraag "weet ik niet" bij de pensioenpremie.
+
+- **Rekenregel:** werknemersdeel × (pensioengevend loon tot de aftoppingsgrens − franchise), `pensioenpremieUitRegeling` in `regels/pensioen.ts`; `standaardPensioenpremie` gebruikt hem nu ook, met de regeling uit de parameters. Geen nieuwe getallen in code of parameters.
+- **Vooraf ingevuld:** het loon met `pensioengevendLoon` (bruto jaarloon met vakantiegeld en 13e maand, zonder bonus), de franchise en het werknemersdeel uit `pensioenpremie` in de parameters (ABP, OP/NP, met bron). Alles is aan te passen; de aftoppingsgrens niet.
+- **Geen lijst met fondsen.** Gezocht naar PFZW, PMT, PME en bpfBOUW (2026). Het werknemersdeel verschilt per cao of werkgever: PMT noemt alleen een maximaal werknemersaandeel, bpfBOUW heeft per cao een ander percentage, en bij PFZW staat het deel van de werknemer in de cao, niet bij het fonds. Een fonds noemen met een bedrag dat voor veel deelnemers niet klopt, is erger dan geen fonds noemen. De uitleg verwijst naar de site van het fonds of het pensioenreglement.
+- **Deeltijd** zit er niet in: veel fondsen passen de franchise aan, maar niet allemaal op dezelfde manier. De uitleg zegt dat je dan moet kijken of je franchise lager is.
+- Het venster werkt als dat van de rente: één venster tegelijk open, Escape of buiten klikken sluit, de focus gaat terug naar de knop, en wat je in het venster invult, bewaren we niet. De code voor beide vensters is nu gedeeld (`hulp`, `wisselHulp`, het icoon als snippet).
+
+Geen rekenregel veranderd: golden gelijk, geen nieuwe `MODEL_VERSIE`.

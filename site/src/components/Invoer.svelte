@@ -2,6 +2,8 @@
   import {
     bijstandsnormPerJaar,
     heeftAowLeeftijd,
+    pensioengevendLoon,
+    pensioenpremieUitRegeling,
     persoonInvoerSchema,
     renteUitHypotheek,
     type Invoer,
@@ -82,34 +84,69 @@
     onthouden = true;
     melding = "Je gegevens zijn gewist uit deze browser.";
   }
-  // Rekenhulp voor de hypotheekrente, als klein venster bij het veld. Schuld en percentage worden niet bewaard,
-  // alleen de rente die de bezoeker overneemt.
-  let hulpOpen = $state(false);
-  let schuld = $state(0);
-  let rentePercentage = $state(0);
-  let rekenknop = $state<HTMLButtonElement>();
-  let rentevak = $state<HTMLElement>();
-  const uitgerekend = $derived(
-    schuld > 0 && rentePercentage > 0 ? renteUitHypotheek(schuld, rentePercentage) : null,
-  );
-  function sluitHulp() {
-    hulpOpen = false;
-    rekenknop?.focus();
+  // Rekenhulpen, als klein venster bij een veld: de hypotheekrente (D-075) en de pensioenpremie per persoon (D-102).
+  // Wat je in het venster invult, wordt niet bewaard; alleen het bedrag dat je overneemt. Er is er één tegelijk open.
+  let hulp = $state<string | null>(null);
+  const vakken: Record<string, HTMLElement | undefined> = $state({});
+  const knoppen: Record<string, HTMLButtonElement | undefined> = $state({});
+  function wisselHulp(sleutel: string) {
+    if (hulp === sleutel) {
+      hulp = null;
+      return;
+    }
+    if (sleutel.startsWith("premie-")) zetPremieHulp(Number(sleutel.slice("premie-".length)));
+    hulp = sleutel;
   }
-  function neemOver() {
-    if (uitgerekend !== null) invoer.hypotheekrente = uitgerekend;
-    sluitHulp();
+  function sluitHulp() {
+    const sleutel = hulp;
+    hulp = null;
+    if (sleutel) knoppen[sleutel]?.focus();
   }
   $effect(() => {
-    if (!hulpOpen) return;
-    document.getElementById("schuld")?.focus();
+    if (!hulp) return;
+    const vak = vakken[hulp];
+    vak?.querySelector<HTMLInputElement>(".rekenhulp input")?.focus();
     // Klikken buiten het venster sluit het.
     const buiten = (e: PointerEvent) => {
-      if (rentevak && !rentevak.contains(e.target as Node)) hulpOpen = false;
+      if (vak && !vak.contains(e.target as Node)) hulp = null;
     };
     window.addEventListener("pointerdown", buiten);
     return () => window.removeEventListener("pointerdown", buiten);
   });
+
+  // Hypotheekrente uit de schuld en het rentepercentage.
+  let schuld = $state(0);
+  let rentePercentage = $state(0);
+  const uitgerekend = $derived(
+    schuld > 0 && rentePercentage > 0 ? renteUitHypotheek(schuld, rentePercentage) : null,
+  );
+  function neemRenteOver() {
+    if (uitgerekend !== null) invoer.hypotheekrente = uitgerekend;
+    sluitHulp();
+  }
+
+  // Pensioenpremie uit het loon, de franchise en het werknemersdeel. Vooraf ingevuld met het loon uit het formulier
+  // en de standaardregeling uit de parameters (ABP).
+  let premieLoon = $state(0);
+  let premieFranchise = $state(0);
+  let premieWerknemer = $state(0);
+  function zetPremieHulp(i: number) {
+    premieLoon = Math.round(pensioengevendLoon(invoer.personen[i]!, params));
+    premieFranchise = params.pensioenpremie.franchise;
+    premieWerknemer = params.pensioenpremie.werknemer;
+  }
+  const aftopping = $derived(params.pensioenpremie.aftoppingsgrens);
+  const premie = $derived(
+    pensioenpremieUitRegeling(premieLoon, {
+      werknemer: premieWerknemer,
+      franchise: premieFranchise,
+      aftoppingsgrens: aftopping,
+    }),
+  );
+  function neemPremieOver(i: number) {
+    invoer.personen[i]!.pensioenpremiePerMaand = Math.round((premie / 12) * 100) / 100;
+    sluitHulp();
+  }
 
   function leesGetal(e: Event): number {
     const v = Number((e.currentTarget as HTMLInputElement).value);
@@ -125,6 +162,19 @@
     { waarde: "geen", label: "Geen inkomen" },
   ];
 </script>
+
+{#snippet rekenicoon()}
+  <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+    <rect x="4" y="2" width="12" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.5" />
+    <rect x="6.5" y="4.5" width="7" height="3" rx="0.5" fill="currentColor" />
+    <circle cx="7.5" cy="10.5" r="1" fill="currentColor" />
+    <circle cx="10" cy="10.5" r="1" fill="currentColor" />
+    <circle cx="12.5" cy="10.5" r="1" fill="currentColor" />
+    <circle cx="7.5" cy="14" r="1" fill="currentColor" />
+    <circle cx="10" cy="14" r="1" fill="currentColor" />
+    <circle cx="12.5" cy="14" r="1" fill="currentColor" />
+  </svg>
+{/snippet}
 
 <form class="invoer" onsubmit={(e) => e.preventDefault()} aria-label="Jouw situatie">
   <p class="privacy">
@@ -239,15 +289,94 @@
             <label for="extra-{i}">Bonus per jaar</label>
             <input id="extra-{i}" type="number" min="0" step="100" bind:value={persoon.extraPerJaar} />
           </div>
-          <div class="rij">
-            <label for="premie-{i}">Eigen pensioenpremie per maand</label>
-            <input
-              id="premie-{i}"
-              type="number"
-              min="0"
-              step="10"
-              bind:value={persoon.pensioenpremiePerMaand}
-            />
+          <div class="rekenvak" bind:this={vakken[`premie-${i}`]}>
+            <div class="rij">
+              <label for="premie-{i}">Eigen pensioenpremie per maand</label>
+              <div class="metknop">
+                <input
+                  id="premie-{i}"
+                  type="number"
+                  min="0"
+                  step="10"
+                  bind:value={persoon.pensioenpremiePerMaand}
+                />
+                <button
+                  type="button"
+                  class="rekenknop"
+                  bind:this={knoppen[`premie-${i}`]}
+                  aria-label="Pensioenpremie uitrekenen"
+                  title="Pensioenpremie uitrekenen"
+                  aria-expanded={hulp === `premie-${i}`}
+                  aria-controls="rekenhulp-premie-{i}"
+                  onclick={() => wisselHulp(`premie-${i}`)}>{@render rekenicoon()}</button
+                >
+              </div>
+            </div>
+            {#if hulp === `premie-${i}`}
+              <div
+                id="rekenhulp-premie-{i}"
+                class="rekenhulp"
+                role="dialog"
+                aria-labelledby="titel-premie-{i}"
+                tabindex="-1"
+                onkeydown={(e) => e.key === "Escape" && sluitHulp()}
+              >
+                <div class="hulpkop">
+                  <strong id="titel-premie-{i}">Pensioenpremie uitrekenen</strong>
+                  <button type="button" class="sluit" aria-label="Sluiten" onclick={sluitHulp}>×</button>
+                </div>
+                <p class="notitie">
+                  Je eigen deel staat op je loonstrook, bijvoorbeeld als "pensioenpremie" of "pensioen OP/NP".
+                  Weet je het niet? Reken het hier uit.
+                </p>
+                <label class="veld"
+                  >Loon waarover je pensioen opbouwt, per jaar (€)
+                  <input
+                    type="number"
+                    min="0"
+                    step="500"
+                    value={premieLoon}
+                    oninput={(e) => (premieLoon = leesGetal(e))}
+                  />
+                </label>
+                <label class="veld"
+                  >Franchise: het deel van je loon zonder pensioen (€)
+                  <input
+                    type="number"
+                    min="0"
+                    step="100"
+                    value={premieFranchise}
+                    oninput={(e) => (premieFranchise = leesGetal(e))}
+                  />
+                </label>
+                <label class="veld"
+                  >Jouw deel van de premie (%)
+                  <input
+                    type="number"
+                    min="0"
+                    max="100"
+                    step="0.01"
+                    value={premieWerknemer}
+                    oninput={(e) => (premieWerknemer = leesGetal(e))}
+                  />
+                </label>
+                <p class="notitie">
+                  {premieLoon > aftopping ? `Je loon boven ${euro(aftopping)} telt niet mee. ` : ""}({euro(
+                    Math.min(premieLoon, aftopping),
+                  )} − {euro(premieFranchise)}) × {procent(premieWerknemer, 2)} = {euro(premie)} per jaar.
+                </p>
+                <button type="button" class="primair" onclick={() => neemPremieOver(i)}>
+                  Gebruik {euro(premie / 12)} per maand
+                </button>
+                <p class="notitie">
+                  Al ingevuld: je bruto jaarloon met vakantiegeld en 13e maand, zonder bonus, en de regeling
+                  van ABP in {params.jaar}, het grootste pensioenfonds. Bij een ander fonds staan het
+                  percentage en de franchise op de site van het fonds of in je pensioenreglement. Werk je in
+                  deeltijd? Kijk dan of je franchise lager is. Bouw je geen pensioen op via je werk, vul dan 0
+                  in.
+                </p>
+              </div>
+            {/if}
           </div>
         {/if}
         {#if persoon.soort === "zzp"}
@@ -361,7 +490,7 @@
         Staat op de aanslag van de gemeentelijke belastingen, of zoek je huis op in het
         <a href="https://www.wozwaardeloket.nl/">WOZ-waardeloket</a>.
       </p>
-      <div class="rentevak" bind:this={rentevak}>
+      <div class="rekenvak" bind:this={vakken.rente}>
         <div class="rij">
           <label for="rente">Hypotheekrente per maand, zonder aflossing (€)</label>
           <div class="metknop">
@@ -377,36 +506,16 @@
             <button
               type="button"
               class="rekenknop"
-              bind:this={rekenknop}
+              bind:this={knoppen.rente}
               aria-label="Rente uitrekenen"
               title="Rente uitrekenen"
-              aria-expanded={hulpOpen}
+              aria-expanded={hulp === "rente"}
               aria-controls="rekenhulp"
-              onclick={() => (hulpOpen = !hulpOpen)}
+              onclick={() => wisselHulp("rente")}>{@render rekenicoon()}</button
             >
-              <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
-                <rect
-                  x="4"
-                  y="2"
-                  width="12"
-                  height="16"
-                  rx="2"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                />
-                <rect x="6.5" y="4.5" width="7" height="3" rx="0.5" fill="currentColor" />
-                <circle cx="7.5" cy="10.5" r="1" fill="currentColor" />
-                <circle cx="10" cy="10.5" r="1" fill="currentColor" />
-                <circle cx="12.5" cy="10.5" r="1" fill="currentColor" />
-                <circle cx="7.5" cy="14" r="1" fill="currentColor" />
-                <circle cx="10" cy="14" r="1" fill="currentColor" />
-                <circle cx="12.5" cy="14" r="1" fill="currentColor" />
-              </svg>
-            </button>
           </div>
         </div>
-        {#if hulpOpen}
+        {#if hulp === "rente"}
           <div
             id="rekenhulp"
             class="rekenhulp"
@@ -446,7 +555,7 @@
                 oninput={(e) => (rentePercentage = leesGetal(e))}
               />
             </label>
-            <button type="button" class="primair" disabled={uitgerekend === null} onclick={neemOver}>
+            <button type="button" class="primair" disabled={uitgerekend === null} onclick={neemRenteOver}>
               {uitgerekend === null ? "Vul beide in" : `Gebruik ${euro(uitgerekend / 12)} per maand`}
             </button>
             <p class="notitie">
@@ -577,7 +686,7 @@
       gap: 4px;
     }
   }
-  .rentevak {
+  .rekenvak {
     position: relative;
   }
   .metknop {

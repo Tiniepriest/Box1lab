@@ -92,6 +92,15 @@ export function jaarbedrag(persoon: PersoonInvoer, p: Parameters): number {
 }
 
 /**
+ * Het loon waarover je pensioen opbouwt, als voorstel voor de rekenhulp (D-102): het bruto jaarloon met vakantiegeld
+ * en 13e maand, zonder bonus. Welk loon precies meetelt, staat in het pensioenreglement; de bezoeker kan het aanpassen.
+ */
+export function pensioengevendLoon(persoon: PersoonInvoer, p: Parameters): number {
+  if (persoon.soort !== "loondienst") return 0;
+  return jaarbedrag(persoon, p) - persoon.extraPerJaar;
+}
+
+/**
  * Vanaf de AOW-leeftijd krijg je AOW, ook als je werkt (D-088). Werk je, dan komt je loon of winst erbij. Bijstand,
  * WW en WIA stoppen bij de AOW-leeftijd: dan rekenen we alleen met de AOW.
  */

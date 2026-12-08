@@ -277,10 +277,12 @@ Voorstellen 11 en 12 van 2 november 2026 (D-073).
 
 - [x] Vinkje "Ik trek de hypotheekrente af van de belasting"; uit = alleen het eigenwoningforfait (D-101)
 - [x] Vakjes "Terug van/Bijbetalen aan de Belastingdienst" en "Toeslagen en kinderbijslag"; samen met de loonstroken het bedrag bovenaan (D-101)
+- [x] Rekenhulp voor de eigen pensioenpremie, vooraf ingevuld met je loon en de ABP-regeling (D-102)
+- [ ] Rekenhulp: regelingen van andere pensioenfondsen. TODO: bron nodig per fonds én cao voor het werknemersdeel; nu zelf in te vullen
 
 ## Open vragen voor de eigenaar
 
-- Uit de expertreview (D-089): standaard niet onthouden op het apparaat (nu aan, D-077)? Meer voorbeelden van de andere kant bij de voorstellen, of de keuze van de voorstellen uitleggen? Een manier om fouten te melden zonder GitHub-account (e-mail of formulier)? "Weet ik niet" bij de pensioenpremie, met een gemiddelde?
+- Uit de expertreview (D-089): standaard niet onthouden op het apparaat (nu aan, D-077)? Meer voorbeelden van de andere kant bij de voorstellen, of de keuze van de voorstellen uitleggen? Een manier om fouten te melden zonder GitHub-account (e-mail of formulier)? "Weet ik niet" bij de pensioenpremie, met een gemiddelde? (Deels opgelost met de rekenhulp, D-102.)
 
 - Echte partijdata voor een verkiezing: welke verkiezing, en wie controleert (vier ogen)?
 - Advertenties: de eigenaar wil die misschien later. Eerst beslissen hoe, zonder tracking en zonder de neutraliteit te schaden (D-049).
