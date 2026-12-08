@@ -5,6 +5,8 @@ import {
   berekenHuishouden,
   bijstandsnormPerJaar,
   huishoudenUitInvoer,
+  pensioengevendLoon,
+  pensioenpremieUitRegeling,
   standaardPensioenpremie,
   valideerInvoer,
   type Huishouden,
@@ -75,6 +77,29 @@ describe("pensioenpremie (ABP 2026: 8,13% boven € 19.200, tot € 137.800)", (
     expect(berekenHuishouden(h, p).pensioenpremie).toBe(1800);
     const geen = huishoudenUitInvoer(invoer([persoon("loondienst", 50000)]), p);
     expect(berekenHuishouden(geen, p).pensioenpremie).toBe(0);
+  });
+});
+
+describe("rekenhulp pensioenpremie (D-102)", () => {
+  it("rekent met een eigen percentage en franchise, tot de aftoppingsgrens", () => {
+    const regeling = { werknemer: 10, franchise: 18000, aftoppingsgrens: 137800 };
+    expect(pensioenpremieUitRegeling(48000, regeling)).toBeCloseTo(3000, 6);
+    expect(pensioenpremieUitRegeling(15000, regeling)).toBe(0);
+    expect(pensioenpremieUitRegeling(200000, regeling)).toBeCloseTo((137800 - 18000) * 0.1, 6);
+    expect(pensioenpremieUitRegeling(50000, p.pensioenpremie)).toBe(standaardPensioenpremie(50000, p));
+  });
+
+  it("stelt als loon het jaarloon met vakantiegeld en 13e maand voor, zonder bonus", () => {
+    const maand = persoon("loondienst", 3000, {
+      periode: "maand",
+      inclusiefVakantiegeld: false,
+      dertiendeMaand: true,
+      extraPerJaar: 2000,
+    });
+    const [x] = invoer([maand]).personen;
+    expect(pensioengevendLoon(x!, p)).toBeCloseTo(3000 * 12 * (1 + p.loon.vakantiegeld / 100) + 3000, 6);
+    const [zzp] = invoer([persoon("zzp", 50000)]).personen;
+    expect(pensioengevendLoon(zzp!, p)).toBe(0);
   });
 });
 
