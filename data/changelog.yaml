@@ -7,6 +7,15 @@
 # soort: nieuw | cijfers | model | correctie
 
 - datum: 2026-12-08
+  soort: nieuw
+  titel: "Jouw situatie: pensioenpremie opzoeken"
+  tekst: >-
+    Het rekenmachientje bij "Eigen pensioenpremie per maand" werkt nu anders. Je zoekt waar je werkt (bijvoorbeeld
+    onderwijs, thuiszorg, bouw of transport) en kiest je regeling; dan rekenen we je premie uit, ook als je in
+    deeltijd werkt. Er staan nu negen regelingen in; er komen er meer bij. Staat je werk er niet bij, dan kun je het
+    gemiddelde nemen van werknemers met een vergelijkbaar loon. Verder verandert er niets aan de berekening.
+
+- datum: 2026-12-08
   soort: cijfers
   titel: "Belastingplan 2027: officiële bedragen"
   tekst: >-

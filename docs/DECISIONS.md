@@ -1132,3 +1132,23 @@ Effect ten opzichte van de raming van 13 november, bij hetzelfde bruto inkomen (
 Het grootste verschil, bij lage inkomens, komt van de arbeidskorting: de eerste knik ligt hoger dan geraamd, dus de korting groeit later. Voor heel Nederland (nagebootste bevolking 2026 met de regels van 2027): saldo voor de overheid −€ 2,50 mld ten opzichte van 2026 in plaats van −€ 2,59 mld. Box 1 kost € 0,24 mld minder (arbeidskorting), de zorgtoeslag € 0,05 mld en de kinderopvangtoeslag € 0,12 mld meer.
 
 Geen rekenregel veranderd: golden (2026) gelijk, geen nieuwe `MODEL_VERSIE`. Tests met 2027-bedragen bijgewerkt (box 3 in 2029 naast 2027, zorgtoeslag), en een nieuwe test met de officiële bedragen.
+
+## Pensioenpremie opzoeken
+
+### D-104 Regelingen opzoeken in plaats van zelf rekenen, en een gemiddelde voor wie het niet weet
+
+Op verzoek van de eigenaar (8 december 2026). De rekenhulp uit D-102 (loon, franchise en percentage zelf invullen) was te lastig. Besluit van de eigenaar: een lijst met een stuk of tien regelingen om op te zoeken, later uit te breiden; een "weet ik niet"-optie; en geen velden meer voor franchise en percentage.
+
+**Opzoeken.** `data/pensioenregelingen/<jaar>.yaml` (schema in `packages/engine/src/pensioenregelingen.ts`, gecontroleerd door `npm run valideer`). Per regeling: naam zoals een bezoeker het zou zeggen, fonds, zoekwoorden, en één of meer premiedelen (werknemersdeel, franchise en maximum bij voltijd), met bron. Regel: alleen regelingen waarvan het werknemersdeel als één getal is gepubliceerd. PMT, PME en Detailhandel noemen alleen een maximum en staan er dus niet in; bij PFZW verschilt de verdeling per cao, dus staat alleen de cao VVT (50%, ActiZ) en de cao Kinderopvang (12,9%, OAK) erin.
+
+**Deeltijd.** De fondsen rekenen met (voltijdloon − franchise) × deeltijdfactor (ABP-voorbeeld, PFZW-toelichting, Pensioenfonds Vervoer, BPL; bij bpfBOUW franchise en maximum naar rato van de premie-uren). `premieVolgensRegeling` doet dat met het echte loon: franchise en maximum naar rato. De bezoeker vult alleen in hoeveel procent van een volle werkweek hij werkt (standaard 100). Bij hetzelfde loon geeft deeltijd dus een hogere premie: het voltijdloon is hoger.
+
+**Premiedelen.** Een aparte premie die ook ten laste van de werknemer komt, telt mee: WIA-excedent bij PFZW VVT (1,70% boven € 79.409, zonder maximum), de WIA-premie bij Vervoer (0,90%), arbeidsongeschiktheidspensioen en risicoproduct bij bpfBOUW. Premies voor opleidings- en sociale fondsen niet. De kleine ABP-premie voor arbeidsongeschiktheidspensioen (per sector, boven € 29.700) zit er niet in.
+
+**Weet ik niet.** `pensioenSchatting` deelt de werknemers met premie in de nagebootste bevolking in twintig even grote loonklassen en neemt per klasse premie ÷ loon (2026: 5,0% tot 5,6%). Zo sluit de schatting aan op de bevolking, die per 10%-groep op CBS is afgestemd (D-062). Het is een gemiddelde: bij lage lonen kan de echte premie lager zijn door de franchise; dat zegt de tekst ("je echte premie kan anders zijn").
+
+**Loon.** Zoals in D-102: het bruto jaarloon met vakantiegeld en 13e maand, zonder bonus (`pensioengevendLoon`); de bezoeker ziet het bedrag, maar past het niet aan.
+
+**Site.** De gegevens worden tijdens de build gemaakt (`site/src/lib/basis.ts`, `pensioenHulp`) en gaan als prop naar het formulier op Jouw situatie, in het lab en bij de voorstellen en verkiezingen. Zonder gegevens is er geen rekenknop. Is er voor een jaar geen bestand, dan alleen het gemiddelde. Niet bewaard: wat je in het venster kiest; alleen het bedrag dat je overneemt (afgerond op hele euro's).
+
+Bronnen per regeling staan in het databestand. Geen rekenregel van het model veranderd: golden gelijk, geen nieuwe `MODEL_VERSIE`.

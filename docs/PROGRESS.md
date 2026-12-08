@@ -281,11 +281,13 @@ Voorstellen 11 en 12 van 2 november 2026 (D-073).
 - [x] Vinkje "Ik trek de hypotheekrente af van de belasting"; uit = alleen het eigenwoningforfait (D-101)
 - [x] Vakjes "Terug van/Bijbetalen aan de Belastingdienst" en "Toeslagen en kinderbijslag"; samen met de loonstroken het bedrag bovenaan (D-101)
 - [x] Rekenhulp voor de eigen pensioenpremie, vooraf ingevuld met je loon en de ABP-regeling (D-102)
-- [ ] Rekenhulp: regelingen van andere pensioenfondsen. TODO: bron nodig per fonds én cao voor het werknemersdeel; nu zelf in te vullen
+- [x] Rekenhulp vervangen door opzoeken (D-104): 9 regelingen 2026 om op te zoeken (ABP, PFZW cao VVT en kinderopvang, Pensioenfonds Vervoer goederen, bus en taxi, bpfBOUW Bouw & Infra en Afbouw, BPL), met deeltijd; "weet ik niet" = gemiddelde bij je loon uit de nagebootste bevolking (CBS)
+- [ ] Meer regelingen. Kandidaten: Horeca & Catering (50% van 17,14%, franchise en maximum nog niet gevonden), StiPP (7,5%, maar uurfranchise; vraagt uren), Pensioen Schoonmaak (documenten 2026 niet bereikbaar), PFZW andere cao's (ziekenhuizen, gehandicaptenzorg, ggz: verdeling in de cao nog niet gevonden). Niet: PMT, PME en Detailhandel (alleen een maximum werknemersdeel)
+- [ ] `data/pensioenregelingen/2027.yaml` voor 1 januari 2027 (ABP en andere fondsen krijgen nieuwe premies door het nieuwe stelsel); zonder bestand toont de site alleen het gemiddelde
 
 ## Open vragen voor de eigenaar
 
-- Uit de expertreview (D-089): standaard niet onthouden op het apparaat (nu aan, D-077)? Meer voorbeelden van de andere kant bij de voorstellen, of de keuze van de voorstellen uitleggen? Een manier om fouten te melden zonder GitHub-account (e-mail of formulier)? "Weet ik niet" bij de pensioenpremie, met een gemiddelde? (Deels opgelost met de rekenhulp, D-102.)
+- Uit de expertreview (D-089): standaard niet onthouden op het apparaat (nu aan, D-077)? Meer voorbeelden van de andere kant bij de voorstellen, of de keuze van de voorstellen uitleggen? Een manier om fouten te melden zonder GitHub-account (e-mail of formulier)? ("Weet ik niet" bij de pensioenpremie is opgelost: D-104.)
 
 - Echte partijdata voor een verkiezing: welke verkiezing, en wie controleert (vier ogen)?
 - Advertenties: de eigenaar wil die misschien later. Eerst beslissen hoe, zonder tracking en zonder de neutraliteit te schaden (D-049).

@@ -9,6 +9,7 @@ Alle cijfers van het model staan hier, los van de code. Je hoeft niet te kunnen 
 | `populatie/<jaar>.json`                   | De synthetische populatie. **Gegenereerd** door `npm run kalibreer`, niet met de hand bewerken.    |
 | `presets/*.yaml`                          | Bekende voorstellen ("flat tax", "zonder huurtoeslag") als wijziging op de parameters.             |
 | `verkiezingen/<verkiezing>/<partij>.yaml` | Partijplannen als wijziging op het basispad.                                                       |
+| `pensioenregelingen/<jaar>.yaml`          | Pensioenregelingen om de eigen pensioenpremie op te zoeken (werknemersdeel, franchise, maximum).   |
 | `vooruitblik/box3-<jaar>.yaml`            | Regels voor box 3 op basis van werkelijk rendement, voor het rekenvoorbeeld bij het Belastingplan. |
 | `vergelijking/gini-landen.yaml`           | Gini-index per land van de Wereldbank. **Gegenereerd** door `npm run gini:landen`.                 |
 

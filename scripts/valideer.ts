@@ -20,6 +20,7 @@ import {
   laadChangelog,
   laadBox3Werkelijk,
   laadGiniLanden,
+  laadPensioenregelingen,
 } from "@box1lab/engine/node";
 import { staffelSprongen, type Parameters } from "@box1lab/engine";
 
@@ -93,6 +94,10 @@ for (const v of laadVerkiezingen()) {
   controleer(`data/verkiezingen/${v}/ (alle partijen, ook concepten)`, () => laadVerkiezing(v, true));
 }
 controleer("data/vooruitblik/box3-2029.yaml", () => laadBox3Werkelijk(2029));
+for (const jaar of jaren) {
+  if (existsSync(join(DATA_MAP, `pensioenregelingen/${jaar}.yaml`)))
+    controleer(`data/pensioenregelingen/${jaar}.yaml`, () => laadPensioenregelingen(jaar));
+}
 controleer("data/vergelijking/gini-landen.yaml", () => laadGiniLanden());
 controleer("data/changelog.yaml", () => laadChangelog());
 

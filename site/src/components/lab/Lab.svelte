@@ -20,6 +20,7 @@
     type Knop,
     type LabKnoppen,
     type Parameters,
+    type PensioenHulp,
     type PostId,
     type Preset,
     type Voorbeelden,
@@ -52,6 +53,7 @@
     knoppen,
     voorbeelden,
     giniLanden,
+    pensioenHulp = null,
   }: {
     params: Parameters;
     kalibratie: Kalibratie;
@@ -61,6 +63,8 @@
     voorbeelden: Voorbeelden;
     /** Gini-index per land (Wereldbank), voor de plek van Nederland in de wereld. */
     giniLanden: GiniLanden;
+    /** Voor de rekenhulp bij de pensioenpremie in het formulier (D-104). */
+    pensioenHulp?: PensioenHulp | null;
   } = $props();
 
   // ---------- Scenario ----------
@@ -371,7 +375,7 @@
 
 <div class="lab">
   <div class="links">
-    <Situatie {params} bind:invoer bind:eigen zelfstandig={false} />
+    <Situatie {params} bind:invoer bind:eigen zelfstandig={false} {pensioenHulp} />
     <aside class="instellingen kaart" aria-label="Instellingen">
       <button
         type="button"

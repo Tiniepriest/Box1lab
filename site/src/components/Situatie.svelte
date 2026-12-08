@@ -6,6 +6,7 @@
     overVanInkomen,
     type Invoer,
     type Parameters,
+    type PensioenHulp,
   } from "@box1lab/engine";
   import { euro } from "../lib/format.ts";
   import { SITUATIE_GEWIJZIGD, leesBewaard, voorbeeldInvoer } from "../lib/opslag.ts";
@@ -23,6 +24,7 @@
     eigen = $bindable(false),
     plakken = false,
     zelfstandig = true,
+    pensioenHulp = null,
   }: {
     /** De parameters van nu: daarmee rekenen we "je houdt nu ... over". */
     params: Parameters;
@@ -33,6 +35,8 @@
     plakken?: boolean;
     /** Een eigen kolom die blijft staan bij het scrollen; in het lab staat hij in de kolom met instellingen. */
     zelfstandig?: boolean;
+    /** Voor de rekenhulp bij de pensioenpremie in het formulier (D-104). */
+    pensioenHulp?: PensioenHulp | null;
   } = $props();
 
   let open = $state(false);
@@ -116,7 +120,7 @@
     {/if}
   {:else}
     <div id="situatie-formulier" class="formulier">
-      <InvoerFormulier bind:invoer {params} />
+      <InvoerFormulier bind:invoer {params} {pensioenHulp} />
       <button type="button" class="primair" onclick={() => (open = false)}>Klaar</button>
     </div>
   {/if}

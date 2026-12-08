@@ -5,6 +5,7 @@ import Verkiezingen from "../../components/verkiezingen/Verkiezingen.svelte";
 import Base from "../../layouts/Base.astro";
 import { JAAR, pad, params as nu } from "../../lib/data.ts";
 import { nogNietOfficieel } from "../../lib/secties.ts";
+import { pensioenHulp } from "../../lib/basis.ts";
 import { laadBox3Werkelijk } from "@box1lab/engine/node";
 import { PREVIEW, verkiezingData, verkiezingIds, type VerkiezingData } from "../../lib/verkiezingen.ts";
 
@@ -52,7 +53,7 @@ const datum = new Date(verkiezing.datum).toLocaleDateString("nl-NL", {
   </p>
   {!verkiezing.fictief && <Deel titel={titel} />}
   <div class="met-situatie">
-    <Situatie client:load params={nu} plakken />
+    <Situatie client:load params={nu} plakken {pensioenHulp} />
     <Verkiezingen
       client:load
       {params}

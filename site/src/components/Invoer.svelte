@@ -2,12 +2,15 @@
   import {
     bijstandsnormPerJaar,
     heeftAowLeeftijd,
+    geschattePensioenpremie,
     pensioengevendLoon,
-    pensioenpremieUitRegeling,
     persoonInvoerSchema,
+    premieVolgensRegeling,
     renteUitHypotheek,
+    zoekRegelingen,
     type Invoer,
     type Parameters,
+    type PensioenHulp,
     type PersoonInvoer,
   } from "@box1lab/engine";
   import { untrack } from "svelte";
@@ -19,7 +22,16 @@
    * onthouden we het op dit apparaat, zodat het meegaat naar andere pagina's en er de volgende keer nog staat
    * (D-077). Wie dat niet wil, zet het uit; dan alleen zolang het tabblad openstaat.
    */
-  let { invoer = $bindable(), params }: { invoer: Invoer; params: Parameters } = $props();
+  let {
+    invoer = $bindable(),
+    params,
+    pensioenHulp = null,
+  }: {
+    invoer: Invoer;
+    params: Parameters;
+    /** Regelingen en schatting voor de rekenhulp bij de pensioenpremie (D-104); zonder geen rekenhulp. */
+    pensioenHulp?: PensioenHulp | null;
+  } = $props();
 
   let onthouden = $state(true);
   let melding = $state("");
@@ -125,26 +137,30 @@
     sluitHulp();
   }
 
-  // Pensioenpremie uit het loon, de franchise en het werknemersdeel. Vooraf ingevuld met het loon uit het formulier
-  // en de standaardregeling uit de parameters (ABP).
-  let premieLoon = $state(0);
-  let premieFranchise = $state(0);
-  let premieWerknemer = $state(0);
+  // Pensioenpremie opzoeken (D-104): kies waar je werkt, of neem het gemiddelde bij je loon. Gerekend met het loon uit
+  // het formulier (met vakantiegeld en 13e maand, zonder bonus).
+  let premieVan = $state(0);
+  let zoek = $state("");
+  let gekozen = $state<string | null>(null);
+  let deeltijd = $state(100);
   function zetPremieHulp(i: number) {
-    premieLoon = Math.round(pensioengevendLoon(invoer.personen[i]!, params));
-    premieFranchise = params.pensioenpremie.franchise;
-    premieWerknemer = params.pensioenpremie.werknemer;
+    premieVan = i;
+    zoek = "";
+    gekozen = null;
+    deeltijd = 100;
   }
-  const aftopping = $derived(params.pensioenpremie.aftoppingsgrens);
-  const premie = $derived(
-    pensioenpremieUitRegeling(premieLoon, {
-      werknemer: premieWerknemer,
-      franchise: premieFranchise,
-      aftoppingsgrens: aftopping,
-    }),
+  const premieLoon = $derived.by(() => {
+    const p = invoer.personen[premieVan];
+    return p ? pensioengevendLoon(p, params) : 0;
+  });
+  const gevonden = $derived(pensioenHulp ? zoekRegelingen(pensioenHulp.regelingen, zoek) : []);
+  const regeling = $derived(pensioenHulp?.regelingen.find((r) => r.id === gekozen) ?? null);
+  const premieRegeling = $derived(regeling ? premieVolgensRegeling(premieLoon, deeltijd / 100, regeling) : 0);
+  const premieGemiddeld = $derived(
+    pensioenHulp ? geschattePensioenpremie(premieLoon, pensioenHulp.schatting) : 0,
   );
-  function neemPremieOver(i: number) {
-    invoer.personen[i]!.pensioenpremiePerMaand = Math.round((premie / 12) * 100) / 100;
+  function neemPremieOver(i: number, perJaar: number) {
+    invoer.personen[i]!.pensioenpremiePerMaand = Math.round(perJaar / 12);
     sluitHulp();
   }
 
@@ -300,16 +316,16 @@
                   step="10"
                   bind:value={persoon.pensioenpremiePerMaand}
                 />
-                <button
-                  type="button"
-                  class="rekenknop"
-                  bind:this={knoppen[`premie-${i}`]}
-                  aria-label="Pensioenpremie uitrekenen"
-                  title="Pensioenpremie uitrekenen"
-                  aria-expanded={hulp === `premie-${i}`}
-                  aria-controls="rekenhulp-premie-{i}"
-                  onclick={() => wisselHulp(`premie-${i}`)}>{@render rekenicoon()}</button
-                >
+                {#if pensioenHulp}<button
+                    type="button"
+                    class="rekenknop"
+                    bind:this={knoppen[`premie-${i}`]}
+                    aria-label="Pensioenpremie opzoeken"
+                    title="Pensioenpremie opzoeken"
+                    aria-expanded={hulp === `premie-${i}`}
+                    aria-controls="rekenhulp-premie-{i}"
+                    onclick={() => wisselHulp(`premie-${i}`)}>{@render rekenicoon()}</button
+                  >{/if}
               </div>
             </div>
             {#if hulp === `premie-${i}`}
@@ -322,59 +338,83 @@
                 onkeydown={(e) => e.key === "Escape" && sluitHulp()}
               >
                 <div class="hulpkop">
-                  <strong id="titel-premie-{i}">Pensioenpremie uitrekenen</strong>
+                  <strong id="titel-premie-{i}">Pensioenpremie opzoeken</strong>
                   <button type="button" class="sluit" aria-label="Sluiten" onclick={sluitHulp}>×</button>
                 </div>
                 <p class="notitie">
                   Je eigen deel staat op je loonstrook, bijvoorbeeld als "pensioenpremie" of "pensioen OP/NP".
-                  Weet je het niet? Reken het hier uit.
+                  Heb je die niet bij de hand? Zoek waar je werkt.
                 </p>
-                <label class="veld"
-                  >Loon waarover je pensioen opbouwt, per jaar (€)
-                  <input
-                    type="number"
-                    min="0"
-                    step="500"
-                    value={premieLoon}
-                    oninput={(e) => (premieLoon = leesGetal(e))}
-                  />
-                </label>
-                <label class="veld"
-                  >Franchise: het deel van je loon zonder pensioen (€)
-                  <input
-                    type="number"
-                    min="0"
-                    step="100"
-                    value={premieFranchise}
-                    oninput={(e) => (premieFranchise = leesGetal(e))}
-                  />
-                </label>
-                <label class="veld"
-                  >Jouw deel van de premie (%)
-                  <input
-                    type="number"
-                    min="0"
-                    max="100"
-                    step="0.01"
-                    value={premieWerknemer}
-                    oninput={(e) => (premieWerknemer = leesGetal(e))}
-                  />
-                </label>
-                <p class="notitie">
-                  {premieLoon > aftopping ? `Je loon boven ${euro(aftopping)} telt niet mee. ` : ""}({euro(
-                    Math.min(premieLoon, aftopping),
-                  )} − {euro(premieFranchise)}) × {procent(premieWerknemer, 2)} = {euro(premie)} per jaar.
-                </p>
-                <button type="button" class="primair" onclick={() => neemPremieOver(i)}>
-                  Gebruik {euro(premie / 12)} per maand
-                </button>
-                <p class="notitie">
-                  Al ingevuld: je bruto jaarloon met vakantiegeld en 13e maand, zonder bonus, en de regeling
-                  van ABP in {params.jaar}, het grootste pensioenfonds. Bij een ander fonds staan het
-                  percentage en de franchise op de site van het fonds of in je pensioenreglement. Werk je in
-                  deeltijd? Kijk dan of je franchise lager is. Bouw je geen pensioen op via je werk, vul dan 0
-                  in.
-                </p>
+                {#if premieLoon <= 0}
+                  <p class="notitie">Vul eerst je bruto loon in.</p>
+                {:else}
+                  {#if pensioenHulp && pensioenHulp.regelingen.length}
+                    <label class="veld"
+                      >Waar werk je?
+                      <input
+                        type="search"
+                        placeholder="Bijvoorbeeld zorg, onderwijs of bouw"
+                        bind:value={zoek}
+                        oninput={() => (gekozen = null)}
+                      />
+                    </label>
+                    {#if gevonden.length}
+                      <ul class="regelingen" aria-label="Regelingen">
+                        {#each gevonden as r (r.id)}
+                          <li>
+                            <button
+                              type="button"
+                              class="regeling"
+                              aria-pressed={gekozen === r.id}
+                              onclick={() => (gekozen = r.id)}
+                            >
+                              <span>{r.naam}</span>
+                              <span class="fonds">{r.fonds}</span>
+                            </button>
+                          </li>
+                        {/each}
+                      </ul>
+                    {:else}
+                      <p class="notitie">
+                        Niets gevonden. Probeer een ander woord, of neem het gemiddelde hieronder.
+                      </p>
+                    {/if}
+                    {#if regeling}
+                      <label class="veld"
+                        >Hoeveel procent van een volle werkweek werk je?
+                        <input
+                          type="number"
+                          min="1"
+                          max="100"
+                          step="1"
+                          value={deeltijd}
+                          oninput={(e) => (deeltijd = Math.min(100, leesGetal(e)))}
+                        />
+                      </label>
+                      <button type="button" class="primair" onclick={() => neemPremieOver(i, premieRegeling)}>
+                        Gebruik {euro(premieRegeling / 12)} per maand
+                      </button>
+                    {/if}
+                  {/if}
+                  <div class="gemiddeld">
+                    <p class="notitie">
+                      <strong>Staat je werk er niet bij, of weet je het niet?</strong> Werknemers met een loon
+                      als het jouwe betalen gemiddeld ongeveer {procent(
+                        (premieGemiddeld / premieLoon) * 100,
+                        1,
+                      )} van hun loon aan pensioenpremie (CBS).
+                    </p>
+                    <button type="button" onclick={() => neemPremieOver(i, premieGemiddeld)}>
+                      Gebruik het gemiddelde: {euro(premieGemiddeld / 12)} per maand
+                    </button>
+                  </div>
+                  <p class="notitie">
+                    We rekenen met je bruto loon met vakantiegeld en 13e maand, zonder bonus: {euro(
+                      premieLoon,
+                    )} per jaar. Je echte premie kan anders zijn; het precieze bedrag staat op je loonstrook. Bouw
+                    je geen pensioen op via je werk? Vul dan 0 in.
+                  </p>
+                {/if}
               </div>
             {/if}
           </div>
@@ -730,6 +770,40 @@
     font-size: 20px;
     line-height: 1;
     padding: 2px 6px;
+  }
+  .regelingen {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-height: 220px;
+    overflow-y: auto;
+  }
+  .regeling {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
+    text-align: left;
+    font-size: 14px;
+    padding: 6px 8px;
+  }
+  .regeling .fonds {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .regeling[aria-pressed="true"] .fonds {
+    color: inherit;
+  }
+  .gemiddeld {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    border-top: 1px solid var(--line);
+    padding-top: 8px;
   }
   .veld {
     display: flex;
