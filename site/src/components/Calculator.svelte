@@ -16,6 +16,7 @@
     pasToe,
     type Invoer,
     type Parameters,
+    type PensioenHulp,
     type Preset,
   } from "@box1lab/engine";
   import { euro, euroVerschil, getal, procent } from "../lib/format.ts";
@@ -38,6 +39,7 @@
     volgend = null,
     actueel = null,
     begroting = {},
+    pensioenHulp = null,
   }: {
     params: Parameters;
     /** Verdeling van het gestandaardiseerd besteedbaar inkomen, gemaakt tijdens de build (zie lib/verdeling.ts). */
@@ -47,6 +49,8 @@
     volgend?: { params: Parameters; nogNiet: string[]; geraamd: string[] } | null;
     /** Wat elk voorstel de overheid per jaar oplevert (+) of kost (−), in miljard euro; berekend tijdens de build. */
     begroting?: Record<string, number>;
+    /** Voor de rekenhulp bij de pensioenpremie in het formulier (D-104). */
+    pensioenHulp?: PensioenHulp | null;
     /** Het tabblad met de nieuwste verkiezing of het Belastingplan, voor "Volgende stap" (D-064). */
     actueel?: {
       href: string;
@@ -292,7 +296,7 @@
         bruto per jaar met vakantiegeld) die huurt. Pas het aan naar jouw situatie.
       </p>
     {/if}
-    <InvoerFormulier bind:invoer {params} />
+    <InvoerFormulier bind:invoer {params} {pensioenHulp} />
   </section>
 
   <section class="uitkomsten" aria-labelledby="titel-uitkomst" bind:this={uitkomsten}>

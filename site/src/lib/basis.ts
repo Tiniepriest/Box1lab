@@ -2,11 +2,21 @@
  * De basis (huidig beleid) op de server, één keer per build. Voor wat de site tijdens de build uitrekent:
  * kerncijfers van voorstellen, decielgrenzen voor de uitleg, deelafbeeldingen, "je plek in Nederland".
  */
-import { maakBasis, verdeling } from "@box1lab/engine";
-import { laadPopulatie } from "@box1lab/engine/node";
+import { maakBasis, pensioenSchatting, verdeling, type PensioenHulp } from "@box1lab/engine";
+import { laadPensioenregelingen, laadPopulatie } from "@box1lab/engine/node";
 import { JAAR, kalibratie, params } from "./data.ts";
 
-export const basis = maakBasis(params, laadPopulatie(JAAR).huishoudens, kalibratie);
+const huishoudens = laadPopulatie(JAAR).huishoudens;
+export const basis = maakBasis(params, huishoudens, kalibratie);
+
+/**
+ * Voor de rekenhulp bij de pensioenpremie (D-104): de regelingen van dit jaar om op te zoeken, en wat werknemers met
+ * een vergelijkbaar loon gemiddeld betalen in de nagebootste bevolking.
+ */
+export const pensioenHulp: PensioenHulp = {
+  regelingen: laadPensioenregelingen(JAAR)?.regelingen ?? [],
+  schatting: pensioenSchatting(huishoudens),
+};
 
 const gestandaardiseerd = basis.resultaten.map((r) => r.besteedbaar / r.equivalentie);
 

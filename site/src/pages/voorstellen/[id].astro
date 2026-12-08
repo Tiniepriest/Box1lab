@@ -7,6 +7,7 @@ import MiniDecielen from "../../components/MiniDecielen.astro";
 import MeldFout from "../../components/MeldFout.astro";
 import Base from "../../layouts/Base.astro";
 import { pad, params } from "../../lib/data.ts";
+import { pensioenHulp } from "../../lib/basis.ts";
 import { getal, miljard, procent, procentVerschil } from "../../lib/format.ts";
 import { kerncijfers, kernzin, type Kerncijfers } from "../../lib/voorstellen.ts";
 
@@ -25,7 +26,7 @@ const { k } = Astro.props as { k: Kerncijfers };
 >
   <LabMenu />
   <div class="met-situatie">
-    <Situatie client:load {params} plakken />
+    <Situatie client:load {params} plakken {pensioenHulp} />
     <div class="inhoud">
       <h1>{k.preset.naam}</h1>
       <p class="lead">{k.preset.omschrijving}</p>

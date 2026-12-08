@@ -48,5 +48,6 @@ export * from "./verkiezing.ts";
 export * from "./jaarovergang.ts";
 export * from "./watals.ts";
 export * from "./pensioenrekening.ts";
+export * from "./pensioenregelingen.ts";
 export * from "./loonstrook.ts";
 export * from "./changelog.ts";

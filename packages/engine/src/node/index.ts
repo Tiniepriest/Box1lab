@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 import {
@@ -14,6 +14,7 @@ import {
   valideerChangelog,
   valideerBox3Werkelijk,
   valideerGiniLanden,
+  valideerPensioenregelingen,
   type Kalibratie,
   type Parameters,
   type Populatie,
@@ -25,6 +26,7 @@ import {
   type Changelog,
   type Box3Werkelijk,
   type GiniLanden,
+  type Pensioenregelingen,
 } from "../index.ts";
 
 /*
@@ -131,6 +133,18 @@ export function laadBox3Werkelijk(jaar: number): Box3Werkelijk {
 /** Gini-index per land van de Wereldbank, voor de wereldranglijst (data/vergelijking/gini-landen.yaml). */
 export function laadGiniLanden(): GiniLanden {
   return valideerGiniLanden(lees("vergelijking/gini-landen.yaml"), "data/vergelijking/gini-landen.yaml");
+}
+
+/**
+ * Pensioenregelingen om op te zoeken (data/pensioenregelingen/<jaar>.yaml, D-104). Is er voor dat jaar (nog) geen
+ * bestand, dan `null`: de site toont dan alleen de schatting.
+ */
+export function laadPensioenregelingen(jaar: number): Pensioenregelingen | null {
+  const relatief = `pensioenregelingen/${jaar}.yaml`;
+  if (!existsSync(join(DATA_MAP, relatief))) return null;
+  const r = valideerPensioenregelingen(lees(relatief), `data/${relatief}`);
+  if (r.jaar !== jaar) throw new Error(`data/${relatief}: jaar ${r.jaar} hoort ${jaar} te zijn.`);
+  return r;
 }
 
 export function laadChangelog(): Changelog {

@@ -91,6 +91,8 @@ Golden tests die wijzigen door de nieuwe cijfers zijn verwacht. Leg in de pull r
 
 ### 5. Afronden
 
+Maak `data/pensioenregelingen/<jaar>.yaml` voor het nieuwe jaar (D-104): kopieer het bestand van vorig jaar en zoek per regeling het werknemersdeel, de franchise en het maximum op bij het fonds of in de cao (de bron staat bij elke regeling). Kun je het werknemersdeel niet als één getal vinden, haal de regeling dan weg. Een nieuwe regeling toevoegen gaat op dezelfde manier. Zonder bestand voor het jaar toont de site alleen het gemiddelde.
+
 Haal de nieuwste Gini-index per land op bij de Wereldbank met `npm run gini:landen` (houdt het eerste jaar uit het bestand aan; geef een ander jaar mee, bijvoorbeeld `npm run gini:landen -- 2015`, zodat de lijst ongeveer tien jaar beslaat). Dat zet de plek van Nederland in de wereld bij de Gini op de nieuwste cijfers (D-097).
 
 Voeg bovenaan `data/changelog.yaml` een regel toe met `soort: cijfers`, bijvoorbeeld:

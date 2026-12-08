@@ -1,0 +1,148 @@
+# Pensioenregelingen 2026, om op te zoeken in de rekenhulp bij "Eigen pensioenpremie per maand" (D-104).
+#
+# Afspraken:
+# - Alleen regelingen waarvan het werknemersdeel als één getal is gepubliceerd (door het fonds of in de cao). Noemt
+#   de bron alleen een maximum of verschilt het per werkgever, dan hoort de regeling hier niet.
+# - Percentages als percentage (12,95% wordt 12.95), bedragen per jaar bij voltijd. Bij deeltijd rekent de site de
+#   franchise en het maximum naar rato, zoals de fondsen doen.
+# - Een premie in delen (bijvoorbeeld een aparte WIA- of risicopremie die ook ten laste van de werknemer komt): één
+#   regel per deel onder `delen`. Premies voor opleidings- of sociale fondsen horen er niet bij.
+# - Elke regeling heeft een `bron`. Werk dit bestand elk jaar bij (docs/JAARLIJKSE-UPDATE.md).
+jaar: 2026
+regelingen:
+  - id: abp
+    naam: "Overheid en onderwijs"
+    fonds: "ABP"
+    zoekwoorden:
+      [
+        rijk,
+        ambtenaar,
+        gemeente,
+        provincie,
+        waterschap,
+        defensie,
+        politie,
+        rechterlijke macht,
+        onderwijs,
+        school,
+        leraar,
+        docent,
+        basisschool,
+        voortgezet onderwijs,
+        mbo,
+        hbo,
+        hogeschool,
+        universiteit,
+        academisch ziekenhuis,
+        umc,
+        onderzoeksinstelling,
+        energiebedrijf,
+        waterbedrijf,
+      ]
+    delen:
+      - { werknemer: 8.13, franchise: 19200, maximum: 137800 }
+    bron: "ABP, Premiepercentages en franchisebedragen per 1 januari 2026 (bij aftoppingsgrens € 137.800): OP/NP totaal 27,1%, werkgever 18,97%, werknemer 8,13%, franchise € 19.200; sectoren A tot en met P (https://www.abp.nl/content/dam/abp/documenten/formulieren-tabellen/premietabel-2026.pdf). De kleine premie voor arbeidsongeschiktheidspensioen (per sector, boven € 29.700) zit er niet in. Deeltijd: (voltijdinkomen − franchise) × deeltijdpercentage: ABP, Voorbeeldberekeningen compensatie (https://www.abp.nl/content/dam/abp/documenten/handleidingen-magazines/Voorbeeldberekeningen-compensatie.pdf)."
+
+  - id: pfzw-vvt
+    naam: "Verpleeg-, verzorgingshuizen en thuiszorg (cao VVT)"
+    fonds: "PFZW"
+    zoekwoorden:
+      [
+        zorg,
+        verpleeghuis,
+        verzorgingshuis,
+        thuiszorg,
+        ouderenzorg,
+        wijkverpleging,
+        verpleegkundige,
+        verzorgende,
+      ]
+    delen:
+      - { werknemer: 12.95, franchise: 17283, maximum: 137800 }
+      - { werknemer: 1.7, franchise: 79409, maximum: null, omschrijving: "WIA-excedentpensioen" }
+    bron: "ActiZ, Salarisinformatie cao VVT 2026 (januari 2026), paragraaf 1: OP/PP 25,90% van (S − AOW-franchise), werknemer 12,95%; WIA-excedentpensioen 3,40% boven € 79.409, werknemer 1,70%; AOW-franchise € 17.283; maximaal pensioengevend salaris € 137.800; verdeling 50% volgens artikel 7.4 lid 2 van de cao (https://www.actiz.nl/sites/default/files/2026-01/Salarisinformatie%202026%20%28versie%20januari%202026%29.pdf). Deeltijd: PFZW rekent met het voltijdsalaris min de franchise, maal de deeltijdfactor (PFZW, Toelichting premieberekening met rekenvoorbeelden; https://www.pfzw.nl/content/dam/pfzw/web/werkgevers/pensioenaangifte/wat-is-mijnorganisatie/toelichting-premieberekening-met-rekenvoorbeelden.pdf)."
+
+  - id: pfzw-kinderopvang
+    naam: "Kinderopvang (cao Kinderopvang)"
+    fonds: "PFZW"
+    zoekwoorden:
+      [kinderopvang, kinderdagverblijf, buitenschoolse opvang, bso, peuteropvang, pedagogisch medewerker]
+    delen:
+      - { werknemer: 12.9, franchise: 17283, maximum: 137800 }
+    bron: "OAK (Kinderopvang werkt!), Pensioenpremies 2026 (23 december 2025): OP/NP-premie werknemer 12,9%, werkgever 13,0%; WIA-excedentpremie werknemer 0%, werkgever 3,4% (https://www.kinderopvang-werkt.nl/media/1929). Franchise € 17.283 en maximum € 137.800: PFZW, Premiepercentages en franchises 2026 (https://www.salaris-informatie.nl/images/stories/CAO/welzijn/pfzw-premie-franchise-2026.pdf). Deeltijd: zie PFZW, Toelichting premieberekening met rekenvoorbeelden (https://www.pfzw.nl/content/dam/pfzw/web/werkgevers/pensioenaangifte/wat-is-mijnorganisatie/toelichting-premieberekening-met-rekenvoorbeelden.pdf)."
+
+  - id: vervoer-goederen
+    naam: "Goederenvervoer over de weg"
+    fonds: "Pensioenfonds Vervoer"
+    zoekwoorden: [transport, vervoer, goederenvervoer, vrachtwagen, chauffeur, beroepsgoederenvervoer]
+    delen:
+      - { werknemer: 10.16, franchise: 17283, maximum: 79409 }
+      - { werknemer: 0.9, franchise: 17283, maximum: 79409, omschrijving: "WIA-premie" }
+    bron: "Pensioenfonds Vervoer, Premieberekening sector Goederenvervoer 2026, maandverloning: premiepercentage 30,00%, werknemersdeel 10,16%, WIA-premie 0,90% (volledig ten laste van de werknemer), over de pensioengrondslag (vast salaris − franchise) × parttimefactor; maximumloon € 79.409, franchise € 17.283 (https://www.pfvervoer.nl/sites/default/files/documenten/premieberekening-2026-sector-goederen-vervoer-maandverloning.pdf)."
+
+  - id: vervoer-bus
+    naam: "Besloten busvervoer"
+    fonds: "Pensioenfonds Vervoer"
+    zoekwoorden: [vervoer, bus, buschauffeur, touringcar, besloten busvervoer]
+    delen:
+      - { werknemer: 12.19, franchise: 17283, maximum: 79409 }
+      - { werknemer: 0.9, franchise: 17283, maximum: 79409, omschrijving: "WIA-premie" }
+    bron: "Pensioenfonds Vervoer, Premieberekening sector Besloten Bus 2026, maandverloning: premiepercentage 30,00%, werknemersdeel 12,19%, WIA-premie 0,90% (volledig ten laste van de werknemer); maximumloon € 79.409, franchise € 17.283 (https://www.pfvervoer.nl/sites/default/files/documenten/premieberekening-2026-sector-besloten-bus-maandverloning.pdf)."
+
+  - id: vervoer-taxi
+    naam: "Taxi en zorgvervoer"
+    fonds: "Pensioenfonds Vervoer"
+    zoekwoorden: [vervoer, taxi, taxichauffeur, zorgvervoer]
+    delen:
+      - { werknemer: 12.25, franchise: 17283, maximum: 79409 }
+    bron: "Pensioenfonds Vervoer, Premieberekening sector Taxi 2026, maandverloning (meeruren): premiepercentage 30,00%, werknemersdeel 12,25%; maximumloon € 79.409, fulltime franchise € 17.283 (https://www.pfvervoer.nl/sites/default/files/documenten/premieberekening-2026-sector-taxi-maandverloning-meeruren.pdf)."
+
+  - id: bpfbouw-bouw-infra
+    naam: "Bouw en infra, bouwplaats (cao Bouw & Infra)"
+    fonds: "bpfBOUW"
+    zoekwoorden:
+      [
+        bouw,
+        infra,
+        bouwvakker,
+        bouwplaats,
+        aannemer,
+        wegenbouw,
+        grond- weg- en waterbouw,
+        timmerman,
+        metselaar,
+      ]
+    delen:
+      - { werknemer: 8.0388, franchise: 19172, maximum: 82494.75, omschrijving: "Ouderdomspensioen" }
+      - {
+          werknemer: 0.1,
+          franchise: 19172,
+          maximum: 82494.75,
+          omschrijving: "Arbeidsongeschiktheidspensioen",
+        }
+      - { werknemer: 1.363, franchise: 19172, maximum: 82494.75, omschrijving: "Risicoproduct" }
+    bron: "bpfBOUW, Verkorte versie premies 2026 (versie 1.0, 23 december 2025), cao Bouw & Infra (01): werknemersdeel ouderdomspensioen 0,080388, arbeidsongeschiktheidspensioen 0,001000, risicoproduct 0,013630; maximum pensioenloon € 82.494,75, franchise € 19.172,00 (https://werkgevers.bpfbouw.nl/content/dam/dep-wg/bpfbouw/documenten/rekenregels/totaal/Verkorte-versie-totaal-2026.pdf). Franchise en maximum per periode naar rato van de premie-uren: bpfBOUW, Rekenwijzer 2026 cao Bouw & Infra voor de bouwplaatsmedewerker (https://werkgevers.bpfbouw.nl/content/dam/dep-wg/bpfbouw/documenten/rekenregels/01-bouw-en-infra/2026/Volledig-CAO-1.pdf). Opleidings- en aanvullingsfonds zitten er niet in."
+
+  - id: bpfbouw-afbouw
+    naam: "Afbouw, bouwplaats (cao Afbouw)"
+    fonds: "bpfBOUW"
+    zoekwoorden: [bouw, afbouw, bouwplaats, stukadoor, tegelzetter]
+    delen:
+      - { werknemer: 6.993, franchise: 19172, maximum: 82494.75, omschrijving: "Ouderdomspensioen" }
+      - {
+          werknemer: 0.1,
+          franchise: 19172,
+          maximum: 82494.75,
+          omschrijving: "Arbeidsongeschiktheidspensioen",
+        }
+      - { werknemer: 1.1856, franchise: 19172, maximum: 82494.75, omschrijving: "Risicoproduct" }
+    bron: "bpfBOUW, Verkorte versie premies 2026 (versie 1.0, 23 december 2025), cao Afbouw (02), niet UTA: werknemersdeel ouderdomspensioen 0,069930, arbeidsongeschiktheidspensioen 0,001000, risicoproduct 0,011856; maximum pensioenloon € 82.494,75, franchise € 19.172,00 (https://werkgevers.bpfbouw.nl/content/dam/dep-wg/bpfbouw/documenten/rekenregels/totaal/Verkorte-versie-totaal-2026.pdf). Opleidings- en ontwikkelingsfonds zit er niet in."
+
+  - id: bpl
+    naam: "Landbouw, tuinbouw en groen"
+    fonds: "BPL Pensioen"
+    zoekwoorden:
+      [landbouw, tuinbouw, glastuinbouw, agrarisch, boer, veehouderij, hovenier, groen, bloembollen]
+    delen:
+      - { werknemer: 7.31, franchise: 17283, maximum: 79409 }
+    bron: "BPL Pensioen, Rekencijfers 2026: premiepercentage 26,4%, werkgeversdeel 19,09%, werknemersdeel 7,31% (inclusief 0,4% voor het tijdelijk extra partnerpensioen); maximum pensioengevend salaris € 79.409, franchise € 17.283; bij parttime werken naar rato van de gewerkte uren (https://www.bplpensioen.nl/sites/default/files/documenten/voorbeeldberekening-rekencijfers-2026.pdf)."

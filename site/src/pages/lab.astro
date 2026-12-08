@@ -4,6 +4,7 @@ import LabMenu from "../components/LabMenu.astro";
 import MeldFout from "../components/MeldFout.astro";
 import Base from "../layouts/Base.astro";
 import { giniLanden, kalibratie, labKnoppen, pad, params, presets, voorbeelden } from "../lib/data.ts";
+import { pensioenHulp } from "../lib/basis.ts";
 ---
 
 <Base
@@ -26,6 +27,7 @@ import { giniLanden, kalibratie, labKnoppen, pad, params, presets, voorbeelden }
     knoppen={labKnoppen}
     {voorbeelden}
     {giniLanden}
+    {pensioenHulp}
   />
   <MeldFout />
 </Base>
