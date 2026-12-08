@@ -318,7 +318,7 @@
           {#each letOp as zin (zin)}<li>{zin}</li>{/each}
         </ul>
       {/if}
-      <Loonstrook {params} invoer={data} box3={r.box3} />
+      <Loonstrook {params} invoer={data} {r} />
 
       <div class="kerngetallen">
         {#if invoer.personen[0]!.soort === "bijstand"}

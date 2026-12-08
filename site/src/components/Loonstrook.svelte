@@ -1,59 +1,121 @@
 <script lang="ts">
-  import { loonstrook, type Invoer, type Parameters } from "@box1lab/engine";
+  import { aansluiting, loonstrook, type Invoer, type Parameters, type Resultaat } from "@box1lab/engine";
   import { euro } from "../lib/format.ts";
 
   /*
    * Vakjes onder de zin bovenaan: loon per maand, vakantiegeld, 13e maand en bonus, bruto en netto, om met de
-   * loonstrook te vergelijken (D-074), en de box 3-belasting per jaar, die los staat van het bedrag bovenaan (D-076).
+   * loonstrook te vergelijken (D-074); wat via de aangifte terugkomt of bij moet en de toeslagen, zodat de vakjes
+   * optellen tot het bedrag bovenaan (D-101); en de box 3-belasting per jaar, die daar los van staat (D-076).
    */
-  let { params, invoer, box3 }: { params: Parameters; invoer: Invoer; box3: number } = $props();
+  let { params, invoer, r }: { params: Parameters; invoer: Invoer; r: Resultaat } = $props();
 
-  const vakjes = $derived(
-    loonstrook(invoer, params).flatMap((s) => {
+  /** `kop` staat klein voor het bedrag, zoals "netto". */
+  type Vakje = { label: string; bedrag: number; sub: string; kop?: string };
+
+  const a = $derived(aansluiting(invoer, params, r));
+  const stroken = $derived(loonstrook(invoer, params));
+  const metExtras = $derived(stroken.some((s) => s.vakantiegeld || s.dertiendeMaand || s.bonus));
+
+  const vakjes = $derived.by(() => {
+    const v: Vakje[] = stroken.flatMap((s) => {
       const wie = invoer.personen.length > 1 ? (s.persoon === 0 ? " (jij)" : " (partner)") : "";
-      const v = [
+      const x: Vakje[] = [
         {
           label: `${s.uitkering ? "Uitkering" : "Loon"} per maand${wie}`,
-          netto: s.nettoPerMaand,
+          bedrag: s.nettoPerMaand,
           sub: `bruto ${euro(s.brutoPerMaand)}${s.vakantiegeldInMaand ? ", met vakantiegeld" : ""}`,
+          kop: "netto",
         },
       ];
       if (s.vakantiegeld)
-        v.push({
+        x.push({
           label: `Vakantiegeld${wie}`,
-          netto: s.vakantiegeld.netto,
+          bedrag: s.vakantiegeld.netto,
           sub: `bruto ${euro(s.vakantiegeld.bruto)}`,
+          kop: "netto",
         });
       if (s.dertiendeMaand)
-        v.push({
+        x.push({
           label: `13e maand${wie}`,
-          netto: s.dertiendeMaand.netto,
+          bedrag: s.dertiendeMaand.netto,
           sub: `bruto ${euro(s.dertiendeMaand.bruto)}`,
+          kop: "netto",
         });
       if (s.bonus)
-        v.push({ label: `Bonus${wie}`, netto: s.bonus.netto, sub: `bruto ${euro(s.bonus.bruto)}` });
-      return v;
-    }),
-  );
+        x.push({
+          label: `Bonus${wie}`,
+          bedrag: s.bonus.netto,
+          sub: `bruto ${euro(s.bonus.bruto)}`,
+          kop: "netto",
+        });
+      return x;
+    });
+
+    // Via de aangifte: alles wat niet op de loonstrook staat. Kan dat niet sluitend (zzp, AOW, een jaarbedrag), dan
+    // alleen de eigen woning.
+    const aangifte = a ? a.viaAangifte : invoer.wonen === "koop" ? r.eigenWoning : 0;
+    if (Math.abs(aangifte) >= 12) {
+      const wat: string[] = [];
+      if (invoer.wonen === "koop")
+        wat.push(
+          invoer.hypotheekrenteAftrekbaar === false || r.eigenWoning < 0
+            ? "eigenwoningforfait"
+            : "hypotheekrente min eigenwoningforfait",
+        );
+      if (a && Math.abs(a.viaAangifte - a.eigenWoning) >= 12)
+        wat.push("kortingen die niet op je loonstrook staan");
+      v.push({
+        label: aangifte > 0 ? "Terug van de Belastingdienst" : "Bijbetalen aan de Belastingdienst",
+        bedrag: Math.abs(aangifte) / 12,
+        sub: `per maand: ${wat.join(", ")}`,
+      });
+    }
+    const toeslagen = r.toeslagen + r.kinderbijslag;
+    if (toeslagen >= 12)
+      v.push({
+        label:
+          r.kinderbijslag > 0
+            ? r.toeslagen > 0
+              ? "Toeslagen en kinderbijslag"
+              : "Kinderbijslag"
+            : "Toeslagen",
+        bedrag: toeslagen / 12,
+        sub: "per maand",
+      });
+    return v;
+  });
+
+  // Tellen de vakjes op tot het bedrag bovenaan? Dan zeggen we dat, met de extra's over het jaar verdeeld.
+  const sluitend = $derived(a !== null && vakjes.length > 1);
 </script>
 
-{#if vakjes.length || box3 > 0}
+{#if vakjes.length || r.box3 > 0}
   <ul class="loonstrook">
     {#each vakjes as v (v.label)}
       <li>
         <span class="l">{v.label}</span>
         <span class="t">{v.sub}</span>
-        <span class="w"><span class="t">netto</span> {euro(v.netto)}</span>
+        <span class="w"
+          >{#if v.kop}<span class="t">{v.kop}</span>{/if}
+          {euro(v.bedrag)}</span
+        >
       </li>
     {/each}
-    {#if box3 > 0}
+    {#if r.box3 > 0}
       <li class="box3">
         <span class="l">Box 3-belasting</span>
         <span class="t">per jaar</span>
-        <span class="w">{euro(box3)}</span>
+        <span class="w">{euro(r.box3)}</span>
       </li>
     {/if}
   </ul>
+  {#if sluitend}
+    <p class="notitie som">
+      Samen is dit het bedrag hierboven{metExtras
+        ? ", als je wat je één keer per jaar krijgt over twaalf maanden verdeelt"
+        : ""}{r.box3 > 0 ? ". De box 3-belasting staat daar los van" : ""}.
+    </p>
+  {/if}
 {/if}
 
 <style>
@@ -82,6 +144,9 @@
   }
   .l {
     margin-bottom: 2px;
+  }
+  .som {
+    margin: 6px 0 0;
   }
   .w {
     font-size: 18px;

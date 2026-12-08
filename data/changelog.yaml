@@ -6,6 +6,16 @@
 #
 # soort: nieuw | cijfers | model | correctie
 
+- datum: 2026-12-08
+  soort: nieuw
+  titel: "Jouw situatie: teruggave van de Belastingdienst en een vinkje voor de hypotheekrenteaftrek"
+  tekst: >-
+    Onder het bedrag bovenaan staat nu ook een vakje met wat je terugkrijgt van de Belastingdienst (of moet
+    bijbetalen), zoals de hypotheekrenteaftrek min het eigenwoningforfait, en een vakje met je toeslagen en
+    kinderbijslag. Krijg je al je inkomen via een loonstrook, dan tellen de vakjes samen op tot het bedrag bovenaan.
+    Bij een koophuis kun je aangeven dat je de hypotheekrente niet aftrekt, bijvoorbeeld als je hypotheek langer dan
+    30 jaar loopt; dan rekenen we alleen met het eigenwoningforfait. Verder verandert er niets aan de berekening.
+
 - datum: 2026-11-23
   soort: model
   modelversie: 0.10.0

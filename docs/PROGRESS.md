@@ -273,6 +273,11 @@ Voorstellen 11 en 12 van 2 november 2026 (D-073).
 - [x] Kosten van het basisinkomen nagerekend; correctie: bij de bijstand telt ook het basisinkomen van een partner zonder bijstand (D-100)
 - [ ] Bewoners van instellingen zitten niet in de nagebootste bevolking: het basisinkomen voor hen en hun AOW ontbreken
 
+## Jouw situatie: aansluiting op het bedrag bovenaan
+
+- [x] Vinkje "Ik trek de hypotheekrente af van de belasting"; uit = alleen het eigenwoningforfait (D-101)
+- [x] Vakjes "Terug van/Bijbetalen aan de Belastingdienst" en "Toeslagen en kinderbijslag"; samen met de loonstroken het bedrag bovenaan (D-101)
+
 ## Open vragen voor de eigenaar
 
 - Uit de expertreview (D-089): standaard niet onthouden op het apparaat (nu aan, D-077)? Meer voorbeelden van de andere kant bij de voorstellen, of de keuze van de voorstellen uitleggen? Een manier om fouten te melden zonder GitHub-account (e-mail of formulier)? "Weet ik niet" bij de pensioenpremie, met een gemiddelde?
