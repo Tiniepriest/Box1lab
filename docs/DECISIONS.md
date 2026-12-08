@@ -1099,3 +1099,36 @@ Op verzoek van de eigenaar (8 december 2026), net als de rekenhulp voor de hypot
 - Het venster werkt als dat van de rente: één venster tegelijk open, Escape of buiten klikken sluit, de focus gaat terug naar de knop, en wat je in het venster invult, bewaren we niet. De code voor beide vensters is nu gedeeld (`hulp`, `wisselHulp`, het icoon als snippet).
 
 Geen rekenregel veranderd: golden gelijk, geen nieuwe `MODEL_VERSIE`.
+
+## Belastingplan 2027: officiële bedragen van december
+
+### D-103 Ramingen 2027 vervangen door de officiële bedragen die er nu zijn
+
+Op verzoek van de eigenaar (8 december 2026): 2027 bijwerken met wat er inmiddels bekend is. De Eerste Kamer besprak het Belastingplan op 7 en 8 december en stemt op 15 december (eerstekamer.nl, dossier 37 022). De Belastingdienst heeft de Fiscale informatie 2027 al online; die bedragen gaan uit van het plan zoals de Tweede Kamer het aannam.
+
+Vervangen (alles in `data/parameters/2027.yaml`, met bron):
+
+- **Heffingskortingen** (Fiscale informatie 2027, hoofdstuk 21). De ramingen klopten voor de algemene heffingskorting (€ 3.164, 6,340%), de ouderenkorting en de alleenstaande ouderenkorting. Anders dan geraamd: AOW'ers € 1.585 (was € 1.584); de knikken van de arbeidskorting liggen op € 12.438 en € 26.865 (waren € 12.151 en € 26.247), het afbouwpunt op € 47.784 (was € 47.834), met 8,273%, 30,297% en 1,869%; de arbeidskorting voor AOW'ers volgens de eigen tabel (was die van 2026); de combinatiekorting voor AOW'ers 5,73% vanaf € 6.336, maximaal € 1.466 (was € 1.514).
+- **Typefout op belastingdienst.nl:** het derde stuk van de arbeidskorting begint volgens de pagina bij "€ 5.500". Dat sluit niet aan: € 1.029 + 30,297% × (€ 26.865 − € 12.438) = € 5.400, en € 5.400 + 1,869% × (€ 47.784 − € 26.865) = € 5.791, het bedrag waarmee het vierde stuk begint. Wij nemen € 5.400; de test "de knikken sluiten op elkaar aan" bewaakt dat.
+- **Eigen woning** (hoofdstuk 10): villagrens € 1.370.000 (€ 1.350.000 × 1,015548, de hogere correctie; Rendement noemde in september nog € 1.360.000 uit de sleuteltabel bij het wetsvoorstel). Wet Hillen 67,067% (was 71,867%). Volgens onze lezing noemt de pagina als forfait op de grens € 4.950; 0,35% × € 1.370.000 = € 4.795, en zo rekent het model (`eigenwoningforfait`).
+- **Box 3** (hoofdstuk 13): heffingsvrij vermogen € 60.098 en schuldendrempel € 3.900. Dat is € 59.357 × 1,01248: de hogere inflatiecorrectie uit de derde nota van wijziging (1,015548) geldt niet voor het heffingsvrij vermogen. In D-083 rekenden we die wel toe (€ 60.280). De rendementen op banktegoeden en schulden blijven een raming tot begin 2028.
+- **Zorgtoeslag:** standaardpremie € 2.286 (Staatscourant 2026, 41699; was € 2.277 uit de begroting). Het maximale toetsingsinkomen volgt daaruit (€ 43.013 en € 54.287), en de maximale zorgtoeslag (€ 140 en € 270 per maand) is precies de tabel van de Belastingdienst. De vermogensgrens blijft een raming.
+- **Zorg:** gemiddelde nominale premie € 2.038, de NZa-berekening uit de echte premies 2027 in dezelfde regeling (was € 2.029, de raming uit de begroting); bijdrage Zvw 5,02% tot € 82.543 (Staatscourant 2026, 39593; was € 82.547 van het CPB).
+- **Huurtoeslag** (Volkshuisvesting Nederland, parameters 2027; Regeling huurtoeslaggrenzen 2027): huurgrens € 959,71, kwaliteitskortingsgrens en huurgrens jongeren € 517,14, aftoppingsgrenzen € 740,12 en € 793,18, minimum basishuur € 212,70 en € 210,89, inkomensijkpunt € 24.150 en € 32.475. De huurgrens steeg met de inflatie (1,0287), de andere grenzen met de huurontwikkeling (1,038), niet met de tabelcorrectiefactor die we gebruikten. Nog geraamd: inkomensvrijstelling kinderen en vermogensgrens.
+- **Kinderopvangtoeslag:** maximum uurprijzen € 11,60, € 10,31 en € 8,77, de voorlopige cijfers van het kabinet (+3,32%). Nog een raming; de tabel met inkomens blijft die van 2026 (TODO).
+
+Nog niet bekend, blijft geraamd: AOW, bijstand en de vermogensgrens van de bijstand, kinderbijslag, kindgebonden budget (het wetsvoorstel 36 923 met de hogere kinderbijslag en de snellere afbouw is aangehouden en zit er niet in), de tabel van de kinderopvangtoeslag, de ABP-premie en de AOW-franchise voor de jaarruimte.
+
+Effect ten opzichte van de raming van 13 november, bij hetzelfde bruto inkomen (2027-regels):
+
+| Huishouden                                    | Per maand |
+| --------------------------------------------- | --------- |
+| Alleen, € 20.000, huur € 750                  | −€ 11,83  |
+| Alleen, € 30.000, huur € 850                  | +€ 1,55   |
+| Alleen, € 50.000 tot € 120.000 (ook met koop) | −€ 0,27   |
+| AOW alleen, huur € 700                        | −€ 2,06   |
+| AOW met € 25.000 pensioen, koop zonder schuld | −€ 2,67   |
+
+Het grootste verschil, bij lage inkomens, komt van de arbeidskorting: de eerste knik ligt hoger dan geraamd, dus de korting groeit later. Voor heel Nederland (nagebootste bevolking 2026 met de regels van 2027): saldo voor de overheid −€ 2,50 mld ten opzichte van 2026 in plaats van −€ 2,59 mld. Box 1 kost € 0,24 mld minder (arbeidskorting), de zorgtoeslag € 0,05 mld en de kinderopvangtoeslag € 0,12 mld meer.
+
+Geen rekenregel veranderd: golden (2026) gelijk, geen nieuwe `MODEL_VERSIE`. Tests met 2027-bedragen bijgewerkt (box 3 in 2029 naast 2027, zorgtoeslag), en een nieuwe test met de officiële bedragen.

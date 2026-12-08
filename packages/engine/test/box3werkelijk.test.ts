@@ -24,12 +24,12 @@ describe("box 3 in 2029 naast 2027 (D-085)", () => {
 
   it("spaargeld met weinig rente: in 2029 binnen het vrijgestelde resultaat", () => {
     const u = vergelijkBox3({ bank: 100000, overig: 0 }, false, r({ spaarrente: 1.5 }), p27, w);
-    // 2027: (100.000 − 60.280) × 1,28% × 36% = € 183,03; het echte rendement (€ 1.500 × 36%) is hoger.
-    expect(u.nu.belasting).toBeCloseTo(183.03, 1);
+    // 2027: (100.000 − 60.098) × 1,28% × 36% = € 183,87; het echte rendement (€ 1.500 × 36%) is hoger.
+    expect(u.nu.belasting).toBeCloseTo(183.87, 1);
     expect(u.nu.tegenbewijs).toBe(false);
     // 2029: € 1.500 rente, minder dan € 1.800 vrij.
     expect(u.later.belasting).toBe(0);
-    expect(u.verschil).toBeCloseTo(-183.03, 1);
+    expect(u.verschil).toBeCloseTo(-183.87, 1);
   });
 
   it("beleggingen: koerswinst telt in 2029 pas bij verkoop", () => {
@@ -40,8 +40,8 @@ describe("box 3 in 2029 naast 2027 (D-085)", () => {
       p27,
       w,
     );
-    // 2027: (200.000 − 60.280) × 6,37% × 36% = € 3.204,06.
-    expect(zonder.nu.belasting).toBeCloseTo(3204.06, 1);
+    // 2027: (200.000 − 60.098) × 6,37% × 36% = € 3.208,23.
+    expect(zonder.nu.belasting).toBeCloseTo(3208.23, 1);
     // 2029: € 4.000 dividend − € 1.800 = € 2.200 × 35,5% = € 781.
     expect(zonder.later.belasting).toBeCloseTo(781, 6);
     const met = vergelijkBox3(
