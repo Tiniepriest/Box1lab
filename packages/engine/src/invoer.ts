@@ -52,6 +52,12 @@ export const invoerSchema = z.strictObject({
   zelfstandigeWoning: z.boolean().default(true),
   woz: bedrag,
   hypotheekrente: bedrag,
+  /**
+   * Alleen bij koop: is de hypotheekrente aftrekbaar (D-101)? Nee bij een hypotheek die langer dan 30 jaar loopt of
+   * na 2012 is afgesloten zonder af te lossen: dan alleen het eigenwoningforfait, en de schuld hoort in box 3.
+   * Ontbreekt het, dan wel.
+   */
+  hypotheekrenteAftrekbaar: z.boolean().optional(),
   /** Spaargeld en betaalrekeningen op 1 januari (box 3: banktegoeden). */
   vermogen: bedrag,
   /** Beleggingen en andere bezittingen, zoals een tweede woning (box 3: overige bezittingen). */
@@ -179,7 +185,8 @@ export function huishoudenUitInvoer(invoer: Invoer, p: Parameters): Huishouden {
     kindInkomens: invoer.kinderen.map((k) => (k.leeftijd >= p.zorg.volwassenVanaf ? k.inkomen : 0)),
     huurPerMaand: invoer.wonen === "huur" ? invoer.huurPerMaand : 0,
     zelfstandigeWoning: invoer.wonen === "huur" ? invoer.zelfstandigeWoning : true,
-    hypotheekrente: invoer.wonen === "koop" ? invoer.hypotheekrente : 0,
+    hypotheekrente:
+      invoer.wonen === "koop" && invoer.hypotheekrenteAftrekbaar !== false ? invoer.hypotheekrente : 0,
     woz: invoer.wonen === "koop" ? invoer.woz : 0,
     kinderopvang,
     // De vermogensgrens van de toeslagen gaat over de rendementsgrondslag: bezittingen min schulden boven de drempel.

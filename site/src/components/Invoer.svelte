@@ -456,6 +456,22 @@
           </div>
         {/if}
       </div>
+      <!-- Zonder aftrek telt alleen het eigenwoningforfait (D-101). -->
+      <label class="vinkje">
+        <input
+          type="checkbox"
+          checked={invoer.hypotheekrenteAftrekbaar !== false}
+          onchange={(e) => (invoer.hypotheekrenteAftrekbaar = e.currentTarget.checked)}
+        />
+        Ik trek de hypotheekrente af van de belasting
+      </label>
+      {#if invoer.hypotheekrenteAftrekbaar === false}
+        <p class="notitie">
+          We rekenen dan alleen met het eigenwoningforfait. Rente is niet aftrekbaar als je hypotheek langer
+          dan 30 jaar loopt, of als je hem na 2012 hebt afgesloten zonder af te lossen. Die hypotheek telt als
+          schuld in box 3: vul hem in bij "5. Vermogen".
+        </p>
+      {/if}
     {/if}
   </fieldset>
 
@@ -496,7 +512,10 @@
     </div>
     <p class="notitie">
       {partner ? "Van jullie samen" : "Van jou"}, op 1 januari. Voor box 3 en de vermogensgrens van toeslagen.
-      Een studieschuld telt mee als schuld.
+      Een studieschuld telt mee als schuld{invoer.wonen === "koop" &&
+      invoer.hypotheekrenteAftrekbaar === false
+        ? ", en een hypotheek waarvan je de rente niet aftrekt ook"
+        : ""}.
     </p>
   </fieldset>
 

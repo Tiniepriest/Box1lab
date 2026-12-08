@@ -117,6 +117,14 @@ describe("invoerformulier", () => {
     expect(huur.hypotheekrente).toBe(0);
   });
 
+  it("hypotheekrente die niet aftrekbaar is, telt niet; de WOZ-waarde wel (D-101)", () => {
+    const koop = { ...basisInvoer, wonen: "koop" as const, woz: 400000, hypotheekrente: 8000 };
+    expect(huishoudenUitInvoer({ ...koop, hypotheekrenteAftrekbaar: true }, p).hypotheekrente).toBe(8000);
+    const zonder = huishoudenUitInvoer({ ...koop, hypotheekrenteAftrekbaar: false }, p);
+    expect(zonder.hypotheekrente).toBe(0);
+    expect(zonder.woz).toBe(400000);
+  });
+
   it("kinderopvang en inkomen van meerderjarige kinderen", () => {
     const h = huishoudenUitInvoer(
       {
