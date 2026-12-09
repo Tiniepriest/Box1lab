@@ -27,17 +27,55 @@ const deelSchema = z.strictObject({
   omschrijving: z.string().optional(),
 });
 
-const regelingSchema = z.strictObject({
-  id: z.string().regex(/^[a-z0-9-]+$/),
-  /** Waar je werkt, zoals bezoekers het zouden zeggen: "Verpleeg-, verzorgingshuizen en thuiszorg". */
-  naam: z.string().min(1),
-  /** Het pensioenfonds. */
-  fonds: z.string().min(1),
-  /** Extra woorden waarop je de regeling vindt (sector, beroep), in kleine letters. */
-  zoekwoorden: z.array(z.string().min(1)),
-  delen: z.array(deelSchema).min(1),
-  bron: z.string().min(1),
-});
+const regelingSchema = z
+  .strictObject({
+    id: z.string().regex(/^[a-z0-9-]+$/),
+    /** Waar je werkt, zoals bezoekers het zouden zeggen: "Verpleeg-, verzorgingshuizen en thuiszorg". */
+    naam: z.string().min(1),
+    /** Het pensioenfonds. */
+    fonds: z.string().min(1),
+    /** Extra woorden waarop je de regeling vindt (sector, beroep), in kleine letters. */
+    zoekwoorden: z.array(z.string().min(1)),
+    /** De premiedelen; leeg als de werkgever de premie bepaalt (`werkgeverBepaalt`). */
+    delen: z.array(deelSchema),
+    /**
+     * Het werknemersdeel is het meeste dat de werkgever mag inhouden (zo publiceert het fonds het). Betaalt de
+     * werkgever meer, dan betaalt de werknemer minder.
+     */
+    werknemerMaximaal: z.boolean().optional(),
+    /** Geen vaste premie: de werkgever spreekt de premie en de verdeling af (verzekeraars, algemene pensioenfondsen). */
+    werkgeverBepaalt: z.boolean().optional(),
+    /** Uren van een volle werkweek waar de regeling mee rekent, als de bron die noemt. Alleen voor de uitleg. */
+    urenPerWeek: z.number().positive().max(60).optional(),
+    /**
+     * Franchise en maximum zijn per gewerkt uur (uitzendwerk): de site vraagt dan hoeveel uur je per week werkt, in
+     * plaats van welk deel van een volle week.
+     */
+    perUur: z.boolean().optional(),
+    bron: z.string().min(1),
+  })
+  .superRefine((r, ctx) => {
+    if (r.werkgeverBepaalt ? r.delen.length > 0 : r.delen.length === 0)
+      ctx.addIssue({
+        code: "custom",
+        path: ["delen"],
+        message: r.werkgeverBepaalt
+          ? "een regeling waarbij de werkgever de premie bepaalt, heeft geen delen"
+          : "minstens één premiedeel nodig (of werkgeverBepaalt: true)",
+      });
+    if (r.perUur && r.urenPerWeek)
+      ctx.addIssue({
+        code: "custom",
+        path: ["urenPerWeek"],
+        message: "een regeling per uur heeft geen volle werkweek",
+      });
+    if (r.werkgeverBepaalt && r.werknemerMaximaal)
+      ctx.addIssue({
+        code: "custom",
+        path: ["werknemerMaximaal"],
+        message: "kan niet samen met werkgeverBepaalt",
+      });
+  });
 
 export const pensioenregelingenSchema = z.strictObject({
   jaar: z.number().int(),
@@ -62,20 +100,35 @@ export function valideerPensioenregelingen(
   return r.data;
 }
 
+/** Weken in een jaar, om uren per week om te rekenen naar uren per jaar. */
+const WEKEN_PER_JAAR = 52;
+
+/** Hoeveel je werkt: deel van een volle werkweek, of (bij een regeling per uur) uren per week. */
+export type Werkomvang = { deeltijd: number } | { urenPerWeek: number };
+
 /**
  * Werknemersdeel van de pensioenpremie per jaar volgens een regeling. De fondsen rekenen met het voltijdloon min de
- * franchise, maal de deeltijdfactor; dat is hetzelfde als franchise en maximum naar rato van de deeltijd.
+ * franchise, maal de deeltijdfactor; dat is hetzelfde als franchise en maximum naar rato van de deeltijd. Bij een
+ * regeling per uur tellen franchise en maximum per gewerkt uur.
  *
  * @param loon het echte bruto jaarloon (bij deeltijd het deeltijdloon), zoals het pensioengevend meetelt
- * @param deeltijd deel van een volle baan, 0 tot en met 1
+ * @param omvang deel van een volle baan (0 tot en met 1), of uren per week bij een regeling per uur
  */
 export function premieVolgensRegeling(
   loon: number,
-  deeltijd: number,
+  omvang: Werkomvang,
   regeling: PensioenRegelingFonds,
 ): number {
-  const f = Math.min(1, Math.max(0, deeltijd));
-  if (f === 0 || loon <= 0) return 0;
+  if (loon <= 0) return 0;
+  // Factor waarmee franchise en maximum uit de data vermenigvuldigd worden.
+  const f = regeling.perUur
+    ? "urenPerWeek" in omvang
+      ? Math.max(0, omvang.urenPerWeek) * WEKEN_PER_JAAR
+      : 0
+    : "deeltijd" in omvang
+      ? Math.min(1, Math.max(0, omvang.deeltijd))
+      : 0;
+  if (f === 0) return 0;
   return regeling.delen.reduce(
     (som, d) =>
       som +

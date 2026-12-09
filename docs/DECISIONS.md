@@ -1152,3 +1152,15 @@ Op verzoek van de eigenaar (8 december 2026). De rekenhulp uit D-102 (loon, fran
 **Site.** De gegevens worden tijdens de build gemaakt (`site/src/lib/basis.ts`, `pensioenHulp`) en gaan als prop naar het formulier op Jouw situatie, in het lab en bij de voorstellen en verkiezingen. Zonder gegevens is er geen rekenknop. Is er voor een jaar geen bestand, dan alleen het gemiddelde. Niet bewaard: wat je in het venster kiest; alleen het bedrag dat je overneemt (afgerond op hele euro's).
 
 Bronnen per regeling staan in het databestand. Geen rekenregel van het model veranderd: golden gelijk, geen nieuwe `MODEL_VERSIE`.
+
+### D-105 Meer pensioenregelingen: maximum werknemersdeel, franchise per uur, en "je werkgever bepaalt"
+
+Op verzoek van de eigenaar (9 december 2026): meer regelingen, ook commerciële zoals Doenpensioen. Erbij: PMT, Pensioenfonds Detailhandel, StiPP, BPF Schilders en het Pensioenfonds voor de Architectenbureaus (bronnen in het databestand). Daarvoor drie uitbreidingen van het schema:
+
+- **`werknemerMaximaal`.** PMT en Detailhandel publiceren het werknemersdeel als het meeste dat de werkgever mag inhouden (PMT: 36,74% van 27,98%; Detailhandel: 6,075%). Dat is in de praktijk vaak wat werknemers betalen, en zonder deze fondsen mist een groot deel van de werknemers. Daarom wijken we af van de regel in D-104 ("alleen één gepubliceerd getal"): de regeling staat erin met het maximum, en de site zegt erbij dat je minder kunt betalen als je werkgever meer meebetaalt.
+- **`perUur`.** StiPP rekent met een uurfranchise (€ 9,24) en een maximum uurloon (€ 42,42) maal de pensioengevende uren. In plaats van een volle werkweek te verzinnen, vraagt de site dan hoeveel uur je per week werkt; uren per jaar = uren per week × 52.
+- **`werkgeverBepaalt`.** Bij een verzekeraar of algemeen pensioenfonds (Doenpensioen, a.s.r./Aegon, BeFrank, Brand New Day, Centraal Beheer, De Nationale APF, Nationale-Nederlanden, Zwitserleven) spreekt elke werkgever zelf de premie en de verdeling af (KVK). Eén regel in de lijst vangt die zoekwoorden op; kies je die, dan legt de site uit dat het per bedrijf verschilt en wijst naar de loonstrook en het gemiddelde. Geen bedrag.
+
+Verder `urenPerWeek` (alleen uitleg: architecten rekenen met 40 uur als voltijd) en een risicodeel zonder franchise (BPF Schilders: 0,615% over het hele pensioenloon tot het maximum).
+
+Nog niet: Horeca & Catering (franchise 2026 niet gevonden), Pensioen Schoonmaak (documenten 2026 niet bereikbaar), PME (verdeling niet gevonden), PFZW-cao's buiten VVT en Kinderopvang, Koopvaardij (alleen de totale premie). `premieVolgensRegeling` krijgt nu `{ deeltijd }` of `{ urenPerWeek }`. Geen rekenregel van het model veranderd: golden gelijk, geen nieuwe `MODEL_VERSIE`.

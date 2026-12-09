@@ -282,7 +282,8 @@ Voorstellen 11 en 12 van 2 november 2026 (D-073).
 - [x] Vakjes "Terug van/Bijbetalen aan de Belastingdienst" en "Toeslagen en kinderbijslag"; samen met de loonstroken het bedrag bovenaan (D-101)
 - [x] Rekenhulp voor de eigen pensioenpremie, vooraf ingevuld met je loon en de ABP-regeling (D-102)
 - [x] Rekenhulp vervangen door opzoeken (D-104): 9 regelingen 2026 om op te zoeken (ABP, PFZW cao VVT en kinderopvang, Pensioenfonds Vervoer goederen, bus en taxi, bpfBOUW Bouw & Infra en Afbouw, BPL), met deeltijd; "weet ik niet" = gemiddelde bij je loon uit de nagebootste bevolking (CBS)
-- [ ] Meer regelingen. Kandidaten: Horeca & Catering (50% van 17,14%, franchise en maximum nog niet gevonden), StiPP (7,5%, maar uurfranchise; vraagt uren), Pensioen Schoonmaak (documenten 2026 niet bereikbaar), PFZW andere cao's (ziekenhuizen, gehandicaptenzorg, ggz: verdeling in de cao nog niet gevonden). Niet: PMT, PME en Detailhandel (alleen een maximum werknemersdeel)
+- [x] Meer regelingen (D-105): PMT en Detailhandel (maximum werknemersdeel), StiPP (per uur), BPF Schilders, Architectenbureaus, en één regel voor verzekeraars en algemene pensioenfondsen (werkgever bepaalt)
+- [ ] Nog meer regelingen. Kandidaten: Horeca & Catering (50% van 17,14%, franchise en maximum nog niet gevonden), Pensioen Schoonmaak (documenten 2026 niet bereikbaar), PME (verdeling niet gevonden), PFZW andere cao's (ziekenhuizen, gehandicaptenzorg, ggz: verdeling in de cao nog niet gevonden), PGB (per sector), grote ondernemingsfondsen
 - [ ] `data/pensioenregelingen/2027.yaml` voor 1 januari 2027 (ABP en andere fondsen krijgen nieuwe premies door het nieuwe stelsel); zonder bestand toont de site alleen het gemiddelde
 
 ## Open vragen voor de eigenaar
