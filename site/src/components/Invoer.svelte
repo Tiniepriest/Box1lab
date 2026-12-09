@@ -143,11 +143,13 @@
   let zoek = $state("");
   let gekozen = $state<string | null>(null);
   let deeltijd = $state(100);
+  let urenPerWeek = $state(0);
   function zetPremieHulp(i: number) {
     premieVan = i;
     zoek = "";
     gekozen = null;
     deeltijd = 100;
+    urenPerWeek = 0;
   }
   const premieLoon = $derived.by(() => {
     const p = invoer.personen[premieVan];
@@ -155,7 +157,15 @@
   });
   const gevonden = $derived(pensioenHulp ? zoekRegelingen(pensioenHulp.regelingen, zoek) : []);
   const regeling = $derived(pensioenHulp?.regelingen.find((r) => r.id === gekozen) ?? null);
-  const premieRegeling = $derived(regeling ? premieVolgensRegeling(premieLoon, deeltijd / 100, regeling) : 0);
+  const premieRegeling = $derived(
+    regeling
+      ? premieVolgensRegeling(
+          premieLoon,
+          regeling.perUur ? { urenPerWeek } : { deeltijd: deeltijd / 100 },
+          regeling,
+        )
+      : 0,
+  );
   const premieGemiddeld = $derived(
     pensioenHulp ? geschattePensioenpremie(premieLoon, pensioenHulp.schatting) : 0,
   );
@@ -379,21 +389,57 @@
                         Niets gevonden. Probeer een ander woord, of neem het gemiddelde hieronder.
                       </p>
                     {/if}
-                    {#if regeling}
-                      <label class="veld"
-                        >Hoeveel procent van een volle werkweek werk je?
-                        <input
-                          type="number"
-                          min="1"
-                          max="100"
-                          step="1"
-                          value={deeltijd}
-                          oninput={(e) => (deeltijd = Math.min(100, leesGetal(e)))}
-                        />
-                      </label>
-                      <button type="button" class="primair" onclick={() => neemPremieOver(i, premieRegeling)}>
-                        Gebruik {euro(premieRegeling / 12)} per maand
-                      </button>
+                    {#if regeling?.werkgeverBepaalt}
+                      <p class="notitie">
+                        Hier spreekt je werkgever af hoeveel premie er is en hoeveel jij daarvan zelf betaalt.
+                        Dat verschilt per bedrijf, en soms betaal je niets. Kijk op je loonstrook, of neem het
+                        gemiddelde hieronder.
+                      </p>
+                    {:else if regeling}
+                      {#if regeling.perUur}
+                        <label class="veld"
+                          >Hoeveel uur werk je gemiddeld per week?
+                          <input
+                            type="number"
+                            min="1"
+                            max="60"
+                            step="1"
+                            value={urenPerWeek || ""}
+                            oninput={(e) => (urenPerWeek = Math.min(60, leesGetal(e)))}
+                          />
+                        </label>
+                      {:else}
+                        <label class="veld"
+                          >Hoeveel procent van een volle werkweek werk je?{#if regeling.urenPerWeek}&nbsp;(Een
+                            volle werkweek is hier
+                            {regeling.urenPerWeek} uur.){/if}
+                          <input
+                            type="number"
+                            min="1"
+                            max="100"
+                            step="1"
+                            value={deeltijd}
+                            oninput={(e) => (deeltijd = Math.min(100, leesGetal(e)))}
+                          />
+                        </label>
+                      {/if}
+                      {#if regeling.perUur && !urenPerWeek}
+                        <p class="notitie">Vul in hoeveel uur je werkt; de franchise telt per uur.</p>
+                      {:else}
+                        <button
+                          type="button"
+                          class="primair"
+                          onclick={() => neemPremieOver(i, premieRegeling)}
+                        >
+                          Gebruik {euro(premieRegeling / 12)} per maand
+                        </button>
+                        {#if regeling.werknemerMaximaal}
+                          <p class="notitie">
+                            Dit is het meeste dat je werkgever bij deze regeling mag inhouden. Betaalt je
+                            werkgever meer mee, dan betaal jij minder.
+                          </p>
+                        {/if}
+                      {/if}
                     {/if}
                   {/if}
                   <div class="gemiddeld">

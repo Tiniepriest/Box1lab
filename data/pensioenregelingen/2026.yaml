@@ -2,7 +2,9 @@
 #
 # Afspraken:
 # - Alleen regelingen waarvan het werknemersdeel als één getal is gepubliceerd (door het fonds of in de cao). Noemt
-#   de bron alleen een maximum of verschilt het per werkgever, dan hoort de regeling hier niet.
+#   de bron alleen het meeste dat de werkgever mag inhouden: `werknemerMaximaal: true` (D-105). Verschilt het per
+#   werkgever (verzekeraars, algemene pensioenfondsen): geen delen, `werkgeverBepaalt: true`.
+# - Franchise en maximum per gewerkt uur (uitzendwerk): bedragen per uur en `perUur: true`.
 # - Percentages als percentage (12,95% wordt 12.95), bedragen per jaar bij voltijd. Bij deeltijd rekent de site de
 #   franchise en het maximum naar rato, zoals de fondsen doen.
 # - Een premie in delen (bijvoorbeeld een aparte WIA- of risicopremie die ook ten laste van de werknemer komt): één
@@ -146,3 +148,109 @@ regelingen:
     delen:
       - { werknemer: 7.31, franchise: 17283, maximum: 79409 }
     bron: "BPL Pensioen, Rekencijfers 2026: premiepercentage 26,4%, werkgeversdeel 19,09%, werknemersdeel 7,31% (inclusief 0,4% voor het tijdelijk extra partnerpensioen); maximum pensioengevend salaris € 79.409, franchise € 17.283; bij parttime werken naar rato van de gewerkte uren (https://www.bplpensioen.nl/sites/default/files/documenten/voorbeeldberekening-rekencijfers-2026.pdf)."
+
+  - id: pmt
+    naam: "Metaal en techniek (cao Metaal & Techniek)"
+    fonds: "PMT"
+    zoekwoorden:
+      [
+        metaal,
+        techniek,
+        installatie,
+        installateur,
+        elektrotechniek,
+        loodgieter,
+        monteur,
+        carrosserie,
+        smederij,
+        goud en zilver,
+        technisch groothandel,
+      ]
+    delen:
+      - { werknemer: 10.2799, franchise: 19172, maximum: 99321 }
+    werknemerMaximaal: true
+    bron: "PMT, Pensioen 1-2-3 laag 2 (2026): franchise € 19.172, salarisgrens € 99.321 op fulltime basis; over het pensioengevend salaris tot de salarisgrens min de franchise is de premie 27,98%; van de premie over het salaris tot en met € 99.321 mag de werkgever maximaal 36,74% op het salaris inhouden (27,98% × 36,74% = 10,2799% van de grondslag) (https://www.pmt.nl/media/to5b5hdk/pmt402_laag2_2026.pdf). De aanvullende regeling boven de salarisgrens geldt alleen als de werkgever die heeft afgesloten; die zit er niet in."
+
+  - id: detailhandel
+    naam: "Detailhandel (winkels)"
+    fonds: "Pensioenfonds Detailhandel"
+    zoekwoorden:
+      [
+        detailhandel,
+        winkel,
+        supermarkt,
+        retail,
+        verkoper,
+        verkoopmedewerker,
+        kassa,
+        warenhuis,
+        mode,
+        drogisterij,
+        bouwmarkt,
+      ]
+    delen:
+      - { werknemer: 6.075, franchise: 18680, maximum: 79409 }
+    werknemerMaximaal: true
+    bron: "Pensioenfonds Detailhandel, Pensioen 1-2-3 (2026): premie 24,75%, franchise € 18.680, maximaal loon € 79.409; in het rekenvoorbeeld betaalt de werknemer 'maximaal' € 868,05 over een pensioengrondslag van € 14.320 (dat is 6,06%); voor de cao's Groothandel in Textielgoederen, Schoen-, Leder- en Lederwarenindustrie, Schoentechniek en Drankindustrie geldt een andere verdeling (https://pensioenfondsdetailhandel.nl/content/pdfs/Bladerbare-brochure-pensioen-123-NL.pdf). Werknemersdeel in de huidige regeling 6,075% van de pensioengrondslag; de nieuwe regeling (25% van de premie) gaat pas in per 1 januari 2027: BPF Detailhandel, Nieuwe pensioenregeling (https://www.technieknederland.nl/media/03zolnif/nieuwe-pensioenregeling-bpf-detailhandel-2026.pdf) en De Werkgever najaar 2026 (https://pensioenfondsdetailhandel.nl/content/Publicaties/De-Werkgever/DeWerkgever2026_nr27.pdf)."
+
+  - id: stipp
+    naam: "Uitzendwerk (uitzendkrachten)"
+    fonds: "StiPP"
+    zoekwoorden: [uitzendwerk, uitzendkracht, uitzendbureau, uitzenden, flexwerk, detachering, abu, nbbu]
+    delen:
+      - { werknemer: 7.5, franchise: 9.24, maximum: 42.42 }
+    perUur: true
+    bron: "StiPP, Rekenvoorbeelden pensioengevend salaris en pensioengrondslag, januari 2026: uurfranchise € 9,24, maximum pensioengevend uurloon € 42,42, pensioenpremie 23,4% van de pensioengrondslag waarvan de werknemer 7,5% betaalt; franchise en maximum = pensioengevende uren × uurbedrag (https://www.stippensioen.nl/media/wamdlqbp/voorbeeldberekeningen-pensioengevend-salaris-en-pensioengrondslag.pdf). Opbouw vanaf de eerste werkdag vanaf 18 jaar: Randstad, Pensioen voor uitzendkrachten (https://www.randstad.nl/werkgevers/werkpocket/personeel-aannemen/uitzendkrachten/pensioen). Uitzendbureaus met een eigen regeling (zoals Randstad met Flexsecurity) vallen er niet onder."
+
+  - id: schilders
+    naam: "Schilders, afwerking en glaszetten (bouwplaats)"
+    fonds: "BPF Schilders"
+    zoekwoorden: [schilder, schildersbedrijf, afwerking, glaszetter, glas, onderhoud, bouw]
+    delen:
+      - { werknemer: 13.82, franchise: 19184, maximum: 64911, omschrijving: "Persoonlijk pensioenvermogen" }
+      - {
+          werknemer: 0.615,
+          franchise: 0,
+          maximum: 64911,
+          omschrijving: "Risicopremies partner- en wezenpensioen",
+        }
+    bron: "BPF Schilders, Premiepercentages en variabelen PRIS-jaar 2026 (15 december 2025): persoonlijk pensioenvermogen 27,64%, aandeel werknemer 13,820% over pensioenloon −/− franchise; risicopremies levenslang partnerpensioen, tijdelijk partnerpensioen en wezenpensioen, aandeel werknemer 0,240% + 0,335% + 0,040% = 0,615% over het pensioenloon; maximum pensioenloon € 64.911 per jaar, franchise € 19.184 per jaar (https://www.bpfschilders.nl/media/i5op2ivz/sag-premies-variabelen-2026.pdf)."
+
+  - id: architecten
+    naam: "Architectenbureaus"
+    fonds: "Pensioenfonds voor de Architectenbureaus"
+    zoekwoorden: [architect, architectenbureau, bouwkundige, stedenbouw, ontwerper]
+    delen:
+      - { werknemer: 10.26, franchise: 19406, maximum: 94862 }
+    urenPerWeek: 40
+    bron: "Pensioenfonds voor de Architectenbureaus, Pensioenpremie en overige bijdragen 2026: werknemerspremie 10,26% van de pensioengrondslag (werkgever 12,54%, totaal 22,80%); franchise € 19.406; maximum loon € 94.862; loon is vast loon, 8% vakantietoeslag en vaste jaarlijkse uitkeringen zoals een 13e maand; voltijd is 40 uur, bij deeltijd naar rato (https://salaris-informatie.nl/images/stories/CAO/architecten/architectenpensioen-pensioenpremie-2026.pdf)."
+
+  - id: werkgever-bepaalt
+    naam: "Pensioen via een verzekeraar of een algemeen pensioenfonds"
+    fonds: "Bijvoorbeeld Doenpensioen, a.s.r., Aegon, BeFrank, Brand New Day, Centraal Beheer, De Nationale APF, Nationale-Nederlanden of Zwitserleven"
+    zoekwoorden:
+      [
+        doenpensioen,
+        doen,
+        asr,
+        a.s.r.,
+        aegon,
+        befrank,
+        brand new day,
+        centraal beheer,
+        achmea,
+        de nationale,
+        apf,
+        nationale-nederlanden,
+        nn,
+        zwitserleven,
+        verzekeraar,
+        premieregeling,
+        eigen regeling,
+        geen cao,
+        mkb,
+        startup,
+      ]
+    delen: []
+    werkgeverBepaalt: true
+    bron: "KVK, Pensioen voor werknemers, hoe zit dat? (bijgewerkt 12 februari 2026): de werkgever regelt pensioen via een algemeen pensioenfonds of een pensioenverzekeraar; 'Ongeveer de helft van de werkgevers laat de werknemer zelf ook meebetalen', 'Vaak betaalt de werkgever twee derde en de werknemer één derde', en het maximum 'hangt af van de regeling waar de werknemer onder valt' (https://www.kvk.nl/personeel/pensioen-voor-werknemers-regelen-doen-of-niet/). Aegon Nederland is onderdeel van a.s.r. (https://www.asr.nl/hallo-klant-van-aegon)."
