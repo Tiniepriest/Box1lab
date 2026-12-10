@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Box1lab · richting Kasboek</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Kalam:wght@300&display=swap" rel="stylesheet">
+<style>
+/*
+ * Richting: KASBOEK
+ *
+ * 1. Voorwerp: het kasboek en het rekenschrift. Papier met een lijn elke 32 px, een dubbele rode kantlijn, een
+ *    gedrukte kop per blad met kolomkoppen, smalle kolommen voor bedragen met de cijfers rechts, een enkele streep
+ *    boven de optelling en een dubbele streep onder het totaal; achterin ruitjespapier voor een grafiek. Past bij
+ *    Box1lab omdat de site doet wat je in een kasboek doet: optellen wat erbij komt, aftrekken wat eraf gaat, en
+ *    onderaan zien wat overblijft.
+ *
+ * 2. Kenmerk: elke uitkomst is een optelling in kasboekkolommen, en het eindtotaal staat in dezelfde bedragkolom,
+ *    groot, met een streep erboven en een dubbele streep eronder. Homepage: € 100 extra, min € 78, houd je over
+ *    € 22. Jouw situatie: bruto, min belasting en premies, is te besteden, gedeeld door 12 is € 3.179 per maand.
+ *    Een willekeurige app heeft geen totaal om onder te strepen; een rekentool voor huishoudgeld wel.
+ *
+ * 3. Letters en kleur:
+ *    - Libre Franklin (naar Franklin Gothic) voor alles: de letter van gedrukte kantoorformulieren, kolomblokken en
+ *      kasboekkoppen. Cijfers van gelijke breedte (tnum), zodat bedragen precies onder elkaar staan.
+ *    - Kalam alleen voor een potloodaantekening in de kantlijn die een berekening uitlegt, hooguit één per scherm.
+ *    - Kleuren uit het schrift: papier, liniatuurblauw (alleen lijnen), kantlijnrood (alleen de kantlijn, licht en
+ *      roze, zodat het niet op "erop achteruit" lijkt), inkt voor tekst en strepen, potlood voor bijzaken. Groen en
+ *      rood alleen voor erop vooruit en erop achteruit; "in de rode cijfers" komt uit het kasboek zelf.
+ *      's Avonds: hetzelfde schrift onder de lamp, grijsbruin papier met gedempte lijnen.
+ *
+ * 4. Opbouw: geen tegels. De pagina is één blad op een raster van 32 px: elke tekstregel, elk invulvak en elke
+ *    witruimte valt op de liniatuur. Links de kantlijn met stapnummers; elk blad begint met een gedrukte kop en
+ *    kolomkoppen. Ingangen, formulier en uitkomst zijn kasboekregels, de grafiek is ingeplakt ruitjespapier.
+ */
+
+:root {
+  --u: 32px;
+  --papier: #ffffff;
+  --inkt: #16181b;
+  --potlood: #565c64;
+  --liniatuur: #b9cfe3;
+  --kolom: #86a9c9;
+  --kantlijn: #e2868b;
+  --rand-invoer: #69717b;
+  --ruit: #e2edf6;
+  --ruit-sterk: #b9cfe3;
+  --arcering: #9aa1aa;
+  --gain: #169065;
+  --loss: #a82418;
+  --gain-tekst: #056c4a;
+  --loss-tekst: #a82418;
+  --f-tekst: "Libre Franklin", "Franklin Gothic Book", Arial, sans-serif;
+  --f-potlood: "Kalam", "Segoe Print", cursive;
+  --kl: 176px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --papier: #1b1a18;
+    --inkt: #ebe7df;
+    --potlood: #aba59a;
+    --liniatuur: #2f4256;
+    --kolom: #4f6984;
+    --kantlijn: #94504f;
+    --rand-invoer: #8c867c;
+    --ruit: #262624;
+    --ruit-sterk: #2f4256;
+    --arcering: #78726a;
+    --gain: #58c295;
+    --loss: #d95544;
+    --gain-tekst: #68c79d;
+    --loss-tekst: #ea846e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --papier: #1b1a18;
+  --inkt: #ebe7df;
+  --potlood: #aba59a;
+  --liniatuur: #2f4256;
+  --kolom: #4f6984;
+  --kantlijn: #94504f;
+  --rand-invoer: #8c867c;
+  --ruit: #262624;
+  --ruit-sterk: #2f4256;
+  --arcering: #78726a;
+  --gain: #58c295;
+  --loss: #d95544;
+  --gain-tekst: #68c79d;
+  --loss-tekst: #ea846e;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html {
+  background-color: var(--papier);
+  /* de liniatuur: een lijn onderaan elke regel van 32 px */
+  --kophoogte: 64px;
+  background-image:
+    linear-gradient(var(--papier), var(--papier)),
+    repeating-linear-gradient(to bottom, transparent 0 31px, var(--liniatuur) 31px 32px);
+  background-size: 100% var(--kophoogte), auto;
+  background-repeat: no-repeat, repeat;
+}
+body {
+  margin: 0;
+  color: var(--inkt);
+  font-family: var(--f-tekst);
+  font-size: 17px;
+  line-height: var(--u);
+  font-variant-numeric: lining-nums tabular-nums;
+  -webkit-text-size-adjust: 100%;
+}
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--inkt); outline-offset: 2px; }
+p, h1, h2, h3, figure { margin: 0; }
+h1, h2, h3 { font-weight: 600; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: 8px; top: -60px; background: var(--papier); padding: 0 12px; border: 1px solid var(--inkt); z-index: 10; }
+.skip:focus { top: 8px; }
+.min { color: var(--loss-tekst); }
+.plus { color: var(--gain-tekst); }
+.klein { font-size: 15px; color: var(--potlood); }
+.sub { display: block; font-size: 15px; color: var(--potlood); }
+/* lijnen die zelf geen plaats innemen: enkel en dubbel, op de liniatuur */
+.dubbel-onder { box-shadow: inset 0 -1px 0 var(--kolom), inset 0 -3px 0 var(--papier), inset 0 -4px 0 var(--kolom); }
+.streep-onder { box-shadow: inset 0 -1px 0 var(--kolom); }
+/* een losse link wordt een klikdoel van 44 px zonder de regel te verschuiven */
+.doel { display: inline-block; padding: 6px 0; margin: -6px 0; }
+
+/* ---------- Het blad en de kantlijn ---------- */
+.blad {
+  position: relative;
+  max-width: 1160px;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding: 0 36px 0 var(--kl);
+}
+.blad::before {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0;
+  left: calc(var(--kl) - 24px);
+  width: 4px;
+  border-left: 1px solid var(--kantlijn);
+  border-right: 1px solid var(--kantlijn);
+  pointer-events: none;
+  z-index: 2;
+}
+.k { position: relative; }
+.noot {
+  position: absolute;
+  right: calc(100% + 40px);
+  top: 0;
+  width: calc(var(--kl) - 64px);
+  font-family: var(--f-potlood);
+  font-weight: 300;
+  font-size: 17px;
+  color: var(--potlood);
+  text-align: right;
+  white-space: normal;
+}
+.stapnr {
+  position: absolute;
+  right: calc(100% + 40px);
+  font-weight: 600;
+  color: var(--potlood);
+}
+
+/* ---------- Gedrukte kop van de site ---------- */
+.kop {
+  position: relative;
+  display: flex;
+  height: 64px;
+  background: var(--papier);
+}
+.kop::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; border-top: 1px solid var(--kolom); border-bottom: 1px solid var(--kolom); }
+.merk {
+  position: absolute;
+  right: calc(100% + 40px);
+  top: 0; bottom: 4px;
+  display: flex; align-items: center;
+  font-weight: 700; font-size: 22px; letter-spacing: -0.01em;
+  text-decoration: none; white-space: nowrap;
+}
+.merk:hover { text-decoration: underline; }
+.hoofdnav { display: flex; margin-left: -20px; order: 1; }
+.hoofdnav a, .bijnav a, .thema {
+  display: flex; align-items: center;
+  height: 60px;
+  padding: 0 20px;
+  text-decoration: none;
+  border-right: 1px solid var(--liniatuur);
+}
+.hoofdnav a { font-weight: 500; }
+.hoofdnav a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.hoofdnav a:hover, .bijnav a:hover { text-decoration: underline; }
+.bijnav { display: flex; margin-left: auto; order: 2; font-size: 15px; color: var(--potlood); }
+.bijnav a { border-right: 0; border-left: 1px solid var(--liniatuur); padding: 0 14px; }
+.thema {
+  font: inherit; font-size: 15px; color: var(--potlood);
+  background: none; border: 0; border-left: 1px solid var(--liniatuur);
+  cursor: pointer; padding: 0 0 0 14px;
+}
+.thema:hover { color: var(--inkt); text-decoration: underline; }
+
+/* ---------- Pagina's ---------- */
+.pagina { display: none; padding-top: var(--u); }
+.pagina.actief { display: block; }
+
+/* kop van een kasboekblad: gedrukte titel, dubbele lijn, kolomkoppen */
+.bladkop {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;
+  padding: 0 0 12px;
+  background: var(--papier);
+}
+.bladkop h1 { font-size: 30px; line-height: 36px; font-weight: 700; letter-spacing: -0.015em; }
+.bladkop .jaar { font-size: 15px; color: var(--potlood); white-space: nowrap; line-height: 24px; }
+.kolomkop {
+  display: flex; justify-content: space-between;
+  font-size: 14px; color: var(--potlood);
+}
+.inleiding { max-width: 36em; }
+
+.blok { margin-top: calc(var(--u) * 2); }
+.blok > h2, .sectiekop { font-size: 22px; letter-spacing: -0.01em; }
+
+/* ---------- Kasboektabellen ---------- */
+table.boek { width: 100%; border-collapse: separate; border-spacing: 0; }
+.boek th, .boek td { padding: 0; text-align: left; font-weight: 400; vertical-align: top; }
+.boek thead th { font-size: 14px; color: var(--potlood); box-shadow: inset 0 -1px 0 var(--kolom); }
+.boek .bedrag {
+  width: 140px;
+  text-align: right;
+  white-space: nowrap;
+  padding-right: 12px;
+  border-left: 1px solid var(--kolom);
+}
+.boek .bedrag.twee { border-left-color: var(--liniatuur); }
+.boek .sub { padding-right: 16px; }
+.boek td.bedrag .sub { padding-right: 0; }
+.boek .leeg td, .boek .leeg th { height: var(--u); }
+/* enkele streep boven een optelling, alleen over de kolom van de bedragen */
+.boek tr.optel th { font-weight: 600; }
+.boek tr.optel td.bedrag { font-weight: 700; position: relative; }
+.boek tr.optel td.bedrag::before { content: ""; position: absolute; left: 12px; right: 0; top: -1px; height: 2px; background: var(--inkt); }
+.boek tr.totaal td.bedrag::after {
+  content: ""; position: absolute; left: 12px; right: 0; bottom: -4px; height: 5px;
+  border-top: 1.5px solid var(--inkt); border-bottom: 1.5px solid var(--inkt);
+}
+/* het eindtotaal: groot, streep erboven, dubbele streep eronder */
+.boek tr.eind th { vertical-align: bottom; font-weight: 600; padding-right: 16px; }
+.boek tr.eind td.bedrag {
+  height: calc(var(--u) * 2);
+  vertical-align: bottom;
+  font-size: 36px; font-weight: 700; letter-spacing: -0.02em;
+  line-height: 50px;
+  padding-bottom: 6px;
+}
+.boek tr.eind td.bedrag::after {
+  content: ""; position: absolute; left: 12px; right: 0; bottom: -5px; height: 6px;
+  border-top: 2px solid var(--inkt); border-bottom: 2px solid var(--inkt);
+}
+
+/* ---------- Homepage ---------- */
+.hoofdboek { max-width: 780px; }
+.hoofdboek .bedrag { width: 156px; }
+.hoofdboek .inleiding { font-size: 18px; padding-right: 32px; max-width: 36em; }
+.hoofdboek .wie { color: var(--potlood); font-size: 15px; }
+
+.ingang {
+  display: grid; grid-template-columns: minmax(0, 1fr) 240px;
+}
+.ingang > div:last-child { border-left: 1px solid var(--kolom); padding-left: 16px; }
+.ingang .titel { font-weight: 600; font-size: 18px; text-decoration: none; }
+.ingang .titel:hover { text-decoration: underline; }
+.ingang p { color: var(--potlood); font-size: 15px; padding-right: 32px; }
+.ingang .gaan { font-weight: 500; }
+.ingang:first-of-type .gaan { font-weight: 700; }
+
+/* ingeplakt ruitjespapier */
+.grafiek { margin-top: var(--u); max-width: 780px; background: var(--papier); }
+.grafiek svg { display: block; width: 100%; height: auto; }
+.grafiek .as { fill: var(--potlood); font-family: var(--f-tekst); }
+.grafiek .lijn { fill: none; stroke: var(--inkt); stroke-width: 2.25; stroke-linejoin: round; }
+.grafiek .helft { stroke: var(--inkt); stroke-width: 1; stroke-dasharray: 3 4; }
+.grafiek .piek { fill: var(--papier); stroke: var(--inkt); stroke-width: 2; }
+.grafiek .piektekst { fill: var(--inkt); font-family: var(--f-tekst); font-size: 15px; font-weight: 700; }
+.grafiek .label { fill: var(--potlood); font-family: var(--f-tekst); font-style: italic; }
+.grafiek .smal { display: none; }
+
+/* ---------- Jouw situatie ---------- */
+.werkblad {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  gap: 0 64px;
+  margin-top: var(--u);
+  align-items: start;
+}
+.kolomtitel { height: calc(var(--u) * 2); display: flex; align-items: flex-end; font-size: 22px; letter-spacing: -0.01em; padding-bottom: 0; }
+.voorbeeld { padding-top: var(--u); }
+.privacy { padding-top: var(--u); }
+
+.groep { margin-top: var(--u); }
+.groep > h3 {
+  position: relative;
+  height: calc(var(--u) * 2);
+  display: flex; align-items: flex-end;
+  font-size: 19px;
+  padding-bottom: 0;
+}
+.groep > h3 .stapnr { bottom: 0; }
+.regel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-auto-rows: minmax(calc(var(--u) * 2), auto);
+  column-gap: 16px;
+}
+.regel > label, .regel > .label { align-self: end; }
+.regel > .veld { align-self: end; justify-self: end; }
+.regel .hulp { grid-column: 1 / -1; font-size: 15px; color: var(--potlood); align-self: start; }
+.regel .noot { top: auto; bottom: 0; }
+
+input[type="text"], select {
+  font: inherit; font-size: 17px; line-height: 24px; color: var(--inkt);
+  background: var(--papier);
+  border: 1px solid var(--rand-invoer);
+  border-radius: 0;
+  height: 44px;
+  padding: 8px 10px 0;
+}
+input.geld { width: 132px; text-align: right; }
+input.getal { width: 84px; text-align: right; }
+.euro { display: inline-flex; align-items: center; gap: 8px; }
+.euro > span { color: var(--potlood); }
+select {
+  appearance: none;
+  padding-right: 34px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--inkt) 50%), linear-gradient(135deg, var(--inkt) 50%, transparent 50%);
+  background-position: calc(100% - 17px) 52%, calc(100% - 12px) 52%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  min-width: 220px;
+}
+/* één keuze: gewone keuzerondjes */
+.rondjes { display: flex; gap: 4px 20px; flex-wrap: wrap; justify-content: flex-end; }
+.rondje { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding-top: 8px; cursor: pointer; }
+.rondje input, .vink input { width: 20px; height: 20px; margin: 0; accent-color: var(--inkt); flex: none; }
+.vink { display: flex; gap: 12px; align-items: center; min-height: 44px; cursor: pointer; align-self: end; }
+.vink span { padding: 0; }
+.regel.breed { grid-template-columns: 1fr; }
+.regel.breed .vink { align-items: flex-start; padding-top: 12px; min-height: 44px; align-self: end; }
+.regel.breed .vink input { margin-top: 6px; }
+
+.knop {
+  font: inherit; font-size: 17px; font-weight: 500; color: var(--inkt);
+  background: var(--papier);
+  border: 1px solid var(--rand-invoer);
+  height: 44px; padding: 0 16px;
+  cursor: pointer;
+}
+.knop:hover { border-color: var(--inkt); text-decoration: underline; }
+.kaal { border: 0; padding: 0; background: none; text-decoration: underline; text-underline-offset: 3px; height: 44px; }
+.slot { margin-top: var(--u); }
+.slot .regel { align-items: center; }
+
+/* uitkomst */
+.samenvatting { padding-top: var(--u); }
+.somkop { margin-top: var(--u); font-size: 18px; }
+.uitkomst .blokje { margin-top: var(--u); }
+.uitkomst .blokje > h3 { font-size: 18px; }
+.waterval .bedrag { width: 156px; }
+.staaf { width: 28%; padding: 0 16px !important; border-left: 1px solid var(--liniatuur); }
+.balk { position: relative; height: 12px; margin-top: 10px; }
+.balk i { position: absolute; top: 0; bottom: 0; }
+.balk .vol { background: var(--inkt); }
+.balk .af { background: repeating-linear-gradient(135deg, var(--arcering) 0 1.5px, transparent 1.5px 5px); border: 1px solid var(--arcering); }
+.balk .leeg { border: 1px dashed var(--arcering); border-right: 0; }
+.deel { color: var(--potlood); font-weight: 400; }
+.watals .bedrag { width: 100px; }
+.stap { display: grid; grid-template-columns: minmax(0, 1fr) 140px; }
+.stap > .bedrag { border-left: 1px solid var(--kolom); text-align: right; padding-right: 12px; color: var(--gain-tekst); }
+.stap p { font-size: 15px; color: var(--potlood); padding-right: 16px; }
+.stapkop { font-weight: 600; text-decoration: none; }
+.stapkop:hover { text-decoration: underline; }
+.verder { font-weight: 500; }
+
+.balkje { display: none; }
+
+/* ---------- Voet ---------- */
+.voet {
+  margin-top: calc(var(--u) * 3);
+  padding-bottom: calc(var(--u) * 2);
+  box-shadow: 0 -1px 0 var(--kolom), 0 -3px 0 var(--papier), 0 -4px 0 var(--kolom);
+  font-size: 15px;
+  color: var(--potlood);
+}
+
+/* ---------- Smaller ---------- */
+@media (max-width: 999px) {
+  .werkblad { grid-template-columns: 1fr; }
+  .uitkomst { margin-top: calc(var(--u) * 2); }
+}
+@media (max-width: 760px) {
+  :root { --kl: 44px; }
+  .blad { padding-right: 16px; }
+  /* kantlijn op 28 en 31 px */
+  .blad::before { left: 28px; }
+  .noot, .regel .noot {
+    position: static; display: block; width: auto; text-align: left;
+    font-size: 16px;
+  }
+  .stapnr { right: calc(100% + 20px); }
+  .kop { flex-wrap: wrap; height: 96px; }
+  .merk { position: static; height: 48px; font-size: 21px; margin-right: auto; }
+  html { --kophoogte: 96px; }
+  .bijnav { font-size: 14.5px; order: 1; margin-left: 0; }
+  .merk { order: 0; }
+  .bijnav a { padding: 0 6px; min-width: 44px; justify-content: center; height: 48px; border-left: 0; }
+  .thema { height: 48px; min-width: 44px; padding: 0 0 0 6px; border-left: 0; font-size: 14.5px; justify-content: flex-end; }
+  .hoofdnav { order: 2; width: calc(100% + 16px); margin: 0 -16px 0 -12px; }
+  .hoofdnav a { flex: 1 1 0; justify-content: center; text-align: center; padding: 0 4px; line-height: 20px; height: 44px; font-size: 15.5px; border-top: 1px solid var(--liniatuur); }
+  .hoofdnav a:last-child { border-right: 0; }
+  .bladkop { flex-direction: column; align-items: flex-start; gap: 0; }
+  .bladkop h1 { font-size: 27px; line-height: 32px; }
+  .hoofdboek .inleiding { font-size: 17px; padding-right: 12px; }
+  .boek .bedrag, .hoofdboek .bedrag { width: 96px; padding-right: 4px; }
+  .waterval .bedrag { width: 116px; }
+  .boek tr.eind td.bedrag { font-size: 30px; }
+  .watals .bedrag { width: 68px; }
+  .staaf { width: 44px; padding: 0 8px !important; }
+  .waterval .bedrag { width: 104px; }
+  .regel .noot { grid-column: 1 / -1; }
+  .ingang { grid-template-columns: 1fr; }
+  .ingang > div:last-child { border-left: 0; padding-left: 0; }
+  .ingang p { padding-right: 0; }
+  .stap { grid-template-columns: minmax(0, 1fr) 96px; }
+  .stap > .bedrag { padding-right: 4px; }
+  input.geld { width: 112px; }
+  .regel.keuzes { grid-template-columns: 1fr; grid-auto-rows: var(--u) calc(var(--u) * 2); }
+  .regel.keuzes > .veld { justify-self: start; }
+  .regel.stapel { grid-template-columns: 1fr; grid-auto-rows: auto; }
+  .regel.stapel > label { height: var(--u); }
+  .regel.stapel > .veld { justify-self: stretch; height: var(--u); margin-bottom: 0; }
+  .regel.stapel select { width: 100%; min-width: 0; height: 44px; margin-top: 6px; }
+  .regel.stapel { padding-bottom: var(--u); }
+  .grafiek .breed { display: none; }
+  .grafiek .smal { display: block; }
+  .balkje {
+    display: flex; position: sticky; bottom: 0; z-index: 5;
+    margin: 0 -16px 0 -44px; padding: 10px 16px 12px 44px;
+    background: var(--inkt); color: var(--papier);
+    align-items: center; justify-content: space-between; gap: 12px;
+    font-size: 15px; line-height: 20px;
+  }
+  .balkje .bedrag {
+    display: block; font-size: 26px; line-height: 30px; font-weight: 700; padding-bottom: 4px;
+    border-bottom: 5px double var(--papier); width: max-content; margin-top: 2px;
+  }
+  .balkje .knop { background: var(--inkt); color: var(--papier); border-color: var(--papier); white-space: nowrap; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#inhoud">Naar de inhoud</a>
+<div class="blad">
+
+  <header class="kop">
+    <a class="merk" href="#home">Box1lab</a>
+    <nav class="bijnav" aria-label="Meer">
+      <a href="#home">Uitleg</a>
+      <a href="#home">Methodiek</a>
+      <a href="#home">Over</a>
+      <button class="thema" type="button" id="thema">Donker</button>
+    </nav>
+    <nav class="hoofdnav" aria-label="Hoofdmenu">
+      <a href="#situatie" data-pagina="situatie">Jouw situatie</a>
+      <a href="#home">Belastingplan 2027</a>
+      <a href="#home">Scenariolab</a>
+    </nav>
+  </header>
+
+  <main id="inhoud">
+
+    <!-- ================= HOME ================= -->
+    <section class="pagina" id="pagina-home" aria-labelledby="h-home">
+      <div class="bladkop dubbel-onder" data-lijn>
+        <h1 id="h-home">Wat betekent het belastingstelsel voor jou?</h1>
+        <p class="jaar">Parameterjaar 2026</p>
+      </div>
+
+      <table class="boek hoofdboek">
+        <caption class="sr">Inleiding, en een rekenvoorbeeld: van € 100 extra houdt een alleenstaande ouder soms maar € 22 over</caption>
+        <thead><tr><th scope="col">Omschrijving</th><th scope="col" class="bedrag">bedrag</th></tr></thead>
+        <tbody>
+          <tr><td class="inleiding" colspan="2">Zie wat je betaalt en wat je terugkrijgt, verander zelf de regels, en ontdek wat dat doet voor jou en voor Nederland. Gratis, onafhankelijk, en alles blijft in je eigen browser.</td></tr>
+          <tr class="leeg"><td colspan="2"></td></tr>
+          <tr><td class="wie" colspan="2">Een alleenstaande ouder verdient € 100 bruto extra, bij het slechtste inkomen:</td></tr>
+          <tr><th scope="row">Extra bruto</th><td class="bedrag">€&nbsp;100</td></tr>
+          <tr><th scope="row" class="k">Belasting en minder toeslagen<span class="noot">78% van € 100</span></th><td class="bedrag">−€&nbsp;78</td></tr>
+          <tr class="optel eind"><th scope="row">Houd je over</th><td class="bedrag">€&nbsp;22</td></tr>
+        </tbody>
+      </table>
+
+      <div class="blok">
+        <h2 class="sectiekop dubbel-onder" style="height:64px;display:flex;align-items:flex-end" id="h-ingangen">Waar wil je beginnen?</h2>
+        <div class="ingang streep-onder">
+          <div><a class="titel" href="#situatie">Jouw situatie</a><p>Hoeveel belasting betaal je, welke toeslagen krijg je, en wat houd je over van € 100 extra?</p></div>
+          <div><a class="gaan doel" href="#situatie">Reken het uit →</a></div>
+        </div>
+        <div class="ingang streep-onder">
+          <div><a class="titel" href="#home">Belastingplan 2027</a><p>Wat doet het plan dat de Tweede Kamer aannam met jou, en waar komt het verschil vandaan?</p></div>
+          <div><a class="gaan doel" href="#home">Bekijk →</a></div>
+        </div>
+        <div class="ingang streep-onder">
+          <div><a class="titel" href="#home">Scenariolab</a><p>Speel minister van Financiën: verander zelf tarieven, kortingen en toeslagen, of kies een kant-en-klaar voorstel. Wie gaat erop vooruit, en wat kost het?</p></div>
+          <div><a class="gaan doel" href="#home">Naar het Scenariolab →</a></div>
+        </div>
+        <p class="klein">Wat je invult, gaat mee naar alle tabbladen.</p>
+      </div>
+
+      <div class="blok">
+        <h2 id="h-grafiek">Hoeveel houdt een alleenstaande ouder over van een extra euro?</h2>
+        <p class="toelichting klein" style="max-width:46em">Bij sommige inkomens verdwijnt tot 78% van elke extra euro aan belasting en minder toeslagen. Dat heet de armoedeval. (Eenoudergezin, 1 kind van 6, huur € 850 per maand, 2026.)</p>
+        <figure class="grafiek" data-lijn role="img" aria-label="Marginale druk van een alleenstaande ouder per bruto inkomen. Bij de meeste inkomens gaat 40 tot 50 procent van een extra euro eraf. Rond € 38.000 bruto per jaar loopt dat op tot 78 procent.">
+          <div class="breed" data-grafiek="breed"></div>
+          <div class="smal" data-grafiek="smal"></div>
+        </figure>
+        <p>Bekijk het voor je eigen situatie op <a href="#situatie">Jouw situatie</a>.</p>
+      </div>
+    </section>
+
+    <!-- ================= JOUW SITUATIE ================= -->
+    <section class="pagina" id="pagina-situatie" aria-labelledby="h-sit">
+      <div class="bladkop dubbel-onder" data-lijn>
+        <h1 id="h-sit">Wat betekent het belastingstelsel voor jou?</h1>
+        <p class="jaar">Parameterjaar 2026</p>
+      </div>
+      <p class="inleiding">Vul je situatie in en zie hoeveel belasting je betaalt, welke toeslagen je krijgt en wat je overhoudt.</p>
+
+      <div class="werkblad">
+        <form class="invullen" aria-labelledby="h-form" onsubmit="return false">
+          <h2 class="kolomtitel dubbel-onder" id="h-form">Vul je situatie in</h2>
+          <div class="kolomkop streep-onder" aria-hidden="true"><span>Omschrijving</span><span>invullen</span></div>
+          <p class="voorbeeld"><strong>Dit is een voorbeeld:</strong> een alleenstaande met een modaal inkomen (€ 48.000 bruto per jaar met vakantiegeld) die huurt. Pas het aan naar jouw situatie.</p>
+          <p class="privacy klein"><strong>Privacy:</strong> wat je invult, verlaat je browser niet. We onthouden het op dit apparaat; op een gedeelde computer zet je onderaan "Onthoud" uit.</p>
+
+          <section class="groep" role="group" aria-labelledby="g1">
+            <h3 class="dubbel-onder k" id="g1"><span class="stapnr">1.</span>Je huishouden</h3>
+            <div class="regel keuzes">
+              <span class="label" id="l-huish">Woon je alleen of met een partner?</span>
+              <div class="veld rondjes" role="radiogroup" aria-labelledby="l-huish">
+                <label class="rondje"><input type="radio" name="huishouden" checked> Alleen</label>
+                <label class="rondje"><input type="radio" name="huishouden"> Met partner</label>
+              </div>
+            </div>
+          </section>
+
+          <section class="groep" role="group" aria-labelledby="g2">
+            <h3 class="dubbel-onder k" id="g2"><span class="stapnr">2.</span>Jouw inkomen</h3>
+            <div class="regel">
+              <label for="leeftijd">Leeftijd</label>
+              <input class="veld getal" id="leeftijd" type="text" inputmode="numeric">
+            </div>
+            <div class="regel stapel">
+              <label for="soort">Soort inkomen</label>
+              <div class="veld">
+                <select id="soort">
+                  <option>Werk in loondienst</option>
+                  <option>Zelfstandig (zzp)</option>
+                  <option>Bijstand</option>
+                  <option>WW of WIA</option>
+                  <option>AOW en pensioen</option>
+                  <option>Geen inkomen</option>
+                </select>
+              </div>
+            </div>
+            <div class="regel k">
+              <label for="bruto">Bruto bedrag</label>
+              <span class="veld euro"><span>€</span><input class="geld" id="bruto" type="text" inputmode="numeric" value="3.704"></span>
+              <div class="veld rondjes" role="radiogroup" aria-label="Bruto bedrag per" style="grid-column:1/-1">
+                <label class="rondje"><input type="radio" name="per" checked> per maand</label>
+                <label class="rondje"><input type="radio" name="per"> per jaar</label>
+              </div>
+              <span class="noot" style="top:0;bottom:auto">3.704 × 12, plus 8% vakantiegeld = 48.004 per jaar</span>
+            </div>
+            <div class="regel breed">
+              <label class="vink"><input type="checkbox" checked><span>Vakantiegeld komt er nog bij (8%)</span></label>
+            </div>
+            <div class="regel breed">
+              <label class="vink"><input type="checkbox"><span>13e maand</span></label>
+            </div>
+            <div class="regel">
+              <label for="bonus">Bonus per jaar</label>
+              <span class="veld euro"><span>€</span><input class="geld" id="bonus" type="text" inputmode="numeric" value="0"></span>
+            </div>
+            <div class="regel">
+              <label for="pensioen">Eigen pensioenpremie per maand</label>
+              <span class="veld euro"><span>€</span><input class="geld" id="pensioen" type="text" inputmode="numeric" value="0"></span>
+            </div>
+          </section>
+
+          <section class="groep" role="group" aria-labelledby="g3">
+            <h3 class="dubbel-onder k" id="g3"><span class="stapnr">3.</span>Kinderen</h3>
+            <div class="regel breed">
+              <div style="align-self:end"><button class="knop kaal" type="button">+ Kind toevoegen</button></div>
+            </div>
+          </section>
+
+          <section class="groep" role="group" aria-labelledby="g4">
+            <h3 class="dubbel-onder k" id="g4"><span class="stapnr">4.</span>Wonen</h3>
+            <div class="regel keuzes">
+              <span class="label" id="l-wonen">Huur of koop?</span>
+              <div class="veld rondjes" role="radiogroup" aria-labelledby="l-wonen">
+                <label class="rondje"><input type="radio" name="wonen" checked> Huur</label>
+                <label class="rondje"><input type="radio" name="wonen"> Koop</label>
+              </div>
+            </div>
+            <div class="regel">
+              <label for="huur">Huur per maand, zonder servicekosten (€)</label>
+              <span class="veld euro"><span>€</span><input class="geld" id="huur" type="text" inputmode="numeric" aria-describedby="huur-hulp"></span>
+              <p class="hulp" id="huur-hulp">Kale huur: zonder servicekosten, gas, water en licht. Staat in je huurcontract. Woon je in, bijvoorbeeld bij je ouders? Vul dan 0 in.</p>
+            </div>
+            <div class="regel breed">
+              <label class="vink"><input type="checkbox" checked><span>Ik huur een hele woning, met een eigen voordeur, keuken en toilet (geen kamer)</span></label>
+            </div>
+          </section>
+
+          <section class="groep" role="group" aria-labelledby="g5">
+            <h3 class="dubbel-onder k" id="g5"><span class="stapnr">5.</span>Vermogen</h3>
+            <div class="regel">
+              <label for="spaar">Spaargeld (€)</label>
+              <span class="veld euro"><span>€</span><input class="geld" id="spaar" type="text" inputmode="numeric"></span>
+            </div>
+            <div class="regel">
+              <label for="beleg">Beleggingen en 2e woning (€)</label>
+              <span class="veld euro"><span>€</span><input class="geld" id="beleg" type="text" inputmode="numeric"></span>
+            </div>
+            <div class="regel">
+              <label for="schuld">Schulden, zonder hypotheek (€)</label>
+              <span class="veld euro"><span>€</span><input class="geld" id="schuld" type="text" inputmode="numeric" aria-describedby="verm-hulp"></span>
+              <p class="hulp" id="verm-hulp">Van jou, op 1 januari. Voor box 3 en de vermogensgrens van toeslagen. Een studieschuld telt mee als schuld.</p>
+            </div>
+          </section>
+
+          <div class="slot">
+            <div class="regel breed dubbel-onder" style="box-shadow:none">
+              <label class="vink"><input type="checkbox" checked><span>Onthoud op dit apparaat, ook als ik het tabblad sluit</span></label>
+            </div>
+            <div class="regel breed">
+              <div style="align-self:center"><button class="knop" type="button">Wis mijn gegevens</button></div>
+            </div>
+          </div>
+        </form>
+
+        <section class="uitkomst" id="uitkomst" aria-labelledby="h-uit">
+          <h2 class="kolomtitel dubbel-onder" id="h-uit">Uitkomst</h2>
+          <p class="samenvatting">Je bruto inkomen is € 48.004 per jaar. Je betaalt € 9.852 belasting per jaar.</p>
+
+          <h3 class="somkop" id="h-waterval">Van bruto naar netto: waar gaat je geld heen?</h3>
+          <table class="boek waterval">
+            <caption class="sr">Van bruto naar netto: bruto inkomen, min belasting en premies, is te besteden; gedeeld door 12 is wat je per maand overhoudt</caption>
+            <thead><tr><th scope="col">Omschrijving</th><th scope="col" class="staaf"><span class="sr">Verhouding</span></th><th scope="col" class="bedrag">bedrag</th></tr></thead>
+            <tbody>
+              <tr>
+                <th scope="row">Bruto inkomen</th>
+                <td class="staaf" aria-hidden="true"><div class="balk"><i class="vol" style="left:0;width:100%"></i></div></td>
+                <td class="bedrag">€&nbsp;48.004</td>
+              </tr>
+              <tr>
+                <th scope="row">Belasting en premies</th>
+                <td class="staaf" aria-hidden="true"><div class="balk"><i class="leeg" style="left:0;width:79.48%"></i><i class="af" style="left:79.48%;width:20.52%"></i></div></td>
+                <td class="bedrag">−€&nbsp;9.852</td>
+              </tr>
+              <tr class="optel">
+                <th scope="row">Te besteden per jaar</th>
+                <td class="staaf" aria-hidden="true"><div class="balk"><i class="vol" style="left:0;width:79.48%"></i></div></td>
+                <td class="bedrag">€&nbsp;38.152</td>
+              </tr>
+              <tr class="optel eind">
+                <th scope="row" colspan="2">In dit voorbeeld houd je per maand over om van te leven <span class="deel">(÷&nbsp;12)</span></th>
+                <td class="bedrag">€&nbsp;3.179</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="klein" style="margin-top:var(--u)">Belasting en premies gaan eraf, toeslagen en kinderbijslag komen erbij. Huur, hypotheek, de premie van je zorgverzekering en kosten van kinderopvang moet je nog van het bedrag onderaan betalen.</p>
+
+          <div class="blokje">
+            <table class="boek">
+              <caption class="sr">Loon en vakantiegeld, bruto en netto</caption>
+              <thead><tr><th scope="col">Wat je krijgt</th><th scope="col" class="bedrag">bruto</th><th scope="col" class="bedrag twee">netto</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Loon per maand</th><td class="bedrag">€&nbsp;3.704</td><td class="bedrag twee">€&nbsp;3.024</td></tr>
+                <tr><th scope="row">Vakantiegeld</th><td class="bedrag">€&nbsp;3.556</td><td class="bedrag twee">€&nbsp;1.858</td></tr>
+              </tbody>
+            </table>
+            <p class="klein">Samen is dit het bedrag hierboven, als je wat je één keer per jaar krijgt over twaalf maanden verdeelt.</p>
+          </div>
+
+          <div class="blokje">
+            <h3>Van € 100 extra bruto houd je over</h3>
+            <table class="boek">
+              <caption class="sr">Van € 100 extra bruto houd je € 50 over</caption>
+              <thead><tr><th scope="col">Omschrijving</th><th scope="col" class="bedrag">bedrag</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Extra bruto</th><td class="bedrag">€&nbsp;100</td></tr>
+                <tr><th scope="row">Belasting en minder toeslagen <span class="sub">marginale druk 50%</span></th><td class="bedrag">−€&nbsp;50</td></tr>
+                <tr class="optel totaal"><th scope="row">Houd je over</th><td class="bedrag">€&nbsp;50</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="blokje" style="margin-top:calc(var(--u) * 2)">
+            <table class="boek">
+              <caption class="sr">Twee kerncijfers</caption>
+              <thead><tr><th scope="col">Kerncijfers</th><th scope="col" class="bedrag"></th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Belasting min toeslagen <span class="sub">van je bruto inkomen (effectieve druk)</span></th><td class="bedrag">21%</td></tr>
+                <tr><th scope="row">Je plek in Nederland (schatting) <span class="sub">van de mensen heeft minder te besteden dan jij, volgens een nagebootste bevolking</span></th><td class="bedrag"><span class="sub">ongeveer</span>46%</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="blokje">
+            <h3>Wat als…?</h3>
+            <p class="klein">Wat je per maand meer of minder overhoudt als er iets verandert.</p>
+            <table class="boek watals">
+              <caption class="sr">Wat als…? Per maand meer of minder</caption>
+              <thead><tr><th scope="col">Als dit verandert</th><th scope="col" class="bedrag">erbij</th><th scope="col" class="bedrag twee">eraf</th></tr></thead>
+              <tbody>
+                <tr>
+                  <th scope="row">€ 100 bruto per maand erbij (plus vakantiegeld)
+                    <span class="sub">Hoeveel daarvan je echt overhoudt, hangt af van belasting en toeslagen. Belasting en premies +€ 55 per maand.</span></th>
+                  <td class="bedrag plus">+€&nbsp;53</td><td class="bedrag twee"></td>
+                </tr>
+                <tr>
+                  <th scope="row">Een dag per week minder werken
+                    <span class="sub">20% minder inkomen, bijvoorbeeld 4 in plaats van 5 dagen. Belasting en premies −€ 352, toeslagen en kinderbijslag +€ 183 per maand.</span></th>
+                  <td class="bedrag"></td><td class="bedrag twee min">−€&nbsp;265</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="blokje">
+            <h3 class="streep-onder">Volgende stap</h3>
+            <div class="stap streep-onder">
+              <div>
+                <a class="stapkop" href="#home">Belastingplan 2027</a>
+                <p>In 2027 houd je volgens het aangenomen plan € 26 per maand meer over (voorlopig). Bij hetzelfde bruto inkomen; prijzen stijgen ook, dus dit is geen koopkrachtcijfer. <a href="#home">Waar komt het verschil vandaan?</a></p>
+                <a class="verder doel" href="#home">Bekijk Belastingplan 2027 →</a>
+              </div>
+              <div class="bedrag">+€&nbsp;26<span class="sub">per maand</span></div>
+            </div>
+            <div class="stap streep-onder">
+              <div>
+                <a class="stapkop" href="#home">Scenariolab</a>
+                <p>Verander zelf de regels, of kies een kant-en-klaar voorstel, en zie wat het met jou doet.</p>
+                <a class="verder doel" href="#home">Naar het Scenariolab →</a>
+              </div>
+              <div class="bedrag"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="balkje" aria-label="Samenvatting">
+        <span>Voorbeeld: per maand over <span class="bedrag">€&nbsp;3.179</span></span>
+        <button class="knop" type="button" id="naar-uitkomst">Bekijk ↓</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="voet">
+    <p>Parameterjaar 2026 · Modelversie 0.10.0 · Bijgewerkt 9 december 2026 · <a href="#home">Wat is er veranderd?</a></p>
+    <p>Geen stemadvies en geen officiële berekening. <a href="#home">Hoe rekenen we?</a> · <a href="#home">Broncode</a> · <a href="#home">Meld een fout</a></p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var U = 32;
+  var paginas = { home: "pagina-home", situatie: "pagina-situatie" };
+
+  // Blokken met een vrije hoogte (bladkop, grafiek) ronden we af op hele regels, zodat alles eronder op de liniatuur valt.
+  function opDeLijn() {
+    document.querySelectorAll("[data-lijn]").forEach(function (el) {
+      el.style.minHeight = "";
+      var h = el.getBoundingClientRect().height;
+      if (h) el.style.minHeight = Math.ceil(h / U - 0.01) * U + "px";
+    });
+  }
+
+  function toon() {
+    var h = location.hash.replace("#", "");
+    var naam = paginas[h] ? h : "home";
+    for (var k in paginas) document.getElementById(paginas[k]).classList.toggle("actief", k === naam);
+    document.querySelectorAll(".hoofdnav a").forEach(function (a) {
+      if (a.dataset.pagina === naam) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+    opDeLijn();
+    window.scrollTo(0, 0);
+  }
+
+  var knop = document.getElementById("thema");
+  function donker() {
+    var t = document.documentElement.getAttribute("data-theme");
+    if (t) return t === "dark";
+    return window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  function label() { knop.textContent = donker() ? "Licht" : "Donker"; }
+  knop.addEventListener("click", function () {
+    document.documentElement.setAttribute("data-theme", donker() ? "light" : "dark");
+    label();
+  });
+  label();
+  new MutationObserver(label).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+  // Grafiek op ruitjespapier. Benaderde vorm: 40–50% bij de meeste inkomens, piek van 78% rond € 38k.
+  var punten = [[15,41],[20,43],[25,45],[30,47],[34,49],[36,50],[37,64],[38,78],[39,73],[40,66],[42,53],[45,51],
+    [50,50],[60,48],[70,47],[76,47],[78,50],[100,50]];
+  var maten = {
+    breed: { w: 680, h: 366, l: 60, t: 24, pw: 560, ph: 280, cel: 14, groot: 4, fs: 13,
+      xl: [0, 20, 40, 60, 80, 100], yl: [0, 20, 40, 60, 80, 100], helft: "boven de stippellijn: minder dan de helft over" },
+    smal: { w: 368, h: 318, l: 48, t: 18, pw: 300, ph: 240, cel: 12, groot: 5, fs: 13,
+      xl: [0, 20, 40, 60, 80, 100], yl: [0, 25, 50, 75, 100], helft: "minder dan de helft over" }
+  };
+  function teken(el, m, id) {
+    var X = function (k) { return m.l + k / 100 * m.pw; };
+    var Y = function (p) { return m.t + m.ph - p / 100 * m.ph; };
+    var G = m.cel * m.groot, s = [];
+    s.push('<svg viewBox="0 0 ' + m.w + ' ' + m.h + '" aria-hidden="true" focusable="false"><defs>');
+    s.push('<pattern id="r' + id + '" width="' + m.cel + '" height="' + m.cel + '" patternUnits="userSpaceOnUse" x="' + m.l + '" y="' + m.t + '"><path d="M' + m.cel + ' 0H0V' + m.cel + '" fill="none" stroke="var(--ruit)"/></pattern>');
+    s.push('<pattern id="R' + id + '" width="' + G + '" height="' + G + '" patternUnits="userSpaceOnUse" x="' + m.l + '" y="' + m.t + '"><path d="M' + G + ' 0H0V' + G + '" fill="none" stroke="var(--ruit-sterk)"/></pattern></defs>');
+    var bx = m.l - m.cel * 2, by = m.t - m.cel, bw = m.pw + m.cel * 3, bh = m.ph + m.cel * 2;
+    s.push('<rect x="' + bx + '" y="' + by + '" width="' + bw + '" height="' + bh + '" fill="url(#r' + id + ')"/>');
+    s.push('<rect x="' + bx + '" y="' + by + '" width="' + bw + '" height="' + bh + '" fill="url(#R' + id + ')"/>');
+    s.push('<line x1="' + m.l + '" y1="' + Y(0) + '" x2="' + X(100) + '" y2="' + Y(0) + '" stroke="var(--inkt)" stroke-width="1.25"/>');
+    s.push('<line x1="' + m.l + '" y1="' + Y(0) + '" x2="' + m.l + '" y2="' + Y(100) + '" stroke="var(--inkt)" stroke-width="1.25"/>');
+    m.yl.forEach(function (p) {
+      s.push('<line x1="' + (m.l - 5) + '" y1="' + Y(p) + '" x2="' + m.l + '" y2="' + Y(p) + '" stroke="var(--inkt)"/>');
+      s.push('<text class="as" x="' + (m.l - 9) + '" y="' + (Y(p) + m.fs * 0.35) + '" text-anchor="end" style="font-size:' + m.fs + 'px">' + p + '%</text>');
+    });
+    m.xl.forEach(function (k) {
+      s.push('<line x1="' + X(k) + '" y1="' + Y(0) + '" x2="' + X(k) + '" y2="' + (Y(0) + 5) + '" stroke="var(--inkt)"/>');
+      s.push('<text class="as" x="' + X(k) + '" y="' + (Y(0) + m.fs + 8) + '" text-anchor="middle" style="font-size:' + m.fs + 'px">€ ' + (k ? k + 'k' : '0') + '</text>');
+    });
+    s.push('<text class="as" x="' + X(50) + '" y="' + (Y(0) + m.fs * 2 + 18) + '" text-anchor="middle" style="font-size:' + m.fs + 'px">bruto inkomen per jaar</text>');
+    s.push('<line class="helft" x1="' + m.l + '" y1="' + Y(50) + '" x2="' + X(100) + '" y2="' + Y(50) + '"/>');
+    s.push('<text class="label" x="' + (X(100) - 2) + '" y="' + (Y(50) - 8) + '" text-anchor="end" style="font-size:' + m.fs + 'px">' + m.helft + '</text>');
+    s.push('<polyline class="lijn" points="' + punten.map(function (q) { return X(q[0]).toFixed(1) + ',' + Y(q[1]).toFixed(1); }).join(' ') + '"/>');
+    var px = X(38), py = Y(78);
+    s.push('<circle class="piek" cx="' + px + '" cy="' + py + '" r="5"/>');
+    s.push('<text class="piektekst" x="' + (px + 12) + '" y="' + (py - 4) + '">78%</text>');
+    s.push('</svg>');
+    el.innerHTML = s.join("");
+  }
+  document.querySelectorAll("[data-grafiek]").forEach(function (el) {
+    var id = el.getAttribute("data-grafiek");
+    teken(el, maten[id], id);
+  });
+
+  window.addEventListener("hashchange", toon);
+  window.addEventListener("resize", opDeLijn);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(opDeLijn);
+  toon();
+
+  document.getElementById("naar-uitkomst").addEventListener("click", function () {
+    document.getElementById("uitkomst").scrollIntoView({ behavior: "smooth" });
+  });
+})();
+</script>
+</body>
+</html>

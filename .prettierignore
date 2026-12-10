@@ -8,3 +8,6 @@ package-lock.json
 data/populatie/*.json
 packages/engine/test/golden/
 site/src/content/**/*.mdx
+
+# Ontwerpmocks (zelfstandige HTML, niet de site)
+ontwerp/richtingen/
