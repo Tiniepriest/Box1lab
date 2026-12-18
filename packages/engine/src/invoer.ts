@@ -27,6 +27,20 @@ export const persoonInvoerSchema = z.strictObject({
   extraPerJaar: bedrag.default(0),
   /** Alleen bij loondienst: het eigen deel van de pensioenpremie per maand, zoals op de loonstrook (0 = geen). */
   pensioenpremiePerMaand: bedrag.default(0),
+  /**
+   * Alleen voor de site (D-106): de premie komt uit de rekenhulp, en rekent mee als het loon verandert. `id` is een
+   * pensioenregeling uit `data/pensioenregelingen/<jaar>.yaml`, of "gemiddeld" voor het gemiddelde bij je loon.
+   * Wie zelf een bedrag invult, haalt dit weg. Het model rekent alleen met `pensioenpremiePerMaand`.
+   */
+  pensioenregeling: z
+    .strictObject({
+      id: z.string().min(1),
+      /** Deel van een volle werkweek, 0 tot en met 1 (gewone regelingen). */
+      deeltijd: z.number().min(0).max(1).optional(),
+      /** Uren per week (regelingen per uur). */
+      urenPerWeek: z.number().min(0).max(60).optional(),
+    })
+    .optional(),
   /** Alleen bij zzp: voldoet aan het urencriterium voor de ondernemersaftrek. */
   urencriterium: z.boolean().default(true),
   /** Alleen bij zzp: mag de startersaftrek gebruiken. */
