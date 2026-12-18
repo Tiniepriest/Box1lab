@@ -6,6 +6,15 @@
 #
 # soort: nieuw | cijfers | model | correctie
 
+- datum: 2026-12-18
+  soort: nieuw
+  titel: "Pensioenpremie rekent mee met je loon"
+  tekst: >-
+    Heb je je pensioenpremie opgezocht (bijvoorbeeld bij ABP) of het gemiddelde genomen, en verander je daarna je
+    bruto loon? Dan rekent de premie nu vanzelf mee, met de franchise, het maximum en je deeltijd van die regeling.
+    Onder het vakje staat met welke regeling we rekenen. Vul je zelf een bedrag in, dan houden we dat bedrag aan.
+    Verder verandert er niets aan de berekening.
+
 - datum: 2026-12-09
   soort: nieuw
   titel: "Pensioenpremie opzoeken: meer regelingen"

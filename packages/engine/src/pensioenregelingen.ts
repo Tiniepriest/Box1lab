@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { PersoonInvoer } from "./invoer.ts";
 import { formatteerFouten } from "./parameters/schema.ts";
 import type { PopulatieHuishouden } from "./populatie.ts";
 import { pensioenpremieUitRegeling } from "./regels/pensioen.ts";
@@ -94,6 +95,8 @@ export function valideerPensioenregelingen(
   if (!r.success) throw new Error(formatteerFouten(r.error, bestand));
   const ids = new Set<string>();
   for (const x of r.data.regelingen) {
+    if (x.id === GEMIDDELD)
+      throw new Error(`${bestand}: id '${GEMIDDELD}' is gereserveerd voor het gemiddelde.`);
     if (ids.has(x.id)) throw new Error(`${bestand}: id '${x.id}' komt twee keer voor.`);
     ids.add(x.id);
   }
@@ -204,4 +207,30 @@ export function geschattePensioenpremie(loon: number, schatting: PensioenSchatti
   if (loon <= 0 || !schatting.length) return 0;
   const klasse = schatting.find((k) => k.tot === null || loon <= k.tot) ?? schatting.at(-1)!;
   return (loon * klasse.percentage) / 100;
+}
+
+/** Het id waarmee de invoer naar het gemiddelde verwijst in plaats van naar een regeling (D-106). */
+export const GEMIDDELD = "gemiddeld";
+
+/** Welke regeling (of het gemiddelde) een persoon in de rekenhulp koos, met deeltijd of uren (D-106). */
+export type PensioenKoppeling = NonNullable<PersoonInvoer["pensioenregeling"]>;
+
+/**
+ * De premie per jaar bij een jaarloon volgens wat de bezoeker in de rekenhulp koos: de regeling met dezelfde
+ * deeltijd of uren, of het gemiddelde. Zo rekent de premie mee als het loon verandert, met franchise en maximum
+ * (D-106). Geeft null als de regeling er (dit jaar) niet meer is of geen bedrag heeft.
+ */
+export function premieVolgensKoppeling(
+  loon: number,
+  koppeling: PensioenKoppeling,
+  hulp: PensioenHulp,
+): number | null {
+  if (koppeling.id === GEMIDDELD) return geschattePensioenpremie(loon, hulp.schatting);
+  const regeling = hulp.regelingen.find((r) => r.id === koppeling.id);
+  if (!regeling || regeling.werkgeverBepaalt) return null;
+  return premieVolgensRegeling(
+    loon,
+    regeling.perUur ? { urenPerWeek: koppeling.urenPerWeek ?? 0 } : { deeltijd: koppeling.deeltijd ?? 1 },
+    regeling,
+  );
 }

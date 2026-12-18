@@ -1164,3 +1164,15 @@ Op verzoek van de eigenaar (9 december 2026): meer regelingen, ook commerciële 
 Verder `urenPerWeek` (alleen uitleg: architecten rekenen met 40 uur als voltijd) en een risicodeel zonder franchise (BPF Schilders: 0,615% over het hele pensioenloon tot het maximum).
 
 Nog niet: Horeca & Catering (franchise 2026 niet gevonden), Pensioen Schoonmaak (documenten 2026 niet bereikbaar), PME (verdeling niet gevonden), PFZW-cao's buiten VVT en Kinderopvang, Koopvaardij (alleen de totale premie). `premieVolgensRegeling` krijgt nu `{ deeltijd }` of `{ urenPerWeek }`. Geen rekenregel van het model veranderd: golden gelijk, geen nieuwe `MODEL_VERSIE`.
+
+### D-106 De pensioenpremie rekent mee als het loon verandert
+
+Op verzoek van de eigenaar (18 december 2026): wie in de rekenhulp een regeling kiest (bijvoorbeeld ABP) en daarna het bruto loon verandert, moet een premie zien die meebeweegt, met franchise en maximum.
+
+**Koppeling in de invoer.** Neem je in de rekenhulp een bedrag over, dan bewaart het formulier ook waar het vandaan komt: `pensioenregeling: { id, deeltijd?, urenPerWeek? }` bij de persoon (`persoonInvoerSchema`), met `id` een regeling uit `data/pensioenregelingen/<jaar>.yaml` of `"gemiddeld"` (`GEMIDDELD`, daarom geen id van een regeling meer). Optioneel, dus oude bewaarde situaties blijven geldig. Het model rekent er niet mee: alleen met `pensioenpremiePerMaand`.
+
+**Meerekenen.** `premieVolgensKoppeling` (engine) rekent de premie per jaar uit met `premieVolgensRegeling` (zelfde deeltijd of uren, franchise en maximum naar rato) of `geschattePensioenpremie` bij het nieuwe loon. Het formulier doet dat bij elke wijziging en zet het afgeronde maandbedrag in het veld. Een verandering van het loon lezen we als een ander uurloon, niet als meer of minder uren: wie meer uren gaat werken, past de deeltijd aan in de rekenhulp (die opent met de eerdere keuze).
+
+**Wanneer niet.** Typ je zelf een bedrag in het vak, dan vervalt de koppeling en blijft je bedrag staan. Staat de regeling er niet (meer) in, of bepaalt de werkgever de premie, dan blijft het laatste bedrag staan. Onder het vak staat met welke regeling we rekenen.
+
+Geen rekenregel van het model veranderd: golden gelijk, geen nieuwe `MODEL_VERSIE`.

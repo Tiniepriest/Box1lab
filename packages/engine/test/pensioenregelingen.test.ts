@@ -1,8 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
+  GEMIDDELD,
   geschattePensioenpremie,
   pensioenSchatting,
+  premieVolgensKoppeling,
   premieVolgensRegeling,
+  valideerInvoer,
   valideerPensioenregelingen,
   zoekRegelingen,
 } from "../src/index.ts";
@@ -121,5 +124,59 @@ describe("pensioenregelingen (D-104)", () => {
     expect(midden / 50000).toBeLessThan(0.08);
     expect(geschattePensioenpremie(0, s)).toBe(0);
     expect(geschattePensioenpremie(1e7, s)).toBeCloseTo((1e7 * s.at(-1)!.percentage) / 100, 6);
+  });
+
+  describe("premie rekent mee met het loon (D-106)", () => {
+    const schatting = pensioenSchatting(laadPopulatie(2026).huishoudens);
+    const hulp = { regelingen: r26.regelingen, schatting };
+
+    it("ABP: bij een ander loon opnieuw boven de franchise, met dezelfde deeltijd", () => {
+      const k = { id: "abp", deeltijd: 0.8 };
+      for (const loon of [20000, 44000, 60000, 150000])
+        expect(premieVolgensKoppeling(loon, k, hulp)).toBeCloseTo(
+          premieVolgensRegeling(loon, { deeltijd: 0.8 }, regeling("abp")),
+          6,
+        );
+      // Onder de franchise (naar rato) geen premie; zonder deeltijd voltijd.
+      expect(premieVolgensKoppeling(15000, k, hulp)).toBe(0);
+      expect(premieVolgensKoppeling(50000, { id: "abp" }, hulp)).toBeCloseTo((50000 - 19200) * 0.0813, 6);
+    });
+
+    it("per uur met de uren, het gemiddelde bij het nieuwe loon, en null als er geen bedrag is", () => {
+      expect(premieVolgensKoppeling(39000, { id: "stipp", urenPerWeek: 30 }, hulp)).toBeCloseTo(
+        premieVolgensRegeling(39000, { urenPerWeek: 30 }, regeling("stipp")),
+        6,
+      );
+      expect(premieVolgensKoppeling(70000, { id: GEMIDDELD }, hulp)).toBeCloseTo(
+        geschattePensioenpremie(70000, schatting),
+        6,
+      );
+      expect(premieVolgensKoppeling(50000, { id: "werkgever-bepaalt" }, hulp)).toBeNull();
+      expect(premieVolgensKoppeling(50000, { id: "bestaat-niet" }, hulp)).toBeNull();
+    });
+
+    it("de koppeling mag in de invoer staan, en 'gemiddeld' is geen id van een regeling", () => {
+      const persoon = {
+        leeftijd: 40,
+        soort: "loondienst",
+        bedrag: 4000,
+        periode: "maand",
+        inclusiefVakantiegeld: false,
+        pensioenpremiePerMaand: 200,
+        pensioenregeling: { id: "abp", deeltijd: 1 },
+      };
+      const invoer = {
+        personen: [persoon],
+        kinderen: [],
+        wonen: "huur",
+        huurPerMaand: 0,
+        woz: 0,
+        hypotheekrente: 0,
+        vermogen: 0,
+      };
+      expect(valideerInvoer(invoer).personen[0]!.pensioenregeling).toEqual({ id: "abp", deeltijd: 1 });
+      const fout = { ...regeling("abp"), id: GEMIDDELD };
+      expect(() => valideerPensioenregelingen({ jaar: 2026, regelingen: [fout] })).toThrow(/gereserveerd/);
+    });
   });
 });
