@@ -184,9 +184,10 @@ Voorstellen 11 en 12 van 2 november 2026 (D-073).
 - [x] Pagina "Belastingplan 2027" zonder routes; tekst over het aangenomen plan op de pagina, de home, Jouw situatie en het deelplaatje
 - [x] Correctie in D-082: het verschil met "Wie gaat erop vooruit" komt alleen door de indeling in groepen
 - [x] Officiële bedragen van de Belastingdienst (Fiscale informatie 2027): heffingskortingen, eigen woning, box 3; ook zorgtoeslag, zorgpremie en huurtoeslag (8 december, D-103)
-- [ ] Na de stemming in de Eerste Kamer (15 december): status bijwerken; bij verwerping 2027 terug naar de wet zonder het plan
-- [ ] Later in december: AOW (SVB), bijstand en vermogensgrens bijstand (normenbrief), kinderbijslag (SVB), kindgebonden budget en vermogensgrens zorgtoeslag (Dienst Toeslagen), tabel kinderopvangtoeslag, ABP-premie, AOW-franchise lijfrente
-- [ ] Huurtoeslag 2027: de inkomensvrijstelling voor kinderen en de vermogensgrens nakijken (nog ramingen); de pagina van Volkshuisvesting noemt ook "voordeel sparen en beleggen € 5.674", nagaan wat dat voor de vermogenstoets betekent
+- [x] Eerste Kamer nam het plan op 15 december ongewijzigd aan; teksten op de pagina, het deelplaatje en de bronnen bijgewerkt (D-107)
+- [x] Officieel per 18 december (D-107): AOW (SVB), bijstandsnormen, vermogensgrens zorgtoeslag, kindgebonden budget en huurtoeslag, tabel en uurprijzen kinderopvangtoeslag, ABP-premie
+- [ ] Nog geraamd: kinderbijslag (SVB nog niet gepubliceerd), bedragen kindgebonden budget (Staatscourant), vermogensgrens bijstand, inkomensvrijstelling kinderen huurtoeslag; nog TODO: AOW-franchise lijfrente
+- [ ] Huurtoeslag 2027: de inkomensvrijstelling voor kinderen nakijken (nog raming); de pagina van Volkshuisvesting noemt ook "voordeel sparen en beleggen € 5.674", nagaan wat dat voor de vermogenstoets betekent
 
 ## Fase 32: noot over box 3 — klaar
 
@@ -285,7 +286,7 @@ Voorstellen 11 en 12 van 2 november 2026 (D-073).
 - [x] Meer regelingen (D-105): PMT en Detailhandel (maximum werknemersdeel), StiPP (per uur), BPF Schilders, Architectenbureaus, en één regel voor verzekeraars en algemene pensioenfondsen (werkgever bepaalt)
 - [x] De premie rekent mee als je het loon verandert, met de gekozen regeling of het gemiddelde; zelf een bedrag invullen haalt de koppeling weg (D-106)
 - [ ] Nog meer regelingen. Kandidaten: Horeca & Catering (50% van 17,14%, franchise en maximum nog niet gevonden), Pensioen Schoonmaak (documenten 2026 niet bereikbaar), PME (verdeling niet gevonden), PFZW andere cao's (ziekenhuizen, gehandicaptenzorg, ggz: verdeling in de cao nog niet gevonden), PGB (per sector), grote ondernemingsfondsen
-- [ ] `data/pensioenregelingen/2027.yaml` voor 1 januari 2027 (ABP en andere fondsen krijgen nieuwe premies door het nieuwe stelsel); zonder bestand toont de site alleen het gemiddelde
+- [ ] `data/pensioenregelingen/2027.yaml` als de site overgaat op 2027 (`JAAR` in `site/src/lib/data.ts`); de ABP-premie 2027 staat al in `data/parameters/2027.yaml` (D-107). Zonder bestand toont de site alleen het gemiddelde
 
 ## Open vragen voor de eigenaar
 
