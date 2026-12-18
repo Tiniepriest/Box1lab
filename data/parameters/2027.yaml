@@ -12,10 +12,10 @@
 jaar: 2027
 # Voorlopig: zie de toelichting. Zet op "definitief" als alle bedragen officieel zijn en geen TODO meer hebben.
 status: voorlopig
-toelichting: "Gebaseerd op het Belastingplan 2027 zoals de Tweede Kamer het op 12 november 2026 aannam: met de vier nota's van wijziging en de amendementen van ChristenUnie en 50PLUS (nr. 42) en van PRO en Volt (nr. 80). De Eerste Kamer besprak het plan op 7 en 8 december en stemt op 15 december 2026. De heffingskortingen, de eigen woning, box 3, de zorgtoeslag, de zorgpremie en de huurtoeslag zijn de officiële bedragen (bijgewerkt op 8 december 2026). AOW, bijstand, kinderbijslag en kindgebonden budget zijn nog geraamd met de gewone jaarlijkse verhoging; die bedragen volgen in december. Wat nog helemaal niet bekend is, staat op het niveau van 2026."
+toelichting: "Het Belastingplan 2027 zoals het is aangenomen: door de Tweede Kamer op 12 november 2026, met de vier nota's van wijziging en de amendementen van ChristenUnie en 50PLUS (nr. 42) en van PRO en Volt (nr. 80), en ongewijzigd door de Eerste Kamer op 15 december 2026. De heffingskortingen, de eigen woning, box 3, de zorgtoeslag, de zorgpremie, de huurtoeslag, de kinderopvangtoeslag, de AOW en de bijstand zijn de officiële bedragen (bijgewerkt op 18 december 2026). De kinderbijslag en de bedragen van het kindgebonden budget zijn nog geraamd met de gewone jaarlijkse verhoging, tot SVB en Dienst Toeslagen ze publiceren. Wat nog helemaal niet bekend is, staat op het niveau van 2026."
 
 box1:
-  bron: "Tarieftabel: vierde nota van wijziging (37 022, nr. 51; https://www.tweedekamer.nl/downloads/document?id=2026D56605), met het amendement Grinwis c.s. (37 022, nr. 42; https://www.tweedekamer.nl/downloads/document?id=2026D56417) (eerste en tweede schijf −0,14 procentpunt) en het amendement Klaver en Dassen (37 022, nr. 80; https://www.tweedekamer.nl/downloads/document?id=2026D57504) (eerste schijf −0,25 procentpunt). Het tarief van de eerste schijf is 8,19% inkomstenbelasting plus 27,65% premies volksverzekeringen, waarvan 17,90% AOW-premie (memorie van toelichting, tabel 1 en 2; Kamerstukken II 2026/27, 37 022, nr. 3; https://www.rijksfinancien.nl/sites/default/files/bestanden/belastingplan-2027/wetsvoorstel-belastingplan-2027/Wetsvoorstel-Belastingplan-2027.pdf). Aangenomen door de Tweede Kamer op 12 november 2026 (Handelingen II 2026/27, nr. 24; https://www.tweedekamer.nl/kamerstukken/plenaire_verslagen/detail/2026-2027/24); de Eerste Kamer moet nog stemmen."
+  bron: "Tarieftabel: vierde nota van wijziging (37 022, nr. 51; https://www.tweedekamer.nl/downloads/document?id=2026D56605), met het amendement Grinwis c.s. (37 022, nr. 42; https://www.tweedekamer.nl/downloads/document?id=2026D56417) (eerste en tweede schijf −0,14 procentpunt) en het amendement Klaver en Dassen (37 022, nr. 80; https://www.tweedekamer.nl/downloads/document?id=2026D57504) (eerste schijf −0,25 procentpunt). Het tarief van de eerste schijf is 8,19% inkomstenbelasting plus 27,65% premies volksverzekeringen, waarvan 17,90% AOW-premie (memorie van toelichting, tabel 1 en 2; Kamerstukken II 2026/27, 37 022, nr. 3; https://www.rijksfinancien.nl/sites/default/files/bestanden/belastingplan-2027/wetsvoorstel-belastingplan-2027/Wetsvoorstel-Belastingplan-2027.pdf). Aangenomen door de Tweede Kamer op 12 november 2026 (Handelingen II 2026/27, nr. 24; https://www.tweedekamer.nl/kamerstukken/plenaire_verslagen/detail/2026-2027/24) en door de Eerste Kamer op 15 december 2026 (https://www.eerstekamer.nl/wetsvoorstel/37022_belastingplan_2027)."
   # Belastingvrij deel per persoon. Bestaat nu niet (0); handig voor scenario's als een vlaktaks.
   vrijstelling: 0
   # Inkomstenbelasting plus premies volksverzekeringen. De laatste schijf heeft "tot: null" (geen bovengrens).
@@ -38,7 +38,7 @@ box1:
 # "staffelAow" geldt voor wie het hele jaar de AOW-leeftijd heeft.
 heffingskortingen:
   algemeen:
-    bron: "Belastingdienst, Fiscale informatie 2027, hoofdstuk 21 Heffingskortingen (https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/heffingskortingen), geraadpleegd 8 december 2026: maximaal € 3.164, afbouw 6,340% boven € 30.910, nul boven € 80.819; met de AOW-leeftijd maximaal € 1.585 en afbouw 3,174%. Dat is de inflatiecorrectie 1,015548 uit de derde nota van wijziging (37 022, nr. 29; https://www.tweedekamer.nl/downloads/document?id=2026D55208). Onder voorbehoud van de stemming in de Eerste Kamer op 15 december 2026 (https://www.eerstekamer.nl/wetsvoorstel/37022_belastingplan_2027)."
+    bron: "Belastingdienst, Fiscale informatie 2027, hoofdstuk 21 Heffingskortingen (https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/heffingskortingen), geraadpleegd 8 december 2026: maximaal € 3.164, afbouw 6,340% boven € 30.910, nul boven € 80.819; met de AOW-leeftijd maximaal € 1.585 en afbouw 3,174%. Dat is de inflatiecorrectie 1,015548 uit de derde nota van wijziging (37 022, nr. 29; https://www.tweedekamer.nl/downloads/document?id=2026D55208). Aangenomen door de Eerste Kamer op 15 december 2026 (https://www.eerstekamer.nl/wetsvoorstel/37022_belastingplan_2027)."
     niveau: 100
     staffel:
       - { vanaf: 0, bedrag: 3164, tarief: 0 }
@@ -48,7 +48,7 @@ heffingskortingen:
       - { vanaf: 0, bedrag: 1585, tarief: 0 }
       - { vanaf: 30910, bedrag: 1585, tarief: -3.174 }
   arbeid:
-    bron: "Belastingdienst, Fiscale informatie 2027, hoofdstuk 21 Heffingskortingen (https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/heffingskortingen), geraadpleegd 8 december 2026: tabel arbeidskorting, onder en vanaf de AOW-leeftijd. De pagina noemt als beginbedrag van het derde stuk € 5.500; dat sluit niet aan op het tweede stuk (€ 1.029 + 30,297% × (€ 26.865 − € 12.438) = € 5.400) en ook niet op het vierde (€ 5.400 + 1,869% × (€ 47.784 − € 26.865) = € 5.791). Wij nemen € 5.400 (D-103). De € 17 extra uit het amendement Grinwis c.s. (37 022, nr. 42; https://www.tweedekamer.nl/downloads/document?id=2026D56417) zit erin. Onder voorbehoud van de stemming in de Eerste Kamer op 15 december 2026 (https://www.eerstekamer.nl/wetsvoorstel/37022_belastingplan_2027)."
+    bron: "Belastingdienst, Fiscale informatie 2027, hoofdstuk 21 Heffingskortingen (https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/heffingskortingen), geraadpleegd 8 december 2026: tabel arbeidskorting, onder en vanaf de AOW-leeftijd. De pagina noemt als beginbedrag van het derde stuk € 5.500; dat sluit niet aan op het tweede stuk (€ 1.029 + 30,297% × (€ 26.865 − € 12.438) = € 5.400) en ook niet op het vierde (€ 5.400 + 1,869% × (€ 47.784 − € 26.865) = € 5.791). Wij nemen € 5.400 (D-103). De € 17 extra uit het amendement Grinwis c.s. (37 022, nr. 42; https://www.tweedekamer.nl/downloads/document?id=2026D56417) zit erin. Aangenomen door de Eerste Kamer op 15 december 2026 (https://www.eerstekamer.nl/wetsvoorstel/37022_belastingplan_2027)."
     niveau: 100
     staffel:
       - { vanaf: 0, bedrag: 0, tarief: 8.273 }
@@ -62,18 +62,18 @@ heffingskortingen:
       - { vanaf: 26865, bedrag: 2705, tarief: 0.935 }
       - { vanaf: 47784, bedrag: 2900, tarief: -3.259 }
   ouderen:
-    bron: "Belastingdienst, Fiscale informatie 2027, hoofdstuk 21 Heffingskortingen (https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/heffingskortingen), geraadpleegd 8 december 2026: € 2.100 tot een verzamelinkomen van € 46.718, daarboven 15% minder, nul boven € 60.718. De verlaging met € 100 uit het wetsvoorstel gaat niet door: amendement Grinwis c.s. (37 022, nr. 42; https://www.tweedekamer.nl/downloads/document?id=2026D56417). Onder voorbehoud van de stemming in de Eerste Kamer op 15 december 2026 (https://www.eerstekamer.nl/wetsvoorstel/37022_belastingplan_2027)."
+    bron: "Belastingdienst, Fiscale informatie 2027, hoofdstuk 21 Heffingskortingen (https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/heffingskortingen), geraadpleegd 8 december 2026: € 2.100 tot een verzamelinkomen van € 46.718, daarboven 15% minder, nul boven € 60.718. De verlaging met € 100 uit het wetsvoorstel gaat niet door: amendement Grinwis c.s. (37 022, nr. 42; https://www.tweedekamer.nl/downloads/document?id=2026D56417). Aangenomen door de Eerste Kamer op 15 december 2026 (https://www.eerstekamer.nl/wetsvoorstel/37022_belastingplan_2027)."
     niveau: 100
     staffel:
       - { vanaf: 0, bedrag: 2100, tarief: 0 }
       - { vanaf: 46718, bedrag: 2100, tarief: -15 }
   alleenstaandeOuderen:
-    bron: "Belastingdienst, Fiscale informatie 2027, hoofdstuk 21 Heffingskortingen (https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/heffingskortingen), geraadpleegd 8 december 2026: € 549. Onder voorbehoud van de stemming in de Eerste Kamer op 15 december 2026 (https://www.eerstekamer.nl/wetsvoorstel/37022_belastingplan_2027)."
+    bron: "Belastingdienst, Fiscale informatie 2027, hoofdstuk 21 Heffingskortingen (https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/heffingskortingen), geraadpleegd 8 december 2026: € 549. Aangenomen door de Eerste Kamer op 15 december 2026 (https://www.eerstekamer.nl/wetsvoorstel/37022_belastingplan_2027)."
     niveau: 100
     # Voor AOW'ers zonder partner.
     bedrag: 549
   combinatie:
-    bron: "Belastingdienst, Fiscale informatie 2027, hoofdstuk 21 Heffingskortingen (https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/heffingskortingen), geraadpleegd 8 december 2026: 11,45% van het arbeidsinkomen boven € 6.336, maximaal € 2.927; met de AOW-leeftijd 5,73%, maximaal € 1.466. Onder voorbehoud van de stemming in de Eerste Kamer op 15 december 2026 (https://www.eerstekamer.nl/wetsvoorstel/37022_belastingplan_2027)."
+    bron: "Belastingdienst, Fiscale informatie 2027, hoofdstuk 21 Heffingskortingen (https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/heffingskortingen), geraadpleegd 8 december 2026: 11,45% van het arbeidsinkomen boven € 6.336, maximaal € 2.927; met de AOW-leeftijd 5,73%, maximaal € 1.466. Aangenomen door de Eerste Kamer op 15 december 2026 (https://www.eerstekamer.nl/wetsvoorstel/37022_belastingplan_2027)."
     niveau: 100
     staffel:
       - { vanaf: 0, bedrag: 0, tarief: 0 }
@@ -85,7 +85,7 @@ heffingskortingen:
     maximumAow: 1466
 
 eigenWoning:
-  bron: "Forfait, villagrens en aftrek wegens geen of geringe eigenwoningschuld (Wet Hillen): Belastingdienst, Fiscale informatie 2027, hoofdstuk 10 Eigen woning, paragraaf 10.3.1 en 10.4.5 (https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/eigen_woning_en_restschuld_vroegere), geraadpleegd 8 december 2026: 0,35% tot € 1.370.000, daarboven 2,35%; Hillen-aftrek 67,067% van het verschil. Maximaal aftrektarief: gelijk aan het tarief van de tweede schijf, zoals in 2025 en 2026 ('Het maximale aftrekpercentage voor de grondslagverminderende posten beweegt mee met het tarief van de tweede schijf', Taxlive, 22 augustus 2025; https://www.taxlive.nl/nl/documenten/vn-vandaag/relatie-gezamenlijke-basistarief-inkomstenbelasting-en-mogelijkheden-van-koppelen-hypotheekrenteaftrek-opgehelderd/), dus 38,02% na het amendement Grinwis c.s. (37 022, nr. 42; https://www.tweedekamer.nl/downloads/document?id=2026D56417). Onder voorbehoud van de stemming in de Eerste Kamer op 15 december 2026 (https://www.eerstekamer.nl/wetsvoorstel/37022_belastingplan_2027)."
+  bron: "Forfait, villagrens en aftrek wegens geen of geringe eigenwoningschuld (Wet Hillen): Belastingdienst, Fiscale informatie 2027, hoofdstuk 10 Eigen woning, paragraaf 10.3.1 en 10.4.5 (https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/eigen_woning_en_restschuld_vroegere), geraadpleegd 8 december 2026: 0,35% tot € 1.370.000, daarboven 2,35%; Hillen-aftrek 67,067% van het verschil. Maximaal aftrektarief: gelijk aan het tarief van de tweede schijf, zoals in 2025 en 2026 ('Het maximale aftrekpercentage voor de grondslagverminderende posten beweegt mee met het tarief van de tweede schijf', Taxlive, 22 augustus 2025; https://www.taxlive.nl/nl/documenten/vn-vandaag/relatie-gezamenlijke-basistarief-inkomstenbelasting-en-mogelijkheden-van-koppelen-hypotheekrenteaftrek-opgehelderd/), dus 38,02% na het amendement Grinwis c.s. (37 022, nr. 42; https://www.tweedekamer.nl/downloads/document?id=2026D56417). Aangenomen door de Eerste Kamer op 15 december 2026 (https://www.eerstekamer.nl/wetsvoorstel/37022_belastingplan_2027)."
   forfait:
     niveau: 100
     # Eigenwoningforfait als percentage van de hele WOZ-waarde, afhankelijk van de WOZ-waarde.
@@ -119,7 +119,7 @@ overigeAftrekposten:
 
 toeslagen:
   zorgtoeslag:
-    bron: "Standaardpremie € 2.286: Regeling vaststelling standaardpremie en bestuursrechtelijke premies 2027 (Staatscourant 2026, 41699; https://www.officielebekendmakingen.nl/stcrt-2026-41699.pdf). Percentages: Wet op de zorgtoeslag, artikel 2, derde lid, tekst per 1 januari 2027 (https://wetten.overheid.nl/BWBR0018451/2027-01-01). Drempelinkomen: 108% van 12 × het referentiemaandloon van € 2.385,00 per 1 januari 2027 (Regeling indexatie wettelijk minimumloon per 1 januari 2027, 29 oktober 2026; https://www.tweedekamer.nl/kamerstukken/detail?id=2026D54072&did=2026D54072). Maximaal toetsingsinkomen: afgeleid, het inkomen waarboven de zorgtoeslag lager is dan € 24 per jaar (Awir, artikel 14, vijfde lid). Dat klopt met de tabel van de Belastingdienst voor 2027 (maximaal € 140 en € 270 per maand bij € 30.500; geen zorgtoeslag vanaf € 43.500 en € 54.500; https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/hoeveel-zorgtoeslag). Vermogensgrens: Raming: Wet op de zorgtoeslag, artikel 3, tekst per 1 januari 2027 (€ 116.103 en € 154.725, na de verlaging met € 30.686 uit de VWS-begroting; https://wetten.overheid.nl/BWBR0018451/2027-01-01) × de tabelcorrectiefactor 2027 van 1,026 (Belastingplan 2027, memorie van toelichting, paragraaf 4; https://www.rijksfinancien.nl/sites/default/files/bestanden/belastingplan-2027/wetsvoorstel-belastingplan-2027/Wetsvoorstel-Belastingplan-2027.pdf); de officiële grens volgt in december."
+    bron: "Standaardpremie € 2.286: Regeling vaststelling standaardpremie en bestuursrechtelijke premies 2027 (Staatscourant 2026, 41699; https://www.officielebekendmakingen.nl/stcrt-2026-41699.pdf). Percentages: Wet op de zorgtoeslag, artikel 2, derde lid, tekst per 1 januari 2027 (https://wetten.overheid.nl/BWBR0018451/2027-01-01). Drempelinkomen: 108% van 12 × het referentiemaandloon van € 2.385,00 per 1 januari 2027 (Regeling indexatie wettelijk minimumloon per 1 januari 2027, 29 oktober 2026; https://www.tweedekamer.nl/kamerstukken/detail?id=2026D54072&did=2026D54072). Maximaal toetsingsinkomen: afgeleid, het inkomen waarboven de zorgtoeslag lager is dan € 24 per jaar (Awir, artikel 14, vijfde lid). Dat klopt met de tabel van de Belastingdienst voor 2027 (maximaal € 140 en € 270 per maand bij € 30.500; geen zorgtoeslag vanaf € 43.500 en € 54.500; https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/hoeveel-zorgtoeslag). Vermogensgrens € 119.122 zonder en € 158.748 met toeslagpartner op 1 januari 2027: Belastingdienst, Wat verandert er in 2027 voor uw toeslagen? (https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen-2027/topics/veranderingen-toeslagen-2027), geraadpleegd 18 december 2026."
     niveau: 100
     # Per volwassene; voor partners geldt twee keer de standaardpremie.
     standaardpremie: 2286
@@ -131,7 +131,7 @@ toeslagen:
     maxToetsingsinkomen: { alleenstaand: 43013, partners: 54287 }
     maxVermogen: { alleenstaand: 119122, partners: 158748 }
   huurtoeslag:
-    bron: "Huurgrens, kwaliteitskortingsgrens, aftoppingsgrenzen, minimum basishuur en inkomensgrens minimale eigen bijdrage (hier inkomensijkpunt) per 1 januari 2027: Volkshuisvesting Nederland, Huurtoeslagparameters (https://www.volkshuisvestingnederland.nl/onderwerpen/huren-en-wonen/inkomensgrenzen-huurprijsgrenzen-en-huurtoeslagparameters/huurtoeslagparameters), geraadpleegd 8 december 2026; vastgesteld in de Regeling huurtoeslaggrenzen 2027 (Staatscourant 2026, 39507; https://zoek.officielebekendmakingen.nl/stcrt-2026-39507.pdf) en Rijksoverheid, Grensbedragen voor woningtoewijzing, huurprijzen en huurtoeslag voor 2027 bekend (4 december 2026; https://www.rijksoverheid.nl/actueel/nieuws/2026/12/04/grensbedragen-voor-woningtoewijzing-huurprijzen-en-huurtoeslag-voor-2027-bekend). De huurgrens voor jongeren is de kwaliteitskortingsgrens (Wet op de huurtoeslag, artikel 13 lid 1 onder b; https://wetten.overheid.nl/BWBR0008659). Afbouwpercentages: modelkeuze, zoals in 2026. Raming: de inkomensvrijstelling voor kinderen en de vermogensgrens zijn die van 2026 × de tabelcorrectiefactor 2027 van 1,026 (Belastingplan 2027, memorie van toelichting, paragraaf 4; https://www.rijksfinancien.nl/sites/default/files/bestanden/belastingplan-2027/wetsvoorstel-belastingplan-2027/Wetsvoorstel-Belastingplan-2027.pdf)."
+    bron: "Huurgrens, kwaliteitskortingsgrens, aftoppingsgrenzen, minimum basishuur en inkomensgrens minimale eigen bijdrage (hier inkomensijkpunt) per 1 januari 2027: Volkshuisvesting Nederland, Huurtoeslagparameters (https://www.volkshuisvestingnederland.nl/onderwerpen/huren-en-wonen/inkomensgrenzen-huurprijsgrenzen-en-huurtoeslagparameters/huurtoeslagparameters), geraadpleegd 8 december 2026; vastgesteld in de Regeling huurtoeslaggrenzen 2027 (Staatscourant 2026, 39507; https://zoek.officielebekendmakingen.nl/stcrt-2026-39507.pdf) en Rijksoverheid, Grensbedragen voor woningtoewijzing, huurprijzen en huurtoeslag voor 2027 bekend (4 december 2026; https://www.rijksoverheid.nl/actueel/nieuws/2026/12/04/grensbedragen-voor-woningtoewijzing-huurprijzen-en-huurtoeslag-voor-2027-bekend). De huurgrens voor jongeren is de kwaliteitskortingsgrens (Wet op de huurtoeslag, artikel 13 lid 1 onder b; https://wetten.overheid.nl/BWBR0008659). Afbouwpercentages: modelkeuze, zoals in 2026. Vermogensgrens € 39.480, met toeslagpartner € 78.960 samen: Belastingdienst, Vermogen huurtoeslag (https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/toeslagen/huurtoeslag/uw-vermogen-is-niet-te-hoog-voor-de-huurtoeslag/vermogen-huurtoeslag), geraadpleegd 18 december 2026. Raming: de inkomensvrijstelling voor kinderen is die van 2026 × de tabelcorrectiefactor 2027 van 1,026 (Belastingplan 2027, memorie van toelichting, paragraaf 4; https://www.rijksfinancien.nl/sites/default/files/bestanden/belastingplan-2027/wetsvoorstel-belastingplan-2027/Wetsvoorstel-Belastingplan-2027.pdf)."
     niveau: 100
     # Bedragen in deze sectie zijn per maand, behalve inkomens en vermogen.
     huurgrens: 959.71
@@ -145,12 +145,12 @@ toeslagen:
     afbouw: { eenpersoons: 27, meerpersoons: 22 }
     # Van inwonende kinderen jonger dan 23 telt alleen het inkomen boven dit bedrag mee in het rekeninkomen.
     inkomensvrijstellingKind: 6380
-    maxVermogen: { alleenstaand: 39479, partners: 78959 }
+    maxVermogen: { alleenstaand: 39480, partners: 78960 }
     # Is iedereen in het huishouden jonger dan 21 en zijn er geen kinderen, dan telt de huur tot deze grens
     # (Wet op de huurtoeslag, artikel 13 lid 1 onder b). Een handicap is een uitzondering; die zit niet in het model.
     jongeren: { totLeeftijd: 21, huurgrens: 517.14 }
   kindgebondenBudget:
-    bron: "Raming: de bedragen van 2026 × de tabelcorrectiefactor 2027 van 1,026 (Belastingplan 2027, memorie van toelichting, paragraaf 4: zonder de vrijheidsbijdrage 2,6%; de beperking tot 48% geldt alleen voor de inkomstenbelasting; https://www.rijksfinancien.nl/sites/default/files/bestanden/belastingplan-2027/wetsvoorstel-belastingplan-2027/Wetsvoorstel-Belastingplan-2027.pdf), zoals de Wet op het kindgebonden budget voorschrijft (artikel 3, eerste lid), en daarna € 66 extra per kind (artikel 3, zevende en achtste lid). Afbouwpercentage: artikel 3, vijfde lid, tekst per 1 januari 2027 (https://wetten.overheid.nl/BWBR0022751/2027-01-01). Drempelinkomen: 108% van 12 × het referentiemaandloon van € 2.385,00 per 1 januari 2027 (Regeling indexatie wettelijk minimumloon per 1 januari 2027, 29 oktober 2026; https://www.tweedekamer.nl/kamerstukken/detail?id=2026D54072&did=2026D54072), gelijk aan het afbouwpunt in het Belastingplan 2027. Voor partners komt daar € 9.405 × 1,026 = € 9.650 bij (artikel 2, achtste lid). Vermogensgrens: gelijk aan die van de zorgtoeslag (VWS-begroting 2027, artikel 8). De officiële bedragen volgen eind 2026. Het wetsvoorstel voor een snellere afbouw bij hogere inkomens (Kamerstukken 36 923) is aangehouden en zit hier niet in."
+    bron: "Raming: de bedragen van 2026 × de tabelcorrectiefactor 2027 van 1,026 (Belastingplan 2027, memorie van toelichting, paragraaf 4: zonder de vrijheidsbijdrage 2,6%; de beperking tot 48% geldt alleen voor de inkomstenbelasting; https://www.rijksfinancien.nl/sites/default/files/bestanden/belastingplan-2027/wetsvoorstel-belastingplan-2027/Wetsvoorstel-Belastingplan-2027.pdf), zoals de Wet op het kindgebonden budget voorschrijft (artikel 3, eerste lid), en daarna € 66 extra per kind (artikel 3, zevende en achtste lid). Afbouwpercentage: artikel 3, vijfde lid, tekst per 1 januari 2027 (https://wetten.overheid.nl/BWBR0022751/2027-01-01). Drempelinkomen: 108% van 12 × het referentiemaandloon van € 2.385,00 per 1 januari 2027 (Regeling indexatie wettelijk minimumloon per 1 januari 2027, 29 oktober 2026; https://www.tweedekamer.nl/kamerstukken/detail?id=2026D54072&did=2026D54072), gelijk aan het afbouwpunt in het Belastingplan 2027. Voor partners komt daar € 9.405 × 1,026 = € 9.650 bij (artikel 2, achtste lid). Vermogensgrens € 119.122 zonder en € 158.748 met toeslagpartner: Belastingdienst, Wat verandert er in 2027 voor uw toeslagen? (https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen-2027/topics/veranderingen-toeslagen-2027), geraadpleegd 18 december 2026. De officiële bedragen per kind en de drempels volgen in de Staatscourant; op 18 december 2026 nog niet gepubliceerd. Het wetsvoorstel voor een snellere afbouw bij hogere inkomens (Kamerstukken 36 923) is aangehouden en zit hier niet in."
     niveau: 100
     # 2.580 × 1,026 + 66
     perKind: 2713
@@ -161,7 +161,7 @@ toeslagen:
     afbouw: 8.05
     maxVermogen: { alleenstaand: 119122, partners: 158748 }
   kinderopvangtoeslag:
-    bron: "Raming: maximum uurprijzen € 11,60 (dagopvang), € 10,31 (buitenschoolse opvang) en € 8,77 (gastouder): de voorlopige cijfers van het kabinet, de bedragen van 2026 geïndexeerd met 3,32% (Salaris Vanmorgen, Wat wijzigt er in de kinderopvangtoeslag 2027, 15 september 2026; https://www.salarisvanmorgen.nl/2026/09/15/wat-wijzigt-er-in-de-kinderopvangtoeslag-2027/). TODO: bron nodig voor de tabel met inkomens en vergoedingspercentages voor 2027; tijdelijk die van 2026."
+    bron: "Rijksoverheid, Bedragen kinderopvangtoeslag 2027 (https://www.rijksoverheid.nl/themas/belastingen-uitkeringen-en-toeslagen/kinderopvangtoeslag/bedragen-kinderopvangtoeslag-2027), geraadpleegd 18 december 2026: maximale uurprijzen € 11,60 (dagopvang), € 10,31 (buitenschoolse opvang) en € 8,77 (gastouderopvang), maximaal 230 uur per kind per maand, en de kinderopvangtoeslagtabel 2027 (vanaf-bedragen en vergoedingspercentages voor het eerste en volgende kind)."
     niveau: 100
     maxUurprijs: { dagopvang: 11.60, buitenschoolse: 10.31, gastouder: 8.77 }
     maxUrenPerMaand: 230
@@ -169,94 +169,94 @@ toeslagen:
     # de meeste opvanguren; "volgendKind" geldt voor de andere kinderen.
     tabel:
       - { vanaf: 0, eersteKind: 96, volgendKind: 96 }
-      - { vanaf: 24150, eersteKind: 96, volgendKind: 96 }
-      - { vanaf: 25757, eersteKind: 96, volgendKind: 96 }
-      - { vanaf: 27364, eersteKind: 96, volgendKind: 96 }
-      - { vanaf: 28974, eersteKind: 96, volgendKind: 96 }
-      - { vanaf: 30580, eersteKind: 96, volgendKind: 96 }
-      - { vanaf: 32190, eersteKind: 96, volgendKind: 96 }
-      - { vanaf: 33796, eersteKind: 96, volgendKind: 96 }
-      - { vanaf: 35401, eersteKind: 96, volgendKind: 96 }
-      - { vanaf: 37130, eersteKind: 96, volgendKind: 96 }
-      - { vanaf: 38856, eersteKind: 96, volgendKind: 96 }
-      - { vanaf: 40587, eersteKind: 96, volgendKind: 96 }
-      - { vanaf: 42314, eersteKind: 96, volgendKind: 96 }
-      - { vanaf: 44047, eersteKind: 96, volgendKind: 96 }
-      - { vanaf: 45777, eersteKind: 96, volgendKind: 96 }
-      - { vanaf: 47547, eersteKind: 96, volgendKind: 96 }
-      - { vanaf: 49319, eersteKind: 96, volgendKind: 96 }
-      - { vanaf: 51093, eersteKind: 96, volgendKind: 96 }
-      - { vanaf: 52865, eersteKind: 96, volgendKind: 96 }
-      - { vanaf: 54642, eersteKind: 96, volgendKind: 96 }
-      - { vanaf: 56413, eersteKind: 95.5, volgendKind: 95.6 }
-      - { vanaf: 58185, eersteKind: 94.8, volgendKind: 95.6 }
-      - { vanaf: 59958, eersteKind: 93.9, volgendKind: 95.6 }
-      - { vanaf: 61896, eersteKind: 92.4, volgendKind: 95.6 }
-      - { vanaf: 65696, eersteKind: 91.6, volgendKind: 95.2 }
-      - { vanaf: 69493, eersteKind: 90.5, volgendKind: 94.6 }
-      - { vanaf: 73293, eersteKind: 88.2, volgendKind: 94.2 }
-      - { vanaf: 77095, eersteKind: 85.9, volgendKind: 93.9 }
-      - { vanaf: 80892, eersteKind: 83.7, volgendKind: 93.2 }
-      - { vanaf: 84694, eersteKind: 81.2, volgendKind: 92.7 }
-      - { vanaf: 88492, eersteKind: 78.9, volgendKind: 92.2 }
-      - { vanaf: 92292, eersteKind: 76.7, volgendKind: 91.5 }
-      - { vanaf: 96092, eersteKind: 74.3, volgendKind: 90.9 }
-      - { vanaf: 99890, eersteKind: 72.1, volgendKind: 90.5 }
-      - { vanaf: 103695, eersteKind: 69.6, volgendKind: 90.2 }
-      - { vanaf: 107493, eersteKind: 67.3, volgendKind: 89.5 }
-      - { vanaf: 111291, eersteKind: 65.1, volgendKind: 89.1 }
-      - { vanaf: 115091, eersteKind: 62.7, volgendKind: 88.6 }
-      - { vanaf: 118964, eersteKind: 60.6, volgendKind: 87.9 }
-      - { vanaf: 122858, eersteKind: 58.5, volgendKind: 87.4 }
-      - { vanaf: 126748, eersteKind: 56.4, volgendKind: 87 }
-      - { vanaf: 130639, eersteKind: 54.2, volgendKind: 86.7 }
-      - { vanaf: 134528, eersteKind: 52.3, volgendKind: 86 }
-      - { vanaf: 138421, eersteKind: 50.4, volgendKind: 85.4 }
-      - { vanaf: 142313, eersteKind: 48.5, volgendKind: 85 }
-      - { vanaf: 146206, eersteKind: 46.5, volgendKind: 84.4 }
-      - { vanaf: 150093, eersteKind: 44.5, volgendKind: 84 }
-      - { vanaf: 153983, eersteKind: 42.5, volgendKind: 83.3 }
-      - { vanaf: 157878, eersteKind: 40.5, volgendKind: 82.7 }
-      - { vanaf: 161767, eersteKind: 38.5, volgendKind: 81.7 }
-      - { vanaf: 165658, eersteKind: 36.5, volgendKind: 81.4 }
-      - { vanaf: 169548, eersteKind: 36.5, volgendKind: 80.6 }
-      - { vanaf: 173441, eersteKind: 36.5, volgendKind: 79.7 }
-      - { vanaf: 177336, eersteKind: 36.5, volgendKind: 79.1 }
-      - { vanaf: 181224, eersteKind: 36.5, volgendKind: 78.2 }
-      - { vanaf: 185115, eersteKind: 36.5, volgendKind: 77.7 }
-      - { vanaf: 189003, eersteKind: 36.5, volgendKind: 76.9 }
-      - { vanaf: 192897, eersteKind: 36.5, volgendKind: 76.2 }
-      - { vanaf: 196790, eersteKind: 36.5, volgendKind: 75.5 }
-      - { vanaf: 200682, eersteKind: 36.5, volgendKind: 74.5 }
-      - { vanaf: 204572, eersteKind: 36.5, volgendKind: 74 }
-      - { vanaf: 208459, eersteKind: 36.5, volgendKind: 73.3 }
-      - { vanaf: 212354, eersteKind: 36.5, volgendKind: 72.5 }
-      - { vanaf: 216243, eersteKind: 36.5, volgendKind: 71.8 }
-      - { vanaf: 220135, eersteKind: 36.5, volgendKind: 71.2 }
-      - { vanaf: 224027, eersteKind: 36.5, volgendKind: 70.4 }
-      - { vanaf: 227916, eersteKind: 36.5, volgendKind: 69.6 }
-      - { vanaf: 231808, eersteKind: 36.5, volgendKind: 69.1 }
-      - { vanaf: 235698, eersteKind: 36.5, volgendKind: 68.2 }
+      - { vanaf: 24988, eersteKind: 96, volgendKind: 96 }
+      - { vanaf: 26651, eersteKind: 96, volgendKind: 96 }
+      - { vanaf: 28313, eersteKind: 96, volgendKind: 96 }
+      - { vanaf: 29979, eersteKind: 96, volgendKind: 96 }
+      - { vanaf: 31641, eersteKind: 96, volgendKind: 96 }
+      - { vanaf: 33307, eersteKind: 96, volgendKind: 96 }
+      - { vanaf: 34969, eersteKind: 96, volgendKind: 96 }
+      - { vanaf: 36629, eersteKind: 96, volgendKind: 96 }
+      - { vanaf: 38418, eersteKind: 96, volgendKind: 96 }
+      - { vanaf: 40204, eersteKind: 96, volgendKind: 96 }
+      - { vanaf: 41995, eersteKind: 96, volgendKind: 96 }
+      - { vanaf: 43782, eersteKind: 96, volgendKind: 96 }
+      - { vanaf: 45575, eersteKind: 96, volgendKind: 96 }
+      - { vanaf: 47365, eersteKind: 96, volgendKind: 96 }
+      - { vanaf: 49197, eersteKind: 96, volgendKind: 96 }
+      - { vanaf: 51030, eersteKind: 96, volgendKind: 96 }
+      - { vanaf: 52866, eersteKind: 96, volgendKind: 96 }
+      - { vanaf: 54699, eersteKind: 96, volgendKind: 96 }
+      - { vanaf: 56538, eersteKind: 96, volgendKind: 96 }
+      - { vanaf: 58370, eersteKind: 96, volgendKind: 96 }
+      - { vanaf: 60204, eersteKind: 96, volgendKind: 96 }
+      - { vanaf: 62039, eersteKind: 96, volgendKind: 96 }
+      - { vanaf: 64044, eersteKind: 96, volgendKind: 96 }
+      - { vanaf: 67976, eersteKind: 96, volgendKind: 96 }
+      - { vanaf: 71904, eersteKind: 95.6, volgendKind: 96 }
+      - { vanaf: 75836, eersteKind: 93.3, volgendKind: 95.7 }
+      - { vanaf: 79770, eersteKind: 91, volgendKind: 95.4 }
+      - { vanaf: 83699, eersteKind: 88.8, volgendKind: 94.7 }
+      - { vanaf: 87633, eersteKind: 86.3, volgendKind: 94.2 }
+      - { vanaf: 91563, eersteKind: 84, volgendKind: 93.7 }
+      - { vanaf: 95494, eersteKind: 81.8, volgendKind: 93 }
+      - { vanaf: 99426, eersteKind: 79.4, volgendKind: 92.4 }
+      - { vanaf: 103356, eersteKind: 77.2, volgendKind: 92 }
+      - { vanaf: 107293, eersteKind: 74.7, volgendKind: 91.7 }
+      - { vanaf: 111223, eersteKind: 72.4, volgendKind: 91 }
+      - { vanaf: 115153, eersteKind: 70.2, volgendKind: 90.6 }
+      - { vanaf: 119085, eersteKind: 67.8, volgendKind: 90.1 }
+      - { vanaf: 123092, eersteKind: 65.7, volgendKind: 89.4 }
+      - { vanaf: 127121, eersteKind: 63.6, volgendKind: 88.9 }
+      - { vanaf: 131146, eersteKind: 61.5, volgendKind: 88.5 }
+      - { vanaf: 135172, eersteKind: 59.3, volgendKind: 88.2 }
+      - { vanaf: 139196, eersteKind: 57.4, volgendKind: 87.5 }
+      - { vanaf: 143224, eersteKind: 55.5, volgendKind: 86.9 }
+      - { vanaf: 147251, eersteKind: 53.6, volgendKind: 86.5 }
+      - { vanaf: 151279, eersteKind: 51.6, volgendKind: 85.9 }
+      - { vanaf: 155301, eersteKind: 49.6, volgendKind: 85.5 }
+      - { vanaf: 159326, eersteKind: 47.6, volgendKind: 84.8 }
+      - { vanaf: 163356, eersteKind: 45.6, volgendKind: 84.2 }
+      - { vanaf: 167380, eersteKind: 43.6, volgendKind: 83.2 }
+      - { vanaf: 171406, eersteKind: 41.6, volgendKind: 82.9 }
+      - { vanaf: 175431, eersteKind: 39.6, volgendKind: 82.1 }
+      - { vanaf: 179459, eersteKind: 39.1, volgendKind: 81.2 }
+      - { vanaf: 183490, eersteKind: 39.1, volgendKind: 80.6 }
+      - { vanaf: 187512, eersteKind: 39.1, volgendKind: 79.7 }
+      - { vanaf: 191538, eersteKind: 39.1, volgendKind: 79.2 }
+      - { vanaf: 195561, eersteKind: 39.1, volgendKind: 78.4 }
+      - { vanaf: 199590, eersteKind: 39.1, volgendKind: 77.7 }
+      - { vanaf: 203619, eersteKind: 39.1, volgendKind: 77 }
+      - { vanaf: 207646, eersteKind: 39.1, volgendKind: 76 }
+      - { vanaf: 211671, eersteKind: 39.1, volgendKind: 75.5 }
+      - { vanaf: 215692, eersteKind: 39.1, volgendKind: 74.8 }
+      - { vanaf: 219723, eersteKind: 39.1, volgendKind: 74 }
+      - { vanaf: 223747, eersteKind: 39.1, volgendKind: 73.3 }
+      - { vanaf: 227774, eersteKind: 39.1, volgendKind: 72.7 }
+      - { vanaf: 231801, eersteKind: 39.1, volgendKind: 71.9 }
+      - { vanaf: 235825, eersteKind: 39.1, volgendKind: 71.1 }
+      - { vanaf: 239852, eersteKind: 39.1, volgendKind: 70.6 }
+      - { vanaf: 243877, eersteKind: 39.1, volgendKind: 69.7 }
 
 uitkeringen:
-  bron: "AOW-leeftijd: Rijksoverheid, AOW-leeftijd 2025–2031 (https://www.rijksoverheid.nl/onderwerpen/algemene-ouderdomswet-aow/aow-leeftijd). AOW-bedragen: Raming: de bedragen per 1 juli 2026 + 2,05%, de stijging van het referentiemaandloon per 1 januari 2027 (Regeling indexatie wettelijk minimumloon per 1 januari 2027, 29 oktober 2026; https://www.tweedekamer.nl/kamerstukken/detail?id=2026D54072&did=2026D54072). De AOW volgt het netto minimumloon; de SVB publiceert de bedragen in december. De verhoging per 1 juli 2027 is nog niet bekend en zit er niet in."
+  bron: "AOW-leeftijd: Rijksoverheid, AOW-leeftijd 2025–2031 (https://www.rijksoverheid.nl/onderwerpen/algemene-ouderdomswet-aow/aow-leeftijd). AOW-bedragen per 1 januari 2027 (bruto per maand en het vakantiegeld dat je per maand opbouwt): SVB, Bedragen AOW (https://www.svb.nl/nl/aow/bedragen-aow/aow-bedragen), geraadpleegd 18 december 2026. De verhoging per 1 juli 2027 is nog niet bekend; voor het tweede halfjaar staan hier dezelfde bedragen."
   aowLeeftijd: 67
   # Bruto AOW per persoon, zoals de SVB ze publiceert. Per jaar = 6 × eerste halfjaar + 6 × tweede halfjaar
   # + 6 × vakantiegeld eerste halfjaar + 6 × vakantiegeld tweede halfjaar.
   aow:
     alleenstaand:
       {
-        perMaandEersteHalfjaar: 1696.23,
-        perMaandTweedeHalfjaar: 1696.23,
-        vakantiegeldEersteHalfjaar: 106.93,
-        vakantiegeldTweedeHalfjaar: 106.93,
+        perMaandEersteHalfjaar: 1697.79,
+        perMaandTweedeHalfjaar: 1697.79,
+        vakantiegeldEersteHalfjaar: 111.81,
+        vakantiegeldTweedeHalfjaar: 111.81,
       }
     partners:
       {
-        perMaandEersteHalfjaar: 1162.75,
-        perMaandTweedeHalfjaar: 1162.75,
-        vakantiegeldEersteHalfjaar: 76.38,
-        vakantiegeldTweedeHalfjaar: 76.38,
+        perMaandEersteHalfjaar: 1163.36,
+        perMaandTweedeHalfjaar: 1163.36,
+        vakantiegeldEersteHalfjaar: 79.87,
+        vakantiegeldTweedeHalfjaar: 79.87,
       }
   # Netto-koppeling: in een scenario houdt deze uitkering haar netto bedrag; de overheid betaalt het verschil
   # bruto bij. AOW en bijstand zijn gekoppeld aan het netto minimumloon; WW en WIA zijn een percentage van het
@@ -277,18 +277,18 @@ basisinkomen:
   perVolwassenePerMaand: 0
 
 bijstand:
-  bron: "Raming: de normen per 1 juli 2026 + 2,05%, de stijging van het referentiemaandloon per 1 januari 2027 (Regeling indexatie wettelijk minimumloon per 1 januari 2027, 29 oktober 2026; https://www.tweedekamer.nl/kamerstukken/detail?id=2026D54072&did=2026D54072). De bijstand volgt het netto minimumloon; SZW publiceert de normen half december. De verhoging per 1 juli 2027 is nog niet bekend en zit er niet in. Vermogensgrens: Raming: de grenzen van 2026 (€ 8.000 en € 16.000; Gemeente Den Haag, https://www.denhaag.nl/nl/werk-bijstand-en-uitkering/hoogte-vermogen-bij-aanvragen-bijstandsuitkering/); de grenzen voor 2027 komen half december."
+  bron: "Normen per 1 januari 2027, inclusief vakantietoeslag: Rijksoverheid, Hoe hoog is mijn bijstandsuitkering? (https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/bijstand/hoe-hoog-is-mijn-bijstandsuitkering), geraadpleegd 18 december 2026, met de Normenbrief 1 januari 2027 (https://open.overheid.nl/details/8233d083-0a88-4ab8-b3b8-c298df031c57). De verhoging per 1 juli 2027 is nog niet bekend; voor het tweede halfjaar staan hier dezelfde normen. Vermogensgrens: Raming: de grenzen van 2026 (€ 8.000 en € 16.000; Gemeente Den Haag, https://www.denhaag.nl/nl/werk-bijstand-en-uitkering/hoogte-vermogen-bij-aanvragen-bijstandsuitkering/); op 18 december 2026 nog geen officiële grenzen voor 2027 gevonden."
   # Netto bijstandsnorm per maand inclusief vakantiegeld, 21 jaar tot de AOW-leeftijd. Per jaar = 6 × eerste
   # halfjaar + 6 × tweede halfjaar. De norm voor gehuwden geldt voor het paar samen.
-  alleenstaand: { eersteHalfjaar: 1448.56, tweedeHalfjaar: 1448.56 }
-  gehuwden: { eersteHalfjaar: 2069.36, tweedeHalfjaar: 2069.36 }
+  alleenstaand: { eersteHalfjaar: 1448.05, tweedeHalfjaar: 1448.05 }
+  gehuwden: { eersteHalfjaar: 2068.63, tweedeHalfjaar: 2068.63 }
   # Onder deze leeftijd gelden lagere jongerennormen; die zitten niet in het model.
   minimumLeeftijd: 21
   # Vermogensgrens: bezittingen min schulden. Gezin = gehuwden, samenwonenden en alleenstaande ouders.
   vermogensgrens: { alleenstaand: 8000, gezin: 16000 }
 
 ondernemers:
-  bron: "Belastingplan 2027, memorie van toelichting, tabel 1 en 2 (Kamerstukken II 2026/27, 37 022, nr. 3; https://www.rijksfinancien.nl/sites/default/files/bestanden/belastingplan-2027/wetsvoorstel-belastingplan-2027/Wetsvoorstel-Belastingplan-2027.pdf), met de tweede nota van wijziging van 20 oktober 2026 (37 022, nr. 22; https://www.tweedekamer.nl/downloads/document?id=2026D50329). Voorstel, nog niet aangenomen. Startersaftrek 2027: € 10 (memorie van toelichting, paragraaf 5.5); in 2028 afgeschaft. Tariefsaanpassing (aftrekMaxTarief): Wet IB 2001, artikel 2.10 lid 2 en 3; het tarief volgt de tweede schijf, net als bij de eigen woning (38,02%)."
+  bron: "Belastingplan 2027, memorie van toelichting, tabel 1 en 2 (Kamerstukken II 2026/27, 37 022, nr. 3; https://www.rijksfinancien.nl/sites/default/files/bestanden/belastingplan-2027/wetsvoorstel-belastingplan-2027/Wetsvoorstel-Belastingplan-2027.pdf), met de tweede nota van wijziging van 20 oktober 2026 (37 022, nr. 22; https://www.tweedekamer.nl/downloads/document?id=2026D50329). Aangenomen door de Eerste Kamer op 15 december 2026. Bevestigd door Belastingdienst, Fiscale informatie 2027, hoofdstuk 8 Ondernemersaftrek (https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/ondernemersaftrek_en_investeringsaftrek), geraadpleegd 18 december 2026: zelfstandigenaftrek € 900, startersaftrek € 10, urencriterium 1.225 uur, mkb-winstvrijstelling 12,7%. Startersaftrek 2027: € 10 (memorie van toelichting, paragraaf 5.5); in 2028 afgeschaft. Tariefsaanpassing (aftrekMaxTarief): Wet IB 2001, artikel 2.10 lid 2 en 3; het tarief volgt de tweede schijf, net als bij de eigen woning (38,02%)."
   # Ondernemersaftrek: alleen bij het urencriterium. De startersaftrek komt erbij in de eerste jaren.
   zelfstandigenaftrek: 900
   startersaftrek: 10
@@ -312,7 +312,7 @@ zorg:
   volwassenVanaf: 18
 
 kinderbijslag:
-  bron: "Raming: de bedragen van 2026 × de tabelcorrectiefactor 2027 van 1,026 (Belastingplan 2027, memorie van toelichting, paragraaf 4: zonder de vrijheidsbijdrage 2,6%; de beperking tot 48% geldt alleen voor de inkomstenbelasting; https://www.rijksfinancien.nl/sites/default/files/bestanden/belastingplan-2027/wetsvoorstel-belastingplan-2027/Wetsvoorstel-Belastingplan-2027.pdf). De kinderbijslag stijgt elk half jaar met de consumentenprijsindex (Algemene Kinderbijslagwet; https://wetten.overheid.nl/BWBR0002221); de tabelcorrectiefactor is op dezelfde prijsindex gebaseerd. De SVB publiceert de bedragen in december."
+  bron: "Raming: de bedragen van 2026 × de tabelcorrectiefactor 2027 van 1,026 (Belastingplan 2027, memorie van toelichting, paragraaf 4: zonder de vrijheidsbijdrage 2,6%; de beperking tot 48% geldt alleen voor de inkomstenbelasting; https://www.rijksfinancien.nl/sites/default/files/bestanden/belastingplan-2027/wetsvoorstel-belastingplan-2027/Wetsvoorstel-Belastingplan-2027.pdf). De kinderbijslag stijgt elk half jaar met de consumentenprijsindex (Algemene Kinderbijslagwet; https://wetten.overheid.nl/BWBR0002221); de tabelcorrectiefactor is op dezelfde prijsindex gebaseerd. Op 18 december 2026 staan op de site van de SVB nog alleen de bedragen van 2026 (https://www.svb.nl/nl/kinderbijslag/bedragen-betaaldagen/bedragen-kinderbijslag)."
   niveau: 100
   # Bedrag per kind per kwartaal, per leeftijdsgroep. Per jaar = 2 × eerste halfjaar + 2 × tweede halfjaar.
   perKwartaal:
@@ -330,11 +330,12 @@ loon:
   modaal: 50000
 
 pensioenpremie:
-  bron: "TODO: bron nodig. De premiepercentages van ABP (nieuw pensioenstelsel per 2027) voor 2027 zijn nog niet gepubliceerd; tijdelijk de bedragen van 2026."
+  bron: "ABP, Premiepercentages en franchisebedragen voor de pensioenregeling van ABP per 1 januari 2027 (https://www.abp.nl/content/dam/abp/documenten/formulieren-tabellen/premietabel_2027.pdf), geraadpleegd 18 december 2026: werknemersdeel spaarpremie 7,32% en collectieve risicopremies en opslagen 0,38%, beide boven een franchise van € 19.900; risicopremie nabestaandenpensioen 0,25% zonder franchise; aftoppingsgrens € 137.800. Omgerekend naar één percentage: 7,70% × (loon − € 19.900) + 0,25% × loon = 7,95% × (loon − € 19.274), precies gelijk voor lonen vanaf € 19.900. De sectorale premie voor arbeidsongeschiktheidspensioen zit er niet in, zoals in 2026."
   # Standaard als iemand in loondienst niet weet wat er op de loonstrook staat: de regeling van ABP, het grootste
-  # pensioenfonds. Fondsen verschillen; op "Jouw situatie" kun je het echte bedrag invullen.
-  werknemer: 8.13
-  franchise: 19200
+  # pensioenfonds. Fondsen verschillen; op "Jouw situatie" kun je het echte bedrag invullen. Vanaf 2027 bestaat de
+  # ABP-premie uit delen met en zonder franchise; hier samengenomen tot één percentage boven een afgeleide franchise.
+  werknemer: 7.95
+  franchise: 19274
   aftoppingsgrens: 137800
 
 lijfrente:

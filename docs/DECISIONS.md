@@ -1176,3 +1176,22 @@ Op verzoek van de eigenaar (18 december 2026): wie in de rekenhulp een regeling 
 **Wanneer niet.** Typ je zelf een bedrag in het vak, dan vervalt de koppeling en blijft je bedrag staan. Staat de regeling er niet (meer) in, of bepaalt de werkgever de premie, dan blijft het laatste bedrag staan. Onder het vak staat met welke regeling we rekenen.
 
 Geen rekenregel van het model veranderd: golden gelijk, geen nieuwe `MODEL_VERSIE`.
+
+### D-107 Belastingplan 2027 aangenomen door de Eerste Kamer; meer officiële bedragen 2027
+
+Op verzoek van de eigenaar (18 december 2026): nagaan of 2027 nog klopt.
+
+**Stemming.** De Eerste Kamer nam het Belastingplan 2027 op 15 december 2026 ongewijzigd aan (https://www.eerstekamer.nl/wetsvoorstel/37022_belastingplan_2027), en dezelfde dag de Wet werkelijk rendement box 3 en de novelle. De aangenomen motie over de personeelskorting verandert de wet niet. Daarom: "onder voorbehoud van de stemming" weg uit de bronnen; de pagina Belastingplan 2027 zegt nu "aangenomen door de Tweede Kamer en op 15 december 2026 door de Eerste Kamer" (`datum` is de laatste stemming); het deelplaatje zegt "Aangenomen".
+
+**Nu officieel** (bronnen in `data/parameters/2027.yaml`):
+
+- AOW per 1 januari 2027 (SVB): € 1.697,79 en € 111,81 vakantiegeld per maand alleenstaand, € 1.163,36 en € 79,87 per partner. De raming lag € 1,56 en € 0,61 lager; het vakantiegeld stijgt meer dan we raamden (+€ 4,88 en +€ 3,49 per maand).
+- Bijstandsnormen per 1 januari 2027 (Rijksoverheid): € 1.448,05 en € 2.068,63; de raming was € 0,51 en € 0,73 hoger.
+- Vermogensgrenzen zorgtoeslag en kindgebonden budget (€ 119.122 en € 158.748, gelijk aan de raming) en huurtoeslag (€ 39.480 en € 78.960, € 1 hoger).
+- Kinderopvangtoeslag: de tabel 2027 (Rijksoverheid). Tot een toetsingsinkomen van € 71.903 96%; daarboven hoger dan in 2026. We rekenden tijdelijk met de tabel van 2026, dus gezinnen met opvang en een inkomen boven ongeveer € 60.000 krijgen nu meer (voorbeeld: twee werkenden met € 90.000 en € 70.000 en twee kinderen op de dagopvang: +€ 1.025 per jaar).
+- ABP-premie 2027 (premietabel ABP): werknemersdeel 7,32% spaarpremie en 0,38% risicopremies boven € 19.900, en 0,25% nabestaandenrisico zonder franchise. Het parameterschema heeft één percentage en één franchise; 7,70% × (loon − € 19.900) + 0,25% × loon = 7,95% × (loon − € 19.274), precies gelijk voor lonen vanaf de franchise. Dat is het standaardwerknemersdeel voor wie in de nagebootste bevolking geen premie heeft opgegeven; wat de bezoeker invult verandert niet.
+- Ondernemersaftrek: de bedragen stonden er al; bevestigd door Fiscale informatie 2027, hoofdstuk 8.
+
+**Nog geraamd.** Kinderbijslag (de SVB toont op 18 december nog alleen 2026), de bedragen van het kindgebonden budget (nog niet in de Staatscourant), de vermogensgrens van de bijstand en de inkomensvrijstelling voor kinderen bij de huurtoeslag. Nog TODO: de AOW-franchise voor de jaarruimte 2027. `status` blijft `voorlopig` tot die er zijn.
+
+**Effect.** Alleen 2027 (pagina Belastingplan 2027 en "Wat verandert er?"): AOW'ers +€ 58 tot +€ 73 per jaar, bijstand −€ 6, gezinnen met kinderopvang tot ruim € 1.000 meer. Geen rekenregel veranderd; golden (2026) gelijk, geen nieuwe `MODEL_VERSIE`.

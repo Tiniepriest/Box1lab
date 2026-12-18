@@ -198,14 +198,26 @@ describe("parameters 2027 (voorlopig)", () => {
   });
   it("ramingen staan als raming in de bron", () => {
     for (const bron of [
-      p27.toeslagen.zorgtoeslag.bron,
       p27.toeslagen.huurtoeslag.bron,
       p27.toeslagen.kindgebondenBudget.bron,
-      p27.uitkeringen.bron,
       p27.bijstand.bron,
       p27.kinderbijslag.bron,
     ]) {
       expect(bron).toMatch(/Raming:/);
     }
+  });
+  it("officieel sinds december 2026: zorgtoeslag, AOW, kinderopvangtoeslag (D-107)", () => {
+    for (const bron of [
+      p27.toeslagen.zorgtoeslag.bron,
+      p27.toeslagen.kinderopvangtoeslag.bron,
+      p27.uitkeringen.bron,
+    ]) {
+      expect(bron).not.toMatch(/Raming:|TODO/);
+    }
+    expect(p27.uitkeringen.aow.alleenstaand.perMaandEersteHalfjaar).toBe(1697.79);
+    expect(p27.bijstand.alleenstaand.eersteHalfjaar).toBe(1448.05);
+    const kot = p27.toeslagen.kinderopvangtoeslag.tabel;
+    expect(kot.length).toBe(69);
+    expect(kot.at(-1)).toEqual({ vanaf: 243877, eersteKind: 39.1, volgendKind: 69.7 });
   });
 });
