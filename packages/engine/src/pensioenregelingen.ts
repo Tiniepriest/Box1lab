@@ -145,17 +145,20 @@ export function premieVolgensRegeling(
   );
 }
 
-/** Regelingen die passen bij een zoekterm: in de naam, het fonds of de zoekwoorden, zonder op hoofdletters te letten. */
+/**
+ * Regelingen die passen bij een zoekterm: in de naam, het fonds of de zoekwoorden, zonder op hoofdletters te letten.
+ * Regelingen waarbij de zoekterm in de naam of het fonds staat, komen eerst ("uwv" zit ook in "bouwvakker").
+ */
 export function zoekRegelingen(
   regelingen: readonly PensioenRegelingFonds[],
   zoek: string,
 ): PensioenRegelingFonds[] {
   const woorden = zoek.toLowerCase().split(/\s+/).filter(Boolean);
   if (!woorden.length) return [...regelingen];
-  return regelingen.filter((r) => {
-    const tekst = [r.naam, r.fonds, ...r.zoekwoorden].join(" ").toLowerCase();
-    return woorden.every((w) => tekst.includes(w));
-  });
+  const past = (tekst: string) => woorden.every((w) => tekst.toLowerCase().includes(w));
+  const gevonden = regelingen.filter((r) => past([r.naam, r.fonds, ...r.zoekwoorden].join(" ")));
+  const opNaam = gevonden.filter((r) => past(`${r.naam} ${r.fonds}`));
+  return [...opNaam, ...gevonden.filter((r) => !opNaam.includes(r))];
 }
 
 /** Gemiddelde premie als deel van het loon, per loonklasse: `tot` is de bovengrens van het jaarloon (null = geen). */

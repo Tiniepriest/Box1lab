@@ -87,6 +87,75 @@ describe("pensioenregelingen (D-104)", () => {
     );
   });
 
+  describe("uitbreiding met de grootste fondsen (D-108)", () => {
+    it("PME: maximaal 10,89% boven € 19.172, zoals het rekenvoorbeeld van het fonds", () => {
+      const pme = regeling("pme");
+      expect(pme.werknemerMaximaal).toBe(true);
+      // PME: bij € 50.000 is de werknemersbijdrage maximaal € 3.357,17 per jaar.
+      expect(premieVolgensRegeling(50000, { deeltijd: 1 }, pme)).toBeCloseTo(3357.17, 2);
+      expect(premieVolgensRegeling(150000, { deeltijd: 1 }, pme)).toBeCloseTo((100731 - 19172) * 0.1089, 6);
+    });
+
+    it("Horeca: 8,4% boven de franchise plus 0,17% nabestaandenpensioen over het hele loon, tot € 52.294", () => {
+      const horeca = regeling("horeca");
+      expect(premieVolgensRegeling(30000, { deeltijd: 1 }, horeca)).toBeCloseTo(
+        (30000 - 15308) * 0.084 + 30000 * 0.0017,
+        6,
+      );
+      expect(premieVolgensRegeling(60000, { deeltijd: 1 }, horeca)).toBeCloseTo(
+        (52294 - 15308) * 0.084 + 52294 * 0.0017,
+        6,
+      );
+      expect(regeling("contractcatering").delen).toEqual(horeca.delen);
+    });
+
+    it("Schoonmaak: franchise en maximum per gewerkt uur", () => {
+      // 30 uur per week, € 20 per uur: (20 − 7,72) × (8,6% + 2,1%) per uur.
+      expect(premieVolgensRegeling(20 * 30 * 52, { urenPerWeek: 30 }, regeling("schoonmaak"))).toBeCloseTo(
+        (20 - 7.72) * (0.086 + 0.021) * 30 * 52,
+        6,
+      );
+    });
+
+    it("PFZW-sectoren: ziekenhuizen en ggz betalen de helft, sociaal werk 12,9% zonder WIA-excedent", () => {
+      for (const id of ["pfzw-ziekenhuizen", "pfzw-ggz"])
+        expect(premieVolgensRegeling(160000, { deeltijd: 1 }, regeling(id))).toBeCloseTo(
+          premieVolgensRegeling(160000, { deeltijd: 1 }, regeling("pfzw-vvt")),
+          6,
+        );
+      expect(premieVolgensRegeling(160000, { deeltijd: 1 }, regeling("pfzw-sociaal-werk"))).toBeCloseTo(
+        (137800 - 17283) * 0.129,
+        6,
+      );
+    });
+
+    it("PGB Grafimedia en UWV: het werknemersdeel is een maximum", () => {
+      expect(regeling("pgb-grafimedia").werknemerMaximaal).toBe(true);
+      expect(premieVolgensRegeling(50000, { deeltijd: 1 }, regeling("pgb-grafimedia"))).toBeCloseTo(
+        (50000 - 18958) * 0.0901,
+        6,
+      );
+      expect(regeling("uwv").werknemerMaximaal).toBe(true);
+      expect(premieVolgensRegeling(50000, { deeltijd: 1 }, regeling("uwv"))).toBeCloseTo(
+        (50000 - 19131) * 0.0971,
+        6,
+      );
+    });
+
+    it("te vinden op sector en fonds", () => {
+      expect(zoekRegelingen(r26.regelingen, "kok").map((r) => r.id)).toEqual(["horeca"]);
+      expect(zoekRegelingen(r26.regelingen, "glazenwasser").map((r) => r.id)).toEqual(["schoonmaak"]);
+      expect(zoekRegelingen(r26.regelingen, "metalektro").map((r) => r.id)).toEqual(["pme"]);
+      // "uwv" zit ook in "bouwvakker"; wat in de naam of het fonds past, staat eerst.
+      expect(zoekRegelingen(r26.regelingen, "uwv").map((r) => r.id)).toEqual(["uwv", "bpfbouw-bouw-infra"]);
+      // Een umc valt onder ABP, een algemeen ziekenhuis onder PFZW: beide komen naar voren.
+      expect(zoekRegelingen(r26.regelingen, "ziekenhuis").map((r) => r.id)).toEqual([
+        "abp",
+        "pfzw-ziekenhuizen",
+      ]);
+    });
+  });
+
   it("verzekeraar of APF: de werkgever bepaalt, dus geen premie uit de lijst", () => {
     const w = regeling("werkgever-bepaalt");
     expect(w.werkgeverBepaalt).toBe(true);
@@ -103,7 +172,7 @@ describe("pensioenregelingen (D-104)", () => {
   it("zoeken op sector, beroep of fonds, zonder hoofdletters", () => {
     expect(zoekRegelingen(r26.regelingen, "Leraar").map((r) => r.id)).toEqual(["abp"]);
     expect(zoekRegelingen(r26.regelingen, "thuiszorg").map((r) => r.id)).toEqual(["pfzw-vvt"]);
-    expect(zoekRegelingen(r26.regelingen, "pfzw").length).toBe(2);
+    expect(zoekRegelingen(r26.regelingen, "pfzw").length).toBe(5);
     expect(zoekRegelingen(r26.regelingen, "").length).toBe(r26.regelingen.length);
     expect(zoekRegelingen(r26.regelingen, "astronaut")).toEqual([]);
     expect(zoekRegelingen(r26.regelingen, "uitzendkracht").map((r) => r.id)).toEqual(["stipp"]);
