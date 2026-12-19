@@ -46,7 +46,7 @@ const datum = new Date(verkiezing.datum).toLocaleDateString("nl-NL", {
   <h1>{titel}</h1>
   <p class="intro">
     {verkiezing.aangenomen
-      ? `Aangenomen in de Tweede Kamer op ${datum}. Wat het plan voor jou betekent, en waar het verschil vandaan komt.`
+      ? `Aangenomen door de Tweede Kamer en op ${datum} door de Eerste Kamer. Wat het plan voor jou betekent, en waar het verschil vandaan komt.`
       : akkoord
         ? `Stemming in de Tweede Kamer gepland op ${datum}. ${vooraf ? "Eerst: wat het plan van het kabinet voor jou betekent. Dan: wat de routes daaraan veranderen, voor jouw huishouden en voor Nederland." : "Per route: wat de doorrekenbare plannen doen voor jouw huishouden en voor Nederland."}`
         : `Verkiezing van ${datum}. Per partij: wat de doorrekenbare plannen doen voor jouw huishouden en voor Nederland.`}

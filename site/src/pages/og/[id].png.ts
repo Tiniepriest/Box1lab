@@ -31,10 +31,10 @@ export const GET: APIRoute = async ({ params: p }) => {
           zin:
             v.soort === "akkoord"
               ? v.aangenomen
-                ? "Reken uit wat het plan dat de Tweede Kamer aannam met jouw portemonnee doet."
+                ? "Reken uit wat het aangenomen plan met jouw portemonnee doet."
                 : "Reken uit wat het plan van het kabinet en de routes naar een meerderheid met jouw portemonnee doen."
               : "Reken uit wat de plannen van de partijen met jouw portemonnee doen.",
-          voet: `${v.soort === "akkoord" ? (v.aangenomen ? "Aangenomen in de Tweede Kamer" : "Stemming in de Tweede Kamer") : "Verkiezing"}: ${datum} · gratis en onafhankelijk`,
+          voet: `${v.soort === "akkoord" ? (v.aangenomen ? "Aangenomen" : "Stemming in de Tweede Kamer") : "Verkiezing"}: ${datum} · gratis en onafhankelijk`,
         })
       : await maakAfbeelding({
           titel: "Wat betekent het belastingstelsel voor jou?",

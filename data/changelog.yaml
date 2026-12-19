@@ -7,6 +7,16 @@
 # soort: nieuw | cijfers | model | correctie
 
 - datum: 2026-12-18
+  soort: cijfers
+  titel: "Belastingplan 2027 aangenomen; officiële bedragen voor AOW, bijstand en kinderopvangtoeslag"
+  tekst: >-
+    De Eerste Kamer heeft het Belastingplan 2027 op 15 december aangenomen, zonder wijzigingen. Voor 2027 rekenen we
+    nu met de officiële AOW-bedragen van de SVB, de bijstandsnormen, de vermogensgrenzen van de toeslagen, de
+    nieuwe tabel voor de kinderopvangtoeslag en de pensioenpremie van ABP. Gezinnen met kinderopvang en een inkomen
+    boven ongeveer € 60.000 krijgen in 2027 meer kinderopvangtoeslag dan we eerst rekenden. De kinderbijslag en het
+    kindgebonden budget zijn nog geschat, tot de officiële bedragen er zijn.
+
+- datum: 2026-12-18
   soort: nieuw
   titel: "Pensioenpremie rekent mee met je loon"
   tekst: >-
