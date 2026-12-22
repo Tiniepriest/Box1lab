@@ -107,28 +107,32 @@
         </tbody>
       </table>
     {/if}
-    <p class="notitie">
-      Je bruto loon, pensioen en WW houden we gelijk, zodat je ziet wat de nieuwe regels doen. AOW, bijstand,
-      kinderbijslag en toeslagen gaan wel mee met de gewone jaarlijkse verhoging. Prijzen stijgen ook; dit is
-      dus geen koopkrachtcijfer. Ook de premie van je zorgverzekering is een prijs: die betaal je van wat je
-      te besteden hebt, net als de huur, en zit er hier dus niet in. Heb je spaargeld of beleggingen boven het
-      heffingsvrij vermogen, dan is "Te besteden" hier lager dan het bedrag bovenaan Jouw situatie: hier gaat
-      de box 3-belasting er wel af.
-    </p>
-  {/if}
-  {#if volgend.params.status === "voorlopig"}
-    <p class="notitie">
-      <strong>Voorlopig.</strong>
-      {volgend.params.toelichting}
-      {#if volgend.geraamd.length}
-        Geraamd met de gewone jaarlijkse verhoging: {volgend.geraamd.join(", ")}.
+    <!-- De uitleg dicht: eerst de uitkomst, de kleine lettertjes als je ze zoekt (fase 41). -->
+    <details class="toelichting">
+      <summary>Hoe is dit gerekend?</summary>
+      <p class="notitie">
+        Je bruto loon, pensioen en WW houden we gelijk, zodat je ziet wat de nieuwe regels doen. AOW,
+        bijstand, kinderbijslag en toeslagen gaan wel mee met de gewone jaarlijkse verhoging. Prijzen stijgen
+        ook; dit is dus geen koopkrachtcijfer. Ook de premie van je zorgverzekering is een prijs: die betaal
+        je van wat je te besteden hebt, net als de huur, en zit er hier dus niet in. Heb je spaargeld of
+        beleggingen boven het heffingsvrij vermogen, dan is "Te besteden" hier lager dan het bedrag bovenaan
+        Jouw situatie: hier gaat de box 3-belasting er wel af.
+      </p>
+      {#if volgend.params.status === "voorlopig"}
+        <p class="notitie">
+          <strong>Voorlopig.</strong>
+          {volgend.params.toelichting}
+          {#if volgend.geraamd.length}
+            Geraamd met de gewone jaarlijkse verhoging: {volgend.geraamd.join(", ")}.
+          {/if}
+          {#if volgend.nogNiet.length}
+            Nog niet (helemaal) bekend, dus gerekend met de bedragen van {params.jaar}: {volgend.nogNiet.join(
+              ", ",
+            )}.
+          {/if}
+        </p>
       {/if}
-      {#if volgend.nogNiet.length}
-        Nog niet (helemaal) bekend, dus gerekend met de bedragen van {params.jaar}: {volgend.nogNiet.join(
-          ", ",
-        )}.
-      {/if}
-    </p>
+    </details>
   {/if}
 </section>
 
@@ -162,5 +166,13 @@
   }
   .notitie {
     margin: 10px 0 0;
+  }
+  .toelichting {
+    margin-top: 12px;
+  }
+  .toelichting summary {
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--muted);
   }
 </style>

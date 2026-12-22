@@ -8,7 +8,6 @@
     type Parameters,
     type Partij,
     type Verkiezing,
-    type Box3Werkelijk,
   } from "@box1lab/engine";
   import { euroVerschil, getal, miljard, procent, procentVerschil } from "../../lib/format.ts";
   import { SITUATIE_GEWIJZIGD, leesInvoer, voorbeeldInvoer } from "../../lib/opslag.ts";
@@ -16,8 +15,9 @@
   import { REPO, meldFoutUrl } from "../../lib/project.ts";
   import Figuur from "../grafieken/Figuur.svelte";
   import StavenDivergent from "../grafieken/StavenDivergent.svelte";
-  import Box3Later from "../Box3Later.svelte";
   import JaarVergelijking from "../JaarVergelijking.svelte";
+  import RegelWijzigingen from "../RegelWijzigingen.svelte";
+  import type { RegelWijzigingen as Wijzigingen } from "../../lib/regelwijzigingen.ts";
 
   interface Macro {
     saldoMld: number;
@@ -39,7 +39,7 @@
     macro,
     preview,
     vooraf = null,
-    box3Later = null,
+    wijzigingen = null,
   }: {
     params: Parameters;
     verkiezing: Verkiezing;
@@ -51,8 +51,8 @@
      * dan wat de partijen of routes daaraan veranderen (stap 2). D-064.
      */
     vooraf?: { huidig: Parameters; nogNiet: string[]; geraamd: string[] } | null;
-    /** Rekenvoorbeeld box 3 op basis van werkelijk rendement, naast stap 1 (fase 33). */
-    box3Later?: Box3Werkelijk | null;
+    /** De regels van nu en van het basispad naast elkaar, onder stap 1 (fase 41). */
+    wijzigingen?: Wijzigingen | null;
   } = $props();
 
   // Woorden: bij een akkoord gaat het om routes en bronnen, bij een verkiezing om partijen en programma's.
@@ -114,24 +114,16 @@
       "programma's" zijn verzonnen om deze pagina te testen.
     </p>
   {/if}
-  {#if verkiezing.uitleg}
-    <p class="kaart uitleg">{verkiezing.uitleg}</p>
-  {/if}
-  {#if verkiezing.noot}
-    <p class="kaart noot" role="note"><strong>{verkiezing.noot.titel}</strong> {verkiezing.noot.tekst}</p>
-  {/if}
   {#if vooraf}
-    <div class:naast={!!box3Later}>
-      <JaarVergelijking
-        params={vooraf.huidig}
-        volgend={{ params, nogNiet: vooraf.nogNiet, geraamd: vooraf.geraamd }}
-        {invoer}
-        titel={aangenomen
-          ? `Wat doet het plan met ${samen ? "jullie" : "jou"}?`
-          : `Stap 1: wat doet het plan van het kabinet met ${samen ? "jullie" : "jou"}?`}
-      />
-      {#if box3Later}<Box3Later {params} regels={box3Later} {invoer} />{/if}
-    </div>
+    <JaarVergelijking
+      params={vooraf.huidig}
+      volgend={{ params, nogNiet: vooraf.nogNiet, geraamd: vooraf.geraamd }}
+      {invoer}
+      titel={aangenomen
+        ? `Wat doet het plan met ${samen ? "jullie" : "jou"}?`
+        : `Stap 1: wat doet het plan van het kabinet met ${samen ? "jullie" : "jou"}?`}
+    />
+    {#if wijzigingen}<RegelWijzigingen {wijzigingen} />{/if}
     {#if !aangenomen}<h2 class="stapkop">Stap 2: wat veranderen de {W.meer} daaraan?</h2>{/if}
   {/if}
   {#if aangenomen}
@@ -403,6 +395,17 @@
     </ul>
     <p class="notitie"><a href={pad("methodiek")}>Hoe rekent Box1lab?</a></p>
   </section>
+
+  <!-- De achtergrond onderaan en dicht: eerst wat het voor jou betekent (fase 41). -->
+  {#if verkiezing.uitleg || verkiezing.noot}
+    <details class="kaart achtergrond">
+      <summary>Achtergrond: hoe {verkiezing.menu ?? verkiezing.naam} tot stand kwam</summary>
+      {#if verkiezing.uitleg}<p>{verkiezing.uitleg}</p>{/if}
+      {#if verkiezing.noot}
+        <p class="noot"><strong>{verkiezing.noot.titel}</strong> {verkiezing.noot.tekst}</p>
+      {/if}
+    </details>
+  {/if}
 </div>
 
 <style>
@@ -411,20 +414,17 @@
     flex-direction: column;
     gap: 16px;
   }
-  .uitleg {
-    margin: 0 0 12px;
+  .achtergrond summary {
+    cursor: pointer;
+    font-weight: 600;
   }
-  /* Stap 1 en het rekenvoorbeeld box 3 naast elkaar als er ruimte is (fase 33). */
-  .naast {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
-    gap: 16px;
-    align-items: start;
+  .achtergrond p {
+    margin: 10px 0 0;
+    max-width: 75ch;
   }
   .noot {
-    margin: 0;
     border-left: 4px solid var(--accent);
-    background: var(--accent-soft);
+    padding-left: 12px;
   }
   .fictief {
     font-size: 15px;

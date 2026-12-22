@@ -1,0 +1,57 @@
+---
+import Box3Pagina from "../components/Box3Pagina.svelte";
+import Deel from "../components/Deel.astro";
+import MeldFout from "../components/MeldFout.astro";
+import Situatie from "../components/Situatie.svelte";
+import Base from "../layouts/Base.astro";
+import { params as nu } from "../lib/data.ts";
+import { pensioenHulp } from "../lib/basis.ts";
+import {
+  box3VooruitblikJaren,
+  laadBox3Werkelijk,
+  laadParameters,
+  parameterJaren,
+} from "@box1lab/engine/node";
+
+/*
+ * Box 3 op basis van werkelijk rendement, een eigen tabblad naast het Scenariolab (fase 41). Vergeleken met het
+ * laatste jaar waarvoor er al parameters zijn (nu 2027: het vaste rendement met de tegenbewijsregeling).
+ */
+export function getStaticPaths() {
+  return box3VooruitblikJaren().map((jaar) => ({ params: { jaar: String(jaar) } }));
+}
+
+const regels = laadBox3Werkelijk(Number(Astro.params.jaar));
+const vergelijkJaar = Math.max(...parameterJaren().filter((j) => j < regels.jaar));
+const vergelijk = laadParameters(vergelijkJaar);
+const titel = `Box 3 in ${regels.jaar}: wat betaal je over je spaargeld en beleggingen?`;
+---
+
+<Base
+  title={`${titel} — Box1lab`}
+  description={`Vanaf ${regels.jaar} betaal je in box 3 belasting over je echte rendement. Reken uit wat dat voor jou betekent, vergeleken met ${vergelijkJaar}.`}
+  breed
+>
+  <h1>{titel}</h1>
+  <p class="intro">
+    Vanaf {regels.jaar} betaal je belasting over wat je spaargeld en beleggingen echt opbrengen, in plaats van
+    over een vast rendement. Kies je eigen rente en koersstijging en vergelijk met {vergelijkJaar}.
+  </p>
+  <Deel titel={titel} />
+  <div class="met-situatie">
+    <Situatie client:load params={nu} plakken {pensioenHulp} />
+    <Box3Pagina client:load params={vergelijk} {regels} voorbeeldParams={nu} />
+  </div>
+  <MeldFout />
+</Base>
+
+<style>
+  h1 {
+    margin: 0 0 6px;
+  }
+  .intro {
+    color: var(--muted);
+    margin: 0 0 18px;
+    max-width: 70ch;
+  }
+</style>

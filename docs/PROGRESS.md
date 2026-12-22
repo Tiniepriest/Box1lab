@@ -195,7 +195,7 @@ Voorstellen 11 en 12 van 2 november 2026 (D-073).
 
 ## Fase 33: box 3 in 2029 — klaar
 
-- [x] Rekenvoorbeeld "Box 3 in 2029" naast stap 1 op de pagina Belastingplan 2027, met eigen rendementen (D-085)
+- [x] Rekenvoorbeeld "Box 3 in 2029" naast stap 1 op de pagina Belastingplan 2027, met eigen rendementen (D-085); sinds D-109 een eigen tabblad
 - [ ] Na de Eerste Kamer: de regels in `data/vooruitblik/box3-2029.yaml` controleren; de bedragen voor 2029 met inflatiecorrectie zodra bekend
 
 ## Fase 34: verkoopbedrag in box 3 in 2029 — klaar
@@ -288,6 +288,12 @@ Voorstellen 11 en 12 van 2 november 2026 (D-073).
 - [x] Grootste fondsen erbij (D-108): Horeca en contractcatering, PFZW ziekenhuizen, ggz en sociaal werk, PME, Pensioen Schoonmaak (per uur), PGB grafimedia, UWV (franchise 2026 berekend volgens de cao-regel)
 - [ ] Nog meer regelingen. Kandidaten: Levensmiddelen (BPFL) en Gehandicaptenzorg (sites weigeren automatische verzoeken), Jeugdzorg (verdeling 2026 niet gevonden), andere PGB-sectoren, Flexsecurity, Werk en (re)Integratie, Bakkers, Vlees, MITT, Ahold, Oak; UWV-franchise vervangen als het fonds die publiceert
 - [ ] `data/pensioenregelingen/2027.yaml` als de site overgaat op 2027 (`JAAR` in `site/src/lib/data.ts`); de ABP-premie 2027 staat al in `data/parameters/2027.yaml` (D-107). Zonder bestand toont de site alleen het gemiddelde
+
+## Belastingplan 2027 en box 3 in 2029 (D-109)
+
+- [x] Regels van 2026 en 2027 naast elkaar op de pagina Belastingplan 2027
+- [x] Achtergrond (uitleg en noot) ingeklapt onderaan; toelichting bij de vergelijking achter "Hoe is dit gerekend?"
+- [x] Box 3 in 2029 een eigen tabblad naast het Scenariolab, met spaargeld en beleggingen om direct in te vullen
 
 ## Nieuw uiterlijk zonder "AI-look"
 

@@ -27,6 +27,7 @@ const PAGINAS = [
   "uitleg/marginale-druk",
   "verkiezingen/voorbeeld",
   "verkiezingen/belastingplan-2027",
+  "box3-2029",
   "methodiek",
   "over",
   "wijzigingen",
@@ -124,8 +125,8 @@ try {
   await pg.goto(`${BASIS}/voorstellen/vlaktaks-35`, { waitUntil: "networkidle" });
   const tabs = await tabblad.allTextContents();
   controleer(
-    tabs.length === 3 && /Belastingplan 2027/.test(tabs[1] ?? ""),
-    `menu: drie tabbladen (${tabs.map((t) => t.replace(/\s+/g, " ").trim()).join(" | ")})`,
+    tabs.length === 4 && /Belastingplan 2027/.test(tabs[1] ?? "") && /Box 3 in 2029/.test(tabs[3] ?? ""),
+    `menu: vier tabbladen (${tabs.map((t) => t.replace(/\s+/g, " ").trim()).join(" | ")})`,
   );
   controleer(
     (await tabblad.filter({ hasText: "Scenariolab" }).getAttribute("aria-current")) === "true" &&
@@ -288,18 +289,33 @@ try {
       !/Stap 2|Niet onafhankelijk gecontroleerd|Er zijn nog geen routes/.test(paginaTekst),
     `belastingplan 2027: aangenomen plan, ${routes} routes, geen stap 2`,
   );
+  // De achtergrond staat onderaan en is dicht (fase 41).
   controleer(
-    /Box 3 in 2027\. Er verandert bijna niets/.test((await pg.locator(".noot").textContent()) ?? ""),
-    "belastingplan 2027: noot over box 3 (D-084)",
+    /Box 3 in 2027\. Er verandert bijna niets/.test(
+      (await pg.locator(".achtergrond .noot").textContent()) ?? "",
+    ) &&
+      !(await pg.locator("details.achtergrond").evaluate((d) => (d as HTMLDetailsElement).open)) &&
+      !(await pg.locator(".achtergrond .noot").isVisible()),
+    "belastingplan 2027: achtergrond en noot over box 3 onderaan, ingeklapt (D-084, D-109)",
   );
+  const regelTabel = (await pg.locator(".regelwijzigingen").textContent()) ?? "";
   controleer(
-    /Box 3 in 2029: belasting over je echte rendement/.test(
-      (await pg.locator(".box3later").textContent()) ?? "",
-    ) && /geen spaargeld of beleggingen ingevuld/.test((await pg.locator(".box3later").textContent()) ?? ""),
-    "belastingplan 2027: rekenvoorbeeld box 3 in 2029, zonder vermogen een uitnodiging (D-085)",
+    /Wat verandert er in de regels van 2026 naar 2027\?/.test(regelTabel) &&
+      /Tarief eerste schijf/.test(regelTabel) &&
+      /Heffingsvrij vermogen per persoon/.test(regelTabel) &&
+      (await pg.locator(".box3later").count()) === 0,
+    "belastingplan 2027: regels 2026 naast 2027; box 3 in 2029 niet meer op deze pagina (D-109)",
   );
-  await pg.locator("section.situatie").getByRole("button", { name: "Vul je situatie in" }).click();
-  await pg.locator("section.situatie").locator("#beleggingen").fill("200000");
+  // Box 3 in 2029: een eigen tabblad naast het Scenariolab (fase 41, D-109).
+  await pg.goto(`${BASIS}/box3-2029`, { waitUntil: "networkidle" });
+  await pg.waitForTimeout(500);
+  controleer(
+    (await pg.getByRole("link", { name: "Box 3 in 2029" }).first().getAttribute("aria-current")) === "page" &&
+      /Wat betekent het voor jou\?/.test((await pg.locator(".box3later").textContent()) ?? "") &&
+      /geen spaargeld of beleggingen ingevuld/.test((await pg.locator(".box3later").textContent()) ?? ""),
+    "box 3 in 2029: eigen tabblad, zonder vermogen een uitnodiging (D-085, D-109)",
+  );
+  await pg.getByLabel("Beleggingen in euro").fill("200000");
   await pg.waitForTimeout(300);
   const zonderVerkoop = (await pg.locator(".box3later .later-betalen").textContent()) ?? "";
   await pg.getByLabel("Bedrag dat je verkoopt in euro").fill("10000");
@@ -312,10 +328,10 @@ try {
     /Je verkoopt niets/.test(zonderVerkoop) &&
       /Hierin zit € 476 koerswinst/.test(metVerkoop) &&
       /later betalen, niet minder/.test(metVerkoop),
-    "belastingplan 2027: box 3 in 2029 legt uit dat wachten met verkopen later betalen is (D-087)",
+    "box 3 in 2029: legt uit dat wachten met verkopen later betalen is (D-087)",
   );
-  await pg.locator("section.situatie").getByRole("button", { name: "Wis mijn gegevens" }).click();
-  await pg.waitForTimeout(300);
+  await pg.goto(`${BASIS}/verkiezingen/belastingplan-2027`, { waitUntil: "networkidle" });
+  await pg.waitForTimeout(500);
   const plan = (await pg.locator(".jaar").textContent()) ?? "";
   controleer(
     /Wat doet het plan met jou\?/.test(plan) &&
