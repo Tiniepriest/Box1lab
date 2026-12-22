@@ -51,6 +51,6 @@ bruto inkomen per jaar
 
 Bekijk het voor je eigen situatie op Jouw situatie.
 
-Parameterjaar 2026 · Modelversie 0.10.0 · Bijgewerkt 9 december 2026 · Wat is er veranderd?
+Parameterjaar 2026 · Modelversie 0.10.0 · Bijgewerkt 19 december 2026 · Wat is er veranderd?
 
 Geen stemadvies en geen officiële berekening. Hoe rekenen we? · Broncode · Meld een fout
