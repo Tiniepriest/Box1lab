@@ -299,7 +299,7 @@ Voorstellen 11 en 12 van 2 november 2026 (D-073).
 
 - [x] Werkwijze en regels in `docs/ONTWERP.md`; agents `ontwerper` en `ontwerpcriticus` in `.claude/agents/`; schermafdrukscript `ontwerp/schermafdruk.mjs`
 - [x] Ronde 2026-12: vier richtingen (formulier, krant, modernisme, kasboek) in `ontwerp/richtingen/`, met kritiek verwerkt
-- [ ] De eigenaar kiest (of mengt) een richting; daarna een besluit in `DECISIONS.md` en de omzetting naar `tokens.css` en de componenten
+- [x] De eigenaar koos geen van de vier richtingen, maar "Lichtblauw lint": een lichtblauwe kopbalk, kaarten met een rand en alles in Inter (D-111)
 
 ## Open vragen voor de eigenaar
 

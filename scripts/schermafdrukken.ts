@@ -116,7 +116,7 @@ try {
     await tp.reload({ waitUntil: "networkidle" });
     const thema = await tp.evaluate(() => document.documentElement.dataset.theme);
     controleer(
-      voor === "false" && na === "true" && achtergrond === "rgb(26, 24, 20)" && thema === "dark",
+      voor === "false" && na === "true" && achtergrond === "rgb(14, 21, 31)" && thema === "dark",
       `licht/donker: knop wisselt en de keuze blijft (${voor} → ${na}, ${achtergrond}, na herladen ${thema})`,
     );
     await tc.close();

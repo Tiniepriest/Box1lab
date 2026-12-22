@@ -135,9 +135,10 @@ label {
     gap: 14px;
   }
 }
-/* Vlakken zonder rand: een zachte schaduw maakt ze los van het papier (D-069). */
+/* Vlakken met een dun randje op de witte pagina (D-111). */
 .kaart {
   background: var(--panel);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
   box-shadow: var(--schaduw);
   padding: 22px;
@@ -201,6 +202,7 @@ table.data td.num {
 }
 .kerngetal {
   background: var(--panel);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
   box-shadow: var(--schaduw);
   padding: 14px 16px;

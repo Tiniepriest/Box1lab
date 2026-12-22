@@ -1,5 +1,6 @@
 /*
- * Design tokens: stijl "Papier" (D-069). Warm gebroken wit, serif koppen, schreefloze tekst, vlakken zonder randen.
+ * Design tokens: stijl "Lichtblauw lint" (D-111). Witte pagina, lichtblauwe kopbalk, kaarten met een dun randje,
+ * alles in Inter. Opvolger van "Papier" (D-069); groen en rood zijn ongewijzigd.
  * Groen = erop vooruit, rood = erop achteruit (keuze van de eigenaar, wijkt af van HANDOFF §7).
  * De vijf klassen winst/verlies (loss, loss2, neutral, gain2, gain) zijn per modus gecontroleerd met de
  * dataviz-validator: aangrenzende klassen zijn ook bij rood-groenblindheid te onderscheiden. Het rood is donkerder
@@ -7,16 +8,16 @@
  * (`--gain-tekst`, `--loss-tekst`) die voldoen aan WCAG AA.
  */
 :root {
-  --bg: #f6f2ea;
-  --panel: #fffdf8;
-  --fg: #1d1b18;
-  --muted: #6a6359;
-  --line: #e2dbcd;
+  --bg: #ffffff;
+  --panel: #ffffff;
+  --fg: #142235;
+  --muted: #55657a;
+  --line: #d5e2ef;
   /* Rand van invoervelden: minstens 3:1 tegen het vlak (WCAG 1.4.11); --line is alleen voor lijnen. */
-  --rand-invoer: #8a8378;
-  --soft: #efe9de;
-  --accent: #26365e;
-  --accent-soft: #e6e8ef;
+  --rand-invoer: #7a8ba0;
+  --soft: #eef4fa;
+  --accent: #0f4c81;
+  --accent-soft: #e1ecf7;
   --gain: #169065;
   --gain2: #6fcea3;
   --loss: #a82418;
@@ -33,25 +34,29 @@
   --ontvangen: #9c6bc9;
   --warn-bg: #fdf5e4;
   --warn: #8a5a00;
-  --schaduw: 0 1px 2px rgb(60 45 20 / 6%), 0 4px 16px rgb(60 45 20 / 5%);
-  --radius: 4px;
-  --f-display: "Source Serif 4", Georgia, serif;
+  --schaduw: 0 1px 2px rgb(15 40 70 / 5%);
+  --radius: 6px;
+  --f-display: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-num: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* De lichtblauwe kopbalk met het menu. */
+  --lint: #d7e7f6;
+  --lint-tekst: #0f4c81;
+  --lint-zacht: #3f5470;
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #1a1814;
-    --panel: #24211c;
-    --fg: #eee9df;
-    --muted: #aca392;
-    --line: #3a352c;
-    --rand-invoer: #7d776c;
-    --soft: #2e2a23;
-    --accent: #a9b9e4;
-    --accent-soft: #2a2f40;
+    --bg: #0e151f;
+    --panel: #141e2b;
+    --fg: #e4ecf5;
+    --muted: #9aabbf;
+    --line: #253548;
+    --rand-invoer: #5c7089;
+    --soft: #1a2738;
+    --accent: #8cc0ee;
+    --accent-soft: #1b3048;
     --gain: #58c295;
     --gain2: #2e644d;
     --loss: #d95544;
@@ -60,27 +65,30 @@
     --loss-tekst: #ea846e;
     --zero: #7d776c;
     --neutral: #2c2a26;
-    --op-sterk: #1a1814;
+    --op-sterk: #0e151f;
     --box1: #6f8fd6;
     --box3: #b47a22;
     --ontvangen: #9a52b8;
     --warn-bg: #2b2716;
     --warn: #e8c06a;
     --schaduw: 0 1px 2px rgb(0 0 0 / 30%);
+    --lint: #1a3050;
+    --lint-tekst: #cfe3f7;
+    --lint-zacht: #a9c3de;
     color-scheme: dark;
   }
 }
 
 :root[data-theme="dark"] {
-  --bg: #1a1814;
-  --panel: #24211c;
-  --fg: #eee9df;
-  --muted: #aca392;
-  --line: #3a352c;
-  --rand-invoer: #7d776c;
-  --soft: #2e2a23;
-  --accent: #a9b9e4;
-  --accent-soft: #2a2f40;
+  --bg: #0e151f;
+  --panel: #141e2b;
+  --fg: #e4ecf5;
+  --muted: #9aabbf;
+  --line: #253548;
+  --rand-invoer: #5c7089;
+  --soft: #1a2738;
+  --accent: #8cc0ee;
+  --accent-soft: #1b3048;
   --gain: #58c295;
   --gain2: #2e644d;
   --loss: #d95544;
@@ -89,12 +97,15 @@
   --loss-tekst: #ea846e;
   --zero: #7d776c;
   --neutral: #2c2a26;
-  --op-sterk: #1a1814;
+  --op-sterk: #0e151f;
   --box1: #6f8fd6;
   --box3: #b47a22;
   --ontvangen: #9a52b8;
   --warn-bg: #2b2716;
   --warn: #e8c06a;
   --schaduw: 0 1px 2px rgb(0 0 0 / 30%);
+  --lint: #1a3050;
+  --lint-tekst: #cfe3f7;
+  --lint-zacht: #a9c3de;
   color-scheme: dark;
 }

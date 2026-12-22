@@ -132,6 +132,7 @@
     display: flex;
     flex-direction: column;
     background: var(--panel);
+    border: 1px solid var(--line);
     border-radius: var(--radius);
     box-shadow: var(--schaduw);
     padding: 8px 12px;

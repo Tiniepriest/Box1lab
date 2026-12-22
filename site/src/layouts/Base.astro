@@ -2,9 +2,7 @@
 import "@fontsource/inter/400.css";
 import "@fontsource/inter/500.css";
 import "@fontsource/inter/600.css";
-import "@fontsource/source-serif-4/400.css";
-import "@fontsource/source-serif-4/600.css";
-import "@fontsource/source-serif-4/600-italic.css";
+import "@fontsource/inter/700.css";
 import "../styles/global.css";
 import { MODEL_VERSIE, actueel, box3Vooruitblik, changelog, params, pad } from "../lib/data.ts";
 import { SLEUTEL } from "../lib/opslag.ts";
@@ -68,8 +66,8 @@ const bijmenu = [
     <meta http-equiv="Content-Security-Policy" content="connect-src 'self'" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f6f2ea" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#1a1814" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#d7e7f6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1a3050" media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/svg+xml" href={pad("favicon.svg")} />
     <link rel="sitemap" href={pad("sitemap-index.xml")} />
     <title>{title}</title>
@@ -80,7 +78,7 @@ const bijmenu = [
         const thema = localStorage.getItem("box1lab-thema");
         if (thema === "light" || thema === "dark") {
           document.documentElement.dataset.theme = thema;
-          const kleur = thema === "dark" ? "#1a1814" : "#f6f2ea";
+          const kleur = thema === "dark" ? "#1a3050" : "#d7e7f6";
           for (const m of document.querySelectorAll('meta[name="theme-color"]'))
             m.setAttribute("content", kleur);
         }
@@ -181,7 +179,7 @@ const bijmenu = [
             knop.addEventListener("click", () => {
               const thema = donker() ? "light" : "dark";
               html.dataset.theme = thema;
-              const kleur = thema === "dark" ? "#1a1814" : "#f6f2ea";
+              const kleur = thema === "dark" ? "#1a3050" : "#d7e7f6";
               for (const m of document.querySelectorAll('meta[name="theme-color"]'))
                 m.setAttribute("content", kleur);
               try {
@@ -256,9 +254,10 @@ const bijmenu = [
     padding: 8px 12px;
     z-index: 10;
   }
+  /* De lichtblauwe kopbalk met het menu (D-111). */
   .site-header {
-    border-bottom: 1px solid var(--line);
-    background: var(--bg);
+    background: var(--lint);
+    padding-bottom: 8px;
   }
   .kop {
     display: flex;
@@ -271,10 +270,10 @@ const bijmenu = [
   .logo {
     margin-right: auto;
     font-family: var(--f-display);
-    font-weight: 600;
-    font-style: italic;
+    font-weight: 700;
     font-size: 26px;
-    color: var(--fg);
+    letter-spacing: -0.01em;
+    color: var(--lint-tekst);
     text-decoration: none;
   }
   .bij ul {
@@ -287,7 +286,7 @@ const bijmenu = [
     gap: 4px 16px;
   }
   .bij a {
-    color: var(--muted);
+    color: var(--lint-zacht);
     text-decoration: none;
     font-size: 14px;
     padding: 6px 0;
@@ -295,7 +294,7 @@ const bijmenu = [
   }
   .bij a:hover,
   .bij a[aria-current] {
-    color: var(--accent);
+    color: var(--lint-tekst);
     text-decoration: underline;
     text-underline-offset: 4px;
   }
@@ -309,15 +308,14 @@ const bijmenu = [
     width: 36px;
     height: 36px;
     padding: 0;
-    border: 1px solid var(--line);
+    border: 1px solid color-mix(in srgb, var(--lint-tekst) 35%, transparent);
     border-radius: var(--radius);
     background: none;
-    color: var(--muted);
+    color: var(--lint-tekst);
     cursor: pointer;
   }
   .thema:hover {
-    color: var(--accent);
-    border-color: var(--accent);
+    border-color: var(--lint-tekst);
   }
   /* Het icoon toont waar je naartoe gaat: een maan in licht, een zon in donker. */
   .thema .zon,
@@ -331,8 +329,8 @@ const bijmenu = [
     list-style: none;
     cursor: pointer;
     font-size: 14px;
-    color: var(--muted);
-    border: 1px solid var(--line);
+    color: var(--lint-tekst);
+    border: 1px solid color-mix(in srgb, var(--lint-tekst) 35%, transparent);
     border-radius: var(--radius);
     padding: 4px 10px;
   }
@@ -373,20 +371,20 @@ const bijmenu = [
     justify-content: center;
     gap: 6px;
     height: 100%;
-    padding: 10px 16px 8px;
-    border-bottom: 3px solid transparent;
-    color: var(--fg);
+    padding: 8px 16px;
+    border-radius: var(--radius);
+    color: var(--lint-tekst);
     font-weight: 500;
     font-size: 16px;
     text-decoration: none;
   }
   .tabbladen a:hover {
-    color: var(--accent);
-    border-bottom-color: var(--line);
+    background: color-mix(in srgb, var(--lint-tekst) 10%, transparent);
   }
+  /* Het actieve tabblad is een gevuld blokje. */
   .tabbladen a[aria-current] {
-    color: var(--accent);
-    border-bottom-color: var(--accent);
+    background: var(--accent);
+    color: var(--panel);
   }
   .vink {
     display: none;
@@ -400,6 +398,10 @@ const bijmenu = [
   :global(html[data-situatie="ja"]) .vink {
     display: inline-block;
   }
+  .tabbladen a[aria-current] .vink {
+    color: var(--accent);
+    background: var(--panel);
+  }
   @media (max-width: 640px) {
     .bij-lijst {
       display: none;
@@ -411,13 +413,13 @@ const bijmenu = [
       display: grid;
       grid-auto-columns: minmax(0, 1fr);
       grid-auto-flow: column;
-      gap: 0;
+      gap: 2px;
     }
     .tabbladen a {
       font-size: 14px;
       line-height: 1.25;
       text-align: center;
-      padding: 10px 4px 8px;
+      padding: 8px 4px;
     }
   }
   main {

@@ -1,6 +1,6 @@
 /*
  * Deelafbeeldingen (Open Graph, 1200 × 630) tijdens de build: Satori zet een opmaak om naar SVG, resvg naar PNG.
- * Kleuren uit de lichte designtokens; lettertypen Inter en Source Serif 4 (lokaal, geen externe dienst).
+ * Kleuren uit de lichte designtokens (D-111); lettertype Inter (lokaal, geen externe dienst).
  */
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -21,28 +21,22 @@ const LETTERS = [
     weight: 600 as const,
   },
   {
-    name: "Serif",
-    data: font("@fontsource/source-serif-4", "source-serif-4-latin-600-normal.woff"),
-    weight: 600 as const,
-  },
-  {
-    name: "Serif",
-    data: font("@fontsource/source-serif-4", "source-serif-4-latin-600-italic.woff"),
-    weight: 600 as const,
-    style: "italic" as const,
+    name: "Inter",
+    data: font("@fontsource/inter", "inter-latin-700-normal.woff"),
+    weight: 700 as const,
   },
 ];
 
 const KLEUR = {
-  bg: "#f6f2ea",
-  panel: "#fffdf8",
-  fg: "#1d1b18",
-  muted: "#6a6359",
-  accent: "#26365e",
+  bg: "#ffffff",
+  panel: "#ffffff",
+  fg: "#142235",
+  muted: "#55657a",
+  accent: "#0f4c81",
   gain: "#169065",
   loss: "#a82418",
   zero: "#9a948a",
-  line: "#e2dbcd",
+  line: "#d5e2ef",
 };
 
 type Knoop = { type: string; props: Record<string, unknown> & { children?: unknown } };
@@ -134,18 +128,14 @@ export async function maakAfbeelding(k: Kaart): Promise<ArrayBuffer> {
       fontFamily: "Inter",
       color: KLEUR.fg,
     },
-    h(
-      "div",
-      { fontFamily: "Serif", fontSize: 32, fontWeight: 600, fontStyle: "italic", color: KLEUR.accent },
-      "Box1lab",
-    ),
+    h("div", { fontSize: 32, fontWeight: 700, color: KLEUR.accent }, "Box1lab"),
     h(
       "div",
       { height: 400, flexShrink: 0, alignItems: "center", gap: 48, marginTop: 24, marginBottom: 24 },
       h(
         "div",
         { flexDirection: "column", width: k.decielen ? 620 : 1088, flexShrink: 0, gap: 20 },
-        h("div", { fontFamily: "Serif", fontSize: 52, fontWeight: 600, lineHeight: 1.1 }, k.titel),
+        h("div", { fontSize: 52, fontWeight: 700, lineHeight: 1.1, letterSpacing: -1 }, k.titel),
         h("div", { fontSize: 30, lineHeight: 1.35, color: KLEUR.fg }, k.zin),
       ),
       ...(staven ? [staven] : []),
