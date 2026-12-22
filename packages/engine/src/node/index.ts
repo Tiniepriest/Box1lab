@@ -119,6 +119,15 @@ export function laadVerkiezing(
 }
 
 /** De publieke lijst van wijzigingen, nieuwste bovenaan. */
+/** Jaren waarvoor er regels voor box 3 op basis van werkelijk rendement zijn (data/vooruitblik/box3-<jaar>.yaml). */
+export function box3VooruitblikJaren(): number[] {
+  return readdirSync(join(DATA_MAP, "vooruitblik"))
+    .map((f) => /^box3-(\d{4})\.yaml$/.exec(f)?.[1])
+    .filter((j): j is string => j !== undefined)
+    .map(Number)
+    .sort((a, b) => a - b);
+}
+
 /** Regels voor box 3 op basis van werkelijk rendement in een later jaar (data/vooruitblik/box3-<jaar>.yaml). */
 export function laadBox3Werkelijk(jaar: number): Box3Werkelijk {
   const w = valideerBox3Werkelijk(

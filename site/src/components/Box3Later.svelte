@@ -16,12 +16,15 @@
     params,
     regels,
     invoer,
+    kop,
   }: {
     /** De regels van het jaar waarmee we vergelijken (het basispad, bijvoorbeeld 2027). */
     params: Parameters;
     /** De regels voor werkelijk rendement (data/vooruitblik). */
     regels: Box3Werkelijk;
     invoer: Invoer;
+    /** Kop van het blok; standaard "Box 3 in <jaar>: belasting over je echte rendement". */
+    kop?: string;
   } = $props();
 
   const v = regels.voorbeeld;
@@ -66,15 +69,14 @@
 </script>
 
 <section class="kaart box3later" aria-labelledby="titel-box3later">
-  <h2 id="titel-box3later">Box 3 in {later}: belasting over je echte rendement</h2>
+  <h2 id="titel-box3later">{kop ?? `Box 3 in ${later}: belasting over je echte rendement`}</h2>
   {#if !situatie || !u}
     <p class="waarschuwing">Vul alle velden in met een getal (0 mag ook).</p>
   {:else if situatie.bank + situatie.overig <= 0}
     <p>
       Vanaf {later} betaal je in box 3 belasting over wat je spaargeld en beleggingen echt opbrengen, in plaats
       van over een vast rendement. {samen ? "Jullie hebben" : "Je hebt"} geen spaargeld of beleggingen ingevuld.
-      Vul ze in bij
-      {samen ? "jullie" : "je"} situatie om te zien wat er voor {samen ? "jullie" : "jou"} verandert.
+      Vul ze hierboven in om te zien wat er voor {samen ? "jullie" : "jou"} verandert.
     </p>
   {:else}
     <p class="kern">

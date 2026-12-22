@@ -10,8 +10,6 @@ soort: akkoord
 # Laatste stemming: de Eerste Kamer (de Tweede Kamer stemde op 12 november 2026).
 datum: 2026-12-15
 aangenomen: true
-# Rekenvoorbeeld box 3 op basis van werkelijk rendement naast de vergelijking met 2026 (fase 33, D-085).
-box3Vooruitblik: 2029
 basispad:
   jaar: 2027
   toelichting: "Het Belastingplan 2027 zoals de Tweede Kamer het op 12 november 2026 aannam en de Eerste Kamer op 15 december 2026. De belastingen, de toeslagen, de zorgpremie, de AOW en de bijstand zijn de officiële bedragen. De kinderbijslag en het kindgebonden budget zijn nog geraamd met de gewone jaarlijkse verhoging, tot SVB en Dienst Toeslagen de bedragen publiceren."

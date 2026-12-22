@@ -6,7 +6,7 @@ import "@fontsource/source-serif-4/400.css";
 import "@fontsource/source-serif-4/600.css";
 import "@fontsource/source-serif-4/600-italic.css";
 import "../styles/global.css";
-import { MODEL_VERSIE, actueel, changelog, params, pad } from "../lib/data.ts";
+import { MODEL_VERSIE, actueel, box3Vooruitblik, changelog, params, pad } from "../lib/data.ts";
 import { SLEUTEL } from "../lib/opslag.ts";
 import { REPO, meldFoutUrl } from "../lib/project.ts";
 
@@ -47,6 +47,10 @@ const tabbladen = [
   // De nieuwste echte verkiezing of vergelijking van routes, als die er is.
   ...(actueel ? [{ href: pad(`verkiezingen/${actueel.id}`), label: actueel.menu ?? actueel.naam }] : []),
   { href: pad("lab"), label: "Scenariolab", onder: [pad("voorstellen")] },
+  // Box 3 op werkelijk rendement, naast het lab (fase 41).
+  ...(box3Vooruitblik
+    ? [{ href: pad(`box3-${box3Vooruitblik}`), label: `Box 3 in ${box3Vooruitblik}` }]
+    : []),
 ];
 // Bijmenu: lezen over het stelsel en over Box1lab.
 const bijmenu = [

@@ -4,6 +4,7 @@
  */
 import { MODEL_VERSIE } from "@box1lab/engine";
 import {
+  box3VooruitblikJaren,
   laadChangelog,
   laadGiniLanden,
   laadKalibratie,
@@ -32,6 +33,8 @@ export const actueel =
     .sort((a, b) => b.datum.localeCompare(a.datum))[0] ?? null;
 /** Parameters van volgend jaar, als die er al zijn (vaak eerst voorlopig): voor "Wat verandert er?". */
 export const volgendJaar = parameterJaren().includes(JAAR + 1) ? laadParameters(JAAR + 1) : null;
+/** Het nieuwste jaar met regels voor box 3 op werkelijk rendement: een eigen tabblad (fase 41). */
+export const box3Vooruitblik = box3VooruitblikJaren().at(-1) ?? null;
 export { MODEL_VERSIE };
 
 export { pad } from "./pad.ts";
