@@ -1,8 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
+  GEMIDDELD,
   geschattePensioenpremie,
   pensioenSchatting,
+  premieVolgensKoppeling,
   premieVolgensRegeling,
+  valideerInvoer,
   valideerPensioenregelingen,
   zoekRegelingen,
 } from "../src/index.ts";
@@ -84,6 +87,75 @@ describe("pensioenregelingen (D-104)", () => {
     );
   });
 
+  describe("uitbreiding met de grootste fondsen (D-108)", () => {
+    it("PME: maximaal 10,89% boven € 19.172, zoals het rekenvoorbeeld van het fonds", () => {
+      const pme = regeling("pme");
+      expect(pme.werknemerMaximaal).toBe(true);
+      // PME: bij € 50.000 is de werknemersbijdrage maximaal € 3.357,17 per jaar.
+      expect(premieVolgensRegeling(50000, { deeltijd: 1 }, pme)).toBeCloseTo(3357.17, 2);
+      expect(premieVolgensRegeling(150000, { deeltijd: 1 }, pme)).toBeCloseTo((100731 - 19172) * 0.1089, 6);
+    });
+
+    it("Horeca: 8,4% boven de franchise plus 0,17% nabestaandenpensioen over het hele loon, tot € 52.294", () => {
+      const horeca = regeling("horeca");
+      expect(premieVolgensRegeling(30000, { deeltijd: 1 }, horeca)).toBeCloseTo(
+        (30000 - 15308) * 0.084 + 30000 * 0.0017,
+        6,
+      );
+      expect(premieVolgensRegeling(60000, { deeltijd: 1 }, horeca)).toBeCloseTo(
+        (52294 - 15308) * 0.084 + 52294 * 0.0017,
+        6,
+      );
+      expect(regeling("contractcatering").delen).toEqual(horeca.delen);
+    });
+
+    it("Schoonmaak: franchise en maximum per gewerkt uur", () => {
+      // 30 uur per week, € 20 per uur: (20 − 7,72) × (8,6% + 2,1%) per uur.
+      expect(premieVolgensRegeling(20 * 30 * 52, { urenPerWeek: 30 }, regeling("schoonmaak"))).toBeCloseTo(
+        (20 - 7.72) * (0.086 + 0.021) * 30 * 52,
+        6,
+      );
+    });
+
+    it("PFZW-sectoren: ziekenhuizen en ggz betalen de helft, sociaal werk 12,9% zonder WIA-excedent", () => {
+      for (const id of ["pfzw-ziekenhuizen", "pfzw-ggz"])
+        expect(premieVolgensRegeling(160000, { deeltijd: 1 }, regeling(id))).toBeCloseTo(
+          premieVolgensRegeling(160000, { deeltijd: 1 }, regeling("pfzw-vvt")),
+          6,
+        );
+      expect(premieVolgensRegeling(160000, { deeltijd: 1 }, regeling("pfzw-sociaal-werk"))).toBeCloseTo(
+        (137800 - 17283) * 0.129,
+        6,
+      );
+    });
+
+    it("PGB Grafimedia en UWV: het werknemersdeel is een maximum", () => {
+      expect(regeling("pgb-grafimedia").werknemerMaximaal).toBe(true);
+      expect(premieVolgensRegeling(50000, { deeltijd: 1 }, regeling("pgb-grafimedia"))).toBeCloseTo(
+        (50000 - 18958) * 0.0901,
+        6,
+      );
+      expect(regeling("uwv").werknemerMaximaal).toBe(true);
+      expect(premieVolgensRegeling(50000, { deeltijd: 1 }, regeling("uwv"))).toBeCloseTo(
+        (50000 - 19131) * 0.0971,
+        6,
+      );
+    });
+
+    it("te vinden op sector en fonds", () => {
+      expect(zoekRegelingen(r26.regelingen, "kok").map((r) => r.id)).toEqual(["horeca"]);
+      expect(zoekRegelingen(r26.regelingen, "glazenwasser").map((r) => r.id)).toEqual(["schoonmaak"]);
+      expect(zoekRegelingen(r26.regelingen, "metalektro").map((r) => r.id)).toEqual(["pme"]);
+      // "uwv" zit ook in "bouwvakker"; wat in de naam of het fonds past, staat eerst.
+      expect(zoekRegelingen(r26.regelingen, "uwv").map((r) => r.id)).toEqual(["uwv", "bpfbouw-bouw-infra"]);
+      // Een umc valt onder ABP, een algemeen ziekenhuis onder PFZW: beide komen naar voren.
+      expect(zoekRegelingen(r26.regelingen, "ziekenhuis").map((r) => r.id)).toEqual([
+        "abp",
+        "pfzw-ziekenhuizen",
+      ]);
+    });
+  });
+
   it("verzekeraar of APF: de werkgever bepaalt, dus geen premie uit de lijst", () => {
     const w = regeling("werkgever-bepaalt");
     expect(w.werkgeverBepaalt).toBe(true);
@@ -100,7 +172,7 @@ describe("pensioenregelingen (D-104)", () => {
   it("zoeken op sector, beroep of fonds, zonder hoofdletters", () => {
     expect(zoekRegelingen(r26.regelingen, "Leraar").map((r) => r.id)).toEqual(["abp"]);
     expect(zoekRegelingen(r26.regelingen, "thuiszorg").map((r) => r.id)).toEqual(["pfzw-vvt"]);
-    expect(zoekRegelingen(r26.regelingen, "pfzw").length).toBe(2);
+    expect(zoekRegelingen(r26.regelingen, "pfzw").length).toBe(5);
     expect(zoekRegelingen(r26.regelingen, "").length).toBe(r26.regelingen.length);
     expect(zoekRegelingen(r26.regelingen, "astronaut")).toEqual([]);
     expect(zoekRegelingen(r26.regelingen, "uitzendkracht").map((r) => r.id)).toEqual(["stipp"]);
@@ -121,5 +193,59 @@ describe("pensioenregelingen (D-104)", () => {
     expect(midden / 50000).toBeLessThan(0.08);
     expect(geschattePensioenpremie(0, s)).toBe(0);
     expect(geschattePensioenpremie(1e7, s)).toBeCloseTo((1e7 * s.at(-1)!.percentage) / 100, 6);
+  });
+
+  describe("premie rekent mee met het loon (D-106)", () => {
+    const schatting = pensioenSchatting(laadPopulatie(2026).huishoudens);
+    const hulp = { regelingen: r26.regelingen, schatting };
+
+    it("ABP: bij een ander loon opnieuw boven de franchise, met dezelfde deeltijd", () => {
+      const k = { id: "abp", deeltijd: 0.8 };
+      for (const loon of [20000, 44000, 60000, 150000])
+        expect(premieVolgensKoppeling(loon, k, hulp)).toBeCloseTo(
+          premieVolgensRegeling(loon, { deeltijd: 0.8 }, regeling("abp")),
+          6,
+        );
+      // Onder de franchise (naar rato) geen premie; zonder deeltijd voltijd.
+      expect(premieVolgensKoppeling(15000, k, hulp)).toBe(0);
+      expect(premieVolgensKoppeling(50000, { id: "abp" }, hulp)).toBeCloseTo((50000 - 19200) * 0.0813, 6);
+    });
+
+    it("per uur met de uren, het gemiddelde bij het nieuwe loon, en null als er geen bedrag is", () => {
+      expect(premieVolgensKoppeling(39000, { id: "stipp", urenPerWeek: 30 }, hulp)).toBeCloseTo(
+        premieVolgensRegeling(39000, { urenPerWeek: 30 }, regeling("stipp")),
+        6,
+      );
+      expect(premieVolgensKoppeling(70000, { id: GEMIDDELD }, hulp)).toBeCloseTo(
+        geschattePensioenpremie(70000, schatting),
+        6,
+      );
+      expect(premieVolgensKoppeling(50000, { id: "werkgever-bepaalt" }, hulp)).toBeNull();
+      expect(premieVolgensKoppeling(50000, { id: "bestaat-niet" }, hulp)).toBeNull();
+    });
+
+    it("de koppeling mag in de invoer staan, en 'gemiddeld' is geen id van een regeling", () => {
+      const persoon = {
+        leeftijd: 40,
+        soort: "loondienst",
+        bedrag: 4000,
+        periode: "maand",
+        inclusiefVakantiegeld: false,
+        pensioenpremiePerMaand: 200,
+        pensioenregeling: { id: "abp", deeltijd: 1 },
+      };
+      const invoer = {
+        personen: [persoon],
+        kinderen: [],
+        wonen: "huur",
+        huurPerMaand: 0,
+        woz: 0,
+        hypotheekrente: 0,
+        vermogen: 0,
+      };
+      expect(valideerInvoer(invoer).personen[0]!.pensioenregeling).toEqual({ id: "abp", deeltijd: 1 });
+      const fout = { ...regeling("abp"), id: GEMIDDELD };
+      expect(() => valideerPensioenregelingen({ jaar: 2026, regelingen: [fout] })).toThrow(/gereserveerd/);
+    });
   });
 });

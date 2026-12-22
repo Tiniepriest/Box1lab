@@ -279,12 +279,12 @@ try {
       plaatje.headers.get("content-type") === "image/png",
     "belastingplan 2027: eigen deelplaatje",
   );
-  // Aangenomen in de Tweede Kamer (D-083): geen routes meer, alleen wat het plan met jou doet.
+  // Aangenomen (D-083, D-107): geen routes meer, alleen wat het plan met jou doet.
   const routes = await pg.locator("details.partij").count();
   const paginaTekst = (await pg.textContent("body")) ?? "";
   controleer(
     routes === 0 &&
-      /Aangenomen in de Tweede Kamer op 12 november 2026/.test(paginaTekst) &&
+      /Aangenomen door de Tweede Kamer en op 15 december 2026 door de Eerste Kamer/.test(paginaTekst) &&
       !/Stap 2|Niet onafhankelijk gecontroleerd|Er zijn nog geen routes/.test(paginaTekst),
     `belastingplan 2027: aangenomen plan, ${routes} routes, geen stap 2`,
   );

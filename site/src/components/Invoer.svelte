@@ -2,15 +2,18 @@
   import {
     bijstandsnormPerJaar,
     heeftAowLeeftijd,
+    GEMIDDELD,
     geschattePensioenpremie,
     pensioengevendLoon,
     persoonInvoerSchema,
+    premieVolgensKoppeling,
     premieVolgensRegeling,
     renteUitHypotheek,
     zoekRegelingen,
     type Invoer,
     type Parameters,
     type PensioenHulp,
+    type PensioenKoppeling,
     type PersoonInvoer,
   } from "@box1lab/engine";
   import { untrack } from "svelte";
@@ -146,10 +149,13 @@
   let urenPerWeek = $state(0);
   function zetPremieHulp(i: number) {
     premieVan = i;
+    // Koos je eerder een regeling, dan staat die weer klaar.
+    const k = invoer.personen[i]?.pensioenregeling;
+    const eerder = k && k.id !== GEMIDDELD ? pensioenHulp?.regelingen.find((r) => r.id === k.id) : undefined;
     zoek = "";
-    gekozen = null;
-    deeltijd = 100;
-    urenPerWeek = 0;
+    gekozen = eerder?.id ?? null;
+    deeltijd = Math.round((k?.deeltijd ?? 1) * 100);
+    urenPerWeek = k?.urenPerWeek ?? 0;
   }
   const premieLoon = $derived.by(() => {
     const p = invoer.personen[premieVan];
@@ -169,9 +175,39 @@
   const premieGemiddeld = $derived(
     pensioenHulp ? geschattePensioenpremie(premieLoon, pensioenHulp.schatting) : 0,
   );
-  function neemPremieOver(i: number, perJaar: number) {
-    invoer.personen[i]!.pensioenpremiePerMaand = Math.round(perJaar / 12);
+  function neemPremieOver(i: number, perJaar: number, koppeling: PensioenKoppeling) {
+    const p = invoer.personen[i]!;
+    p.pensioenpremiePerMaand = Math.round(perJaar / 12);
+    p.pensioenregeling = koppeling;
     sluitHulp();
+  }
+  function koppelingRegeling(): PensioenKoppeling {
+    return regeling?.perUur
+      ? { id: regeling.id, urenPerWeek }
+      : { id: regeling!.id, deeltijd: deeltijd / 100 };
+  }
+  // De premie rekent mee als het loon verandert (D-106): met de gekozen regeling (franchise, maximum, deeltijd) of
+  // het gemiddelde bij het nieuwe loon. Wie zelf een bedrag invult, haalt de koppeling weg.
+  $effect(() => {
+    if (!pensioenHulp) return;
+    for (const p of invoer.personen) {
+      if (!p.pensioenregeling || p.soort !== "loondienst") continue;
+      const perJaar = premieVolgensKoppeling(pensioengevendLoon(p, params), p.pensioenregeling, pensioenHulp);
+      if (perJaar === null) continue;
+      const perMaand = Math.round(perJaar / 12);
+      if (p.pensioenpremiePerMaand !== perMaand) p.pensioenpremiePerMaand = perMaand;
+    }
+  });
+  function koppelingTekst(k: PensioenKoppeling): string | null {
+    if (k.id === GEMIDDELD) return "het gemiddelde bij je loon";
+    const r = pensioenHulp?.regelingen.find((x) => x.id === k.id);
+    if (!r || r.werkgeverBepaalt) return null;
+    const omvang = r.perUur
+      ? `, ${getal(k.urenPerWeek ?? 0)} uur per week`
+      : (k.deeltijd ?? 1) < 1
+        ? `, ${procent((k.deeltijd ?? 1) * 100, 0)} van een volle week`
+        : "";
+    return `${r.fonds}: ${r.naam}${omvang}`;
   }
 
   function leesGetal(e: Event): number {
@@ -324,7 +360,14 @@
                   type="number"
                   min="0"
                   step="10"
-                  bind:value={persoon.pensioenpremiePerMaand}
+                  bind:value={
+                    () => persoon.pensioenpremiePerMaand,
+                    (v) => {
+                      // Zelf een bedrag invullen: dan rekent de premie niet meer mee met het loon (D-106).
+                      persoon.pensioenregeling = undefined;
+                      persoon.pensioenpremiePerMaand = v;
+                    }
+                  }
                 />
                 {#if pensioenHulp}<button
                     type="button"
@@ -338,6 +381,12 @@
                   >{/if}
               </div>
             </div>
+            {#if pensioenHulp && persoon.pensioenregeling && koppelingTekst(persoon.pensioenregeling)}
+              <p class="notitie gekoppeld">
+                Berekend met {koppelingTekst(persoon.pensioenregeling)}. Verandert je loon, dan rekent de
+                premie mee.
+              </p>
+            {/if}
             {#if hulp === `premie-${i}`}
               <div
                 id="rekenhulp-premie-{i}"
@@ -429,7 +478,7 @@
                         <button
                           type="button"
                           class="primair"
-                          onclick={() => neemPremieOver(i, premieRegeling)}
+                          onclick={() => neemPremieOver(i, premieRegeling, koppelingRegeling())}
                         >
                           Gebruik {euro(premieRegeling / 12)} per maand
                         </button>
@@ -450,7 +499,10 @@
                         1,
                       )} van hun loon aan pensioenpremie (CBS).
                     </p>
-                    <button type="button" onclick={() => neemPremieOver(i, premieGemiddeld)}>
+                    <button
+                      type="button"
+                      onclick={() => neemPremieOver(i, premieGemiddeld, { id: GEMIDDELD })}
+                    >
                       Gebruik het gemiddelde: {euro(premieGemiddeld / 12)} per maand
                     </button>
                   </div>
@@ -774,6 +826,9 @@
   }
   .rekenvak {
     position: relative;
+  }
+  .notitie.gekoppeld {
+    margin-top: 4px;
   }
   .metknop {
     display: flex;

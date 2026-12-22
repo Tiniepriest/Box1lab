@@ -1164,3 +1164,49 @@ Op verzoek van de eigenaar (9 december 2026): meer regelingen, ook commerciële 
 Verder `urenPerWeek` (alleen uitleg: architecten rekenen met 40 uur als voltijd) en een risicodeel zonder franchise (BPF Schilders: 0,615% over het hele pensioenloon tot het maximum).
 
 Nog niet: Horeca & Catering (franchise 2026 niet gevonden), Pensioen Schoonmaak (documenten 2026 niet bereikbaar), PME (verdeling niet gevonden), PFZW-cao's buiten VVT en Kinderopvang, Koopvaardij (alleen de totale premie). `premieVolgensRegeling` krijgt nu `{ deeltijd }` of `{ urenPerWeek }`. Geen rekenregel van het model veranderd: golden gelijk, geen nieuwe `MODEL_VERSIE`.
+
+### D-106 De pensioenpremie rekent mee als het loon verandert
+
+Op verzoek van de eigenaar (18 december 2026): wie in de rekenhulp een regeling kiest (bijvoorbeeld ABP) en daarna het bruto loon verandert, moet een premie zien die meebeweegt, met franchise en maximum.
+
+**Koppeling in de invoer.** Neem je in de rekenhulp een bedrag over, dan bewaart het formulier ook waar het vandaan komt: `pensioenregeling: { id, deeltijd?, urenPerWeek? }` bij de persoon (`persoonInvoerSchema`), met `id` een regeling uit `data/pensioenregelingen/<jaar>.yaml` of `"gemiddeld"` (`GEMIDDELD`, daarom geen id van een regeling meer). Optioneel, dus oude bewaarde situaties blijven geldig. Het model rekent er niet mee: alleen met `pensioenpremiePerMaand`.
+
+**Meerekenen.** `premieVolgensKoppeling` (engine) rekent de premie per jaar uit met `premieVolgensRegeling` (zelfde deeltijd of uren, franchise en maximum naar rato) of `geschattePensioenpremie` bij het nieuwe loon. Het formulier doet dat bij elke wijziging en zet het afgeronde maandbedrag in het veld. Een verandering van het loon lezen we als een ander uurloon, niet als meer of minder uren: wie meer uren gaat werken, past de deeltijd aan in de rekenhulp (die opent met de eerdere keuze).
+
+**Wanneer niet.** Typ je zelf een bedrag in het vak, dan vervalt de koppeling en blijft je bedrag staan. Staat de regeling er niet (meer) in, of bepaalt de werkgever de premie, dan blijft het laatste bedrag staan. Onder het vak staat met welke regeling we rekenen.
+
+Geen rekenregel van het model veranderd: golden gelijk, geen nieuwe `MODEL_VERSIE`.
+
+### D-107 Belastingplan 2027 aangenomen door de Eerste Kamer; meer officiële bedragen 2027
+
+Op verzoek van de eigenaar (18 december 2026): nagaan of 2027 nog klopt.
+
+**Stemming.** De Eerste Kamer nam het Belastingplan 2027 op 15 december 2026 ongewijzigd aan (https://www.eerstekamer.nl/wetsvoorstel/37022_belastingplan_2027), en dezelfde dag de Wet werkelijk rendement box 3 en de novelle. De aangenomen motie over de personeelskorting verandert de wet niet. Daarom: "onder voorbehoud van de stemming" weg uit de bronnen; de pagina Belastingplan 2027 zegt nu "aangenomen door de Tweede Kamer en op 15 december 2026 door de Eerste Kamer" (`datum` is de laatste stemming); het deelplaatje zegt "Aangenomen".
+
+**Nu officieel** (bronnen in `data/parameters/2027.yaml`):
+
+- AOW per 1 januari 2027 (SVB): € 1.697,79 en € 111,81 vakantiegeld per maand alleenstaand, € 1.163,36 en € 79,87 per partner. De raming lag € 1,56 en € 0,61 lager; het vakantiegeld stijgt meer dan we raamden (+€ 4,88 en +€ 3,49 per maand).
+- Bijstandsnormen per 1 januari 2027 (Rijksoverheid): € 1.448,05 en € 2.068,63; de raming was € 0,51 en € 0,73 hoger.
+- Vermogensgrenzen zorgtoeslag en kindgebonden budget (€ 119.122 en € 158.748, gelijk aan de raming) en huurtoeslag (€ 39.480 en € 78.960, € 1 hoger).
+- Kinderopvangtoeslag: de tabel 2027 (Rijksoverheid). Tot een toetsingsinkomen van € 71.903 96%; daarboven hoger dan in 2026. We rekenden tijdelijk met de tabel van 2026, dus gezinnen met opvang en een inkomen boven ongeveer € 60.000 krijgen nu meer (voorbeeld: twee werkenden met € 90.000 en € 70.000 en twee kinderen op de dagopvang: +€ 1.025 per jaar).
+- ABP-premie 2027 (premietabel ABP): werknemersdeel 7,32% spaarpremie en 0,38% risicopremies boven € 19.900, en 0,25% nabestaandenrisico zonder franchise. Het parameterschema heeft één percentage en één franchise; 7,70% × (loon − € 19.900) + 0,25% × loon = 7,95% × (loon − € 19.274), precies gelijk voor lonen vanaf de franchise. Dat is het standaardwerknemersdeel voor wie in de nagebootste bevolking geen premie heeft opgegeven; wat de bezoeker invult verandert niet.
+- Ondernemersaftrek: de bedragen stonden er al; bevestigd door Fiscale informatie 2027, hoofdstuk 8.
+
+**Nog geraamd.** Kinderbijslag (de SVB toont op 18 december nog alleen 2026), de bedragen van het kindgebonden budget (nog niet in de Staatscourant), de vermogensgrens van de bijstand en de inkomensvrijstelling voor kinderen bij de huurtoeslag. Nog TODO: de AOW-franchise voor de jaarruimte 2027. `status` blijft `voorlopig` tot die er zijn.
+
+**Effect.** Alleen 2027 (pagina Belastingplan 2027 en "Wat verandert er?"): AOW'ers +€ 58 tot +€ 73 per jaar, bijstand −€ 6, gezinnen met kinderopvang tot ruim € 1.000 meer. Geen rekenregel veranderd; golden (2026) gelijk, geen nieuwe `MODEL_VERSIE`.
+
+### D-108 Pensioenregelingen van de grootste fondsen erbij, en UWV
+
+Op verzoek van de eigenaar (19 december 2026): de grootste pensioenfondsen die nog ontbraken, en UWV. Als maat voor "groot" het aantal deelnemers (DNB, Jaargegevens individuele pensioenfondsen, bijgewerkt 18 september 2025; https://zoek.officielebekendmakingen.nl/dossier/blg-1249901.pdf), omdat dat zegt hoeveel bezoekers hun fonds zoeken. Erbij (bronnen in het databestand):
+
+- **Horeca & Catering**, twee regels: horeca (voltijd 1.976 uur, 38 per week) en contractcatering (2.080 uur, 40 per week). Zelfde premie: 8,4% boven € 15.308 en 0,17% nabestaandenpensioen over het hele loon, beide tot € 52.294. De pagina van het fonds laadt alleen met JavaScript; gelezen in Chrome.
+- **PFZW**: ziekenhuizen en ggz (cao: 50% van de PFZW-premie, dus 12,95% en 1,70% WIA-excedent, zoals VVT) en sociaal werk (12,9%, geen WIA-excedent, zoals kinderopvang).
+- **PME**: maximaal 10,89% boven € 19.172 tot € 100.731 (`werknemerMaximaal`); het rekenvoorbeeld van PME (€ 3.357,17 bij € 50.000) staat als test.
+- **Pensioen Schoonmaak**: per uur (`perUur`), 8,6% ouderdomspensioen plus 2,1% risicoproduct over uurloon tot € 40,04 min € 7,72.
+- **PGB, alleen grafimedia**: maximaal 9,01% boven € 18.958 tot € 79.409. PGB heeft per sector een eigen premie; de andere sectoren nog niet. De premiegegevens zeggen niet hoe de franchise bij deeltijd gaat; we rekenen naar rato, zoals bij de andere fondsen.
+- **UWV** (ondernemingsfonds): maximaal 9,71% van de grondslag (cao UWV art. 10.4), maximum € 137.800, voltijd 38 uur. Het fonds publiceert de franchise 2026 niet. Die is **berekend** volgens de regel in cao en reglement: franchise 2025 (€ 18.528) maal de collectieve salarisverhoging van 2025 (alleen 3,25% per 1 augustus 2025), naar boven afgerond = € 19.131. De bron zegt dat er zo bij. Vervangen zodra het fonds het bedrag noemt.
+
+**Niet gelukt.** Levensmiddelen (BPFL) en de cao Gehandicaptenzorg (VGN): de sites weigeren automatische verzoeken; de AVV-tekst van de cao Gehandicaptenzorg in de Staatscourant noemt de premieverdeling niet. Jeugdzorg: de premieverdeling 2026 staat alleen op jeugdzorg-werkt.nl en is daar niet gevonden. Verder ontbreken nog Flexsecurity, Werk en (re)Integratie, Bakkers, Vlees, MITT, Ahold en Oak.
+
+Zoeken: regelingen waarbij de zoekterm in de naam of het fonds staat, komen nu eerst ("uwv" zit ook in "bouwvakker"). "ziekenhuis" geeft ABP (umc) en PFZW (algemeen ziekenhuis). Geen rekenregel van het model veranderd: golden gelijk, geen nieuwe `MODEL_VERSIE`.

@@ -73,6 +73,33 @@ regelingen:
       - { werknemer: 12.9, franchise: 17283, maximum: 137800 }
     bron: "OAK (Kinderopvang werkt!), Pensioenpremies 2026 (23 december 2025): OP/NP-premie werknemer 12,9%, werkgever 13,0%; WIA-excedentpremie werknemer 0%, werkgever 3,4% (https://www.kinderopvang-werkt.nl/media/1929). Franchise € 17.283 en maximum € 137.800: PFZW, Premiepercentages en franchises 2026 (https://www.salaris-informatie.nl/images/stories/CAO/welzijn/pfzw-premie-franchise-2026.pdf). Deeltijd: zie PFZW, Toelichting premieberekening met rekenvoorbeelden (https://www.pfzw.nl/content/dam/pfzw/web/werkgevers/pensioenaangifte/wat-is-mijnorganisatie/toelichting-premieberekening-met-rekenvoorbeelden.pdf)."
 
+  - id: pfzw-ziekenhuizen
+    naam: "Ziekenhuizen (cao Ziekenhuizen)"
+    fonds: "PFZW"
+    zoekwoorden: [zorg, ziekenhuis, algemeen ziekenhuis, nvz, verpleegkundige, kliniek]
+    delen:
+      - { werknemer: 12.95, franchise: 17283, maximum: 137800 }
+      - { werknemer: 1.7, franchise: 79409, maximum: null, omschrijving: "WIA-excedentpensioen" }
+    bron: "Cao Ziekenhuizen 2025-2027 (1 februari 2025 tot en met 31 januari 2027), artikel 3.3.2: 'de feitelijke premieverdeling werkgever en werknemer ieder 50%. De pensioenpremie wordt voor 50% op de werknemer verhaald' (https://www.fnv.nl/getmedia/f920eb0e-c6c2-4fe0-a943-ad54741630f9/1158-ziekenhuizen-cao-1-2-2025-tm-31-1-2027-v24072025.pdf?ext=.pdf). PFZW, Premiepercentages en franchises 2026: OP/NP-premie 25,9% boven de franchise van € 17.283, WIA-excedentpremie 3,4% boven € 79.409, maximum salaris € 137.800 (https://www.salaris-informatie.nl/images/stories/CAO/welzijn/pfzw-premie-franchise-2026.pdf); de helft is 12,95% en 1,70%. Universitaire medische centra vallen onder ABP. Deeltijd: PFZW, Toelichting premieberekening met rekenvoorbeelden (https://www.pfzw.nl/content/dam/pfzw/web/werkgevers/pensioenaangifte/wat-is-mijnorganisatie/toelichting-premieberekening-met-rekenvoorbeelden.pdf)."
+
+  - id: pfzw-ggz
+    naam: "Geestelijke gezondheidszorg (cao GGZ)"
+    fonds: "PFZW"
+    zoekwoorden: [zorg, ggz, geestelijke gezondheidszorg, psychiatrie, psycholoog, verslavingszorg]
+    delen:
+      - { werknemer: 12.95, franchise: 17283, maximum: 137800 }
+      - { werknemer: 1.7, franchise: 79409, maximum: null, omschrijving: "WIA-excedentpensioen" }
+    bron: "Cao GGZ 2025-2026 (1 januari 2025 tot en met 31 juli 2026), artikel 21 lid 2: 'De verdeling van de PFZW-premie tussen werkgever en werknemer is vastgesteld in de verhouding 50%-50%' (https://www.fnv.nl/getmedia/eaac7ec4-fdb8-425e-9f6f-da415ba034d7/1089-geestelijke-gezondheidszorg-ggz-cao-01-01-2025-tm-31-07-2026-v11062026.pdf?ext=.pdf). PFZW, Premiepercentages en franchises 2026: OP/NP-premie 25,9% boven de franchise van € 17.283, WIA-excedentpremie 3,4% boven € 79.409, maximum salaris € 137.800 (https://www.salaris-informatie.nl/images/stories/CAO/welzijn/pfzw-premie-franchise-2026.pdf); de helft is 12,95% en 1,70%. Deeltijd: PFZW, Toelichting premieberekening met rekenvoorbeelden (https://www.pfzw.nl/content/dam/pfzw/web/werkgevers/pensioenaangifte/wat-is-mijnorganisatie/toelichting-premieberekening-met-rekenvoorbeelden.pdf)."
+
+  - id: pfzw-sociaal-werk
+    naam: "Sociaal werk (cao Sociaal Werk)"
+    fonds: "PFZW"
+    zoekwoorden:
+      [welzijn, sociaal werk, maatschappelijk werk, jongerenwerk, buurtwerk, opbouwwerk, welzijnswerk]
+    delen:
+      - { werknemer: 12.9, franchise: 17283, maximum: 137800 }
+    bron: "Cao-tafel Sociaal Werk, Pensioenpremies 2026 Cao Sociaal Werk (12 januari 2026): OP/NP-premie werknemers 12,9%, werkgevers 13,0%; WIA-excedentpremie werknemers 0%, werkgevers 3,4%; OP/NP-franchise € 17.283 (https://www.sociaalwerk-werkt.nl/sites/fcb_sociaalwerk/files/2026-01/Besluit-pensioenpremies-sociaal-werk-2026.pdf). Maximum € 137.800: PFZW, Premiepercentages en franchises 2026 (https://www.salaris-informatie.nl/images/stories/CAO/welzijn/pfzw-premie-franchise-2026.pdf). Deeltijd: PFZW, Toelichting premieberekening met rekenvoorbeelden (https://www.pfzw.nl/content/dam/pfzw/web/werkgevers/pensioenaangifte/wat-is-mijnorganisatie/toelichting-premieberekening-met-rekenvoorbeelden.pdf)."
+
   - id: vervoer-goederen
     naam: "Goederenvervoer over de weg"
     fonds: "Pensioenfonds Vervoer"
@@ -171,6 +198,16 @@ regelingen:
     werknemerMaximaal: true
     bron: "PMT, Pensioen 1-2-3 laag 2 (2026): franchise € 19.172, salarisgrens € 99.321 op fulltime basis; over het pensioengevend salaris tot de salarisgrens min de franchise is de premie 27,98%; van de premie over het salaris tot en met € 99.321 mag de werkgever maximaal 36,74% op het salaris inhouden (27,98% × 36,74% = 10,2799% van de grondslag) (https://www.pmt.nl/media/to5b5hdk/pmt402_laag2_2026.pdf). De aanvullende regeling boven de salarisgrens geldt alleen als de werkgever die heeft afgesloten; die zit er niet in."
 
+  - id: pme
+    naam: "Metalektro (cao Metalektro)"
+    fonds: "PME"
+    zoekwoorden:
+      [metalektro, metaal, elektrotechniek, elektronica, techniek, industrie, machinebouw, scheepsbouw, fme]
+    delen:
+      - { werknemer: 10.89, franchise: 19172, maximum: 100731 }
+    werknemerMaximaal: true
+    bron: "PME, Rekencijfers: pensioenpremie berekenen (2026): basisregeling franchise € 19.172, maximum loon € 100.731, premie totaal 27,98%, maximale premie werknemer 10,89% van de pensioengrondslag; rekenvoorbeeld 'Werknemersbijdrage: maximaal 10,89%' (https://www.pmepensioen.nl/rekencijfers; kopie: https://www.salaris-informatie.nl/images/stories/CAO/metalektro/PME-pensioenfonds-premies-2026.pdf). Deeltijd: de premie is de pensioengrondslag van het voltijdsalaris maal de deeltijdfactor: PME, Pensioenreglement geldend vanaf 1 januari 2026, artikel 19.3 (https://www.pmepensioen.nl/sites/default/files/documenten/pensioenreglement.pdf). De aanvullende regeling boven de salarisgrens geldt alleen als de werkgever die heeft afgesloten; die zit er niet in."
+
   - id: detailhandel
     naam: "Detailhandel (winkels)"
     fonds: "Pensioenfonds Detailhandel"
@@ -193,6 +230,27 @@ regelingen:
     werknemerMaximaal: true
     bron: "Pensioenfonds Detailhandel, Pensioen 1-2-3 (2026): premie 24,75%, franchise € 18.680, maximaal loon € 79.409; in het rekenvoorbeeld betaalt de werknemer 'maximaal' € 868,05 over een pensioengrondslag van € 14.320 (dat is 6,06%); voor de cao's Groothandel in Textielgoederen, Schoen-, Leder- en Lederwarenindustrie, Schoentechniek en Drankindustrie geldt een andere verdeling (https://pensioenfondsdetailhandel.nl/content/pdfs/Bladerbare-brochure-pensioen-123-NL.pdf). Werknemersdeel in de huidige regeling 6,075% van de pensioengrondslag; de nieuwe regeling (25% van de premie) gaat pas in per 1 januari 2027: BPF Detailhandel, Nieuwe pensioenregeling (https://www.technieknederland.nl/media/03zolnif/nieuwe-pensioenregeling-bpf-detailhandel-2026.pdf) en De Werkgever najaar 2026 (https://pensioenfondsdetailhandel.nl/content/Publicaties/De-Werkgever/DeWerkgever2026_nr27.pdf)."
 
+  - id: horeca
+    naam: "Horeca (restaurants, cafés, hotels)"
+    fonds: "Pensioenfonds Horeca & Catering"
+    zoekwoorden:
+      [horeca, restaurant, café, hotel, bar, kok, bediening, ober, barista, snackbar, fastfood, khn, phenc]
+    delen:
+      - { werknemer: 8.4, franchise: 15308, maximum: 52294, omschrijving: "Ouderdomspensioen" }
+      - { werknemer: 0.17, franchise: 0, maximum: 52294, omschrijving: "Nabestaandenpensioen" }
+    urenPerWeek: 38
+    bron: "Pensioenfonds Horeca & Catering, Premiegegevens 2026, basispensioenregeling: ouderdomspensioen premie 16,8% over de pensioengrondslag, werknemersdeel 8,4%; nabestaandenpensioen premie 0,34% over het pensioengevend salaris (geen franchise), werknemersdeel 0,17%; maximum pensioengevend salaris € 52.294, franchise € 15.308 per jaar; uren fulltime dienstverband horeca 1.976 per jaar (38 per week); franchise en maximum gaan per gewerkt uur (https://www.phenc.nl/werkgever/pensioen-bij-ons/pensioenadministratie/premiegegevens). De optionele aanvullende regeling boven € 52.294 zit er niet in (de werkgever spreekt de verdeling af)."
+
+  - id: contractcatering
+    naam: "Contractcatering (bedrijfsrestaurants, kantines)"
+    fonds: "Pensioenfonds Horeca & Catering"
+    zoekwoorden: [horeca, catering, contractcatering, bedrijfsrestaurant, kantine, veneca, phenc]
+    delen:
+      - { werknemer: 8.4, franchise: 15308, maximum: 52294, omschrijving: "Ouderdomspensioen" }
+      - { werknemer: 0.17, franchise: 0, maximum: 52294, omschrijving: "Nabestaandenpensioen" }
+    urenPerWeek: 40
+    bron: "Pensioenfonds Horeca & Catering, Premiegegevens 2026, basispensioenregeling: ouderdomspensioen premie 16,8% over de pensioengrondslag, werknemersdeel 8,4%; nabestaandenpensioen premie 0,34% over het pensioengevend salaris (geen franchise), werknemersdeel 0,17%; maximum pensioengevend salaris € 52.294, franchise € 15.308 per jaar; uren fulltime dienstverband contractcatering 2.080 per jaar (40 per week); franchise en maximum gaan per gewerkt uur (https://www.phenc.nl/werkgever/pensioen-bij-ons/pensioenadministratie/premiegegevens). De optionele aanvullende regeling boven € 52.294 zit er niet in (de werkgever spreekt de verdeling af)."
+
   - id: stipp
     naam: "Uitzendwerk (uitzendkrachten)"
     fonds: "StiPP"
@@ -201,6 +259,16 @@ regelingen:
       - { werknemer: 7.5, franchise: 9.24, maximum: 42.42 }
     perUur: true
     bron: "StiPP, Rekenvoorbeelden pensioengevend salaris en pensioengrondslag, januari 2026: uurfranchise € 9,24, maximum pensioengevend uurloon € 42,42, pensioenpremie 23,4% van de pensioengrondslag waarvan de werknemer 7,5% betaalt; franchise en maximum = pensioengevende uren × uurbedrag (https://www.stippensioen.nl/media/wamdlqbp/voorbeeldberekeningen-pensioengevend-salaris-en-pensioengrondslag.pdf). Opbouw vanaf de eerste werkdag vanaf 18 jaar: Randstad, Pensioen voor uitzendkrachten (https://www.randstad.nl/werkgevers/werkpocket/personeel-aannemen/uitzendkrachten/pensioen). Uitzendbureaus met een eigen regeling (zoals Randstad met Flexsecurity) vallen er niet onder."
+
+  - id: schoonmaak
+    naam: "Schoonmaak en glazenwassen"
+    fonds: "Pensioenfonds Schoonmaak"
+    zoekwoorden: [schoonmaak, schoonmaker, glazenwasser, glazenwassen, schoonmaakbedrijf, facilitair, ras]
+    delen:
+      - { werknemer: 8.6, franchise: 7.72, maximum: 40.04, omschrijving: "Ouderdomspensioen" }
+      - { werknemer: 2.1, franchise: 7.72, maximum: 40.04, omschrijving: "Risicoproduct" }
+    perUur: true
+    bron: "Pensioen Schoonmaak, Verkorte versie premies 2026 (versie 1.1, december 2025), cao Schoonmaak- en Glazenwassersbranche (18): ouderdomspensioen werknemersdeel 0,086000, werkgeversdeel 0,086000; risicoproduct werknemersdeel 0,021000, werkgeversdeel 0,021000; fonds RAS alleen werkgever; maximaal pensioengevend uurloon € 40,04, uurfranchise € 7,72 (https://werkgevers.pensioenschoonmaak.nl/content/dam/dep-wg/bpfs/documenten/rekenregels/2026/Verkorte-premies-Schoonmaak.pdf). Pensioengevend loon gemaximeerd op uurloon × uren, franchise = uren × uurfranchise, over alle uitbetaalde uren: Rekenregels 2026 Ouderdomspensioen en Risicoproduct (https://werkgevers.pensioenschoonmaak.nl/content/dam/dep-wg/bpfs/documenten/rekenregels/2026/Schoonmaak-OP.pdf, https://werkgevers.pensioenschoonmaak.nl/content/dam/dep-wg/bpfs/documenten/rekenregels/2026/Schoonmaak-RP.pdf)."
 
   - id: schilders
     naam: "Schilders, afwerking en glaszetten (bouwplaats)"
@@ -224,6 +292,26 @@ regelingen:
       - { werknemer: 10.26, franchise: 19406, maximum: 94862 }
     urenPerWeek: 40
     bron: "Pensioenfonds voor de Architectenbureaus, Pensioenpremie en overige bijdragen 2026: werknemerspremie 10,26% van de pensioengrondslag (werkgever 12,54%, totaal 22,80%); franchise € 19.406; maximum loon € 94.862; loon is vast loon, 8% vakantietoeslag en vaste jaarlijkse uitkeringen zoals een 13e maand; voltijd is 40 uur, bij deeltijd naar rato (https://salaris-informatie.nl/images/stories/CAO/architecten/architectenpensioen-pensioenpremie-2026.pdf)."
+
+  - id: pgb-grafimedia
+    naam: "Grafimedia (drukkerijen, uitgeverijen)"
+    fonds: "Pensioenfonds PGB"
+    zoekwoorden: [grafimedia, grafisch, drukkerij, drukker, reprografie, uitgeverij, pgb]
+    delen:
+      - { werknemer: 9.01, franchise: 18958, maximum: 79409 }
+    werknemerMaximaal: true
+    bron: "Pensioenfonds PGB, Premiegegevens grafimediabranche 2026 (januari 2026): basisregeling 22,65% van de pensioengrondslag, werkgeversdeel 13,64%, deelnemersdeel (maximaal) 9,01%; maximum pensioengevend salaris € 79.409, franchise € 18.958 per jaar; pensioengrondslag = pensioengevend salaris − franchise (https://www.pensioenfondspgb.nl/globalassets/pdfs/premiegegevens/2026/premiegegevens-grafimediabranche-2026.pdf). De premiegegevens zeggen niet hoe de franchise bij deeltijd gaat; de site rekent naar rato, zoals bij de andere fondsen. Andere sectoren bij PGB hebben eigen premies en zitten er (nog) niet in."
+
+  - id: uwv
+    naam: "UWV (medewerkers van UWV)"
+    fonds: "Pensioenfonds UWV"
+    zoekwoorden:
+      [uwv, uitvoeringsinstituut werknemersverzekeringen, werkcoach, verzekeringsarts, arbeidsdeskundige]
+    delen:
+      - { werknemer: 9.71, franchise: 19131, maximum: 137800 }
+    werknemerMaximaal: true
+    urenPerWeek: 38
+    bron: "Cao UWV 2025/2026, artikel 10.4: medewerkers betalen 1/3 en UWV 2/3 van de totale pensioenpremie, 'Dit betekent dat je een premie betaalt van maximaal 9,71% van je pensioengrondslag'; artikel 10.5: maximum € 137.800 (2025 en 2026), bij minder dan 38 uur naar rato; franchise 2025 € 18.528, 'jaarlijks per 1 januari aangepast met de collectieve salarisverhogingen van de cao in het jaar daaraan voorafgaand'; de enige collectieve salarisverhoging in 2025 is 3,25% per 1 augustus 2025 (https://www.fnv.nl/getmedia/a87f6358-8671-4621-bfa0-3472f440e5ad/881-uwv-cao-01-08-2025-tm-31-05-2026-v24082026.pdf?ext=.pdf). Franchise 2026 hieruit berekend: € 18.528 × 1,0325, naar boven afgerond op hele euro's (Pensioenreglement Pensioenfonds UWV, artikel 2.2; https://www.uwvpensioen.nl/sites/default/files/documenten/pensioenreglement.pdf) = € 19.131; het fonds publiceert het bedrag niet. Pensioenfonds UWV, Pensioenpremie in 2026: totale premie blijft 18,3% (https://www.uwvpensioen.nl/nieuws/pensioenpremie-in-2026)."
 
   - id: werkgever-bepaalt
     naam: "Pensioen via een verzekeraar of een algemeen pensioenfonds"
