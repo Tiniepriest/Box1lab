@@ -1231,3 +1231,18 @@ Op verzoek van de eigenaar (22 december 2026), in plaats van "geen kleur bij het
 - Op een telefoon minder ruimte rond de tabellen, zodat de kolom van volgend jaar op 375 px past.
 
 Geen rekenregel veranderd.
+
+## Nieuw uiterlijk "Lichtblauw lint"
+
+### D-111 Stijl "Lichtblauw lint" in plaats van "Papier"
+
+De eigenaar vroeg op 22 december 2026 om voorbeelden met "Belastingdienst-achtige kleuren, maar niet helemaal". Er zijn vier varianten op de echte pagina's vergeleken, elk licht en donker, op telefoon en computer: Rijksblauw, Lichtblauw lint, Marine & oker en Staalblauw. De eigenaar koos Lichtblauw lint. De vier richtingen in `ontwerp/richtingen/` zijn daarmee niet gekozen.
+
+- **Kopbalk.** De kop en het menu staan op een lichtblauwe balk (`--lint`, licht `#d7e7f6`, donker `#1a3050`). Het actieve tabblad is een gevuld blokje in de accentkleur. De browserbalk krijgt dezelfde kleur (`theme-color`).
+- **Pagina.** Een witte pagina, met een dun randje (`--line`) om de kaarten in plaats van een schaduw. Accent `#0f4c81` (licht) en `#8cc0ee` (donker). De donkere weergave is diepblauw (`#0e151f`) in plaats van warm bruin-zwart. Hoeken iets ronder (6 px).
+- **Letters.** Alles in Inter. Ook de koppen, de inleiding en het logo, dat 700 is in plaats van een cursieve serif. Source Serif 4 is verwijderd, ook uit de deelafbeeldingen.
+- **Groen en rood ongewijzigd** (D-069), net als `--zero`, `--neutral` en de kleuren van box 1 en box 3, zodat de controle met de dataviz-validator blijft gelden.
+- **Contrast nagerekend** (WCAG 2): alle tekstkleuren (gewoon, gedempt, accent, groen, rood) op pagina, kaart, `--soft` en `--accent-soft` minstens 4,5:1, ook groen en rood op de gekleurde vakjes van D-110. De tekst in de kopbalk en die op het actieve tabblad haalt dat ook. De rand van invoervelden is minstens 3:1 (licht 3,5:1, donker 3,3:1).
+- **Afwijking van `docs/ONTWERP.md`.** Daar stond "niet hun blauw" (de overheid en de Belastingdienst). De eigenaar laat dat bewust los: kleuren in die richting mogen, maar niet hun exacte kleuren, en nog steeds geen Rijkslint, logo of letter. ONTWERP.md is daarop aangepast.
+
+Ook aangepast: favicon, deelafbeeldingen en de controle op de donkere achtergrond in `scripts/schermafdrukken.ts`. Geen rekenregel veranderd.

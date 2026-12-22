@@ -8,6 +8,14 @@
 
 - datum: 2026-12-22
   soort: nieuw
+  titel: "Nieuw uiterlijk"
+  tekst: >-
+    De site heeft een nieuwe stijl: een lichtblauwe balk bovenaan, een witte pagina en overal dezelfde schreefloze
+    letter. In de donkere weergave is de site nu diepblauw. Groen betekent nog steeds dat je erop vooruitgaat en rood
+    dat je erop achteruitgaat. Aan de berekeningen verandert niets.
+
+- datum: 2026-12-22
+  soort: nieuw
   titel: "Regels 2026 en 2027: in kleur wat gunstig is voor je inkomen"
   tekst: >-
     In de tabel met de regels van 2026 en 2027 zie je nu met een pijltje welk jaar hoger is, en met een kleur of

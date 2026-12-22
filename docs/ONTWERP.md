@@ -66,7 +66,9 @@ De criticus vond in alle vier de richtingen dezelfde nieuwe standaarden. Ze hore
 ## Wat vastligt (niet te kiezen)
 
 - **Neutraal.** Geen partijkleuren. Geen huisstijl van de overheid of de Belastingdienst nadoen: geen Rijkslint of
-  -logo, niet hun blauw, niet hun letter. Een formulier als inspiratie mag, een nagemaakt formulier niet.
+  -logo, niet hun letter, geen nagemaakt formulier. Een formulier als inspiratie mag. Kleuren in de richting van de
+  Belastingdienst mogen sinds D-111 (keuze van de eigenaar), maar niet hun exacte kleuren: de huidige stijl gebruikt
+  eigen blauwtinten (`#d7e7f6`, `#0f4c81`).
 - **Betekeniskleuren.** Groen = erop vooruit, rood = erop achteruit (D-069). Rood donkerder dan groen, beide ook bij
   rood-groenblindheid te onderscheiden. Tekst in die kleuren voldoet aan WCAG AA.
 - **Toegankelijk.** Contrast WCAG AA, invoervelden met een rand van minstens 3:1, zichtbare focus, klikdoelen van 44 px
