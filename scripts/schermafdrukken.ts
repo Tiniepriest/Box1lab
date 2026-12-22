@@ -306,6 +306,15 @@ try {
       (await pg.locator(".box3later").count()) === 0,
     "belastingplan 2027: regels 2026 naast 2027; box 3 in 2029 niet meer op deze pagina (D-109)",
   );
+  // Kleur = effect op je inkomen, zoals overal: een hoger tarief rood, een hogere schijfgrens groen (D-110).
+  const rij = (label: string) =>
+    pg.locator(".regelwijzigingen tr", { hasText: label }).first().locator(".straks");
+  controleer(
+    (await rij("Tarief eerste schijf").getAttribute("class"))?.includes("achteruit") === true &&
+      (await rij("Eerste schijf tot").getAttribute("class"))?.includes("vooruit") === true &&
+      (await rij("Toptarief vanaf").getAttribute("class"))?.includes("vooruit") === true,
+    "belastingplan 2027: hoger tarief rood, hogere schijfgrens groen (D-110)",
+  );
   // Box 3 in 2029: een eigen tabblad naast het Scenariolab (fase 41, D-109).
   await pg.goto(`${BASIS}/box3-2029`, { waitUntil: "networkidle" });
   await pg.waitForTimeout(500);

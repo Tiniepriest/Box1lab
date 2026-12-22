@@ -11,6 +11,8 @@ type Soort = "euro" | "procent";
 interface Regel {
   label: string;
   soort: Soort;
+  /** Welke kant gunstig is voor je inkomen: een hoger tarief is ongunstig, een hogere schijfgrens of korting gunstig. */
+  gunstig: "hoger" | "lager";
   waarde: (p: Parameters) => number;
   /** Sectie in het parameterbestand: is de bron daarvan een raming, dan staat er een sterretje. */
   sectie: string;
@@ -24,42 +26,72 @@ const GROEPEN: { titel: string; regels: Regel[] }[] = [
   {
     titel: "Belasting op werk en woning (box 1)",
     regels: [
-      { label: "Tarief eerste schijf", soort: "procent", waarde: (p) => schijf(p, 0).tarief, sectie: "box1" },
-      { label: "Eerste schijf tot", soort: "euro", waarde: (p) => schijf(p, 0).tot ?? 0, sectie: "box1" },
-      { label: "Tarief tweede schijf", soort: "procent", waarde: (p) => schijf(p, 1).tarief, sectie: "box1" },
-      { label: "Toptarief vanaf", soort: "euro", waarde: (p) => schijf(p, 1).tot ?? 0, sectie: "box1" },
+      {
+        label: "Tarief eerste schijf",
+        gunstig: "lager",
+        soort: "procent",
+        waarde: (p) => schijf(p, 0).tarief,
+        sectie: "box1",
+      },
+      {
+        label: "Eerste schijf tot",
+        gunstig: "hoger",
+        soort: "euro",
+        waarde: (p) => schijf(p, 0).tot ?? 0,
+        sectie: "box1",
+      },
+      {
+        label: "Tarief tweede schijf",
+        gunstig: "lager",
+        soort: "procent",
+        waarde: (p) => schijf(p, 1).tarief,
+        sectie: "box1",
+      },
+      {
+        label: "Toptarief vanaf",
+        gunstig: "hoger",
+        soort: "euro",
+        waarde: (p) => schijf(p, 1).tot ?? 0,
+        sectie: "box1",
+      },
       {
         label: "Toptarief",
+        gunstig: "lager",
         soort: "procent",
         waarde: (p) => p.box1.schijven.at(-1)!.tarief,
         sectie: "box1",
       },
       {
         label: "Algemene heffingskorting, maximaal",
+        gunstig: "hoger",
         soort: "euro",
         waarde: (p) => maxBedrag(p.heffingskortingen.algemeen.staffel),
         sectie: "heffingskortingen.algemeen",
       },
       {
         label: "Arbeidskorting, maximaal",
+        gunstig: "hoger",
         soort: "euro",
         waarde: (p) => maxBedrag(p.heffingskortingen.arbeid.staffel),
         sectie: "heffingskortingen.arbeid",
       },
       {
         label: "Ouderenkorting, maximaal",
+        gunstig: "hoger",
         soort: "euro",
         waarde: (p) => maxBedrag(p.heffingskortingen.ouderen.staffel),
         sectie: "heffingskortingen.ouderen",
       },
       {
         label: "Combinatiekorting, maximaal",
+        gunstig: "hoger",
         soort: "euro",
         waarde: (p) => p.heffingskortingen.combinatie.maximum ?? 0,
         sectie: "heffingskortingen.combinatie",
       },
       {
         label: "Hypotheekrenteaftrek, hoogste tarief",
+        gunstig: "hoger",
         soort: "procent",
         waarde: (p) => p.eigenWoning.aftrekMaxTarief,
         sectie: "eigenWoning",
@@ -71,19 +103,22 @@ const GROEPEN: { titel: string; regels: Regel[] }[] = [
     regels: [
       {
         label: "Heffingsvrij vermogen per persoon",
+        gunstig: "hoger",
         soort: "euro",
         waarde: (p) => p.box3.heffingsvrijVermogen,
         sectie: "box3",
       },
-      { label: "Tarief", soort: "procent", waarde: (p) => p.box3.tarief, sectie: "box3" },
+      { label: "Tarief", gunstig: "lager", soort: "procent", waarde: (p) => p.box3.tarief, sectie: "box3" },
       {
         label: "Vast rendement op spaargeld",
+        gunstig: "lager",
         soort: "procent",
         waarde: (p) => p.box3.rendement.banktegoeden,
         sectie: "box3",
       },
       {
         label: "Vast rendement op beleggingen",
+        gunstig: "lager",
         soort: "procent",
         waarde: (p) => p.box3.rendement.overig,
         sectie: "box3",
@@ -95,42 +130,49 @@ const GROEPEN: { titel: string; regels: Regel[] }[] = [
     regels: [
       {
         label: "Zorgtoeslag alleenstaande, maximaal per jaar",
+        gunstig: "hoger",
         soort: "euro",
         waarde: (p) => zorgtoeslag(0, false, 0, p),
         sectie: "toeslagen.zorgtoeslag",
       },
       {
         label: "Huurtoeslag: hoogste huur",
+        gunstig: "hoger",
         soort: "euro",
         waarde: (p) => p.toeslagen.huurtoeslag.huurgrens,
         sectie: "toeslagen.huurtoeslag",
       },
       {
         label: "Kindgebonden budget per kind, maximaal",
+        gunstig: "hoger",
         soort: "euro",
         waarde: (p) => p.toeslagen.kindgebondenBudget.perKind,
         sectie: "toeslagen.kindgebondenBudget",
       },
       {
         label: "Kinderbijslag per kwartaal, kind tot 6 jaar",
+        gunstig: "hoger",
         soort: "euro",
         waarde: (p) => p.kinderbijslag.perKwartaal[0]!.eersteHalfjaar,
         sectie: "kinderbijslag",
       },
       {
         label: "AOW alleenstaande, bruto per maand",
+        gunstig: "hoger",
         soort: "euro",
         waarde: (p) => p.uitkeringen.aow.alleenstaand.perMaandEersteHalfjaar,
         sectie: "uitkeringen",
       },
       {
         label: "Bijstand alleenstaande, netto per maand",
+        gunstig: "hoger",
         soort: "euro",
         waarde: (p) => p.bijstand.alleenstaand.eersteHalfjaar,
         sectie: "bijstand",
       },
       {
         label: "Inkomensafhankelijke bijdrage Zvw",
+        gunstig: "lager",
         soort: "procent",
         waarde: (p) => p.zorg.zvwBijdrage,
         sectie: "zorg",
@@ -144,8 +186,10 @@ export interface RegelRij {
   nu: string;
   straks: string;
   verschil: string;
-  /** 1 hoger, −1 lager, 0 gelijk. Geen oordeel: een hoger tarief is niet "slecht" voor iedereen. */
+  /** 1 hoger, −1 lager, 0 gelijk. */
   richting: -1 | 0 | 1;
+  /** Voor je inkomen: 1 gunstig, −1 ongunstig, 0 gelijk (D-110). Zelfde kleuren als elders: groen erop vooruit. */
+  effect: -1 | 0 | 1;
   geraamd: boolean;
 }
 
@@ -191,12 +235,14 @@ export function regelWijzigingen(nu: Parameters, straks: Parameters): RegelWijzi
         const a = r.waarde(nu);
         const b = r.waarde(straks);
         const d = b - a;
+        const richting = Math.abs(d) < 0.005 ? 0 : d > 0 ? 1 : -1;
         return {
           label: r.label,
           nu: opmaak(a, r.soort),
           straks: opmaak(b, r.soort),
           verschil: verschilOpmaak(a, b, r.soort),
-          richting: Math.abs(d) < 0.005 ? 0 : d > 0 ? 1 : -1,
+          richting,
+          effect: r.gunstig === "hoger" ? richting : (-richting as -1 | 0 | 1),
           geraamd: bronVan(straks, r.sectie).includes("Raming:"),
         };
       }),
