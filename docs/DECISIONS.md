@@ -1220,3 +1220,14 @@ Op verzoek van de eigenaar (22 december 2026): "ook de wijziging van 2026 naar 2
 - **Box 3 in 2029 een eigen tabblad** (`/box3-<jaar>`, een pagina per bestand in `data/vooruitblik/`; het tabblad toont het nieuwste jaar). Vergeleken met het laatste jaar met parameters vóór dat jaar (nu 2027). Spaargeld en beleggingen staan bovenaan de pagina en zijn overgenomen uit de situatie; wat je daar verandert, geldt alleen voor die pagina, zodat de pagina ook werkt zonder eerst je hele situatie in te vullen. Het veld `box3Vooruitblik` in `verkiezing.yaml` is weg.
 
 Geen rekenregel veranderd: golden gelijk, geen nieuwe `MODEL_VERSIE`.
+
+### D-110 Regels 2026 naast 2027 in kleur: gunstig of ongunstig voor je inkomen
+
+Op verzoek van de eigenaar (22 december 2026), in plaats van "geen kleur bij het verschil" uit D-109: maak duidelijk welk jaar hoger is, en laat positief en negatief voor het inkomen overal dezelfde kant op wijzen.
+
+- Elke regel in `site/src/lib/regelwijzigingen.ts` zegt welke kant gunstig is voor je inkomen (`gunstig: "hoger" | "lager"`). Lager is gunstig bij de tarieven in box 1 en box 3, de vaste rendementen in box 3 en de Zvw-bijdrage. Hoger is gunstig bij de schijfgrenzen, de heffingskortingen, het aftrektarief van de hypotheekrente, het heffingsvrij vermogen, de toeslagen, de kinderbijslag, AOW en bijstand.
+- Een pijltje ▲/▼ bij de waarde van volgend jaar zegt welk jaar hoger is. De kleur zegt of dat gunstig (groen) of ongunstig (rood) is, met dezelfde kleuren als de rest van de site (D-069: rood negatief, groen positief). Voor schermlezers staat "gunstig/ongunstig voor je inkomen" er in tekst bij. Een legenda staat boven de tabel.
+- De bedragen bij "Waar komt het verschil vandaan?" kregen dezelfde kleuren: daar is het teken al het effect op je inkomen.
+- Op een telefoon minder ruimte rond de tabellen, zodat de kolom van volgend jaar op 375 px past.
+
+Geen rekenregel veranderd.

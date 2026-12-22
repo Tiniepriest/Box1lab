@@ -100,8 +100,13 @@
           {#each perOnderdeel as o (o.label)}
             <tr>
               <td>{o.label}</td>
-              <td class="num">{euroVerschil(o.effect)}</td>
-              <td class="num">{euroVerschil(o.effect / 12)}</td>
+              <!-- Groen erop vooruit, rood erop achteruit, net als in de tabel met regels (D-110). -->
+              <td class="num" class:vooruit={o.effect >= 0.5} class:achteruit={o.effect <= -0.5}
+                >{euroVerschil(o.effect)}</td
+              >
+              <td class="num" class:vooruit={o.effect >= 0.5} class:achteruit={o.effect <= -0.5}
+                >{euroVerschil(o.effect / 12)}</td
+              >
             </tr>
           {/each}
         </tbody>
@@ -166,6 +171,14 @@
   }
   .notitie {
     margin: 10px 0 0;
+  }
+  /* Drie kolommen met bedragen passen zo ook op een telefoon. */
+  @media (max-width: 520px) {
+    table.data th,
+    table.data td {
+      padding-left: 4px;
+      padding-right: 4px;
+    }
   }
   .toelichting {
     margin-top: 12px;
