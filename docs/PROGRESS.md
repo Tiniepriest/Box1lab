@@ -300,6 +300,7 @@ Voorstellen 11 en 12 van 2 november 2026 (D-073).
 - [x] Werkwijze en regels in `docs/ONTWERP.md`; agents `ontwerper` en `ontwerpcriticus` in `.claude/agents/`; schermafdrukscript `ontwerp/schermafdruk.mjs`
 - [x] Ronde 2026-12: vier richtingen (formulier, krant, modernisme, kasboek) in `ontwerp/richtingen/`, met kritiek verwerkt
 - [x] De eigenaar koos geen van de vier richtingen, maar "Lichtblauw lint": een lichtblauwe kopbalk, kaarten met een rand en alles in Inter (D-111)
+- [x] Uitkomst op "Jouw situatie" als rekensom (bruto − belasting = wat je overhoudt), per maand of per jaar, met wat elke maand en wat één keer per jaar binnenkomt (D-113)
 
 ## Open vragen voor de eigenaar
 

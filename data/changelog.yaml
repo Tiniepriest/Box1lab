@@ -6,6 +6,14 @@
 #
 # soort: nieuw | cijfers | model | correctie
 
+- datum: 2026-12-23
+  soort: nieuw
+  titel: "Jouw situatie: de uitkomst als rekensom"
+  tekst: >-
+    Bovenaan "Jouw situatie" staat nu een rekensom: bruto min belasting en pensioenpremie is wat je overhoudt. Je kunt
+    kiezen tussen per maand en per jaar. Daaronder zie je wat elke maand op je rekening komt en wat je één keer per
+    jaar krijgt, zoals vakantiegeld en een 13e maand. Aan de berekeningen verandert niets.
+
 - datum: 2026-12-22
   soort: nieuw
   titel: "Nieuw uiterlijk"
