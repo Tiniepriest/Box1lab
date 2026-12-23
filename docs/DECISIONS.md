@@ -1246,3 +1246,13 @@ De eigenaar vroeg op 22 december 2026 om voorbeelden met "Belastingdienst-achtig
 - **Afwijking van `docs/ONTWERP.md`.** Daar stond "niet hun blauw" (de overheid en de Belastingdienst). De eigenaar laat dat bewust los: kleuren in die richting mogen, maar niet hun exacte kleuren, en nog steeds geen Rijkslint, logo of letter. ONTWERP.md is daarop aangepast.
 
 Ook aangepast: favicon, deelafbeeldingen en de controle op de donkere achtergrond in `scripts/schermafdrukken.ts`. Geen rekenregel veranderd.
+
+## Betrouwbare prestatietest
+
+### D-112 De snelste van 20 runs in de prestatietest
+
+De test "rekent de hele populatie snel door" (HANDOFF §5.1: ruim onder 50 ms) faalde af en toe op GitHub Actions, met 50,7, 51,7 en 56 ms, terwijl dezelfde code op andere runs 27 ms haalde. Daardoor mislukten ook deploys naar GitHub Pages na een merge, en kreeg de eigenaar foutmails. Bijna alle mislukte runs sinds november kwamen door deze test.
+
+De oorzaak was de meting, niet de code. De test nam het gemiddelde van 10 runs na één opwarmronde. Op een gedeelde server tellen pauzes door andere processen en garbage collection dan volledig mee, en de JIT-compiler was na één ronde nog niet klaar.
+
+Nu warmt de test drie rondes op en neemt hij de snelste van 20 runs. Die maat volgt wat de code kost: tragere code is ook in de snelste run trager, maar een haperende server telt niet mee. De grens blijft 50 ms. Lokaal is de snelste run 10,5 ms en de mediaan 13,3 ms; de test toont beide.
