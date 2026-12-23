@@ -275,43 +275,46 @@
       </p>
     {/if}
     {#if r && data}
-      <div class="eenheid" role="group" aria-label="Bedragen in de som">
-        <button type="button" aria-pressed={deler === 12} onclick={() => (deler = 12)}>Per maand</button>
-        <button type="button" aria-pressed={deler === 1} onclick={() => (deler = 1)}>Per jaar</button>
-      </div>
-      <div class="rekensom">
-        {#each som!.termen as t, i (t.label)}
-          {#if i > 0}<span class="teken" aria-hidden="true">{t.waarde < 0 ? "−" : "+"}</span>{/if}
-          <p class="term">
-            <span class="l">{t.label}</span>
-            <span class="w"
-              ><span class="visueel-verborgen">{i > 0 ? (t.waarde < 0 ? "min " : "plus ") : ""}</span>{euro(
-                Math.abs(t.waarde),
-              )}</span
+      <!-- Drie kaders (D-114): de rekensom met de knop per maand / per jaar, de lijstjes, de kerncijfers. -->
+      <div class="kaart uitkomst">
+        <div class="eenheid" role="group" aria-label="Bedragen in de som">
+          <button type="button" aria-pressed={deler === 12} onclick={() => (deler = 12)}>Per maand</button>
+          <button type="button" aria-pressed={deler === 1} onclick={() => (deler = 1)}>Per jaar</button>
+        </div>
+        <div class="rekensom">
+          {#each som!.termen as t, i (t.label)}
+            {#if i > 0}<span class="teken" aria-hidden="true">{t.waarde < 0 ? "−" : "+"}</span>{/if}
+            <p class="term">
+              <span class="l">{t.label}</span>
+              <span class="w"
+                ><span class="visueel-verborgen">{i > 0 ? (t.waarde < 0 ? "min " : "plus ") : ""}</span>{euro(
+                  Math.abs(t.waarde),
+                )}</span
+              >
+            </p>
+          {/each}
+          <span class="teken" aria-hidden="true">=</span>
+          <!-- Het antwoord als grootste getal op de pagina; alleen dit wordt voorgelezen als het verandert. -->
+          <p class="term kernzin" aria-live="polite">
+            <span class="l"
+              >{eigen ? (samen ? "Jullie houden" : "Je houdt") : "In dit voorbeeld houd je"}
+              {deler === 12 ? "per maand" : "per jaar"} over</span
             >
+            <strong class="kern-bedrag">{euro(som!.uitkomst)}</strong>
           </p>
-        {/each}
-        <span class="teken" aria-hidden="true">=</span>
-        <!-- Het antwoord als grootste getal op de pagina; alleen dit wordt voorgelezen als het verandert. -->
-        <p class="term kernzin" aria-live="polite">
-          <span class="l"
-            >{eigen ? (samen ? "Jullie houden" : "Je houdt") : "In dit voorbeeld houd je"}
-            {deler === 12 ? "per maand" : "per jaar"} over</span
-          >
-          <strong class="kern-bedrag">{euro(som!.uitkomst)}</strong>
-        </p>
+        </div>
+        {#if alleenBijstand}<p class="notitie bijstand">
+            De gemeente betaalt de belasting over de bijstand.
+          </p>{/if}
+        {#if letOp.length}
+          <ul class="let-op">
+            {#each letOp as zin (zin)}<li>{zin}</li>{/each}
+          </ul>
+        {/if}
       </div>
-      {#if alleenBijstand}<p class="notitie bijstand">
-          De gemeente betaalt de belasting over de bijstand.
-        </p>{/if}
-      {#if letOp.length}
-        <ul class="let-op">
-          {#each letOp as zin (zin)}<li>{zin}</li>{/each}
-        </ul>
-      {/if}
       <Loonstrook {params} invoer={data} {r} />
 
-      <dl class="kerncijfers">
+      <dl class="kaart kerncijfers">
         {#if invoer.personen[0]!.soort === "bijstand"}
           <div>
             <dt>Van € 100 bijverdienen</dt>
@@ -665,13 +668,16 @@
     color: var(--panel);
     font-weight: 600;
   }
+  .uitkomst {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
   .rekensom {
     display: flex;
     align-items: flex-end;
     flex-wrap: wrap;
     gap: 6px 10px;
-    padding-bottom: 16px;
-    border-bottom: 1px solid var(--line);
   }
   .term {
     margin: 0;
@@ -729,16 +735,15 @@
     }
   }
   .bijstand {
-    margin: -8px 0 0;
+    margin: -6px 0 0;
   }
   .kerncijfers {
     margin: 0;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-    border-top: 1px solid var(--line);
   }
   .kerncijfers > div {
-    padding: 12px 14px 4px 0;
+    padding: 0 14px 0 0;
   }
   .kerncijfers > div + div {
     padding-left: 14px;
@@ -749,7 +754,8 @@
       grid-template-columns: minmax(0, 1fr);
     }
     .kerncijfers > div + div {
-      padding-left: 0;
+      padding: 12px 0 0;
+      margin-top: 12px;
       border-left: none;
       border-top: 1px solid var(--line);
     }

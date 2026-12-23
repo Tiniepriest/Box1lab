@@ -1271,3 +1271,7 @@ De eigenaar vond het stuk met de uitkomst te druk: een lange zin boven het bedra
 - **Kerncijfers** als drie kolommen met een lijn ertussen in plaats van tegels, met kortere uitleg. `docs/ONTWERP.md` noemt tegels en "het blok met kerncijfers" als standaardkeuzes om te vermijden.
 
 Geen rekenregel veranderd.
+
+### D-114 Drie kaders om de uitkomst
+
+De eigenaar wilde zien wat een afgesloten stukje is. De uitkomst staat nu in drie kaders (`.kaart`, net als de rest van de pagina): de rekensom met de knop per maand / per jaar, de twee lijstjes met de zin eronder, en de kerncijfers. Zo is ook te zien dat de knop alleen bij de som hoort. De lijnen boven de lijstjes en de kerncijfers zijn vervallen; het kader scheidt nu.
