@@ -101,7 +101,9 @@
       r.box3 > 0 ? `De box 3-belasting zit niet in het bedrag bovenaan: ${euro(r.box3)} per jaar.` : "",
     ]
       .filter(Boolean)
-      .join(" "),
+      .join(" ")
+      // Een bedrag niet over twee regels.
+      .replaceAll("€ ", "€\u00a0"),
   );
 </script>
 
@@ -124,13 +126,17 @@
   </section>
 {/snippet}
 
-{#if maandRegels.length || perJaar.length}
-  <div class="loonstrook">
-    {#if maandRegels.length}{@render lijst("Elke maand op je rekening", maandRegels, "Elke maand")}{/if}
-    {#if perJaar.length}{@render lijst("Eén keer per jaar", perJaar, "Per jaar")}{/if}
+{#if maandRegels.length || perJaar.length || voetnoot}
+  <div class="kaart">
+    {#if maandRegels.length || perJaar.length}
+      <div class="loonstrook">
+        {#if maandRegels.length}{@render lijst("Elke maand op je rekening", maandRegels, "Elke maand")}{/if}
+        {#if perJaar.length}{@render lijst("Eén keer per jaar", perJaar, "Per jaar")}{/if}
+      </div>
+    {/if}
+    {#if voetnoot}<p class="notitie voetnoot">{voetnoot}</p>{/if}
   </div>
 {/if}
-{#if voetnoot}<p class="notitie voetnoot">{voetnoot}</p>{/if}
 
 <style>
   .loonstrook {
@@ -171,6 +177,9 @@
     font-weight: 700;
   }
   .voetnoot {
-    margin: -6px 0 0;
+    margin: 14px 0 0;
+  }
+  .voetnoot:first-child {
+    margin-top: 0;
   }
 </style>

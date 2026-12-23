@@ -495,7 +495,7 @@ try {
   await pg.locator("#vermogen").fill("200000");
   await pg.waitForTimeout(300);
   controleer(
-    /box 3-belasting zit niet in het bedrag bovenaan: € [\d.]+ per jaar/.test(
+    /box 3-belasting zit niet in het bedrag bovenaan: €\s[\d.]+ per jaar/.test(
       (await pg.locator(".voetnoot").textContent()) ?? "",
     ) && !/Belasting box 3/.test((await pg.locator(".calculator").textContent()) ?? ""),
     "calculator: box 3 apart van wat je overhoudt",
