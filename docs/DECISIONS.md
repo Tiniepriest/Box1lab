@@ -1256,3 +1256,18 @@ De test "rekent de hele populatie snel door" (HANDOFF §5.1: ruim onder 50 ms) f
 De oorzaak was de meting, niet de code. De test nam het gemiddelde van 10 runs na één opwarmronde. Op een gedeelde server tellen pauzes door andere processen en garbage collection dan volledig mee, en de JIT-compiler was na één ronde nog niet klaar.
 
 Nu warmt de test drie rondes op en neemt hij de snelste van 20 runs. Die maat volgt wat de code kost: tragere code is ook in de snelste run trager, maar een haperende server telt niet mee. De grens blijft 50 ms. Lokaal is de snelste run 10,5 ms en de mediaan 13,3 ms; de test toont beide.
+
+## Uitkomst als rekensom
+
+### D-113 De uitkomst op "Jouw situatie" als rekensom, met wat elke maand en één keer per jaar binnenkomt
+
+De eigenaar vond het stuk met de uitkomst te druk: een lange zin boven het bedrag, zes vakjes van ongelijke hoogte en drie tegels met kleine tekst. Er zijn drie schetsen gemaakt (een optelling als tabel, een balk, een rekensom). De eigenaar koos de rekensom, zonder "meestal in mei/december" en zonder een vergelijking met volgend jaar (die staat al bij "Volgende stap"). Alleen dit blok is veranderd; de rest van de pagina blijft.
+
+- **Rekensom bovenaan** (vervangt de zin van D-078): Bruto − Belasting − Pensioenpremie + Toeslagen (en basisinkomen) = wat je overhoudt, met het antwoord het grootst. "Belasting" betekent hetzelfde als in D-078 (box 1 en de Zvw-bijdrage). Bij alleen bijstand begint de som bij de netto bijstand, met de zin dat de gemeente de belasting betaalt. Op een telefoon staat het antwoord boven de som.
+- **Per maand of per jaar.** Twee knoppen boven de som; standaard per maand. De lijstjes eronder veranderen niet mee: hun kopje zegt al hoe vaak het geld komt.
+- **Afronding sluit.** De bedragen zijn hele euro's. Wat de afronding scheelt, gaat in de belasting (`site/src/lib/rekensom.ts`, met een test dat de som altijd klopt). Zo staat er nooit 7.381 − 1.904 − 409 = 5.069.
+- **Twee lijstjes** (vervangen de vakjes van D-074, D-076 en D-101): "Elke maand op je rekening" (netto loon met het bruto eronder, terug van of bijbetalen aan de Belastingdienst, toeslagen) en "Eén keer per jaar" (vakantiegeld, 13e maand, bonus). Een totaal staat er alleen als alles op een loonstrook staat (`aansluiting`), net als de oude zin "Samen is dit het bedrag hierboven". De uitleg bij de eigen woning heet nu "hypotheekrenteaftrek" (was "hypotheekrente min eigenwoningforfait"); zonder aftrek blijft het "eigenwoningforfait".
+- **Box 3** staat in een zin onder de lijstjes: "De box 3-belasting zit niet in het bedrag bovenaan" (D-076).
+- **Kerncijfers** als drie kolommen met een lijn ertussen in plaats van tegels, met kortere uitleg. `docs/ONTWERP.md` noemt tegels en "het blok met kerncijfers" als standaardkeuzes om te vermijden.
+
+Geen rekenregel veranderd.

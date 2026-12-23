@@ -1,56 +1,39 @@
 <script lang="ts">
-  import { aansluiting, loonstrook, type Invoer, type Parameters, type Resultaat } from "@box1lab/engine";
+  import {
+    aansluiting,
+    loonstrook,
+    overVanInkomen,
+    type Invoer,
+    type Parameters,
+    type Resultaat,
+  } from "@box1lab/engine";
   import { euro } from "../lib/format.ts";
+  import { toeslagenNaam } from "../lib/rekensom.ts";
 
   /*
-   * Vakjes onder de zin bovenaan: loon per maand, vakantiegeld, 13e maand en bonus, bruto en netto, om met de
-   * loonstrook te vergelijken (D-074); wat via de aangifte terugkomt of bij moet en de toeslagen, zodat de vakjes
-   * optellen tot het bedrag bovenaan (D-101); en de box 3-belasting per jaar, die daar los van staat (D-076).
+   * Twee lijstjes onder de rekensom (D-113, eerder vakjes: D-074, D-076, D-101): wat elke maand op je rekening komt
+   * (netto loon, wat via de aangifte terugkomt of bij moet, toeslagen) en wat je één keer per jaar krijgt
+   * (vakantiegeld, 13e maand, bonus). Als alles op een loonstrook staat, tellen ze samen op tot het bedrag bovenaan.
    */
   let { params, invoer, r }: { params: Parameters; invoer: Invoer; r: Resultaat } = $props();
 
-  /** `kop` staat klein voor het bedrag, zoals "netto". */
-  type Vakje = { label: string; bedrag: number; sub: string; kop?: string };
+  /** Een regel; `bedrag` is al afgerond op hele euro's, zodat de totalen kloppen met wat er staat. */
+  type Regel = { label: string; bedrag: number; sub?: string };
 
   const a = $derived(aansluiting(invoer, params, r));
   const stroken = $derived(loonstrook(invoer, params));
-  const metExtras = $derived(stroken.some((s) => s.vakantiegeld || s.dertiendeMaand || s.bonus));
+  // Tellen de lijstjes op tot het bedrag bovenaan?
+  const sluitend = $derived(a !== null);
 
-  const vakjes = $derived.by(() => {
-    const v: Vakje[] = stroken.flatMap((s) => {
-      const wie = invoer.personen.length > 1 ? (s.persoon === 0 ? " (jij)" : " (partner)") : "";
-      const x: Vakje[] = [
-        {
-          label: `${s.uitkering ? "Uitkering" : "Loon"} per maand${wie}`,
-          bedrag: s.nettoPerMaand,
-          sub: `bruto ${euro(s.brutoPerMaand)}${s.vakantiegeldInMaand ? ", met vakantiegeld" : ""}`,
-          kop: "netto",
-        },
-      ];
-      if (s.vakantiegeld)
-        x.push({
-          label: `Vakantiegeld${wie}`,
-          bedrag: s.vakantiegeld.netto,
-          sub: `bruto ${euro(s.vakantiegeld.bruto)}`,
-          kop: "netto",
-        });
-      if (s.dertiendeMaand)
-        x.push({
-          label: `13e maand${wie}`,
-          bedrag: s.dertiendeMaand.netto,
-          sub: `bruto ${euro(s.dertiendeMaand.bruto)}`,
-          kop: "netto",
-        });
-      if (s.bonus)
-        x.push({
-          label: `Bonus${wie}`,
-          bedrag: s.bonus.netto,
-          sub: `bruto ${euro(s.bonus.bruto)}`,
-          kop: "netto",
-        });
-      return x;
-    });
+  const wieVan = (persoon: number) =>
+    invoer.personen.length > 1 ? (persoon === 0 ? " (jij)" : " (partner)") : "";
 
+  const perMaand = $derived.by(() => {
+    const m: Regel[] = stroken.map((s) => ({
+      label: `${s.uitkering ? "Uitkering" : "Loon"}${wieVan(s.persoon)}`,
+      bedrag: Math.round(s.nettoPerMaand),
+      sub: `bruto ${euro(s.brutoPerMaand)}${s.vakantiegeldInMaand ? ", met vakantiegeld" : ""}`,
+    }));
     // Via de aangifte: alles wat niet op de loonstrook staat. Kan dat niet sluitend (zzp, AOW, een jaarbedrag), dan
     // alleen de eigen woning.
     const aangifte = a ? a.viaAangifte : invoer.wonen === "koop" ? r.eigenWoning : 0;
@@ -60,98 +43,134 @@
         wat.push(
           invoer.hypotheekrenteAftrekbaar === false || r.eigenWoning < 0
             ? "eigenwoningforfait"
-            : "hypotheekrente min eigenwoningforfait",
+            : "hypotheekrenteaftrek",
         );
       if (a && Math.abs(a.viaAangifte - a.eigenWoning) >= 12)
         wat.push("kortingen die niet op je loonstrook staan");
-      v.push({
+      m.push({
         label: aangifte > 0 ? "Terug van de Belastingdienst" : "Bijbetalen aan de Belastingdienst",
-        bedrag: Math.abs(aangifte) / 12,
-        sub: `per maand: ${wat.join(", ")}`,
+        bedrag: Math.round(aangifte / 12),
+        sub: wat.join(", "),
       });
     }
     const toeslagen = r.toeslagen + r.kinderbijslag;
-    if (toeslagen >= 12)
-      v.push({
-        label:
-          r.kinderbijslag > 0
-            ? r.toeslagen > 0
-              ? "Toeslagen en kinderbijslag"
-              : "Kinderbijslag"
-            : "Toeslagen",
-        bedrag: toeslagen / 12,
-        sub: "per maand",
-      });
-    return v;
+    if (toeslagen >= 12) m.push({ label: toeslagenNaam(r), bedrag: Math.round(toeslagen / 12) });
+    return m;
   });
 
-  // Tellen de vakjes op tot het bedrag bovenaan? Dan zeggen we dat, met de extra's over het jaar verdeeld.
-  const sluitend = $derived(a !== null && vakjes.length > 1);
+  const perJaar = $derived(
+    stroken.flatMap((s) =>
+      (
+        [
+          ["Vakantiegeld", s.vakantiegeld],
+          ["13e maand", s.dertiendeMaand],
+          ["Bonus", s.bonus],
+        ] as const
+      ).flatMap(([naam, x]) =>
+        x
+          ? [
+              {
+                label: `${naam}${wieVan(s.persoon)}`,
+                bedrag: Math.round(x.netto),
+                sub: `bruto ${euro(x.bruto)}`,
+              },
+            ]
+          : [],
+      ),
+    ),
+  );
+
+  const som = (x: Regel[]) => x.reduce((t, v) => t + v.bedrag, 0);
+  // Komt er niets één keer per jaar, dan is "elke maand" precies het bedrag bovenaan: wat de afronding scheelt,
+  // gaat in de regel van de Belastingdienst (of anders de eerste regel).
+  const maandRegels = $derived.by(() => {
+    if (!sluitend || perJaar.length || perMaand.length < 2) return perMaand;
+    const verschil = Math.round(overVanInkomen(r) / 12) - som(perMaand);
+    const i = Math.max(
+      0,
+      perMaand.findIndex((v) => v.label.endsWith("Belastingdienst")),
+    );
+    return perMaand.map((v, j) => (j === i ? { ...v, bedrag: v.bedrag + verschil } : v));
+  });
+
+  const voetnoot = $derived(
+    [
+      sluitend && perJaar.length
+        ? `Verdeel je wat je één keer per jaar krijgt over twaalf maanden, dan kom je op ${euro(overVanInkomen(r) / 12)} per maand.`
+        : "",
+      r.box3 > 0 ? `De box 3-belasting zit niet in het bedrag bovenaan: ${euro(r.box3)} per jaar.` : "",
+    ]
+      .filter(Boolean)
+      .join(" "),
+  );
 </script>
 
-{#if vakjes.length || r.box3 > 0}
-  <ul class="loonstrook">
-    {#each vakjes as v (v.label)}
-      <li>
-        <span class="l">{v.label}</span>
-        <span class="t">{v.sub}</span>
-        <span class="w"
-          >{#if v.kop}<span class="t">{v.kop}</span>{/if}
-          {euro(v.bedrag)}</span
-        >
-      </li>
-    {/each}
-    {#if r.box3 > 0}
-      <li class="box3">
-        <span class="l">Box 3-belasting</span>
-        <span class="t">per jaar</span>
-        <span class="w">{euro(r.box3)}</span>
-      </li>
-    {/if}
-  </ul>
-  {#if sluitend}
-    <p class="notitie som">
-      Samen is dit het bedrag hierboven{metExtras
-        ? ", als je wat je één keer per jaar krijgt over twaalf maanden verdeelt"
-        : ""}{r.box3 > 0 ? ". De box 3-belasting staat daar los van" : ""}.
-    </p>
-  {/if}
+{#snippet lijst(titel: string, regels: Regel[], totaal: string)}
+  <section>
+    <h3>{titel}</h3>
+    <ul>
+      {#each regels as v (v.label)}
+        <li>
+          <span
+            >{v.label}{#if v.sub}<span class="sub">{v.sub}</span>{/if}</span
+          >
+          <span class="num">{euro(v.bedrag)}</span>
+        </li>
+      {/each}
+      {#if sluitend && regels.length > 1}
+        <li class="totaal"><span>{totaal}</span><span class="num">{euro(som(regels))}</span></li>
+      {/if}
+    </ul>
+  </section>
+{/snippet}
+
+{#if maandRegels.length || perJaar.length}
+  <div class="loonstrook">
+    {#if maandRegels.length}{@render lijst("Elke maand op je rekening", maandRegels, "Elke maand")}{/if}
+    {#if perJaar.length}{@render lijst("Eén keer per jaar", perJaar, "Per jaar")}{/if}
+  </div>
 {/if}
+{#if voetnoot}<p class="notitie voetnoot">{voetnoot}</p>{/if}
 
 <style>
-  /* Even breed als de kerngetallen eronder: de vakjes verdelen de hele breedte. */
+  .loonstrook {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px 28px;
+  }
+  h3 {
+    font-size: 15px;
+    margin: 0 0 2px;
+  }
   ul {
     list-style: none;
     margin: 0;
     padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-    gap: 12px;
   }
   li {
     display: flex;
-    flex-direction: column;
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    box-shadow: var(--schaduw);
-    padding: 8px 12px;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 15px;
   }
-  .l,
-  .t {
-    font-size: 12px;
-    font-weight: 400;
+  li:last-child {
+    border-bottom: none;
+  }
+  .sub {
+    display: block;
+    font-size: 13px;
     color: var(--muted);
   }
-  .l {
-    margin-bottom: 2px;
-  }
-  .som {
-    margin: 6px 0 0;
-  }
-  .w {
-    font-size: 18px;
-    font-weight: 600;
+  .num {
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .totaal {
+    font-weight: 700;
+  }
+  .voetnoot {
+    margin: -6px 0 0;
   }
 </style>

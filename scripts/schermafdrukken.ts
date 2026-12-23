@@ -380,12 +380,17 @@ try {
   });
   const zin = (await pg.locator(".kernzin").textContent()) ?? "";
   controleer(/^\s*In dit voorbeeld houd je/.test(zin), `calculator: "${zin.trim().slice(0, 60)}…"`);
+  const rekensom = async () =>
+    ((await pg.locator(".rekensom").textContent()) ?? "").replace(/\s+/g, " ").trim();
   controleer(
-    /^Je bruto inkomen is €\s[\d.]+ per jaar\. Je betaalt €\s[\d.]+ belasting per jaar\.$/.test(
-      ((await pg.locator(".opbouw").textContent()) ?? "").trim(),
+    /^Bruto € [\d.]+ ?− Belasting min € [\d.]+ ?= In dit voorbeeld houd je per maand over € [\d.]+$/.test(
+      await rekensom(),
     ),
-    "calculator: van bruto naar wat je overhoudt boven de zin",
+    "calculator: rekensom van bruto naar wat je overhoudt (D-113)",
   );
+  await pg.getByRole("button", { name: "Per jaar" }).click();
+  controleer(/per jaar over € [\d.]+$/.test(await rekensom()), "calculator: de rekensom kan per jaar");
+  await pg.getByRole("button", { name: "Per maand" }).click();
   controleer(
     /modaal inkomen/.test((await pg.locator(".voorbeeld").textContent()) ?? "") &&
       (await pg.locator("#bedrag-0").inputValue()) === "3704",
@@ -393,9 +398,9 @@ try {
   );
   const strook = ((await pg.locator(".loonstrook").textContent()) ?? "").replace(/\s+/g, " ");
   controleer(
-    /Loon per maand ?bruto € 3\.704 ?netto € [\d.]+/.test(strook) &&
-      /Vakantiegeld ?bruto € [\d.]+ ?netto/.test(strook),
-    "calculator: loonstrook met netto maandloon en vakantiegeld apart",
+    /Elke maand op je rekening ?Loon ?bruto € 3\.704 ?€ [\d.]+/.test(strook) &&
+      /Eén keer per jaar ?Vakantiegeld ?bruto € [\d.]+ ?€ [\d.]+/.test(strook),
+    "calculator: netto maandloon elke maand, vakantiegeld één keer per jaar",
   );
   controleer(bevolking.length === 0, "calculator: plek in de inkomensverdeling zonder de bevolking te laden");
   const volgende = ((await pg.locator(".volgende").textContent()) ?? "").replace(/\s+/g, " ");
@@ -486,12 +491,13 @@ try {
     "formulier: hypotheekrente per maand, rekenhulp neemt de rente over en sluit",
   );
   await pg.getByRole("button", { name: "Huur", exact: true }).click();
-  // Box 3 staat apart: een eigen regel onder het bedrag bovenaan, niet in de waterval (D-076).
+  // Box 3 staat apart: een eigen zin onder de lijstjes, niet in de waterval (D-076, D-113).
   await pg.locator("#vermogen").fill("200000");
   await pg.waitForTimeout(300);
   controleer(
-    /Box 3-belasting ?per jaar ?€ [\d.]+/.test((await pg.locator(".box3").textContent()) ?? "") &&
-      !/Belasting box 3/.test((await pg.locator(".calculator").textContent()) ?? ""),
+    /box 3-belasting zit niet in het bedrag bovenaan: € [\d.]+ per jaar/.test(
+      (await pg.locator(".voetnoot").textContent()) ?? "",
+    ) && !/Belasting box 3/.test((await pg.locator(".calculator").textContent()) ?? ""),
     "calculator: box 3 apart van wat je overhoudt",
   );
   await pg.locator("#vermogen").fill("0");

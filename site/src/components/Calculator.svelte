@@ -21,6 +21,7 @@
   } from "@box1lab/engine";
   import { euro, euroVerschil, getal, procent } from "../lib/format.ts";
   import { pad } from "../lib/pad.ts";
+  import { rekensom } from "../lib/rekensom.ts";
   import { SITUATIE_GEWIJZIGD, leesBewaard, voorbeeldInvoer } from "../lib/opslag.ts";
   import Figuur from "./grafieken/Figuur.svelte";
   import Lijnen from "./grafieken/Lijnen.svelte";
@@ -125,46 +126,13 @@
   // Bovenaan: wat je overhoudt van je inkomen, zonder box 3 (D-076).
   const over = $derived(r ? overVanInkomen(r) : 0);
 
-  // Boven de zin bovenaan: van bruto naar wat je overhoudt, in één regel die optelt (D-078).
-  const opbouw = $derived.by(() => {
-    if (!r || !huishouden) return "";
-    // "a, b en c"
-    const lijst = (x: string[]) => (x.length > 1 ? `${x.slice(0, -1).join(", ")} en ${x.at(-1)}` : x[0]!);
-    const belasting = r.belasting + r.zvw;
-    const betalen = samen ? "Jullie betalen" : "Je betaalt";
-    // Onder de belastingvrije voet: "Je betaalt geen belasting."
-    const betaaldZin =
-      Math.round(belasting) > 0
-        ? `${betalen} ${lijst([`${euro(belasting)} belasting`, ...(r.pensioenpremie > 0 ? [`${euro(r.pensioenpremie)} pensioenpremie`] : [])])} per jaar.`
-        : r.pensioenpremie > 0
-          ? `${betalen} geen belasting en ${euro(r.pensioenpremie)} pensioenpremie per jaar.`
-          : `${betalen} geen belasting.`;
-    const gekregen: string[] = [];
-    if (r.toeslagen + r.kinderbijslag > 0) {
-      const wat =
-        r.kinderbijslag > 0
-          ? r.toeslagen > 0
-            ? "toeslagen en kinderbijslag"
-            : "kinderbijslag"
-          : "toeslagen";
-      gekregen.push(`${euro(r.toeslagen + r.kinderbijslag)} aan ${wat}`);
-    }
-    if (r.basisinkomen > 0) gekregen.push(`${euro(r.basisinkomen)} basisinkomen`);
-    // Alleen bijstand: wat je netto krijgt; de gemeente betaalt de belasting over de bruto bijstand.
-    const alleenBijstand = huishouden.leden.every(
-      (l) => l.soort === "uitkering" && l.uitkeringSoort === "bijstand",
-    );
-    const zinnen = alleenBijstand
-      ? [
-          `${samen ? "Jullie krijgen" : "Je krijgt"} ${euro((r.bruto - r.belasting - r.zvw) / 12)} bijstand per maand. De gemeente betaalt de belasting daarover.`,
-        ]
-      : [
-          `${samen ? "Jullie bruto inkomen is" : "Je bruto inkomen is"} ${euro(r.bruto)} per jaar.`,
-          betaaldZin,
-        ];
-    if (gekregen.length) zinnen.push(`${samen ? "Jullie krijgen" : "Je krijgt"} ${lijst(gekregen)}.`);
-    return zinnen.join(" ");
-  });
+  // Bovenaan een rekensom van bruto naar wat je overhoudt, per maand of per jaar (D-113, eerder één regel: D-078).
+  let deler = $state<1 | 12>(12);
+  // Alleen bijstand: de som begint bij de netto bijstand; de gemeente betaalt de belasting over de bruto bijstand.
+  const alleenBijstand = $derived(
+    !!huishouden && huishouden.leden.every((l) => l.soort === "uitkering" && l.uitkeringSoort === "bijstand"),
+  );
+  const som = $derived(r ? rekensom(r, deler, alleenBijstand) : null);
 
   const positie = $derived(r ? aandeelUitVerdeling(r.besteedbaar / r.equivalentie, plekGrenzen) : null);
 
@@ -307,16 +275,35 @@
       </p>
     {/if}
     {#if r && data}
-      <p class="opbouw">{opbouw}</p>
-      <!-- Het antwoord als grootste getal op de pagina; alleen deze regel wordt voorgelezen als hij verandert. -->
-      <p class="kernzin" aria-live="polite">
-        <span class="kern-label"
-          >{eigen ? (samen ? "Jullie houden" : "Je houdt") : "In dit voorbeeld houd je"} per maand over om van te
-          leven</span
-        >
-        <strong class="kern-bedrag">{euro(over / 12)}</strong>
-        <span class="kern-jaar">{euro(over)} per jaar</span>
-      </p>
+      <div class="eenheid" role="group" aria-label="Bedragen in de som">
+        <button type="button" aria-pressed={deler === 12} onclick={() => (deler = 12)}>Per maand</button>
+        <button type="button" aria-pressed={deler === 1} onclick={() => (deler = 1)}>Per jaar</button>
+      </div>
+      <div class="rekensom">
+        {#each som!.termen as t, i (t.label)}
+          {#if i > 0}<span class="teken" aria-hidden="true">{t.waarde < 0 ? "−" : "+"}</span>{/if}
+          <p class="term">
+            <span class="l">{t.label}</span>
+            <span class="w"
+              ><span class="visueel-verborgen">{i > 0 ? (t.waarde < 0 ? "min " : "plus ") : ""}</span>{euro(
+                Math.abs(t.waarde),
+              )}</span
+            >
+          </p>
+        {/each}
+        <span class="teken" aria-hidden="true">=</span>
+        <!-- Het antwoord als grootste getal op de pagina; alleen dit wordt voorgelezen als het verandert. -->
+        <p class="term kernzin" aria-live="polite">
+          <span class="l"
+            >{eigen ? (samen ? "Jullie houden" : "Je houdt") : "In dit voorbeeld houd je"}
+            {deler === 12 ? "per maand" : "per jaar"} over</span
+          >
+          <strong class="kern-bedrag">{euro(som!.uitkomst)}</strong>
+        </p>
+      </div>
+      {#if alleenBijstand}<p class="notitie bijstand">
+          De gemeente betaalt de belasting over de bijstand.
+        </p>{/if}
       {#if letOp.length}
         <ul class="let-op">
           {#each letOp as zin (zin)}<li>{zin}</li>{/each}
@@ -324,40 +311,38 @@
       {/if}
       <Loonstrook {params} invoer={data} {r} />
 
-      <div class="kerngetallen">
+      <dl class="kerncijfers">
         {#if invoer.personen[0]!.soort === "bijstand"}
-          <div class="kerngetal">
-            <div class="l">Van € 100 bijverdienen houd je over</div>
-            <div class="w">weinig of niets</div>
-            <div class="t">wat je verdient, gaat van je bijstand af (soms mag je een deel houden)</div>
+          <div>
+            <dt>Van € 100 bijverdienen</dt>
+            <dd>weinig of niets<small>gaat van je bijstand af (soms mag je een deel houden)</small></dd>
           </div>
         {:else}
-          <div class="kerngetal">
-            <div class="l">Van € 100 extra bruto houd je over</div>
-            <div class="w">{euro(100 - marginaal)}</div>
-            <div class="t">marginale druk {procent(marginaal, 0)}</div>
+          <div>
+            <dt>Van € 100 extra bruto</dt>
+            <dd>{euro(100 - marginaal)}<small>houd je over</small></dd>
           </div>
         {/if}
-        <div class="kerngetal">
-          <div class="l">Belasting min toeslagen</div>
-          <div class="w">{procent(effectief, 0)}</div>
-          <div class="t">
-            {effectief < 0
-              ? `${samen ? "jullie krijgen" : "je krijgt"} meer aan toeslagen dan ${samen ? "jullie" : "je"} aan belasting ${samen ? "betalen" : "betaalt"}`
-              : "van je bruto inkomen (effectieve druk)"}
+        <div>
+          <dt>Belasting min toeslagen</dt>
+          <dd>
+            {procent(effectief, 0)}<small
+              >{effectief < 0
+                ? `${samen ? "jullie krijgen" : "je krijgt"} meer toeslagen dan ${samen ? "jullie" : "je"} belasting ${samen ? "betalen" : "betaalt"}`
+                : "van je bruto inkomen"}</small
+            >
+          </dd>
+        </div>
+        {#if positie !== null}
+          <div>
+            <dt>Je plek in Nederland</dt>
+            <dd>
+              <span aria-hidden="true">±</span><span class="visueel-verborgen">ongeveer</span>
+              {getal(positie * 100)}%<small>van de mensen heeft minder te besteden (schatting)</small>
+            </dd>
           </div>
-        </div>
-        <div class="kerngetal">
-          <div class="l">Je plek in Nederland (schatting)</div>
-          {#if positie !== null}
-            <div class="w">ongeveer {getal(positie * 100)}%</div>
-            <div class="t">
-              van de mensen heeft minder te besteden dan {samen ? "jullie" : "jij"}, volgens een nagebootste
-              bevolking
-            </div>
-          {/if}
-        </div>
-      </div>
+        {/if}
+      </dl>
 
       <section class="volgende" aria-labelledby="titel-volgende">
         <h2 id="titel-volgende">Volgende stap</h2>
@@ -655,32 +640,135 @@
     gap: 16px;
     min-width: 0;
   }
-  .opbouw {
-    margin: 0 0 -8px;
-    color: var(--muted);
-    font-size: 15px;
+  .eenheid {
+    display: inline-flex;
+    align-self: flex-start;
+    border: 1px solid var(--rand-invoer);
+    border-radius: var(--radius);
+    overflow: hidden;
   }
-  .kernzin {
+  .eenheid button {
+    font: inherit;
+    font-size: 14px;
+    padding: 6px 14px;
+    border: none;
+    border-radius: 0;
+    background: var(--panel);
+    color: var(--fg);
+    cursor: pointer;
+  }
+  .eenheid button + button {
+    border-left: 1px solid var(--rand-invoer);
+  }
+  .eenheid button[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--panel);
+    font-weight: 600;
+  }
+  .rekensom {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  .term {
     margin: 0;
     display: flex;
     flex-direction: column;
-    gap: 2px;
   }
-  .kern-label {
-    font-size: 16px;
+  .term .l {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .term .w {
+    font-size: 22px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .teken {
+    font-size: 22px;
+    color: var(--muted);
+    padding-bottom: 1px;
+  }
+  .kernzin .l {
+    font-size: 15px;
+    color: var(--fg);
   }
   .kern-bedrag {
     font-family: var(--f-display);
-    font-size: 44px;
-    line-height: 1.1;
+    font-size: 48px;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  /* Op een smal scherm staat het antwoord bovenaan, groot, en de som eronder. */
+  @media (max-width: 560px) {
+    .eenheid button {
+      min-height: 44px;
+    }
+    .rekensom {
+      gap: 4px 8px;
+    }
+    .kernzin {
+      order: -1;
+      flex-basis: 100%;
+      margin-bottom: 8px;
+    }
+    .rekensom > .teken:last-of-type {
+      display: none;
+    }
+    .term .w,
+    .teken {
+      font-size: 18px;
+    }
+    .kern-bedrag {
+      font-size: 42px;
+    }
+  }
+  .bijstand {
+    margin: -8px 0 0;
+  }
+  .kerncijfers {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    border-top: 1px solid var(--line);
+  }
+  .kerncijfers > div {
+    padding: 12px 14px 4px 0;
+  }
+  .kerncijfers > div + div {
+    padding-left: 14px;
+    border-left: 1px solid var(--line);
+  }
+  @media (max-width: 560px) {
+    .kerncijfers {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .kerncijfers > div + div {
+      padding-left: 0;
+      border-left: none;
+      border-top: 1px solid var(--line);
+    }
+  }
+  .kerncijfers dt {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .kerncijfers dd {
+    margin: 2px 0 0;
+    font-size: 22px;
+    font-weight: 700;
     font-variant-numeric: tabular-nums;
   }
-  .kern-jaar {
+  .kerncijfers small {
+    display: block;
+    font-size: 13px;
+    font-weight: 400;
     color: var(--muted);
-    font-size: 15px;
-  }
-  .kerngetal .w {
-    font-size: 26px;
   }
   .niet-in p {
     margin: 0;
