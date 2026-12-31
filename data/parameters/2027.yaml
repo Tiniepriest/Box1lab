@@ -157,9 +157,12 @@ toeslagen:
     verhogingKind12tot16: 743
     verhogingKind16en17: 989
     alleenstaandeOuderkop: 3505
+    ouderkopPerKind: false
     drempelinkomen: { alleenstaand: 30910, partners: 40560 }
     afbouw: 8.05
     maxVermogen: { alleenstaand: 119122, partners: 158748 }
+    # Bestaat niet in de huidige wet; alleen voor scenario's. 99 = nooit.
+    volgendeKinderen: { vanafKind: 99, perKind: 0, verhoging: true }
   kinderopvangtoeslag:
     bron: "Rijksoverheid, Bedragen kinderopvangtoeslag 2027 (https://www.rijksoverheid.nl/themas/belastingen-uitkeringen-en-toeslagen/kinderopvangtoeslag/bedragen-kinderopvangtoeslag-2027), geraadpleegd 18 december 2026: maximale uurprijzen € 11,60 (dagopvang), € 10,31 (buitenschoolse opvang) en € 8,77 (gastouderopvang), maximaal 230 uur per kind per maand, en de kinderopvangtoeslagtabel 2027 (vanaf-bedragen en vergoedingspercentages voor het eerste en volgende kind)."
     niveau: 100
@@ -261,6 +264,8 @@ uitkeringen:
   # Netto-koppeling: in een scenario houdt deze uitkering haar netto bedrag; de overheid betaalt het verschil
   # bruto bij. AOW en bijstand zijn gekoppeld aan het netto minimumloon; WW en WIA zijn een percentage van het
   # vroegere bruto loon.
+  # Hoogte van de uitkering in een scenario: 100 = huidige wet.
+  niveau: { aow: 100, bijstand: 100, werknemersverzekering: 100 }
   nettoKoppeling: { aow: true, bijstand: true, werknemersverzekering: false }
 
 box3:
@@ -275,6 +280,19 @@ box3:
 basisinkomen:
   bron: "Bestaat niet in de huidige wet (0); alleen voor scenario's. Het basisinkomen is onbelast, voor elke volwassene in het huishouden, en komt in plaats van (een deel van) de bijstand en de AOW."
   perVolwassenePerMaand: 0
+
+verzilverbareKorting:
+  bron: "Bestaat niet in de huidige wet (0); alleen voor scenario's en verkiezingsprogramma's (D-115)."
+  perVolwassene: 0
+  perHuishouden: 0
+  alleenstaandeOuder: 0
+  perKind: []
+
+werknemersaftrek:
+  bron: "Bestaat niet in de huidige wet (0); alleen voor scenario's en verkiezingsprogramma's (D-115)."
+  bedrag: 0
+  vanafLoon: 0
+  maxTarief: 100
 
 bijstand:
   bron: "Normen per 1 januari 2027, inclusief vakantietoeslag: Rijksoverheid, Hoe hoog is mijn bijstandsuitkering? (https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/bijstand/hoe-hoog-is-mijn-bijstandsuitkering), geraadpleegd 18 december 2026, met de Normenbrief 1 januari 2027 (https://open.overheid.nl/details/8233d083-0a88-4ab8-b3b8-c298df031c57). De verhoging per 1 juli 2027 is nog niet bekend; voor het tweede halfjaar staan hier dezelfde normen. Vermogensgrens: Raming: de grenzen van 2026 (€ 8.000 en € 16.000; Gemeente Den Haag, https://www.denhaag.nl/nl/werk-bijstand-en-uitkering/hoogte-vermogen-bij-aanvragen-bijstandsuitkering/); op 18 december 2026 nog geen officiële grenzen voor 2027 gevonden."
@@ -314,6 +332,8 @@ zorg:
 kinderbijslag:
   bron: "Raming: de bedragen van 2026 × de tabelcorrectiefactor 2027 van 1,026 (Belastingplan 2027, memorie van toelichting, paragraaf 4: zonder de vrijheidsbijdrage 2,6%; de beperking tot 48% geldt alleen voor de inkomstenbelasting; https://www.rijksfinancien.nl/sites/default/files/bestanden/belastingplan-2027/wetsvoorstel-belastingplan-2027/Wetsvoorstel-Belastingplan-2027.pdf). De kinderbijslag stijgt elk half jaar met de consumentenprijsindex (Algemene Kinderbijslagwet; https://wetten.overheid.nl/BWBR0002221); de tabelcorrectiefactor is op dezelfde prijsindex gebaseerd. Op 18 december 2026 staan op de site van de SVB nog alleen de bedragen van 2026 (https://www.svb.nl/nl/kinderbijslag/bedragen-betaaldagen/bedragen-kinderbijslag)."
   niveau: 100
+  # Geen grens in de huidige wet.
+  maxKinderen: 99
   # Bedrag per kind per kwartaal, per leeftijdsgroep. Per jaar = 2 × eerste halfjaar + 2 × tweede halfjaar.
   perKwartaal:
     - { totLeeftijd: 6, eersteHalfjaar: 302.74, tweedeHalfjaar: 306.16 }

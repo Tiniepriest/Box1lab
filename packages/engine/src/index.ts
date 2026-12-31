@@ -20,6 +20,7 @@ export * from "./regels/toeslagen/kgb.ts";
 export * from "./regels/toeslagen/kot.ts";
 export * from "./regels/uitkeringen.ts";
 export * from "./regels/kinderbijslag.ts";
+export * from "./regels/verzilverbare-korting.ts";
 export * from "./regels/zorg.ts";
 export * from "./regels/bijstand.ts";
 export * from "./regels/ondernemer.ts";

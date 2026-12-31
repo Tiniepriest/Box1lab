@@ -1,0 +1,192 @@
+# NSC: Tweede Kamerverkiezing 2025, volgens het CPB. Concept: nog niet door een tweede persoon gecontroleerd.
+id: nsc
+naam: "NSC"
+programma:
+  titel: "CPB, Keuzes in Kaart 2027-2030, bijlage met maatregelen per partij"
+  url: https://www.cpb.nl/system/files/cpbmedia/H13_Bijlagen%20per%20partij.pdf
+  geraadpleegd: 2026-12-26
+bronnen:
+  CPB: https://www.cpb.nl/system/files/cpbmedia/H13_Bijlagen%20per%20partij.pdf
+status: concept
+cpb:
+  koopkracht: 1.2
+  perGroep: [1.4, 1.4, 1.4, 1.2, 0.9]
+  armoede: 2.0
+maatregelen:
+  # CPB-code: NSC_160 en 152
+  - id: tarieven
+    omschrijving: "Vier schijven: 33,36% in de eerste, 48,25% in de derde en 52% vanaf € 141.000"
+    categorie: belasting
+    wijzigingen:
+      - {
+          parameter: box1.schijven,
+          wijziging:
+            {
+              type: zet,
+              waarde:
+                [
+                  { "tot": 38883, "tarief": 33.36 },
+                  { "tot": 82760, "tarief": 37.44 },
+                  { "tot": 141000, "tarief": 48.25 },
+                  { "tot": null, "tarief": 52 },
+                ],
+            },
+        }
+    bron: { document: CPB, pagina: 204 }
+    zekerheid: hoog
+  # CPB-code: NSC_150_a
+  - id: algemene-korting
+    omschrijving: "Algemene heffingskorting € 200 hoger"
+    categorie: belasting
+    wijzigingen:
+      - { parameter: heffingskortingen.algemeen.staffel.0.bedrag, wijziging: { type: plus, waarde: 200 } }
+      - { parameter: heffingskortingen.algemeen.staffel.1.bedrag, wijziging: { type: plus, waarde: 200 } }
+      - { parameter: heffingskortingen.algemeen.staffelAow.0.bedrag, wijziging: { type: plus, waarde: 100 } }
+      - { parameter: heffingskortingen.algemeen.staffelAow.1.bedrag, wijziging: { type: plus, waarde: 100 } }
+    bron: { document: CPB, pagina: 204 }
+    zekerheid: middel
+    toelichting: "We nemen aan dat het bedrag ook in de afbouw geldt en dat AOW'ers de helft krijgen, zoals nu."
+  # CPB-code: NSC_147
+  - id: arbeidskorting
+    omschrijving: "Arbeidskorting lager: € 1.745 op het tweede en € 2.125 op het derde knikpunt"
+    categorie: belasting
+    wijzigingen:
+      - {
+          parameter: heffingskortingen.arbeid.staffel,
+          wijziging:
+            {
+              type: zet,
+              waarde:
+                [
+                  { "vanaf": 0, "bedrag": 0, "tarief": 8.324 },
+                  { "vanaf": 11965, "bedrag": 996, "tarief": 18.437 },
+                  { "vanaf": 25845, "bedrag": 3555, "tarief": 0.0253 },
+                  { "vanaf": 45592, "bedrag": 3560, "tarief": -6.51 },
+                ],
+            },
+        }
+      - {
+          parameter: heffingskortingen.arbeid.staffelAow,
+          wijziging:
+            {
+              type: zet,
+              waarde:
+                [
+                  { "vanaf": 0, "bedrag": 0, "tarief": 4.156 },
+                  { "vanaf": 11965, "bedrag": 498, "tarief": 9.2075 },
+                  { "vanaf": 25845, "bedrag": 1776, "tarief": 0.0127 },
+                  { "vanaf": 45592, "bedrag": 1778.5, "tarief": -3.25 },
+                ],
+            },
+        }
+    bron: { document: CPB, pagina: 204 }
+    zekerheid: middel
+    toelichting: "We lezen het tweede knikpunt als € 25.845 en het derde als € 45.592 (de knikken van 2026)."
+  # CPB-code: NSC_146
+  - id: ouderenkorting
+    omschrijving: "Ouderenkorting € 980 lager"
+    categorie: belasting
+    wijzigingen:
+      - { parameter: heffingskortingen.ouderen.staffel.0.bedrag, wijziging: { type: plus, waarde: -980 } }
+      - { parameter: heffingskortingen.ouderen.staffel.1.bedrag, wijziging: { type: plus, waarde: -980 } }
+    bron: { document: CPB, pagina: 204 }
+    zekerheid: hoog
+  # CPB-code: NSC_148
+  - id: combinatiekorting
+    omschrijving: "Combinatiekorting voor werkende ouders afgeschaft"
+    categorie: belasting
+    wijzigingen:
+      - { parameter: heffingskortingen.combinatie.niveau, wijziging: { type: zet, waarde: 0 } }
+    bron: { document: CPB, pagina: 204 }
+    zekerheid: hoog
+  # CPB-code: NSC_223
+  - id: aftrekposten
+    omschrijving: "Aftrekposten, zoals hypotheekrente, tegen hoogstens 33,36%"
+    categorie: wonen
+    wijzigingen:
+      - { parameter: eigenWoning.aftrekMaxTarief, wijziging: { type: zet, waarde: 33.36 } }
+      - { parameter: ondernemers.aftrekMaxTarief, wijziging: { type: zet, waarde: 33.36 } }
+    bron: { document: CPB, pagina: 204 }
+    zekerheid: hoog
+  # CPB-code: NSC_179
+  - id: ondernemers
+    omschrijving: "Zelfstandigenaftrek en startersaftrek afgeschaft"
+    categorie: belasting
+    wijzigingen:
+      - { parameter: ondernemers.zelfstandigenaftrek, wijziging: { type: zet, waarde: 0 } }
+      - { parameter: ondernemers.startersaftrek, wijziging: { type: zet, waarde: 0 } }
+    bron: { document: CPB, pagina: 205 }
+    zekerheid: hoog
+  # CPB-code: NSC_138
+  - id: zorgpremie
+    omschrijving: "Vaste zorgpremie naar € 600 per jaar"
+    categorie: zorg
+    wijzigingen:
+      - { parameter: zorg.nominalePremiePerVolwassene, wijziging: { type: zet, waarde: 600 } }
+    bron: { document: CPB, pagina: 204 }
+    zekerheid: middel
+    toelichting: "We vergelijken met ongeveer € 2.250, onze schatting van de premie in 2030 zonder nieuw beleid. De inkomensafhankelijke bijdrage verandert ook. Die betaalt je werkgever, maar AOW'ers en zelfstandigen betalen hem zelf; dat zit er niet in."
+  # CPB-code: NSC_138_d
+  - id: zorgtoeslag
+    omschrijving: "Zorgtoeslag vervalt door de lagere premie"
+    categorie: zorg
+    wijzigingen:
+      - { parameter: toeslagen.zorgtoeslag.niveau, wijziging: { type: zet, waarde: 0 } }
+    bron: { document: CPB, pagina: 198 }
+    zekerheid: middel
+    toelichting: "Het CPB noemt een daling van € 8,4 miljard, evenveel als bij partijen die de zorgtoeslag afschaffen."
+  # CPB-code: NSC_143; 139, 142 en 166 op p. 198
+  - id: kindregeling
+    omschrijving: "Eén kindregeling in plaats van kinderbijslag en kindgebonden budget"
+    categorie: toeslagen
+    wijzigingen:
+      - { parameter: kinderbijslag.niveau, wijziging: { type: zet, waarde: 0 } }
+      - { parameter: toeslagen.kindgebondenBudget.perKind, wijziging: { type: zet, waarde: 4519 } }
+      - {
+          parameter: toeslagen.kindgebondenBudget.alleenstaandeOuderkop,
+          wijziging: { type: zet, waarde: 3708 },
+        }
+      - {
+          parameter: toeslagen.kindgebondenBudget.verhogingKind12tot16,
+          wijziging: { type: zet, waarde: 1056 },
+        }
+      - {
+          parameter: toeslagen.kindgebondenBudget.verhogingKind16en17,
+          wijziging: { type: zet, waarde: 1316 },
+        }
+      - {
+          parameter: toeslagen.kindgebondenBudget.maxVermogen.alleenstaand,
+          wijziging: { type: plus, waarde: -65760 },
+        }
+      - {
+          parameter: toeslagen.kindgebondenBudget.maxVermogen.partners,
+          wijziging: { type: plus, waarde: -53140 },
+        }
+    bron: { document: CPB, pagina: 197 }
+    zekerheid: middel
+    toelichting: "De regeling loopt volgens het CPB af zoals het kindgebonden budget. We gebruiken dezelfde inkomensgrenzen en hetzelfde percentage."
+  # CPB-code: NSC_144 en 145
+  - id: uitkeringen
+    omschrijving: "AOW en bijstand 5,7% omhoog door een hoger minimumloon"
+    categorie: uitkeringen
+    wijzigingen:
+      - { parameter: uitkeringen.niveau.aow, wijziging: { type: zet, waarde: 105.7 } }
+      - { parameter: uitkeringen.niveau.bijstand, wijziging: { type: zet, waarde: 105.7 } }
+    bron: { document: CPB, pagina: 197 }
+    zekerheid: middel
+    toelichting: "De uitkering volgt het minimumloon. We verhogen de bruto uitkering met hetzelfde percentage. Het hogere minimumloon zelf zit er niet in: we rekenen met het loon dat je invult."
+  # CPB-code: NSC_227
+  - id: box3
+    omschrijving: "Tarief in box 3 naar 38%"
+    categorie: belasting
+    wijzigingen:
+      - { parameter: box3.tarief, wijziging: { type: zet, waarde: 38 } }
+    bron: { document: CPB, pagina: 205 }
+    zekerheid: hoog
+niet_gemodelleerd:
+  - "Eigen risico van € 170 naar € 385 in 2030"
+  - "Kinderopvang (we rekenen dit voor geen enkele partij door: het startpunt van 2030 wijkt te veel af van de regels van 2026)"
+  - "Algemene korting ook uitbetaald als je te weinig belasting betaalt, vanaf 20% van het minimumloon (€ 0,4 miljard)"
+  - "WW tot twee jaar"
+  - "Pensioen: minder opbouw met belastingvoordeel boven € 105.000"
+  - "Lagere energiebelasting; hogere belasting op suikerhoudende dranken"

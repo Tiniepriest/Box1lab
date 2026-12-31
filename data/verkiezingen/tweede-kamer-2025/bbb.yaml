@@ -1,0 +1,20 @@
+# BBB: Tweede Kamerverkiezing 2025, volgens het CPB. Concept: nog niet door een tweede persoon gecontroleerd.
+id: bbb
+naam: "BBB"
+programma:
+  titel: "CPB, Keuzes in Kaart 2027-2030, bijlage met maatregelen per partij"
+  url: https://www.cpb.nl/system/files/cpbmedia/H13_Bijlagen%20per%20partij.pdf
+  geraadpleegd: 2026-12-26
+bronnen:
+  CPB: https://www.cpb.nl/system/files/cpbmedia/H13_Bijlagen%20per%20partij.pdf
+status: concept
+cpb:
+  koopkracht: 0.6
+  perGroep: [0.6, 0.6, 0.6, 0.7, 0.8]
+  armoede: 2.6
+maatregelen: []
+niet_gemodelleerd:
+  - "Lager tarief in box 3 (€ 0,4 miljard; geen percentage genoemd)"
+  - "Box 3 belasten op basis van echte winst (door het CPB niet berekend)"
+  - "Eigen bijdrage voor wijkverpleging, afhankelijk van je inkomen"
+  - "BBB heeft in deze doorrekening geen maatregelen voor box 1, heffingskortingen, toeslagen, kinderregelingen, AOW, eigen risico of eigen woning"

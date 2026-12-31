@@ -9,6 +9,16 @@ import { bestaatParameter, pasToe, type Wijziging } from "./parameters/wijzig.ts
  * bestand: data/verkiezingen/<verkiezing>/<partij>.yaml. De werkwijze staat in docs/METHODIEK-VERKIEZINGEN.md.
  */
 
+/** Cijfers van het CPB voor heel Nederland. */
+const cpbCijfers = z.strictObject({
+  /** Mediane koopkracht, procent per jaar, voor alle huishoudens. */
+  koopkracht: z.number(),
+  /** Idem per 20%-groep van laag naar hoog inkomen. */
+  perGroep: z.array(z.number()).length(5),
+  /** Personen in armoede aan het eind van de kabinetsperiode, procent. */
+  armoede: z.number(),
+});
+
 export const verkiezingSchema = z.strictObject({
   id: z.string().regex(/^[a-z0-9-]+$/),
   naam: z.string().min(1),
@@ -17,7 +27,26 @@ export const verkiezingSchema = z.strictObject({
   /** Datum van de verkiezing. */
   datum,
   /** Parameterjaar van het basispad (HANDOFF §4.3). */
-  basispad: z.strictObject({ jaar: z.number().int(), toelichting: z.string().min(1) }),
+  basispad: z.strictObject({
+    jaar: z.number().int(),
+    toelichting: z.string().min(1),
+    /** Waar het basispad afwijkt van de regels van `jaar`: beleid dat al vastlag voor de kabinetsperiode (D-115). */
+    wijzigingen: z
+      .array(z.strictObject({ parameter: z.string().min(1), zet: z.unknown(), bron: z.string().min(1) }))
+      .default([]),
+  }),
+  /**
+   * Koopkracht volgens het CPB zonder nieuw beleid. Is dit er, dan toont de site per partij de cijfers van het CPB
+   * voor heel Nederland in plaats van onze eigen (D-115).
+   */
+  cpb: z
+    .strictObject({
+      titel: z.string().min(1),
+      url: z.url(),
+      groepen: z.array(z.string()).length(5),
+      basispad: z.lazy(() => cpbCijfers),
+    })
+    .optional(),
   /** Fictieve testpartijen: de site toont dan een duidelijke waarschuwing. */
   fictief: z.boolean(),
   /**
@@ -85,6 +114,8 @@ export const partijSchema = z.strictObject({
   gecontroleerd_door: z.string().default(""),
   maatregelen: z.array(maatregelSchema),
   niet_gemodelleerd: z.array(z.string().min(1)).default([]),
+  /** Uitkomst van het CPB voor heel Nederland met het hele programma. */
+  cpb: cpbCijfers.optional(),
 });
 
 export type Verkiezing = z.infer<typeof verkiezingSchema>;
@@ -161,9 +192,22 @@ export function valideerPartij(
   return p;
 }
 
+/** De parameters van het basispad: het parameterjaar plus het beleid dat al vastlag. */
+export function basispadParameters(v: Verkiezing, params: Parameters): Parameters {
+  return pasToe(
+    params,
+    v.basispad.wijzigingen.map(({ parameter, zet }) => ({ parameter, zet })),
+    `basispad ${v.id}`,
+  );
+}
+
 export interface MaatregelEffect {
   maatregel: Maatregel;
-  /** Verandering van het besteedbaar inkomen door deze maatregel, euro per jaar. */
+  /**
+   * Verandering van het besteedbaar inkomen door deze maatregel, euro per jaar. Verandert een partij de nominale
+   * zorgpremie, dan telt dat hier wel mee (anders dan in `besteedbaar`, D-093): het is dan beleid, vaak in ruil voor
+   * de zorgtoeslag (D-115).
+   */
   effect: number;
 }
 
@@ -176,13 +220,14 @@ export function effectVoorHuishouden(
   basis: Parameters,
   partij: Partij,
 ): { totaal: number; perMaatregel: MaatregelEffect[] } {
-  const start = berekenHuishouden(h, basis).besteedbaar;
+  const over = (r: ReturnType<typeof berekenHuishouden>) => r.besteedbaar - r.zorgpremie;
+  const start = over(berekenHuishouden(h, basis));
   let vorige = start;
   const toegepast: Wijziging[] = [];
   const perMaatregel = partij.maatregelen.map((m) => {
     toegepast.push(...alsWijzigingen(m));
     const p = pasToe(basis, toegepast);
-    const nu = berekenHuishouden(h, p, basis).besteedbaar;
+    const nu = over(berekenHuishouden(h, p, basis));
     const effect = nu - vorige;
     vorige = nu;
     return { maatregel: m, effect };

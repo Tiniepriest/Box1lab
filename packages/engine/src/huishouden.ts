@@ -19,6 +19,7 @@ import { zorgtoeslag } from "./regels/toeslagen/zorgtoeslag.ts";
 import { aowPerJaar, gekoppeldBruto } from "./regels/uitkeringen.ts";
 import { bijstandBruto } from "./regels/bijstand.ts";
 import { zvwBijdrage } from "./regels/zorg.ts";
+import { verzilverbareKorting } from "./regels/verzilverbare-korting.ts";
 import { box3, type Box3Vermogen } from "./regels/box3.ts";
 
 export type InkomensSoort = "werk" | "uitkering" | "aow" | "geen";
@@ -81,6 +82,8 @@ export interface Resultaat {
   bruto: number;
   /** Box 1-belasting inclusief het effect van de eigen woning, zonder het effect van vermogen (dat staat in `box3`). */
   belasting: number;
+  /** Verzilverbare heffingskorting (alleen in scenario's); al van `belasting` af, die daardoor negatief kan zijn. */
+  verzilverbareKorting: number;
   /** Fiscaal voordeel van de eigen woning (positief = minder belasting); zit al in `belasting`. */
   eigenWoning: number;
   /**
@@ -245,6 +248,16 @@ export function berekenHuishouden(h: Huishouden, p: Parameters, basis?: Paramete
       x += extra;
       uitkering += extra;
     }
+    // Hogere of lagere uitkering (scenario): een vast percentage van het bruto bedrag.
+    if (scenario && uitkering > 0) {
+      const n = p.uitkeringen.niveau;
+      const factor =
+        (l.soort === "aow" || l.aowLeeftijd ? n.aow : n[l.uitkeringSoort ?? "bijstand"]) / 100 - 1;
+      const extra = uitkering * factor;
+      uitkeringKosten += extra;
+      x += extra;
+      uitkering += extra;
+    }
     const vervangbaar = l.soort === "aow" || !!l.aowLeeftijd || heeftBijstand(l);
     let teVervangen = basisPerPersoon;
     if (heeftBijstand(l)) {
@@ -296,7 +309,10 @@ export function berekenHuishouden(h: Huishouden, p: Parameters, basis?: Paramete
     const premie =
       l.pensioenpremie === "standaard" ? standaardPensioenpremie(werk, p) : (l.pensioenpremie ?? 0);
     const winst = l.ondernemer ? belastbareWinst(werk, l.ondernemer, p) : null;
-    const voorLijfrente = (winst ? winst.belastbaar : werk - premie) + aowNaastWerk;
+    const wa = p.werknemersaftrek;
+    const werknemersaftrek =
+      wa.bedrag > 0 && !winst && k.werkt && werk >= wa.vanafLoon ? Math.min(wa.bedrag, werk - premie) : 0;
+    const voorLijfrente = (winst ? winst.belastbaar : werk - premie - werknemersaftrek) + aowNaastWerk;
     // Lijfrentepremie gaat van het inkomen af, tot nul (een verlies schuift het model niet door naar later).
     const inkomen = voorLijfrente - Math.min(l.lijfrentepremie ?? 0, Math.max(0, voorLijfrente));
     const arbeid = k.werkt ? (winst ? werk : werk - premie) : 0;
@@ -307,7 +323,9 @@ export function berekenHuishouden(h: Huishouden, p: Parameters, basis?: Paramete
             maxTarief: p.ondernemers.aftrekMaxTarief,
           },
         ]
-      : [];
+      : werknemersaftrek > 0
+        ? [{ bedrag: werknemersaftrek, maxTarief: wa.maxTarief }]
+        : [];
     const woning = i === hoofd && ew !== null;
     const belastbaar = woning ? inkomen + ew.saldo : inkomen;
     const postenMetWoning = woning
@@ -427,10 +445,13 @@ export function berekenHuishouden(h: Huishouden, p: Parameters, basis?: Paramete
   const zorgpremie = (volwassenen + meerderjarig) * p.zorg.nominalePremiePerVolwassene;
   const basisinkomen = (h.leden.length + meerderjarig) * basisPerPersoon;
   const toeslagen = zt + ht + kg + ko;
+  const verzilverbaar = verzilverbareKorting(volwassenen + meerderjarig, h.kinderen, h.partners, p);
+  belasting -= verzilverbaar;
 
   return {
     bruto,
     belasting,
+    verzilverbareKorting: verzilverbaar,
     eigenWoning: zonderVermogen.zonderWoning - zonderVermogen.belasting,
     box3: box3Belasting,
     zvw,

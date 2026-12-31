@@ -147,9 +147,18 @@ export const parametersSchema = z.strictObject({
       verhogingKind12tot16: nietNegatief,
       verhogingKind16en17: nietNegatief,
       alleenstaandeOuderkop: nietNegatief,
+      /** Geldt de verhoging voor alleenstaande ouders per kind (D66, 2025) in plaats van één keer per gezin? */
+      ouderkopPerKind: z.boolean(),
       drempelinkomen: perHuishouden(nietNegatief),
       afbouw: pct,
       maxVermogen: perHuishouden(nietNegatief),
+      /** Vanaf het zoveelste kind (oudste eerst) geldt een ander bedrag; hoger dan het aantal kinderen = nooit. */
+      volgendeKinderen: z.strictObject({
+        vanafKind: z.number().int().positive(),
+        perKind: nietNegatief,
+        /** Krijgen deze kinderen ook de verhoging voor 12 tot en met 17 jaar? */
+        verhoging: z.boolean(),
+      }),
     }),
     kinderopvangtoeslag: z.strictObject({
       bron,
@@ -171,6 +180,8 @@ export const parametersSchema = z.strictObject({
     bron,
     aowLeeftijd: z.number().int().positive(),
     aow: perHuishouden(aowBedragen),
+    /** Scenarioknop: hoogte van de bruto uitkering, 100 = huidige wet. Werkt na de netto-koppeling. */
+    niveau: z.strictObject({ aow: niveau, bijstand: niveau, werknemersverzekering: niveau }),
     nettoKoppeling: z.strictObject({
       aow: z.boolean(),
       bijstand: z.boolean(),
@@ -193,6 +204,22 @@ export const parametersSchema = z.strictObject({
     bron,
     perVolwassenePerMaand: nietNegatief,
   }),
+
+  /**
+   * Verzilverbare heffingskorting (alleen voor scenario's): een vast bedrag dat je ook krijgt als je te weinig
+   * belasting betaalt. De bedragen tellen bij elkaar op en hangen niet van het inkomen af.
+   */
+  verzilverbareKorting: z.strictObject({
+    bron,
+    perVolwassene: nietNegatief,
+    perHuishouden: nietNegatief,
+    alleenstaandeOuder: nietNegatief,
+    /** Per kind tot de volwassenleeftijd, naar leeftijd. */
+    perKind: z.array(z.strictObject({ totLeeftijd: z.number().int().positive(), bedrag: nietNegatief })),
+  }),
+
+  /** Aftrek in box 1 voor werknemers met een loon vanaf `vanafLoon` (alleen voor scenario's). */
+  werknemersaftrek: z.strictObject({ bron, bedrag: nietNegatief, vanafLoon: nietNegatief, maxTarief: pct }),
 
   bijstand: z.strictObject({
     bron,
@@ -251,6 +278,8 @@ export const parametersSchema = z.strictObject({
   kinderbijslag: z.strictObject({
     bron,
     niveau,
+    /** Voor hoeveel kinderen je hoogstens kinderbijslag krijgt (oudste eerst); 99 = geen grens. */
+    maxKinderen: z.number().int().nonnegative(),
     perKwartaal: z
       .array(
         z.strictObject({

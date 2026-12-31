@@ -9,6 +9,7 @@ import {
   valideerPreset,
   valideerVoorbeelden,
   valideerLabKnoppen,
+  basispadParameters,
   valideerPartij,
   valideerVerkiezing,
   valideerChangelog,
@@ -99,12 +100,12 @@ export function laadVerkiezingen(): string[] {
 export function laadVerkiezing(
   id: string,
   metConcepten = false,
-): { verkiezing: Verkiezing; partijen: Partij[] } {
+): { verkiezing: Verkiezing; partijen: Partij[]; params: Parameters } {
   const map = `verkiezingen/${id}`;
   const verkiezing = valideerVerkiezing(lees(`${map}/verkiezing.yaml`), `data/${map}/verkiezing.yaml`);
   if (verkiezing.id !== id)
     throw new Error(`data/${map}/verkiezing.yaml: id '${verkiezing.id}' moet gelijk zijn aan de mapnaam.`);
-  const params = laadParameters(verkiezing.basispad.jaar);
+  const params = basispadParameters(verkiezing, laadParameters(verkiezing.basispad.jaar));
   const partijen = readdirSync(join(DATA_MAP, map))
     .filter((f) => f.endsWith(".yaml") && f !== "verkiezing.yaml")
     .map((f) => {
@@ -115,7 +116,7 @@ export function laadVerkiezing(
     })
     .filter((p) => metConcepten || p.status === "gepubliceerd")
     .sort((a, b) => a.naam.localeCompare(b.naam, "nl"));
-  return { verkiezing, partijen };
+  return { verkiezing, partijen, params };
 }
 
 /** De publieke lijst van wijzigingen, nieuwste bovenaan. */

@@ -1,0 +1,194 @@
+# GroenLinks-PvdA: Tweede Kamerverkiezing 2025, volgens het CPB. Concept: nog niet door een tweede persoon gecontroleerd.
+id: groenlinks-pvda
+naam: "GroenLinks-PvdA"
+programma:
+  titel: "CPB, Keuzes in Kaart 2027-2030, bijlage met maatregelen per partij"
+  url: https://www.cpb.nl/system/files/cpbmedia/H13_Bijlagen%20per%20partij.pdf
+  geraadpleegd: 2026-12-26
+bronnen:
+  CPB: https://www.cpb.nl/system/files/cpbmedia/H13_Bijlagen%20per%20partij.pdf
+status: concept
+cpb:
+  koopkracht: 2.3
+  perGroep: [3.5, 3.0, 2.0, 1.8, 0.5]
+  armoede: 1.6
+maatregelen:
+  # CPB-code: GL-PvdA_234
+  - id: basiskorting
+    omschrijving: "Nieuwe korting: € 2.320 per huishouden, € 2.400 extra voor alleenstaande ouders en € 3.840 tot € 4.320 per kind"
+    categorie: belasting
+    wijzigingen:
+      - { parameter: verzilverbareKorting.perHuishouden, wijziging: { type: zet, waarde: 2320 } }
+      - { parameter: verzilverbareKorting.alleenstaandeOuder, wijziging: { type: zet, waarde: 2400 } }
+      - {
+          parameter: verzilverbareKorting.perKind,
+          wijziging:
+            {
+              type: zet,
+              waarde:
+                [
+                  { "totLeeftijd": 6, "bedrag": 3840 },
+                  { "totLeeftijd": 12, "bedrag": 4080 },
+                  { "totLeeftijd": 18, "bedrag": 4320 },
+                ],
+            },
+        }
+    bron: { document: CPB, pagina: 175 }
+    zekerheid: hoog
+  # CPB-code: GL-PvdA_236
+  - id: zorgpremie
+    omschrijving: "Vaste zorgpremie naar € 600 per jaar"
+    categorie: zorg
+    wijzigingen:
+      - { parameter: zorg.nominalePremiePerVolwassene, wijziging: { type: zet, waarde: 600 } }
+    bron: { document: CPB, pagina: 176 }
+    zekerheid: middel
+    toelichting: "We vergelijken met ongeveer € 2.250, onze schatting van de premie in 2030 zonder nieuw beleid. De inkomensafhankelijke bijdrage stijgt. Die betaalt je werkgever, maar AOW'ers en zelfstandigen betalen hem zelf; dat zit er niet in."
+  # CPB-code: GL-PvdA_114
+  - id: zorgtoeslag
+    omschrijving: "Zorgtoeslag afgeschaft"
+    categorie: zorg
+    wijzigingen:
+      - { parameter: toeslagen.zorgtoeslag.niveau, wijziging: { type: zet, waarde: 0 } }
+    bron: { document: CPB, pagina: 168 }
+    zekerheid: hoog
+  # CPB-code: GL-PvdA_103 en 104
+  - id: kinderregelingen
+    omschrijving: "Kinderbijslag en kindgebonden budget afgeschaft"
+    categorie: toeslagen
+    wijzigingen:
+      - { parameter: kinderbijslag.niveau, wijziging: { type: zet, waarde: 0 } }
+      - { parameter: toeslagen.kindgebondenBudget.niveau, wijziging: { type: zet, waarde: 0 } }
+    bron: { document: CPB, pagina: 168 }
+    zekerheid: hoog
+  # CPB-code: GL-PvdA_218
+  - id: vijf-schijven
+    omschrijving: "Vijf schijven: 30% tot € 30.000, 40% tot € 40.000, 45% tot € 70.000, 49,5% tot € 100.000 en daarboven 55%"
+    categorie: belasting
+    wijzigingen:
+      - {
+          parameter: box1.schijven,
+          wijziging:
+            {
+              type: zet,
+              waarde:
+                [
+                  { "tot": 30000, "tarief": 30 },
+                  { "tot": 40000, "tarief": 40 },
+                  { "tot": 70000, "tarief": 45 },
+                  { "tot": 100000, "tarief": 49.5 },
+                  { "tot": null, "tarief": 55 },
+                ],
+            },
+        }
+    bron: { document: CPB, pagina: 176 }
+    zekerheid: hoog
+  # CPB-code: GL-PvdA_220_a
+  - id: algemene-korting
+    omschrijving: "Algemene heffingskorting € 240 hoger; hij loopt pas af vanaf € 45.000"
+    categorie: belasting
+    wijzigingen:
+      - {
+          parameter: heffingskortingen.algemeen.staffel,
+          wijziging:
+            {
+              type: zet,
+              waarde:
+                [
+                  { "vanaf": 0, "bedrag": 3322, "tarief": 0 },
+                  { "vanaf": 45000, "bedrag": 3322, "tarief": -10 },
+                ],
+            },
+        }
+    bron: { document: CPB, pagina: 175 }
+    zekerheid: hoog
+  # CPB-code: GL-PvdA_235
+  - id: arbeidskorting
+    omschrijving: "Arbeidskorting hoogstens € 4.444, aflopend vanaf € 45.000"
+    categorie: belasting
+    wijzigingen:
+      - {
+          parameter: heffingskortingen.arbeid.staffel,
+          wijziging:
+            {
+              type: zet,
+              waarde:
+                [
+                  { "vanaf": 0, "bedrag": 0, "tarief": 40 },
+                  { "vanaf": 11110, "bedrag": 4444, "tarief": 0 },
+                  { "vanaf": 45000, "bedrag": 4444, "tarief": -10 },
+                ],
+            },
+        }
+      - {
+          parameter: heffingskortingen.arbeid.staffelAow,
+          wijziging:
+            {
+              type: zet,
+              waarde:
+                [
+                  { "vanaf": 0, "bedrag": 0, "tarief": 19.97 },
+                  { "vanaf": 11110, "bedrag": 2219, "tarief": 0 },
+                  { "vanaf": 45000, "bedrag": 2219, "tarief": -4.99 },
+                ],
+            },
+        }
+    bron: { document: CPB, pagina: 176 }
+    zekerheid: middel
+    toelichting: "Voor werkende AOW'ers rekenen we met half zoveel korting, net als in de huidige wet."
+  # CPB-code: GL-PvdA_220_d, e, f en 221
+  - id: ouderen
+    omschrijving: "Eén voordeel van € 3.322 voor AOW'ers in plaats van de algemene korting en de ouderenkorting"
+    categorie: belasting
+    wijzigingen:
+      - {
+          parameter: heffingskortingen.algemeen.staffelAow,
+          wijziging:
+            {
+              type: zet,
+              waarde:
+                [
+                  { "vanaf": 0, "bedrag": 3322, "tarief": 0 },
+                  { "vanaf": 45000, "bedrag": 3322, "tarief": -10 },
+                ],
+            },
+        }
+      - { parameter: heffingskortingen.ouderen.niveau, wijziging: { type: zet, waarde: 0 } }
+      - { parameter: heffingskortingen.alleenstaandeOuderen.bedrag, wijziging: { type: plus, waarde: 663 } }
+    bron: { document: CPB, pagina: 175 }
+    zekerheid: hoog
+  # CPB-code: GL-PvdA_219
+  - id: hypotheekrente
+    omschrijving: "Hypotheekrenteaftrek verdwijnt in twaalf jaar; in 2030 is een derde weg"
+    categorie: wonen
+    wijzigingen:
+      - { parameter: eigenWoning.aftrekMaxTarief, wijziging: { type: zet, waarde: 24.96 } }
+    bron: { document: CPB, pagina: 177 }
+    zekerheid: middel
+    toelichting: "Het CPB noemt hoeveel van de aftrek in 2030 weg is. Wij verlagen het hoogste aftrektarief met hetzelfde deel."
+  # CPB-code: GL-PvdA_102
+  - id: uitkeringen
+    omschrijving: "AOW en bijstand 5,7% omhoog door een hoger minimumloon"
+    categorie: uitkeringen
+    wijzigingen:
+      - { parameter: uitkeringen.niveau.aow, wijziging: { type: zet, waarde: 105.7 } }
+      - { parameter: uitkeringen.niveau.bijstand, wijziging: { type: zet, waarde: 105.7 } }
+    bron: { document: CPB, pagina: 167 }
+    zekerheid: middel
+    toelichting: "De uitkering volgt het minimumloon. We verhogen de bruto uitkering met hetzelfde percentage. Het hogere minimumloon zelf zit er niet in: we rekenen met het loon dat je invult."
+  # CPB-code: GL-PvdA_227
+  - id: mkb
+    omschrijving: "Mkb-winstvrijstelling verdwijnt in tien jaar; in 2030 is vier tiende weg"
+    categorie: belasting
+    wijzigingen:
+      - { parameter: ondernemers.mkbWinstvrijstelling, wijziging: { type: zet, waarde: 7.62 } }
+    bron: { document: CPB, pagina: 177 }
+    zekerheid: middel
+    toelichting: "Het CPB noemt geen percentage voor 2030. We rekenen met vier van de tien jaarstappen."
+niet_gemodelleerd:
+  - "Kinderopvang (we rekenen dit voor geen enkele partij door: het startpunt van 2030 wijkt te veel af van de regels van 2026)"
+  - "Eigen risico: geen verandering ten opzichte van het startpunt (€ 170 in 2030)"
+  - "Bijstand: de dubbele belastingkorting verdwijnt sneller (€ 0,4 miljard)"
+  - "Box 3 opgeteld bij je andere inkomen, en 1% belasting op vermogen boven € 1 miljoen"
+  - "Pensioen: minder opbouw met belastingvoordeel boven € 90.000"
+  - "Kilometerheffing in plaats van motorrijtuigenbelasting"

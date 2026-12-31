@@ -1275,3 +1275,25 @@ Geen rekenregel veranderd.
 ### D-114 Drie kaders om de uitkomst
 
 De eigenaar wilde zien wat een afgesloten stukje is. De uitkomst staat nu in drie kaders (`.kaart`, net als de rest van de pagina): de rekensom met de knop per maand / per jaar, de twee lijstjes met de zin eronder, en de kerncijfers. Zo is ook te zien dat de knop alleen bij de som hoort. De lijnen boven de lijstjes en de kerncijfers zijn vervallen; het kader scheidt nu.
+
+## Test met echte partijen
+
+### D-115 Tweede Kamerverkiezing 2025 als test, volgens de doorrekening van het CPB
+
+Op verzoek van de eigenaar (26 december 2026): een tabblad per verkiezing met het effect van elk partijprogramma op je inkomen, getest op een echte verkiezing. Alles staat op `concept`: alleen zichtbaar met `PUBLIC_VERKIEZINGEN_PREVIEW=1`. Een verkiezing zonder zichtbare partijen krijgt geen pagina.
+
+- **Welke verkiezing.** De Tweede Kamerverkiezing van 29 oktober 2025. De eerstvolgende (Provinciale Staten, 17 maart 2027) gaat niet over inkomstenbelasting of toeslagen.
+- **Welke partijen.** Alle tien die meededen aan Keuzes in Kaart 2027-2030. Klaar: BBB, CDA, ChristenUnie, D66, GroenLinks-PvdA, NSC en VVD. Nog niet: SGP, Volt en JA21; die vragen nieuwe onderdelen in de engine.
+- **Bron.** Hoofdstuk 13 van het CPB, niet de programma's zelf (vertaalregel 7). De bedragen en paginanummers zijn op 26 december 2026 in de pdf zelf nagelezen. De codes van het CPB staan als commentaar in de bestanden.
+- **Basispad.** De regels van 2026 plus de afwijkingen voor 2030 (`basispad.wijzigingen`). De bedragen van het CPB zijn in prijzen van 2026.
+- **Zorgpremie in het basispad: € 2.250, een schatting.** Het CPB noemt de premie van 2030 niet. GroenLinks-PvdA (naar € 600) en de ChristenUnie (naar € 1.200) hebben dezelfde maatregel; de verschuiving is € 14,2 en € 8,5 miljard, wat op ongeveer € 2.100 wijst. De totale zorgtoeslag (€ 8,4 miljard) past bij ongeveer € 2.260, de verlaging bij Volt (€ 30,3 miljard naar € 330) bij ongeveer € 2.310. De standaardpremie stijgt evenveel mee.
+- **Zorgpremie telt hier mee.** `effectVoorHuishouden` trekt een verandering van de nominale premie af, anders dan `besteedbaar` (D-093). GroenLinks-PvdA en andere partijen schrappen de zorgtoeslag en verlagen daarvoor de premie; zonder de premie zie je alleen het verlies.
+- **Kinderopvang** rekenen we niet door: in het basispad van 2030 is de toeslag heel anders dan in 2026.
+- **Nieuw in de engine, alleen voor scenario's:** `verzilverbareKorting`, `werknemersaftrek`, `uitkeringen.niveau`, `kindgebondenBudget.volgendeKinderen`, `kindgebondenBudget.ouderkopPerKind` en `kinderbijslag.maxKinderen`. In de huidige wet doen ze niets; golden is gelijk, dus geen nieuwe `MODEL_VERSIE`.
+- **CDA, eigen invulling.** Het CPB noemt het nieuwe bedrag van de algemene heffingskorting niet. Wij kozen € 2.660 (AOW'ers € 1.329), zodat de kortingen en de schijven samen ongeveer € 4,3 miljard kosten, zoals bij het CPB. Daarbij rekenden we met de volle arbeidskorting vanaf € 43.500. Voor één huishouden geven we die vanaf een voltijds minimumloon (€ 29.736), met dezelfde aanname als bij de werkendenaftrek van D66.
+- **ChristenUnie, eigen invulling.** De AOW (−13%) en de bijstand (−13%, daarna +5%) dalen mee met het netto minimumloon als de algemene heffingskorting vervalt. Afgeleid uit € 34,8 miljard met dit effect en € 25,6 miljard zonder (SGP_185).
+- **Heel Nederland:** de site toont bij deze verkiezing de koopkracht en armoede van het CPB zelf (tabel 1.4.3), niet onze eigen macrocijfers.
+
+**Vergelijking met het CPB.** Onze uitkomsten per inkomensgroep hebben bij GroenLinks-PvdA, NSC en de VVD dezelfde richting. D66 valt bij ons duidelijk te gunstig uit: ozb, eigen risico, hogere prijzen en lagere lonen zitten er niet in. Dat geldt in mindere mate voor het CDA en de ChristenUnie. AOW-premie voor AOW'ers levert bij ons ruim twee keer zoveel op als bij het CPB.
+
+**Nog te doen voor publicatie:** SGP, Volt en JA21 (specificatie in het handoff-document van de eigenaar), en het besluit van de eigenaar over het vier-ogen-principe.

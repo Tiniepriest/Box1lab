@@ -51,8 +51,12 @@ function basisVoor(jaar: number): { p: Parameters; b: Basis } {
 }
 
 export function verkiezingData(id: string): VerkiezingData {
-  const { verkiezing, partijen } = laadVerkiezing(id, PREVIEW);
-  const { p: basisParams, b } = basisVoor(verkiezing.basispad.jaar);
+  const { verkiezing, partijen, params: basispad } = laadVerkiezing(id, PREVIEW);
+  const { p: jaarParams, b: jaarBasis } = basisVoor(verkiezing.basispad.jaar);
+  // Beleid dat al vastlag voor de kabinetsperiode: een eigen basis (D-115).
+  const eigen = verkiezing.basispad.wijzigingen.length > 0;
+  const basisParams = eigen ? basispad : jaarParams;
+  const b = eigen ? maakBasis(basispad, laadPopulatie(JAAR).huishoudens, kalibratie) : jaarBasis;
   const macro = Object.fromEntries(
     partijen.map((p) => {
       const u = simuleer(b, pasToe(basisParams, partijWijzigingen(p)));
@@ -76,4 +80,8 @@ export function verkiezingData(id: string): VerkiezingData {
   return { verkiezing, params: basisParams, partijen, macro };
 }
 
-export const verkiezingIds = laadVerkiezingen();
+/** Alleen verkiezingen met iets om te laten zien: een test met enkel concepten staat niet op de gewone site (D-115). */
+export const verkiezingIds = laadVerkiezingen().filter((id) => {
+  const { verkiezing, partijen } = laadVerkiezing(id, PREVIEW);
+  return verkiezing.aangenomen || partijen.length > 0;
+});

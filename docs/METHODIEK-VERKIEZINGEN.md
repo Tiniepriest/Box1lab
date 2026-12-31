@@ -2,7 +2,7 @@
 
 Hoe we verkiezingsprogramma's vertalen naar het model. Deze regels gelden voor **elke partij op dezelfde manier**. Wijk je ervan af, leg dat dan vast in `docs/DECISIONS.md` en pas het toe op alle partijen.
 
-> Echte partijen komen er pas in na akkoord van de eigenaar (HANDOFF §10). Tot dan staan er alleen fictieve testpartijen in `data/verkiezingen/voorbeeld/`.
+> Echte partijen komen er pas in na akkoord van de eigenaar (HANDOFF §10). De Tweede Kamerverkiezing 2025 is een test met echte partijen, alleen als concept (D-115).
 
 ## Bestanden
 
@@ -18,6 +18,8 @@ Het schema staat in `packages/engine/src/verkiezing.ts`. `npm run valideer` (in 
 ## Basispad
 
 Het vergelijkingspunt is het **vastgestelde beleid voor het eerste kabinetsjaar** volgens de CPB-raming voor de verkiezingen (HANDOFF §4.3). Zolang dat parameterbestand er niet is, gebruiken we het huidige jaar, en de site zegt dat er duidelijk bij (`basispad.toelichting`).
+
+Lag er voor de verkiezing al beleid vast voor de kabinetsperiode, zet dat dan in `basispad.wijzigingen`, met een bron. Zo krijgt geen partij de rekening of de winst van beleid dat er toch al kwam (D-115).
 
 ## Vertaalregels
 
