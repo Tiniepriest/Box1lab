@@ -323,7 +323,7 @@
             </ul>
           {/if}
 
-          {#if inLab}
+          {#if inLab && e.partij.maatregelen.length}
             <p>
               <a
                 href={`${pad("lab")}#${codeerScenario(verschil(params, pasToe(params, partijWijzigingen(e.partij))), verkiezing.id)}`}

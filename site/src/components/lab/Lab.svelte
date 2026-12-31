@@ -198,7 +198,10 @@
       } catch {
         continue;
       }
-      const x = partijCodes.find((pc) => pc.v.id === v.id && pc.code === c);
+      // Een partij zonder doorgerekende maatregelen is gelijk aan het basispad; die tellen we niet als gekozen.
+      const x = partijCodes.find(
+        (pc) => pc.v.id === v.id && pc.code === c && pc.partij.wijzigingen.length > 0,
+      );
       if (x) return { v: x.v, partij: x.partij };
     }
     return null;
@@ -362,7 +365,7 @@
     const maak = (b: number): Huishouden =>
       maakHuishouden(
         { ...c.invoer, inkomen1: b, inkomen2: c.partnerAandeel ? b * c.partnerAandeel : c.invoer.inkomen2 },
-        params,
+        ref,
       );
     const x: number[] = [];
     for (let v = 5000; v <= 150000; v += 1000) x.push(v);
@@ -373,7 +376,7 @@
       berekenHuishouden(maak(x[0]!), toestand.p, ref).zorgpremie -
       berekenHuishouden(maak(x[0]!), ref).zorgpremie;
     if (premie) sc.besteedbaar = sc.besteedbaar.map((v) => v - premie);
-    return { x, nu, sc };
+    return { x, nu, sc, premie };
   });
 
   // Jouw situatie (kolom links en "Wat betekent dit voor jou?") en de voorbeeldhuishoudens, met "jij" als je die hebt.
@@ -382,11 +385,11 @@
   const jij = $derived.by(() => {
     if (!eigen) return null;
     const geldig = invoerSchema.safeParse($state.snapshot(invoer));
-    return geldig.success ? huishoudenUitInvoer(geldig.data, params) : null;
+    return geldig.success ? huishoudenUitInvoer(geldig.data, ref) : null;
   });
   const huishoudens = $derived.by(() => {
     const alle: { label: string; sub: string; h: Huishouden; jij?: boolean }[] = voorbeelden.huishoudens.map(
-      (v) => ({ label: v.label, sub: v.omschrijving, h: maakHuishouden(v.invoer, params) }),
+      (v) => ({ label: v.label, sub: v.omschrijving, h: maakHuishouden(v.invoer, ref) }),
     );
     // Je eigen situatie doet mee, als je die hebt ingevuld.
     if (jij) alle.push({ label: "Jij", sub: "Jouw situatie", h: jij, jij: true });
@@ -420,11 +423,16 @@
       <summary>Verkiezingsprogramma's: {v.naam}</summary>
       <div class="presets">
         {#each v.partijen as x (x.id)}
-          <button
-            type="button"
-            aria-pressed={actievePartij?.v.id === v.id && actievePartij.partij.id === x.id}
-            onclick={() => kiesPartij(v, x)}>{x.naam}</button
-          >
+          {#if x.wijzigingen.length}
+            <button
+              type="button"
+              aria-pressed={actievePartij?.v.id === v.id && actievePartij.partij.id === x.id}
+              onclick={() => kiesPartij(v, x)}>{x.naam}</button
+            >
+          {:else}
+            <button type="button" disabled title="Geen maatregelen die we kunnen doorrekenen">{x.naam}</button
+            >
+          {/if}
         {/each}
       </div>
       <p class="notitie">
@@ -612,11 +620,11 @@
           {:else if gekozen}Je bekijkt een aangepast programma van <strong>{gekozen.partij.naam}</strong>.
           {/if}
           {#if vk}
-            Je vergelijkt met het <strong>basispad</strong> van {v.naam}: de regels van {params.jaar} plus wat al
-            vastlag, net als op de verkiezingenpagina.
+            Je vergelijkt met het <strong>basispad</strong> van {v.naam}: de regels van {v.jaar} plus wat al vastlag
+            of verwacht wordt, net als op de verkiezingenpagina.
           {:else}
-            Je vergelijkt met <strong>{params.jaar}</strong>. Daardoor zit ook het beleid dat al vastlag in
-            het verschil, zoals een andere zorgpremie en andere tarieven.
+            Je vergelijkt met <strong>{params.jaar}</strong>. Daardoor zit ook het verschil tussen {params.jaar}
+            en het basispad in de uitkomst, zoals een andere zorgpremie en andere tarieven.
           {/if}
         </p>
         <div class="knoppenrij">
@@ -647,7 +655,7 @@
     {#if laadFout}
       <p class="waarschuwing">De populatie kon niet geladen worden: {laadFout}</p>
     {:else if !uitkomst}
-      <p class="notitie">Bezig met laden van de modelhuishoudens…</p>
+      <p class="notitie">{basisNu ? "Bezig met rekenen…" : "Bezig met laden van de modelhuishoudens…"}</p>
     {:else}
       <div class="samenvatting">
         <span
@@ -733,7 +741,12 @@
           </label>
         </div>
         <div class="figuren-naast">
-          <Figuur titel="Wat houdt dit huishouden over?" uitleg="Besteedbaar inkomen bij elk bruto inkomen.">
+          <Figuur
+            titel="Wat houdt dit huishouden over?"
+            uitleg={curve.premie
+              ? "Besteedbaar inkomen bij elk bruto inkomen. Een andere zorgpremie telt mee."
+              : "Besteedbaar inkomen bij elk bruto inkomen."}
+          >
             {#snippet legenda()}
               <span
                 ><i class="legenda-lijn" style="border-color: var(--zero); border-top-style: dashed"
@@ -846,6 +859,12 @@
                   {/each}
                 </tbody>
               </table>
+              {#if huishoudens.some((x) => x.a.zorgpremie !== x.b.zorgpremie)}
+                <p class="notitie">
+                  De zorgpremie verandert. Die zit niet in de kolommen met het besteedbaar inkomen, maar telt
+                  wel mee in het verschil per jaar en per maand.
+                </p>
+              {/if}
             {/snippet}
           </Figuur>
         </div>
@@ -857,8 +876,12 @@
             minder uitgaven. Toeslagen zijn geschaald naar de raming van Dienst Toeslagen.
             {#if programma}
               Bij een partijprogramma: alleen de maatregelen die we per huishouden doorrekenen. De dekking
-              (bedrijven, uitgaven, zorg) zit er niet in, en een lagere zorgpremie ook niet: die betaalt de
-              werkgever via een hogere inkomensafhankelijke bijdrage. Het CPB is leidend.
+              (bedrijven, uitgaven, zorg) zit er niet in. Het CPB is leidend.
+            {/if}
+            {#if toestand.p.zorg.nominalePremiePerVolwassene !== ref.zorg.nominalePremiePerVolwassene}
+              Een andere zorgpremie is geen post van de overheid. Een lagere premie betalen partijen meestal
+              uit een hogere inkomensafhankelijke bijdrage; die zit niet in het model, ook niet voor AOW'ers
+              en zelfstandigen die hem zelf betalen.
             {/if}
           </p>
           <Posten

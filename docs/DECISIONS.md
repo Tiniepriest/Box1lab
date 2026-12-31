@@ -1454,3 +1454,10 @@ Fase 53 van het plan van 31 december 2026 (zie D-119 en D-120). De eigenaar koos
 - **Zorgpremie.** De voorbeeldhuishoudens, de lijnen en "Wat betekent dit voor jou?" tellen een andere zorgpremie mee in het verschil (D-119); "Te besteden" blijft zonder premie (D-093), met een regel voor de premie eronder als die verandert. In de gewone voorstellen verandert de premie niet, dus daar verandert niets.
 - **Verkiezingenpagina.** Bij elke partij een link "Open … in het Scenariolab" met de code van het programma.
 - **Browsertest.** D66 kiezen geeft "tegen het basispad" en een link met `b`; "Vergelijk met 2026" werkt.
+- **Controle (D-116).** Een onafhankelijke AI-agent heeft de drie fasen nagelopen en de cijfers van D-119 en D-121 nagerekend; geen blokkerende fouten. Aangepast na zijn punten:
+  - De voorbeeldhuishoudens, "Jij" en de lijnen in het lab maken het huishouden nu met de parameters van het vertrekpunt, net als de verkiezingenpagina. Eerst scheelde dat bij huishoudens in de bijstand tot € 17 per jaar (ChristenUnie, paar met kinderen in de bijstand: € 4.597 in het lab, € 4.613 op de pagina).
+  - In de tabel van de voorbeeldhuishoudens en bij de lijnen staat een zin als de zorgpremie verandert; de kolommen met het besteedbaar inkomen zijn zonder premie, het verschil met premie.
+  - De zin over de zorgpremie bij de overheid staat er alleen als de premie verandert, en zegt nu ook dat AOW'ers en zelfstandigen de inkomensafhankelijke bijdrage zelf betalen.
+  - De balk noemt het jaar van het basispad uit de verkiezing, en bij "vergelijk met 2026" het verschil tussen 2026 en het basispad (de premie van € 2.250 is een schatting, geen vastgesteld beleid).
+  - Een partij zonder doorgerekende maatregelen (BBB) is in het lab niet te kiezen en krijgt geen link naar het lab; anders leek het basispad het programma van BBB.
+  - Bij het wisselen van vertrekpunt staat er "Bezig met rekenen…".

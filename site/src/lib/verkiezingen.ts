@@ -103,6 +103,8 @@ export const verkiezingIds = laadVerkiezingen().filter((id) => {
 export interface LabVerkiezing {
   id: string;
   naam: string;
+  /** Het jaar waarvan het basispad de regels neemt. */
+  jaar: number;
   /** Parameters van het basispad: daartegen rekent het lab als je een partij kiest. */
   params: Parameters;
   partijen: {
@@ -128,6 +130,7 @@ export const labVerkiezingen: LabVerkiezing[] = verkiezingIds.flatMap((id) => {
     {
       id,
       naam: verkiezing.menu ?? verkiezing.naam,
+      jaar,
       params: p,
       partijen: partijen.map((x) => ({
         id: x.id,
