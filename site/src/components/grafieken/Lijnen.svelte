@@ -4,7 +4,8 @@
 
   /*
    * Lijngrafiek over bruto inkomen. Eén of twee reeksen: "huidig" (grijs gestippeld) en eventueel "scenario"
-   * (accentkleur), en eventueel een "tweede" scenario om mee te vergelijken (oranje, kort gestreept). Met een verticale hulplijn en tooltip die de waarden bij dat inkomen toont.
+   * (accentkleur), en eventueel een "tweede" scenario om mee te vergelijken (oranje, met punten), zodat de lijnen
+   * ook zonder kleur te onderscheiden zijn. Met een verticale hulplijn en tooltip die de waarden bij dat inkomen toont.
    */
   let {
     x,
@@ -108,7 +109,12 @@
         ...reeksen.map((r) => ({
           tekst: `${r.naam}: ${yLabel(r.waarden[i]!)}`,
           kleur: KLEUR[r.soort],
-          lijn: r.soort === "scenario" ? ("doorgetrokken" as const) : ("gestippeld" as const),
+          lijn:
+            r.soort === "scenario"
+              ? ("doorgetrokken" as const)
+              : r.soort === "tweede"
+                ? ("punten" as const)
+                : ("gestippeld" as const),
         })),
         ...(reeksen.length > 1 && verschil(i) ? [`Verschil: ${verschil(i)}`] : []),
       ],
@@ -186,7 +192,9 @@
   }
   .tweede {
     stroke: var(--box3);
-    stroke-dasharray: 9 3;
+    stroke-width: 3;
+    stroke-dasharray: 0.5 5;
+    stroke-linecap: round;
   }
   .punt {
     stroke: var(--panel);
