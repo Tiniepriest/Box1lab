@@ -306,15 +306,16 @@ Voorstellen 11 en 12 van 2 november 2026 (D-073).
 
 - [x] BBB, CDA, ChristenUnie, D66, GroenLinks-PvdA, NSC en VVD volgens Keuzes in Kaart 2027-2030, als concept (D-115)
 - [x] SGP, Volt en JA21, met zes nieuwe onderdelen in de engine: kinderbijdrage, draagkrachtkorting, splitsing, schijven per rol, huishoudtoelage en een los belast eigenwoningforfait (D-115)
-- [ ] Verschil met het CPB bij JA21 (premies, schijven en kortingen samen, ongeveer € 16 miljard, vooral bij AOW'ers; D-115): uitzoeken of laten staan, besluit van de eigenaar
+- [x] Verschil met het CPB bij JA21 uitgezocht (D-117)
+- [ ] Besluit van de eigenaar over het advies bij JA21 (D-117)
 - [ ] Open vragen uit de controle van PR #76 (D-115, "Open vragen"): besluit van de eigenaar
-- [ ] Besluit van de eigenaar over het vier-ogen-principe en publicatie
+- [x] Vier-ogen-principe: controle door een onafhankelijke AI-agent (D-116)
+- [ ] Besluit van de eigenaar over publicatie
 
 ## Open vragen voor de eigenaar
 
 - Uit de expertreview (D-089): standaard niet onthouden op het apparaat (nu aan, D-077)? Meer voorbeelden van de andere kant bij de voorstellen, of de keuze van de voorstellen uitleggen? Een manier om fouten te melden zonder GitHub-account (e-mail of formulier)? ("Weet ik niet" bij de pensioenpremie is opgelost: D-104.)
 
-- Echte partijdata voor een verkiezing: welke verkiezing, en wie controleert (vier ogen)?
 - Advertenties: de eigenaar wil die misschien later. Eerst beslissen hoe, zonder tracking en zonder de neutraliteit te schaden (D-049).
 - Tekst van de pagina Over: wie zit erachter? Nu staat er alleen dat het project open en neutraal is.
 
