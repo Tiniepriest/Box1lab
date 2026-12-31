@@ -4,7 +4,15 @@ import "@fontsource/inter/500.css";
 import "@fontsource/inter/600.css";
 import "@fontsource/inter/700.css";
 import "../styles/global.css";
-import { MODEL_VERSIE, actueel, box3Vooruitblik, changelog, params, pad } from "../lib/data.ts";
+import {
+  MODEL_VERSIE,
+  actueel,
+  andereVerkiezingen,
+  box3Vooruitblik,
+  changelog,
+  params,
+  pad,
+} from "../lib/data.ts";
 import { SLEUTEL } from "../lib/opslag.ts";
 import { REPO, meldFoutUrl } from "../lib/project.ts";
 
@@ -44,6 +52,7 @@ const tabbladen = [
   { href: pad("jouw-situatie"), label: "Jouw situatie", situatie: true },
   // De nieuwste echte verkiezing of vergelijking van routes, als die er is.
   ...(actueel ? [{ href: pad(`verkiezingen/${actueel.id}`), label: actueel.menu ?? actueel.naam }] : []),
+  ...andereVerkiezingen.map((v) => ({ href: pad(`verkiezingen/${v.id}`), label: v.menu ?? v.naam })),
   { href: pad("lab"), label: "Scenariolab", onder: [pad("voorstellen")] },
   // Box 3 op werkelijk rendement, naast het lab (fase 41).
   ...(box3Vooruitblik
@@ -192,7 +201,7 @@ const bijmenu = [
           })();
         </script>
       </div>
-      <nav aria-label="Hoofdmenu" class="wrap tabbladen">
+      <nav aria-label="Hoofdmenu" class:list={["wrap", "tabbladen", { veel: tabbladen.length > 4 }]}>
         <ul>
           {tabbladen.map((t) => (
             <li>
@@ -414,6 +423,11 @@ const bijmenu = [
       grid-auto-columns: minmax(0, 1fr);
       grid-auto-flow: column;
       gap: 2px;
+    }
+    /* Meer dan vier tabbladen passen niet naast elkaar: drie per rij (D-115). */
+    .tabbladen.veel ul {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
     .tabbladen a {
       font-size: 14px;

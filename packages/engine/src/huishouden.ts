@@ -19,6 +19,11 @@ import { zorgtoeslag } from "./regels/toeslagen/zorgtoeslag.ts";
 import { aowPerJaar, gekoppeldBruto } from "./regels/uitkeringen.ts";
 import { bijstandBruto } from "./regels/bijstand.ts";
 import { zvwBijdrage } from "./regels/zorg.ts";
+import { verzilverbareKorting } from "./regels/verzilverbare-korting.ts";
+import { kinderbijdrage } from "./regels/kinderbijdrage.ts";
+import { draagkrachtkorting } from "./regels/draagkrachtkorting.ts";
+import { huishoudtoelage, toelageInkomen } from "./regels/huishoudtoelage.ts";
+import { splitsingGeldt, splitsingsVerschil } from "./regels/splitsing.ts";
 import { box3, type Box3Vermogen } from "./regels/box3.ts";
 
 export type InkomensSoort = "werk" | "uitkering" | "aow" | "geen";
@@ -81,6 +86,14 @@ export interface Resultaat {
   bruto: number;
   /** Box 1-belasting inclusief het effect van de eigen woning, zonder het effect van vermogen (dat staat in `box3`). */
   belasting: number;
+  /** Verzilverbare heffingskorting (alleen in scenario's); al van `belasting` af, die daardoor negatief kan zijn. */
+  verzilverbareKorting: number;
+  /** Kinderbijdrage (alleen in scenario's, D-115); al van `belasting` af. */
+  kinderbijdrage: number;
+  /** Draagkrachtkorting (alleen in scenario's, D-115); al van `belasting` af, hoogstens de box 1-belasting. */
+  draagkrachtkorting: number;
+  /** Huishoudtoelage (alleen in scenario's, D-115); al van `belasting` af. */
+  huishoudtoelage: number;
   /** Fiscaal voordeel van de eigen woning (positief = minder belasting); zit al in `belasting`. */
   eigenWoning: number;
   /**
@@ -226,6 +239,11 @@ export function berekenHuishouden(h: Huishouden, p: Parameters, basis?: Paramete
     basisOver: number;
   };
   const personen: Persoon[] = new Array<Persoon>(h.leden.length);
+  // Meestverdiener (voor schijven per rol, D-115): het hoogste ingevulde inkomen; bij gelijke inkomens de eerste.
+  let meest = 0;
+  h.leden.forEach((l, i) => {
+    if (l.inkomen > h.leden[meest]!.inkomen) meest = i;
+  });
   const volgorde = h.leden
     .map((_, i) => i)
     .sort((a, b) => +heeftBijstand(h.leden[a]!) - +heeftBijstand(h.leden[b]!));
@@ -236,11 +254,22 @@ export function berekenHuishouden(h: Huishouden, p: Parameters, basis?: Paramete
       aow: l.soort === "aow" || !!l.aowLeeftijd,
       alleenstaand: !h.partners,
       combinatiekorting: i === combiIdx,
+      rol: !h.partners ? "alleenstaand" : i === meest ? "meestverdiener" : "minstverdiener",
     };
     let x = l.inkomen;
     let uitkering = l.uitkering;
     if (scenario && uitkering > 0 && isGekoppeld(l, p)) {
       const extra = gekoppeldBruto(uitkering, k, basis, p) - uitkering;
+      uitkeringKosten += extra;
+      x += extra;
+      uitkering += extra;
+    }
+    // Hogere of lagere uitkering (scenario): een vast percentage van het bruto bedrag.
+    if (scenario && uitkering > 0) {
+      const n = p.uitkeringen.niveau;
+      const factor =
+        (l.soort === "aow" || l.aowLeeftijd ? n.aow : n[l.uitkeringSoort ?? "bijstand"]) / 100 - 1;
+      const extra = uitkering * factor;
       uitkeringKosten += extra;
       x += extra;
       uitkering += extra;
@@ -262,8 +291,8 @@ export function berekenHuishouden(h: Huishouden, p: Parameters, basis?: Paramete
       x -= vervangen;
     }
     if (scenario && p.gedrag.eti && k.werkt && x > 0) {
-      const mBasis = schijfTarief(x, basis) / 100;
-      const mScenario = schijfTarief(x, p) / 100;
+      const mBasis = schijfTarief(x, basis, k.rol) / 100;
+      const mScenario = schijfTarief(x, p, k.rol) / 100;
       // Alleen het inkomen uit werk reageert; de AOW van een werkende AOW'er niet.
       const vast = Math.min(Math.max(0, uitkering - vervangen), x);
       x = vast + (x - vast) * Math.pow((1 - mScenario) / (1 - mBasis), p.gedrag.eti);
@@ -296,7 +325,10 @@ export function berekenHuishouden(h: Huishouden, p: Parameters, basis?: Paramete
     const premie =
       l.pensioenpremie === "standaard" ? standaardPensioenpremie(werk, p) : (l.pensioenpremie ?? 0);
     const winst = l.ondernemer ? belastbareWinst(werk, l.ondernemer, p) : null;
-    const voorLijfrente = (winst ? winst.belastbaar : werk - premie) + aowNaastWerk;
+    const wa = p.werknemersaftrek;
+    const werknemersaftrek =
+      wa.bedrag > 0 && !winst && k.werkt && werk >= wa.vanafLoon ? Math.min(wa.bedrag, werk - premie) : 0;
+    const voorLijfrente = (winst ? winst.belastbaar : werk - premie - werknemersaftrek) + aowNaastWerk;
     // Lijfrentepremie gaat van het inkomen af, tot nul (een verlies schuift het model niet door naar later).
     const inkomen = voorLijfrente - Math.min(l.lijfrentepremie ?? 0, Math.max(0, voorLijfrente));
     const arbeid = k.werkt ? (winst ? werk : werk - premie) : 0;
@@ -307,7 +339,9 @@ export function berekenHuishouden(h: Huishouden, p: Parameters, basis?: Paramete
             maxTarief: p.ondernemers.aftrekMaxTarief,
           },
         ]
-      : [];
+      : werknemersaftrek > 0
+        ? [{ bedrag: werknemersaftrek, maxTarief: wa.maxTarief }]
+        : [];
     const woning = i === hoofd && ew !== null;
     const belastbaar = woning ? inkomen + ew.saldo : inkomen;
     const postenMetWoning = woning
@@ -326,11 +360,17 @@ export function berekenHuishouden(h: Huishouden, p: Parameters, basis?: Paramete
       arbeid,
       inkomen,
       belastbaar,
-      extraZonder: tariefsaanpassing(inkomen, posten, p, k.aow),
-      extraMet: woning ? tariefsaanpassing(belastbaar, postenMetWoning, p, k.aow) : 0,
+      posten,
+      postenMetWoning,
+      extraZonder: tariefsaanpassing(inkomen, posten, p, k.aow, k.rol),
+      extraMet: woning ? tariefsaanpassing(belastbaar, postenMetWoning, p, k.aow, k.rol) : 0,
+      // Extra heffing door splitsing met de partner (D-115), met en zonder eigen woning; hieronder ingevuld.
+      splitsMet: 0,
+      splitsZonder: 0,
       woning,
     };
   });
+  type Box1Persoon = (typeof box1)[number];
 
   // Box 3: het voordeel uit sparen en beleggen telt mee in het toetsingsinkomen (het verzamelinkomen).
   const b3 = box3(h.box3 ?? { bank: h.vermogen, overig: 0, schulden: 0 }, h.partners, p);
@@ -338,21 +378,23 @@ export function berekenHuishouden(h: Huishouden, p: Parameters, basis?: Paramete
 
   // Box 1 en box 3 samen, bij een verdeling van het box 3-voordeel over de personen. De belasting zonder eigen
   // woning (voor het voordeel van de eigen woning) is alleen nodig zonder vermogen; `ookZonder` rekent hem uit.
-  const reken = (aandelen: readonly number[], ookZonder = false) => {
+  const rekenMet = (rij: readonly Box1Persoon[], aandelen: readonly number[], ookZonder = false) => {
     let belasting = 0;
     let zonderWoning = 0;
     let box3Belasting = 0;
     const ruimte: number[] = [];
-    box1.forEach((b, i) => {
+    rij.forEach((b, i) => {
       const v = aandelen[i] ?? 0;
       const met = b.woning
-        ? box1Uitkomst(b.belastbaar, b.arbeid, p, b.k, b.extraMet, v)
-        : box1Uitkomst(b.inkomen, b.arbeid, p, b.k, b.extraZonder, v);
+        ? box1Uitkomst(b.belastbaar, b.arbeid, p, b.k, b.extraMet + b.splitsMet, v)
+        : box1Uitkomst(b.inkomen, b.arbeid, p, b.k, b.extraZonder + b.splitsMet, v);
       const zonder =
-        b.woning && ookZonder ? box1Uitkomst(b.inkomen, b.arbeid, p, b.k, b.extraZonder, v) : met;
+        ookZonder && (b.woning || b.splitsZonder !== b.splitsMet)
+          ? box1Uitkomst(b.inkomen, b.arbeid, p, b.k, b.extraZonder + b.splitsZonder, v)
+          : met;
       belasting += met.belasting;
       zonderWoning += zonder.belasting;
-      const korting = belastingdeelKortingen(p, b.k.aow) * met.onbenut;
+      const korting = belastingdeelKortingen(p, b.k.aow, b.k.rol) * met.onbenut;
       box3Belasting += Math.max(0, (v * p.box3.tarief) / 100 - korting);
       ruimte.push(p.box3.tarief > 0 ? (korting * 100) / p.box3.tarief : 0);
     });
@@ -361,10 +403,31 @@ export function berekenHuishouden(h: Huishouden, p: Parameters, basis?: Paramete
   // Alles wat het vermogen aan belasting kost, staat bij box 3: de box 3-belasting na de onbenutte kortingen, plus de
   // lagere algemene heffingskorting en ouderenkorting door het box 3-inkomen. Zo blijft de box 1-belasting (en het
   // bedrag bovenaan, D-076) los van het vermogen.
-  const zonderVermogen = reken(
-    box1.map(() => 0),
-    true,
-  );
+  const geenVermogen = box1.map(() => 0);
+  let rij: readonly Box1Persoon[] = box1;
+  let zonderVermogen = rekenMet(rij, geenVermogen, true);
+  // Splitsing met de partner (alleen in scenario's, D-115): vóór box 3, en alleen als het minder belasting geeft.
+  if (splitsingGeldt(h.partners, box1.length, h.kinderen, p)) {
+    const met = splitsingsVerschil(
+      box1.map((b) => ({
+        inkomen: b.woning ? b.belastbaar : b.inkomen,
+        posten: b.woning ? b.postenMetWoning : b.posten,
+        k: b.k,
+      })),
+      p,
+    );
+    const zonder = splitsingsVerschil(
+      box1.map((b) => ({ inkomen: b.inkomen, posten: b.posten, k: b.k })),
+      p,
+    );
+    const gesplitst = box1.map((b, i) => ({ ...b, splitsMet: met[i]!, splitsZonder: zonder[i]! }));
+    const u = rekenMet(gesplitst, geenVermogen, true);
+    if (u.belasting < zonderVermogen.belasting) {
+      rij = gesplitst;
+      zonderVermogen = u;
+    }
+  }
+  const reken = (aandelen: readonly number[]) => rekenMet(rij, aandelen);
   // Bij welk box 3-inkomen verandert de afbouw van de kortingen van ieder van helling?
   const knikPunten = box1.map((b) =>
     knikken(p, b.k.aow).map((g) => g - Math.max(0, b.woning ? b.belastbaar : b.inkomen)),
@@ -372,8 +435,13 @@ export function berekenHuishouden(h: Huishouden, p: Parameters, basis?: Paramete
   const uitkomst =
     b3.voordeel > 0 ? verdeelBox3(b3.voordeel, zonderVermogen, knikPunten, reken) : zonderVermogen;
   const box3Belasting = Math.max(0, uitkomst.totaal - zonderVermogen.belasting);
+  // Een forfait dat buiten box 1 belast wordt (alleen in scenario's, D-115).
+  const losseHeffing = ew?.losseHeffing ?? 0;
+  // Box 1 van de ouders, en wat ze netto overhouden; voor de draagkrachtkorting en de huishoudtoelage (D-115).
+  const belastingOuders = zonderVermogen.belasting + losseHeffing;
+  const nettoOuders = bruto - pensioenpremie - belastingOuders - zvw;
   // De belasting van meerderjarige kinderen komt er hieronder nog bij.
-  let belasting = zonderVermogen.belasting;
+  let belasting = belastingOuders;
 
   // 4. Meerderjarige kinderen: eigen inkomen, belasting, zorgtoeslag en premie. Hun inkomen telt mee in het
   //    rekeninkomen voor de huurtoeslag (onder 23 jaar alleen boven de vrijstelling), niet in de andere toeslagen.
@@ -427,11 +495,32 @@ export function berekenHuishouden(h: Huishouden, p: Parameters, basis?: Paramete
   const zorgpremie = (volwassenen + meerderjarig) * p.zorg.nominalePremiePerVolwassene;
   const basisinkomen = (h.leden.length + meerderjarig) * basisPerPersoon;
   const toeslagen = zt + ht + kg + ko;
+  const verzilverbaar = verzilverbareKorting(volwassenen + meerderjarig, h.kinderen, h.partners, p);
+  // Nieuwe regelingen uit verkiezingsprogramma's (D-115); in de huidige wet 0. Ze gaan van de belasting af, net als
+  // de verzilverbare korting. De draagkrachtkorting wordt niet uitbetaald: hoogstens de box 1-belasting van de ouders.
+  const kbd = kinderbijdrage(toetsingsinkomen, h.kinderen, h.partners, h.vermogen, p);
+  const aowDeel = box1.length ? box1.filter((b) => b.k.aow).length / box1.length : 0;
+  const dkRecht = draagkrachtkorting(toetsingsinkomen, h.partners, aowDeel, h.leden.some(heeftBijstand), p);
+  const dk = Math.min(Math.max(0, belastingOuders), dkRecht);
+  // Zonder eigen woning kan er minder van de korting af; anders lijkt het voordeel van de woning groter dan het is.
+  const dkZonderWoning = Math.min(Math.max(0, zonderVermogen.zonderWoning), dkRecht);
+  const toelage = huishoudtoelage(
+    toelageInkomen(nettoOuders, b3.voordeel, h.woz, p),
+    box1.map((b) => b.k.aow),
+    h.kinderen,
+    h.partners,
+    p,
+  );
+  belasting -= verzilverbaar + kbd + dk + toelage;
 
   return {
     bruto,
     belasting,
-    eigenWoning: zonderVermogen.zonderWoning - zonderVermogen.belasting,
+    verzilverbareKorting: verzilverbaar,
+    kinderbijdrage: kbd,
+    draagkrachtkorting: dk,
+    huishoudtoelage: toelage,
+    eigenWoning: zonderVermogen.zonderWoning - dkZonderWoning - (belastingOuders - dk),
     box3: box3Belasting,
     zvw,
     pensioenpremie,

@@ -1,0 +1,50 @@
+# Test met echte partijen (D-115): de Tweede Kamerverkiezing van 2025, volgens de doorrekening van het CPB.
+# Alle partijen staan op "concept": ze verschijnen alleen in een previewbuild.
+id: tweede-kamer-2025
+naam: "Tweede Kamerverkiezingen 2025"
+menu: "Verkiezingen 2025"
+datum: 2025-10-29
+basispad:
+  jaar: 2026
+  toelichting: "We vergelijken met de regels van 2026, aangepast aan wat in 2025 al vastlag voor 2030, voor zover het CPB dat noemt: 35,36% in de eerste schijf, 37,44% in de tweede en de derde schijf vanaf € 82.760. Het bedrag verderop is dus het effect als het hele programma in één keer zou gelden, bij jouw inkomen van nu."
+  wijzigingen:
+    - parameter: zorg.nominalePremiePerVolwassene
+      zet: 2250
+      bron: "Schatting: het CPB noemt de premie van 2030 niet. Drie wegen geven € 2.100 (GL-PvdA_236 en CU_180), € 2.260 (totale zorgtoeslag van € 8,4 miljard, p. 168) en € 2.310 (Volt_101, p. 287)"
+    - parameter: toeslagen.zorgtoeslag.standaardpremie
+      zet: 2485
+      bron: "Schatting: de standaardpremie van 2026 plus dezelfde stijging als de nominale premie (€ 366)"
+    - {
+        parameter: box1.schijven.0.tarief,
+        zet: 35.36,
+        bron: "CPB, Keuzes in Kaart 2027-2030, p. 194 (VVD_338)",
+      }
+    - { parameter: box1.schijven.1.tarief, zet: 37.44, bron: "CPB, p. 204 (NSC_223)" }
+    - { parameter: box1.schijven.1.tot, zet: 82760, bron: "CPB, p. 194 (VVD_183): € 7.880 lager is € 74.880" }
+    - { parameter: eigenWoning.aftrekMaxTarief, zet: 37.44, bron: "CPB, p. 204 (NSC_223)" }
+    - { parameter: ondernemers.aftrekMaxTarief, zet: 37.44, bron: "CPB, p. 204 (NSC_223)" }
+    - {
+        parameter: heffingskortingen.algemeen.staffel.0.bedrag,
+        zet: 3082,
+        bron: "Afgeleid uit CPB, p. 175 (GL-PvdA_220): € 240 hoger is € 3.322",
+      }
+    - { parameter: heffingskortingen.algemeen.staffel.1.bedrag, zet: 3082, bron: "Zie de regel hierboven" }
+    - {
+        parameter: heffingskortingen.combinatie.maximum,
+        zet: 1780,
+        bron: "CPB, p. 194 (VVD_178): € 935 hoger is € 2.715",
+      }
+    - { parameter: toeslagen.kindgebondenBudget.afbouw, zet: 8.5, bron: "CPB, p. 186 (VVD_114)" }
+    - {
+        parameter: ondernemers.zelfstandigenaftrek,
+        zet: 900,
+        bron: "Wet IB 2001, artikel 3.76: € 900 vanaf 2027 (zie data/parameters/2027.yaml)",
+      }
+fictief: false
+cpb:
+  titel: "Keuzes in Kaart 2027-2030"
+  url: https://www.cpb.nl/publicatie/keuzes-kaart-2027-2030
+  groepen: ["Laagste 20%", "20-40%", "40-60%", "60-80%", "Hoogste 20%"]
+  basispad: { koopkracht: 0.6, perGroep: [0.6, 0.6, 0.6, 0.7, 0.8], armoede: 2.6 }
+  aantalPartijen: 10
+  nietMeegedaan: "De PVV deed dat niet."

@@ -15,15 +15,18 @@ export function kindgebondenBudget(
   p: Parameters,
 ): number {
   const k = p.toeslagen.kindgebondenBudget;
-  const kinderen = kinderLeeftijden.filter((l) => l < 18);
+  const kinderen = kinderLeeftijden.filter((l) => l < 18).sort((a, b) => b - a);
   if (!kinderen.length) return 0;
   const soort = partners ? "partners" : "alleenstaand";
   if (vermogen > k.maxVermogen[soort]) return 0;
-  const verhoging = kinderen.reduce(
-    (s, l) => s + (l >= 16 ? k.verhogingKind16en17 : l >= 12 ? k.verhogingKind12tot16 : 0),
-    0,
-  );
-  const max = kinderen.length * k.perKind + verhoging + (partners ? 0 : k.alleenstaandeOuderkop);
+  const volgend = k.volgendeKinderen;
+  const voorKinderen = kinderen.reduce((s, l, i) => {
+    const later = i + 1 >= volgend.vanafKind;
+    const verhoging = l >= 16 ? k.verhogingKind16en17 : l >= 12 ? k.verhogingKind12tot16 : 0;
+    return s + (later ? volgend.perKind : k.perKind) + (later && !volgend.verhoging ? 0 : verhoging);
+  }, 0);
+  const max =
+    voorKinderen + (partners ? 0 : k.alleenstaandeOuderkop * (k.ouderkopPerKind ? kinderen.length : 1));
   const vermindering = (k.afbouw / 100) * Math.max(0, toetsingsinkomen - k.drempelinkomen[soort]);
   return Math.max(0, max - vermindering) * (k.niveau / 100);
 }

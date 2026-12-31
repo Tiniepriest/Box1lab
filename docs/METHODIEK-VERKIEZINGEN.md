@@ -2,7 +2,7 @@
 
 Hoe we verkiezingsprogramma's vertalen naar het model. Deze regels gelden voor **elke partij op dezelfde manier**. Wijk je ervan af, leg dat dan vast in `docs/DECISIONS.md` en pas het toe op alle partijen.
 
-> Echte partijen komen er pas in na akkoord van de eigenaar (HANDOFF §10). Tot dan staan er alleen fictieve testpartijen in `data/verkiezingen/voorbeeld/`.
+> Echte partijen komen er pas in na akkoord van de eigenaar (HANDOFF §10). De Tweede Kamerverkiezing 2025 is een test met echte partijen, alleen als concept (D-115).
 
 ## Bestanden
 
@@ -18,6 +18,8 @@ Het schema staat in `packages/engine/src/verkiezing.ts`. `npm run valideer` (in 
 ## Basispad
 
 Het vergelijkingspunt is het **vastgestelde beleid voor het eerste kabinetsjaar** volgens de CPB-raming voor de verkiezingen (HANDOFF §4.3). Zolang dat parameterbestand er niet is, gebruiken we het huidige jaar, en de site zegt dat er duidelijk bij (`basispad.toelichting`).
+
+Lag er voor de verkiezing al beleid vast voor de kabinetsperiode, zet dat dan in `basispad.wijzigingen`, met een bron. Zo krijgt geen partij de rekening of de winst van beleid dat er toch al kwam (D-115).
 
 ## Vertaalregels
 
@@ -54,6 +56,29 @@ Is het plan aangenomen, zet dan in `verkiezing.yaml` `aangenomen: true` en `datu
 5. `npm run valideer`, pull request, controle door een tweede persoon.
 
 Welke parameters er zijn, zie je in `data/parameters/<jaar>.yaml`. Ontbreekt er een (bijvoorbeeld voor een nieuwe regeling)? Zie `docs/NIEUWE-REGELING.md`.
+
+### Regelingen die alleen in scenario's bestaan
+
+Voor de verkiezing van 2025 kwamen er regelingen bij die de huidige wet niet kent (D-115). Ze staan in elk parameterbestand zo dat ze niets doen: op 0, leeg, `null`, `false`, `uit`, 99 of 100. Een partij zet ze aan met `zet`.
+
+| Parameter                             | Wat                                                                                                      |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `verzilverbareKorting`                | Vast bedrag per huishouden, volwassene en kind, ook als je weinig belasting betaalt                      |
+| `werknemersaftrek`                    | Aftrek voor werknemers vanaf een bepaald loon                                                            |
+| `kinderbijdrage`                      | Per kind een vast en een variabel deel; afbouw per kind, vermogenstoets, factor voor alleenstaande ouder |
+| `draagkrachtkorting`                  | Korting per huishouden met afbouw tussen twee inkomens; niet uitbetaald                                  |
+| `huishoudtoelage`                     | Bedrag per persoon naar leeftijd en gezinsvorm, afbouw op het netto-inkomen                              |
+| `box1.splitsing`                      | `partners` of `partnersMetKinderen`: partners verdelen hun belastbaar inkomen gelijk                     |
+| `box1.schijvenPerRol`                 | Eigen schijven voor alleenstaande, meestverdiener en minstverdiener                                      |
+| `eigenWoning.forfait.losTarief`       | Het forfait apart belasten tegen een eigen tarief, buiten box 1                                          |
+| `uitkeringen.niveau`                  | AOW, bijstand of werknemersverzekeringen een percentage hoger of lager                                   |
+| `kindgebondenBudget.volgendeKinderen` | Een ander bedrag vanaf het zoveelste kind (`vanafKind` 99 = nooit)                                       |
+| `kindgebondenBudget.ouderkopPerKind`  | De verhoging voor alleenstaande ouders per kind in plaats van per gezin                                  |
+| `kinderbijslag.maxKinderen`           | Kinderbijslag voor hoogstens zoveel kinderen (99 = geen grens)                                           |
+
+Bij partijen die de premies afschaffen en nieuwe schijven invoeren, staan de premies in het bestand vóór de schijven. Het effect per maatregel wordt stapelend berekend; met de schijven eerst zou er een tussenstap zijn met de oude premies en de nieuwe schijven. Een tarief in box 1 is nooit lager dan 0.
+
+Zulke bedragen gaan in het model van de belasting af, ook als het een uitkering is (zoals de kinderbijdrage). Het besteedbaar inkomen klopt daardoor vanzelf; het saldo voor de overheid ook.
 
 ## Weergave (HANDOFF §4.1)
 

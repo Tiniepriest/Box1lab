@@ -1,0 +1,144 @@
+# D66: Tweede Kamerverkiezing 2025, volgens het CPB. Concept: nog niet door een tweede persoon gecontroleerd.
+id: d66
+naam: "D66"
+programma:
+  titel: "CPB, Keuzes in Kaart 2027-2030, bijlage met maatregelen per partij"
+  url: https://www.cpb.nl/system/files/cpbmedia/H13_Bijlagen%20per%20partij.pdf
+  geraadpleegd: 2026-12-26
+bronnen:
+  CPB: https://www.cpb.nl/system/files/cpbmedia/H13_Bijlagen%20per%20partij.pdf
+status: concept
+cpb:
+  koopkracht: 1.1
+  perGroep: [0.9, 1.2, 1.4, 1.2, 0.8]
+  armoede: 2.3
+maatregelen:
+  # CPB-code: D66_103
+  - id: verzilverbare-korting
+    omschrijving: "Nieuwe korting van € 1.200 per volwassene, ook als je weinig belasting betaalt"
+    categorie: belasting
+    wijzigingen:
+      - { parameter: verzilverbareKorting.perVolwassene, wijziging: { type: zet, waarde: 1200 } }
+    bron: { document: CPB, pagina: 208 }
+    zekerheid: hoog
+  # CPB-code: D66_238 en 239; 243 en 246 op p. 220
+  - id: tarieven
+    omschrijving: "Lagere tarieven: 33,54% en 34,00%, 49,5% vanaf € 71.540 en 55% vanaf € 133.000"
+    categorie: belasting
+    wijzigingen:
+      - {
+          parameter: box1.schijven,
+          wijziging:
+            {
+              type: zet,
+              waarde:
+                [
+                  { "tot": 38883, "tarief": 33.54 },
+                  { "tot": 71540, "tarief": 34.0 },
+                  { "tot": 133000, "tarief": 49.5 },
+                  { "tot": null, "tarief": 55 },
+                ],
+            },
+        }
+    bron: { document: CPB, pagina: 219 }
+    zekerheid: hoog
+  # CPB-code: D66_240
+  - id: werkendenaftrek
+    omschrijving: "Zelfstandigenaftrek verdubbeld, ook voor werknemers die vier dagen of meer werken"
+    categorie: belasting
+    wijzigingen:
+      - { parameter: ondernemers.zelfstandigenaftrek, wijziging: { type: plus, waarde: 900 } }
+      - { parameter: werknemersaftrek.bedrag, wijziging: { type: zet, waarde: 1800 } }
+      - { parameter: werknemersaftrek.vanafLoon, wijziging: { type: zet, waarde: 23789 } }
+      - { parameter: werknemersaftrek.maxTarief, wijziging: { type: zet, waarde: 37.44 } }
+    bron: { document: CPB, pagina: 219 }
+    zekerheid: laag
+    toelichting: "We vragen niet hoeveel dagen je werkt. We geven de aftrek van € 1.800 aan werknemers die minstens vier dagen minimumloon verdienen (€ 23.789). Werk je minder dagen tegen een hoger loon, dan krijg je hem in het echt niet."
+  # CPB-code: D66_107
+  - id: zorgtoeslag
+    omschrijving: "Zorgtoeslag verdwijnt in acht jaar; in 2030 is hij gehalveerd"
+    categorie: zorg
+    wijzigingen:
+      - { parameter: toeslagen.zorgtoeslag.niveau, wijziging: { type: zet, waarde: 50 } }
+    bron: { document: CPB, pagina: 209 }
+    zekerheid: middel
+    toelichting: "In 2030 bespaart dit ongeveer de helft van wat afschaffen oplevert. Daarom rekenen we met de helft."
+  # CPB-code: D66_101, 108 en 109
+  - id: kindregeling
+    omschrijving: "Eén kindregeling in plaats van kinderbijslag en kindgebonden budget"
+    categorie: toeslagen
+    wijzigingen:
+      - { parameter: kinderbijslag.niveau, wijziging: { type: zet, waarde: 0 } }
+      - { parameter: toeslagen.kindgebondenBudget.perKind, wijziging: { type: zet, waarde: 4710 } }
+      - {
+          parameter: toeslagen.kindgebondenBudget.volgendeKinderen,
+          wijziging: { type: zet, waarde: { "vanafKind": 3, "perKind": 1180, "verhoging": true } },
+        }
+      - {
+          parameter: toeslagen.kindgebondenBudget.verhogingKind12tot16,
+          wijziging: { type: zet, waarde: 1270 },
+        }
+      - {
+          parameter: toeslagen.kindgebondenBudget.verhogingKind16en17,
+          wijziging: { type: zet, waarde: 1680 },
+        }
+      - {
+          parameter: toeslagen.kindgebondenBudget.alleenstaandeOuderkop,
+          wijziging: { type: zet, waarde: 5930 },
+        }
+      - { parameter: toeslagen.kindgebondenBudget.ouderkopPerKind, wijziging: { type: zet, waarde: true } }
+      - {
+          parameter: toeslagen.kindgebondenBudget.drempelinkomen,
+          wijziging: { type: zet, waarde: { "alleenstaand": 30931, "partners": 40261 } },
+        }
+      - { parameter: toeslagen.kindgebondenBudget.afbouw, wijziging: { type: zet, waarde: 12.5 } }
+      - {
+          parameter: toeslagen.kindgebondenBudget.maxVermogen,
+          wijziging: { type: zet, waarde: { "alleenstaand": 50933, "partners": 101866 } },
+        }
+    bron: { document: CPB, pagina: 208 }
+    zekerheid: middel
+    toelichting: "De hypotheekrente telt bij D66 niet mee voor het inkomen; dat zit er niet in. Alleenstaande ouders krijgen € 5.930 extra per kind. De vermogensgrens rekenen we per volwassene."
+  # CPB-code: D66_262
+  - id: ouderenkorting
+    omschrijving: "Ouderenkorting stopt direct boven de inkomensgrens"
+    categorie: belasting
+    wijzigingen:
+      - { parameter: heffingskortingen.ouderen.staffel.1.tarief, wijziging: { type: zet, waarde: -100 } }
+    bron: { document: CPB, pagina: 220 }
+    zekerheid: hoog
+  # CPB-code: D66_245
+  - id: hypotheekrente
+    omschrijving: "Hypotheekrenteaftrek verdwijnt in twaalf jaar; in 2030 is 33% weg"
+    categorie: wonen
+    wijzigingen:
+      - { parameter: eigenWoning.aftrekMaxTarief, wijziging: { type: zet, waarde: 25.08 } }
+    bron: { document: CPB, pagina: 221 }
+    zekerheid: middel
+    toelichting: "Het CPB noemt hoeveel van de aftrek in 2030 weg is. Wij verlagen het hoogste aftrektarief met hetzelfde deel."
+  # CPB-code: D66_259 en 261
+  - id: eigen-woning
+    omschrijving: "Geen extra aftrek meer bij een kleine hypotheek, en meer belasting op huizen vanaf € 1 miljoen"
+    categorie: wonen
+    wijzigingen:
+      - { parameter: eigenWoning.hillenAftrek, wijziging: { type: zet, waarde: 0 } }
+      - { parameter: eigenWoning.forfait.villataks.vanaf, wijziging: { type: zet, waarde: 1000000 } }
+    bron: { document: CPB, pagina: 222 }
+    zekerheid: hoog
+  # CPB-code: D66_102 en 110
+  - id: uitkeringen
+    omschrijving: "AOW en bijstand omhoog door 5% hoger minimumloon, maar een kleinere belastingkorting in de AOW"
+    categorie: uitkeringen
+    wijzigingen:
+      - { parameter: uitkeringen.niveau.aow, wijziging: { type: zet, waarde: 102 } }
+      - { parameter: uitkeringen.niveau.bijstand, wijziging: { type: zet, waarde: 105 } }
+    bron: { document: CPB, pagina: 208 }
+    zekerheid: laag
+    toelichting: "De uitkering volgt het minimumloon. We verhogen de bruto uitkering met hetzelfde percentage. Het hogere minimumloon zelf zit er niet in: we rekenen met het loon dat je invult. De kleinere korting in de AOW (€ 1,6 miljard) is ongeveer 3% van alle AOW-uitgaven; per saldo blijft 2% over."
+niet_gemodelleerd:
+  - "Eigen risico van € 170 naar € 385 in 2030"
+  - "Kinderopvang (we rekenen dit voor geen enkele partij door: het startpunt van 2030 wijkt te veel af van de regels van 2026)"
+  - "Ozb voor bewoners (€ 3 miljard voor gezinnen; geen bedrag per huis)"
+  - "Box 3: hoger tarief en belasting op vermogen boven € 1 miljoen"
+  - "WW korter en eerst hoger"
+  - "Kilometerheffing, en belasting op vlees, zuivel en suiker"

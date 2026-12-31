@@ -21,6 +21,10 @@ box1:
     - { tot: 38883, tarief: 35.75 }
     - { tot: 78426, tarief: 37.56 }
     - { tot: null, tarief: 49.5 }
+  # Alleen voor scenario's (D-115): eigen schijven voor alleenstaand, meestverdiener en minstverdiener (null = niet),
+  # en partners die hun belastbaar inkomen gelijk verdelen (uit, partners of partnersMetKinderen).
+  schijvenPerRol: null
+  splitsing: uit
   # AOW'ers betalen geen AOW-premie: hun tarief in de eerste schijf is zoveel procentpunt lager
   # (35,75% − 17,85% voor AOW'ers geboren in of na 1946 = 17,90).
   aowVerlagingEersteSchijf: 17.9
@@ -92,6 +96,8 @@ eigenWoning:
       - { vanaf: 75000, percentage: 0.35 }
     # Boven deze WOZ-waarde: het forfait op de grens, plus dit percentage van het deel daarboven.
     villataks: { vanaf: 1350000, percentage: 2.35 }
+    # Alleen voor scenario's (D-115): het forfait apart belasten tegen dit tarief, buiten box 1 (null = niet).
+    losTarief: null
   # Hoogste tarief waartegen de aftrek eigen woning werkt. 0 = geen hypotheekrenteaftrek.
   aftrekMaxTarief: 37.56
   # Wet Hillen: is het forfait hoger dan de aftrekbare rente, dan is dit percentage van het verschil aftrekbaar.
@@ -150,9 +156,12 @@ toeslagen:
     verhogingKind12tot16: 724
     verhogingKind16en17: 964
     alleenstaandeOuderkop: 3416
+    ouderkopPerKind: false
     drempelinkomen: { alleenstaand: 29736, partners: 39141 }
     afbouw: 7.6
     maxVermogen: { alleenstaand: 146011, partners: 184633 }
+    # Bestaat niet in de huidige wet; alleen voor scenario's. 99 = nooit.
+    volgendeKinderen: { vanafKind: 99, perKind: 0, verhoging: true }
   kinderopvangtoeslag:
     bron: "Dienst Toeslagen, Berekening kinderopvangtoeslag 2026 (https://download.belastingdienst.nl/toeslagen/docs/berekening_kinderopvangtoeslag_tg0801z61fd.pdf); maximale uurprijzen: Handboek Toeslagen §1.8.2.2"
     niveau: 100
@@ -254,6 +263,8 @@ uitkeringen:
   # Netto-koppeling: in een scenario houdt deze uitkering haar netto bedrag; de overheid betaalt het verschil
   # bruto bij. AOW en bijstand zijn gekoppeld aan het netto minimumloon; WW en WIA zijn een percentage van het
   # vroegere bruto loon.
+  # Hoogte van de uitkering in een scenario: 100 = huidige wet.
+  niveau: { aow: 100, bijstand: 100, werknemersverzekering: 100 }
   nettoKoppeling: { aow: true, bijstand: true, werknemersverzekering: false }
 
 box3:
@@ -268,6 +279,48 @@ box3:
 basisinkomen:
   bron: "Bestaat niet in de huidige wet (0); alleen voor scenario's. Het basisinkomen is onbelast, voor elke volwassene in het huishouden, en komt in plaats van (een deel van) de bijstand en de AOW."
   perVolwassenePerMaand: 0
+
+verzilverbareKorting:
+  bron: "Bestaat niet in de huidige wet (0); alleen voor scenario's en verkiezingsprogramma's (D-115)."
+  perVolwassene: 0
+  perHuishouden: 0
+  alleenstaandeOuder: 0
+  perKind: []
+
+kinderbijdrage:
+  bron: "Bestaat niet in de huidige wet (leeg); alleen voor scenario's en verkiezingsprogramma's (D-115)."
+  perKind: []
+  drempelinkomen: 0
+  vermogensgrens: 0
+  factorAlleenstaandeOuder: 1
+  extra: []
+
+draagkrachtkorting:
+  bron: "Bestaat niet in de huidige wet (0); alleen voor scenario's en verkiezingsprogramma's (D-115)."
+  bedrag: { alleenstaand: 0, partners: 0 }
+  bedragAow: { alleenstaand: 0, partners: 0 }
+  afbouw: 0
+  afbouwAow: 0
+  afbouwVanaf: 0
+  afbouwTot: 0
+  metBijstand: true
+
+huishoudtoelage:
+  bron: "Bestaat niet in de huidige wet (0); alleen voor scenario's en verkiezingsprogramma's (D-115)."
+  volwassene: { alleenstaand: 0, partners: 0 }
+  aow: { alleenstaand: 0, partners: 0 }
+  kinderen: []
+  afbouw:
+    volwassene: { alleenstaand: { van: 0, tot: 0 }, partners: { van: 0, tot: 0 } }
+    aow: { alleenstaand: { van: 0, tot: 0 }, partners: { van: 0, tot: 0 } }
+    kinderen: { alleenstaand: { van: 0, tot: 0 }, partners: { van: 0, tot: 0 } }
+  wozPercentage: 0
+
+werknemersaftrek:
+  bron: "Bestaat niet in de huidige wet (0); alleen voor scenario's en verkiezingsprogramma's (D-115)."
+  bedrag: 0
+  vanafLoon: 0
+  maxTarief: 100
 
 bijstand:
   bron: "Rijksoverheid, Hoe hoog is mijn bijstandsuitkering? Bijstandsnormen per 1 januari en per 1 juli 2026 (https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/bijstand/hoe-hoog-is-mijn-bijstandsuitkering) Vermogensgrens € 8.000 (alleenstaand) en € 16.000 (gehuwden, samenwonenden, alleenstaande ouders), Participatiewet artikel 34: Gemeente Den Haag, Hoogte vermogen bij aanvragen bijstandsuitkering (https://www.denhaag.nl/nl/werk-bijstand-en-uitkering/hoogte-vermogen-bij-aanvragen-bijstandsuitkering/); Noardeast-Fryslân, Bijstandsnormen januari 2026 (https://www.noardeast-fryslan.nl/sites/default/files/2025-12/bijstandsnormen-jan26-web.pdf)."
@@ -307,6 +360,8 @@ zorg:
 kinderbijslag:
   bron: "SVB, Bedragen kinderbijslag 2026 (https://www.svb.nl/nl/kinderbijslag/bedragen-betaaldagen/bedragen-kinderbijslag)"
   niveau: 100
+  # Geen grens in de huidige wet.
+  maxKinderen: 99
   # Bedrag per kind per kwartaal, per leeftijdsgroep. Per jaar = 2 × eerste halfjaar + 2 × tweede halfjaar.
   perKwartaal:
     - { totLeeftijd: 6, eersteHalfjaar: 295.07, tweedeHalfjaar: 298.4 }

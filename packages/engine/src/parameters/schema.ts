@@ -32,6 +32,24 @@ const oplopendVanafNul = <T extends z.ZodObject<{ vanaf: z.ZodNumber }>>(rij: T,
 
 const schijf = z.strictObject({ tot: nietNegatief.nullable(), tarief: pct });
 
+const schijven = z
+  .array(schijf)
+  .min(1)
+  .refine((s) => s[s.length - 1]?.tot === null, "De laatste schijf heeft 'tot: null' (geen bovengrens).")
+  .refine(
+    (s) => s.slice(0, -1).every((b) => b.tot !== null),
+    "Alleen de laatste schijf mag 'tot: null' hebben.",
+  )
+  .refine(
+    (s) => s.slice(0, -1).every((b, i) => i === 0 || b.tot! > s[i - 1]!.tot!),
+    "De schijfgrenzen lopen op van laag naar hoog.",
+  );
+
+/** Afbouw in een rechte lijn: het volle bedrag tot `van`, niets meer vanaf `tot`. */
+const afbouwLijn = z
+  .strictObject({ van: nietNegatief, tot: nietNegatief })
+  .refine((a) => a.tot >= a.van, "Bij een afbouw ligt 'tot' niet lager dan 'van'.");
+
 const staffel = oplopendVanafNul(
   z.strictObject({ vanaf: nietNegatief, bedrag: bedrag, tarief: pct }),
   "een staffel",
@@ -57,18 +75,19 @@ export const parametersSchema = z.strictObject({
   box1: z.strictObject({
     bron,
     vrijstelling: nietNegatief,
-    schijven: z
-      .array(schijf)
-      .min(1)
-      .refine((s) => s[s.length - 1]?.tot === null, "De laatste schijf heeft 'tot: null' (geen bovengrens).")
-      .refine(
-        (s) => s.slice(0, -1).every((b) => b.tot !== null),
-        "Alleen de laatste schijf mag 'tot: null' hebben.",
-      )
-      .refine(
-        (s) => s.slice(0, -1).every((b, i) => i === 0 || b.tot! > s[i - 1]!.tot!),
-        "De schijfgrenzen lopen op van laag naar hoog.",
-      ),
+    schijven,
+    /**
+     * Alleen voor scenario's (null = niet): eigen schijven voor een alleenstaande, de meestverdiener en de
+     * minstverdiener van een paar, in plaats van `schijven` (Volt, 2025; D-115).
+     */
+    schijvenPerRol: z
+      .strictObject({ alleenstaand: schijven, meestverdiener: schijven, minstverdiener: schijven })
+      .nullable(),
+    /**
+     * Alleen voor scenario's: partners verdelen hun belastbaar inkomen gelijk, als dat minder belasting geeft.
+     * "partnersMetKinderen": alleen met een minderjarig kind (SGP en JA21, 2025; D-115).
+     */
+    splitsing: z.enum(["uit", "partners", "partnersMetKinderen"]),
     aowVerlagingEersteSchijf: pct,
     /**
      * Premies volksverzekeringen in het tarief van de eerste schijf (AOW, Anw, Wlz; voor AOW'ers zonder de
@@ -99,6 +118,11 @@ export const parametersSchema = z.strictObject({
       niveau,
       tabel: oplopendVanafNul(z.strictObject({ vanaf: nietNegatief, percentage: pct }), "de forfaittabel"),
       villataks: z.strictObject({ vanaf: nietNegatief, percentage: pct }),
+      /**
+       * Alleen voor scenario's (null = niet): het forfait telt niet in box 1, maar wordt apart belast tegen dit
+       * tarief. De rente blijft aftrekbaar in box 1 (JA21, 2025; D-115).
+       */
+      losTarief: pct.nullable(),
     }),
     aftrekMaxTarief: pct,
     hillenAftrek: pct,
@@ -147,9 +171,18 @@ export const parametersSchema = z.strictObject({
       verhogingKind12tot16: nietNegatief,
       verhogingKind16en17: nietNegatief,
       alleenstaandeOuderkop: nietNegatief,
+      /** Geldt de verhoging voor alleenstaande ouders per kind (D66, 2025) in plaats van één keer per gezin? */
+      ouderkopPerKind: z.boolean(),
       drempelinkomen: perHuishouden(nietNegatief),
       afbouw: pct,
       maxVermogen: perHuishouden(nietNegatief),
+      /** Vanaf het zoveelste kind (oudste eerst) geldt een ander bedrag; hoger dan het aantal kinderen = nooit. */
+      volgendeKinderen: z.strictObject({
+        vanafKind: z.number().int().positive(),
+        perKind: nietNegatief,
+        /** Krijgen deze kinderen ook de verhoging voor 12 tot en met 17 jaar? */
+        verhoging: z.boolean(),
+      }),
     }),
     kinderopvangtoeslag: z.strictObject({
       bron,
@@ -171,6 +204,8 @@ export const parametersSchema = z.strictObject({
     bron,
     aowLeeftijd: z.number().int().positive(),
     aow: perHuishouden(aowBedragen),
+    /** Scenarioknop: hoogte van de bruto uitkering, 100 = huidige wet. Werkt na de netto-koppeling. */
+    niveau: z.strictObject({ aow: niveau, bijstand: niveau, werknemersverzekering: niveau }),
     nettoKoppeling: z.strictObject({
       aow: z.boolean(),
       bijstand: z.boolean(),
@@ -193,6 +228,82 @@ export const parametersSchema = z.strictObject({
     bron,
     perVolwassenePerMaand: nietNegatief,
   }),
+
+  /**
+   * Verzilverbare heffingskorting (alleen voor scenario's): een vast bedrag dat je ook krijgt als je te weinig
+   * belasting betaalt. De bedragen tellen bij elkaar op en hangen niet van het inkomen af.
+   */
+  verzilverbareKorting: z.strictObject({
+    bron,
+    perVolwassene: nietNegatief,
+    perHuishouden: nietNegatief,
+    alleenstaandeOuder: nietNegatief,
+    /** Per kind tot de volwassenleeftijd, naar leeftijd. */
+    perKind: z.array(z.strictObject({ totLeeftijd: z.number().int().positive(), bedrag: nietNegatief })),
+  }),
+
+  /**
+   * Kinderbijdrage (alleen voor scenario's, SGP 2025): per kind een vast deel en een variabel deel dat afloopt boven
+   * het drempelinkomen van het huishouden. Vanaf de vermogensgrens alleen het vaste deel. Kinderen ouder dan de
+   * laatste groep tellen niet mee.
+   */
+  kinderbijdrage: z.strictObject({
+    bron,
+    perKind: z.array(
+      z.strictObject({
+        totLeeftijd: z.number().int().positive(),
+        vast: nietNegatief,
+        variabel: nietNegatief,
+        /** Afbouw van het variabele deel, per kind, in procent van het inkomen boven de drempel. */
+        afbouw: pct,
+      }),
+    ),
+    drempelinkomen: nietNegatief,
+    vermogensgrens: nietNegatief,
+    /** Het totaal voor een alleenstaande ouder is zoveel keer het bedrag; 1 = hetzelfde. */
+    factorAlleenstaandeOuder: nietNegatief,
+    /** Een vast bedrag voor elk kind van precies deze leeftijd, buiten de factor en de vermogenstoets. */
+    extra: z.array(z.strictObject({ leeftijd: z.number().int().nonnegative(), bedrag: nietNegatief })),
+  }),
+
+  /**
+   * Draagkrachtkorting (alleen voor scenario's, SGP 2025): een korting per huishouden die afloopt tussen twee
+   * inkomens en daarna gelijk blijft. Gaat van de box 1-belasting van het huishouden af, wordt niet uitbetaald.
+   * AOW'ers hebben eigen bedragen en een eigen afbouw; met één AOW'er in een paar het gemiddelde.
+   */
+  draagkrachtkorting: z.strictObject({
+    bron,
+    bedrag: perHuishouden(nietNegatief),
+    bedragAow: perHuishouden(nietNegatief),
+    afbouw: pct,
+    afbouwAow: pct,
+    afbouwVanaf: nietNegatief,
+    afbouwTot: nietNegatief,
+    /** Krijg je de korting ook als iemand in het huishouden bijstand heeft? */
+    metBijstand: z.boolean(),
+  }),
+
+  /**
+   * Huishoudtoelage (alleen voor scenario's, JA21 2025): een bedrag per persoon, naar leeftijd en of je een partner
+   * hebt, dat afloopt met het netto-inkomen van het huishouden (plus box 3-inkomen en een deel van de WOZ-waarde).
+   */
+  huishoudtoelage: z.strictObject({
+    bron,
+    volwassene: perHuishouden(nietNegatief),
+    aow: perHuishouden(nietNegatief),
+    /** Per kind, naar leeftijd; ouder dan de laatste groep telt niet als kind. */
+    kinderen: z.array(z.strictObject({ totLeeftijd: z.number().int().positive(), bedrag: nietNegatief })),
+    afbouw: z.strictObject({
+      volwassene: perHuishouden(afbouwLijn),
+      aow: perHuishouden(afbouwLijn),
+      kinderen: perHuishouden(afbouwLijn),
+    }),
+    /** Bij een koophuis telt dit percentage van de WOZ-waarde mee in het inkomen voor de afbouw. */
+    wozPercentage: pct,
+  }),
+
+  /** Aftrek in box 1 voor werknemers met een loon vanaf `vanafLoon` (alleen voor scenario's). */
+  werknemersaftrek: z.strictObject({ bron, bedrag: nietNegatief, vanafLoon: nietNegatief, maxTarief: pct }),
 
   bijstand: z.strictObject({
     bron,
@@ -251,6 +362,8 @@ export const parametersSchema = z.strictObject({
   kinderbijslag: z.strictObject({
     bron,
     niveau,
+    /** Voor hoeveel kinderen je hoogstens kinderbijslag krijgt (oudste eerst); 99 = geen grens. */
+    maxKinderen: z.number().int().nonnegative(),
     perKwartaal: z
       .array(
         z.strictObject({

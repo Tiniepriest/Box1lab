@@ -1,0 +1,161 @@
+# CDA: Tweede Kamerverkiezing 2025, volgens het CPB. Concept: nog niet door een tweede persoon gecontroleerd.
+id: cda
+naam: "CDA"
+programma:
+  titel: "CPB, Keuzes in Kaart 2027-2030, bijlage met maatregelen per partij"
+  url: https://www.cpb.nl/system/files/cpbmedia/H13_Bijlagen%20per%20partij.pdf
+  geraadpleegd: 2026-12-26
+bronnen:
+  CPB: https://www.cpb.nl/system/files/cpbmedia/H13_Bijlagen%20per%20partij.pdf
+status: concept
+cpb:
+  koopkracht: 0.6
+  perGroep: [0.6, 0.5, 0.5, 0.6, 0.9]
+  armoede: 2.5
+maatregelen:
+  # CPB-code: CDA_101, 102, 103 en 108
+  - id: kortingen
+    omschrijving: "Algemene korting lager maar voor elk inkomen gelijk, arbeidskorting hoogstens € 5.000 naar gewerkte uren, ouderenkorting naar € 1.500"
+    categorie: belasting
+    wijzigingen:
+      - {
+          parameter: heffingskortingen.algemeen.staffel,
+          wijziging: { type: zet, waarde: [{ "vanaf": 0, "bedrag": 2660, "tarief": 0 }] },
+        }
+      - {
+          parameter: heffingskortingen.algemeen.staffelAow,
+          wijziging: { type: zet, waarde: [{ "vanaf": 0, "bedrag": 1329, "tarief": 0 }] },
+        }
+      - {
+          parameter: heffingskortingen.arbeid.staffel,
+          wijziging:
+            {
+              type: zet,
+              waarde:
+                [
+                  { "vanaf": 0, "bedrag": 0, "tarief": 16.8146 },
+                  { "vanaf": 29736, "bedrag": 5000, "tarief": 0 },
+                ],
+            },
+        }
+      - {
+          parameter: heffingskortingen.arbeid.staffelAow,
+          wijziging:
+            {
+              type: zet,
+              waarde:
+                [
+                  { "vanaf": 0, "bedrag": 0, "tarief": 8.4006 },
+                  { "vanaf": 29736, "bedrag": 2498, "tarief": 0 },
+                ],
+            },
+        }
+      - {
+          parameter: heffingskortingen.ouderen.staffel,
+          wijziging:
+            {
+              type: zet,
+              waarde:
+                [
+                  { "vanaf": 0, "bedrag": 1500, "tarief": 0 },
+                  { "vanaf": 46002, "bedrag": 1500, "tarief": -15 },
+                ],
+            },
+        }
+    bron: { document: CPB, pagina: 242 }
+    zekerheid: laag
+    toelichting: "Het CPB noemt het nieuwe bedrag van de algemene korting niet. We kozen € 2.660, zodat de kortingen en de vier schijven voor heel Nederland samen ongeveer evenveel kosten als bij het CPB. De arbeidskorting hangt bij het CDA af van je uren. Die vragen we niet. We geven de volle € 5.000 aan wie minstens een voltijds minimumloon verdient (€ 29.736). Werk je minder uren tegen een hoger loon, dan krijg je in het echt minder."
+  # CPB-code: CDA_105 en 148_c
+  - id: vier-schijven
+    omschrijving: "Vier schijven: 30,45% tot € 28.000, 36,50% tot € 40.000, 45,00% tot € 70.000 en daarboven 51,01%"
+    categorie: belasting
+    wijzigingen:
+      - {
+          parameter: box1.schijven,
+          wijziging:
+            {
+              type: zet,
+              waarde:
+                [
+                  { "tot": 28000, "tarief": 30.45 },
+                  { "tot": 40000, "tarief": 36.5 },
+                  { "tot": 70000, "tarief": 45 },
+                  { "tot": null, "tarief": 51.01 },
+                ],
+            },
+        }
+    bron: { document: CPB, pagina: 242 }
+    zekerheid: hoog
+  # CPB-code: CDA_149
+  - id: kinderen
+    omschrijving: "Kinderbijslag € 520 per kind hoger, kindgebonden budget € 410 per kind lager en € 250 lager voor alleenstaande ouders"
+    categorie: toeslagen
+    wijzigingen:
+      - { parameter: kinderbijslag.perKwartaal.0.eersteHalfjaar, wijziging: { type: plus, waarde: 130.0 } }
+      - { parameter: kinderbijslag.perKwartaal.0.tweedeHalfjaar, wijziging: { type: plus, waarde: 130.0 } }
+      - { parameter: kinderbijslag.perKwartaal.1.eersteHalfjaar, wijziging: { type: plus, waarde: 130.0 } }
+      - { parameter: kinderbijslag.perKwartaal.1.tweedeHalfjaar, wijziging: { type: plus, waarde: 130.0 } }
+      - { parameter: kinderbijslag.perKwartaal.2.eersteHalfjaar, wijziging: { type: plus, waarde: 130.0 } }
+      - { parameter: kinderbijslag.perKwartaal.2.tweedeHalfjaar, wijziging: { type: plus, waarde: 130.0 } }
+      - { parameter: toeslagen.kindgebondenBudget.perKind, wijziging: { type: plus, waarde: -410 } }
+      - {
+          parameter: toeslagen.kindgebondenBudget.alleenstaandeOuderkop,
+          wijziging: { type: plus, waarde: -250 },
+        }
+    bron: { document: CPB, pagina: 233 }
+    zekerheid: middel
+    toelichting: "We nemen aan dat de bedragen per kind gelden."
+  # CPB-code: CDA_158
+  - id: huurtoeslag
+    omschrijving: "Huurtoeslag: eigen bijdrage € 13 per maand lager"
+    categorie: toeslagen
+    wijzigingen:
+      - { parameter: toeslagen.huurtoeslag.basishuur.eenpersoons, wijziging: { type: plus, waarde: -13 } }
+      - { parameter: toeslagen.huurtoeslag.basishuur.meerpersoons, wijziging: { type: plus, waarde: -13 } }
+    bron: { document: CPB, pagina: 233 }
+    zekerheid: hoog
+  # CPB-code: CDA_154
+  - id: vermogensgrens
+    omschrijving: "Eén vermogensgrens voor toeslagen: € 65.000 alleenstaand, € 100.000 samen"
+    categorie: toeslagen
+    wijzigingen:
+      - { parameter: toeslagen.zorgtoeslag.maxVermogen.alleenstaand, wijziging: { type: zet, waarde: 65000 } }
+      - { parameter: toeslagen.zorgtoeslag.maxVermogen.partners, wijziging: { type: zet, waarde: 100000 } }
+      - { parameter: toeslagen.huurtoeslag.maxVermogen.alleenstaand, wijziging: { type: zet, waarde: 65000 } }
+      - { parameter: toeslagen.huurtoeslag.maxVermogen.partners, wijziging: { type: zet, waarde: 100000 } }
+      - {
+          parameter: toeslagen.kindgebondenBudget.maxVermogen.alleenstaand,
+          wijziging: { type: zet, waarde: 65000 },
+        }
+      - {
+          parameter: toeslagen.kindgebondenBudget.maxVermogen.partners,
+          wijziging: { type: zet, waarde: 100000 },
+        }
+    bron: { document: CPB, pagina: 235 }
+    zekerheid: hoog
+  # CPB-code: CDA_112
+  - id: hypotheekrente
+    omschrijving: "Hypotheekrenteaftrek verdwijnt in dertig jaar; in 2030 is 13% weg"
+    categorie: wonen
+    wijzigingen:
+      - { parameter: eigenWoning.aftrekMaxTarief, wijziging: { type: zet, waarde: 32.57 } }
+    bron: { document: CPB, pagina: 244 }
+    zekerheid: middel
+    toelichting: "Het CPB noemt hoeveel van de aftrek in 2030 weg is. Wij verlagen het hoogste aftrektarief met hetzelfde deel."
+  # CPB-code: CDA_109 en 110
+  - id: ondernemers
+    omschrijving: "Zelfstandigenaftrek en startersaftrek weg, mkb-winstvrijstelling naar 10%"
+    categorie: belasting
+    wijzigingen:
+      - { parameter: ondernemers.zelfstandigenaftrek, wijziging: { type: zet, waarde: 0 } }
+      - { parameter: ondernemers.startersaftrek, wijziging: { type: zet, waarde: 0 } }
+      - { parameter: ondernemers.mkbWinstvrijstelling, wijziging: { type: zet, waarde: 10 } }
+    bron: { document: CPB, pagina: 243 }
+    zekerheid: hoog
+niet_gemodelleerd:
+  - "Eigen risico van € 170 naar € 440 in 2030"
+  - "Kinderopvang (we rekenen dit voor geen enkele partij door: het startpunt van 2030 wijkt te veel af van de regels van 2026)"
+  - "Hoger tarief in box 3 (geen percentage genoemd)"
+  - "Btw iets hoger: 9,09% en 21,21% in 2030"
+  - "WW en arbeidsongeschiktheid: andere duur en lager maximum"
+  - "Verplicht pensioen voor zelfstandigen"

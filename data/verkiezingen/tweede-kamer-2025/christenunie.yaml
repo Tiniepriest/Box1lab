@@ -1,0 +1,209 @@
+# ChristenUnie: Tweede Kamerverkiezing 2025, volgens het CPB. Concept: nog niet door een tweede persoon gecontroleerd.
+id: christenunie
+naam: "ChristenUnie"
+programma:
+  titel: "CPB, Keuzes in Kaart 2027-2030, bijlage met maatregelen per partij"
+  url: https://www.cpb.nl/system/files/cpbmedia/H13_Bijlagen%20per%20partij.pdf
+  geraadpleegd: 2026-12-26
+bronnen:
+  CPB: https://www.cpb.nl/system/files/cpbmedia/H13_Bijlagen%20per%20partij.pdf
+status: concept
+cpb:
+  koopkracht: 1.6
+  perGroep: [1.4, 1.7, 1.7, 1.6, 1.4]
+  armoede: 1.8
+maatregelen:
+  # CPB-code: CU_102
+  - id: basiskorting
+    omschrijving: "Nieuwe korting van € 5.000 voor een alleenstaande en € 2.500 per extra volwassene, ook als je weinig belasting betaalt"
+    categorie: belasting
+    wijzigingen:
+      - { parameter: verzilverbareKorting.perHuishouden, wijziging: { type: zet, waarde: 2500 } }
+      - { parameter: verzilverbareKorting.perVolwassene, wijziging: { type: zet, waarde: 2500 } }
+    bron: { document: CPB, pagina: 268 }
+    zekerheid: hoog
+  # CPB-code: CU_103
+  - id: kinderkorting
+    omschrijving: "Nieuwe korting van € 4.500 per kind, ook als je weinig belasting betaalt"
+    categorie: belasting
+    wijzigingen:
+      - {
+          parameter: verzilverbareKorting.perKind,
+          wijziging: { type: zet, waarde: [{ "totLeeftijd": 18, "bedrag": 4500 }] },
+        }
+    bron: { document: CPB, pagina: 269 }
+    zekerheid: hoog
+  # CPB-code: CU_189; 191 en 192 op p. 270
+  - id: oude-kortingen
+    omschrijving: "Algemene heffingskorting, combinatiekorting en alleenstaande-ouderenkorting afgeschaft"
+    categorie: belasting
+    wijzigingen:
+      - { parameter: heffingskortingen.algemeen.niveau, wijziging: { type: zet, waarde: 0 } }
+      - { parameter: heffingskortingen.combinatie.niveau, wijziging: { type: zet, waarde: 0 } }
+      - { parameter: heffingskortingen.alleenstaandeOuderen.niveau, wijziging: { type: zet, waarde: 0 } }
+    bron: { document: CPB, pagina: 269 }
+    zekerheid: hoog
+  # CPB-code: CU_178
+  - id: werkendenkorting
+    omschrijving: "Werkendenkorting in plaats van de arbeidskorting: hoogstens € 5.000 bij € 30.000 loon, nul vanaf € 90.000"
+    categorie: belasting
+    wijzigingen:
+      - {
+          parameter: heffingskortingen.arbeid.staffel,
+          wijziging:
+            {
+              type: zet,
+              waarde:
+                [
+                  { "vanaf": 0, "bedrag": 0, "tarief": 16.6667 },
+                  { "vanaf": 30000, "bedrag": 5000, "tarief": -8.3333 },
+                ],
+            },
+        }
+      - {
+          parameter: heffingskortingen.arbeid.staffelAow,
+          wijziging:
+            {
+              type: zet,
+              waarde:
+                [
+                  { "vanaf": 0, "bedrag": 0, "tarief": 8.325 },
+                  { "vanaf": 30000, "bedrag": 2497.5, "tarief": -4.1625 },
+                ],
+            },
+        }
+    bron: { document: CPB, pagina: 268 }
+    zekerheid: middel
+    toelichting: "Voor werkende AOW'ers rekenen we met half zoveel korting, net als in de huidige wet."
+  # CPB-code: CU_177; 187 op p. 269, 188 op p. 270
+  - id: tarieven
+    omschrijving: "Schijven: 33,3% tot € 45.000, 41,6% tot € 90.000 en 49,9% daarboven"
+    categorie: belasting
+    wijzigingen:
+      - {
+          parameter: box1.schijven,
+          wijziging:
+            {
+              type: zet,
+              waarde:
+                [
+                  { "tot": 45000, "tarief": 33.3 },
+                  { "tot": 90000, "tarief": 41.6 },
+                  { "tot": null, "tarief": 49.9 },
+                ],
+            },
+        }
+    bron: { document: CPB, pagina: 268 }
+    zekerheid: hoog
+  # CPB-code: CU_179
+  - id: ouderenkorting
+    omschrijving: "Ouderenkorting € 800 hoger, aflopend vanaf € 40.000 met 12%"
+    categorie: belasting
+    wijzigingen:
+      - {
+          parameter: heffingskortingen.ouderen.staffel,
+          wijziging:
+            {
+              type: zet,
+              waarde:
+                [
+                  { "vanaf": 0, "bedrag": 2867, "tarief": 0 },
+                  { "vanaf": 40000, "bedrag": 2867, "tarief": -12 },
+                ],
+            },
+        }
+    bron: { document: CPB, pagina: 269 }
+    zekerheid: hoog
+  # CPB-code: CU_193
+  - id: aow-premie
+    omschrijving: "AOW'ers gaan stapsgewijs AOW-premie betalen: 6 procentpunt in 2030"
+    categorie: belasting
+    wijzigingen:
+      - { parameter: box1.aowVerlagingEersteSchijf, wijziging: { type: zet, waarde: 11.9 } }
+    bron: { document: CPB, pagina: 270 }
+    zekerheid: hoog
+  # CPB-code: CU_180
+  - id: zorgpremie
+    omschrijving: "Vaste zorgpremie naar € 1.200 per jaar"
+    categorie: zorg
+    wijzigingen:
+      - { parameter: zorg.nominalePremiePerVolwassene, wijziging: { type: zet, waarde: 1200 } }
+    bron: { document: CPB, pagina: 269 }
+    zekerheid: middel
+    toelichting: "We vergelijken met ongeveer € 2.250, onze schatting van de premie in 2030 zonder nieuw beleid. De inkomensafhankelijke bijdrage verandert ook. Die betaalt je werkgever, maar AOW'ers en zelfstandigen betalen hem zelf; dat zit er niet in."
+  # CPB-code: CU_108
+  - id: zorgtoeslag
+    omschrijving: "Zorgtoeslag afgeschaft"
+    categorie: zorg
+    wijzigingen:
+      - { parameter: toeslagen.zorgtoeslag.niveau, wijziging: { type: zet, waarde: 0 } }
+    bron: { document: CPB, pagina: 261 }
+    zekerheid: hoog
+  # CPB-code: CU_109 en 110
+  - id: kinderregelingen
+    omschrijving: "Kinderbijslag en kindgebonden budget afgeschaft"
+    categorie: toeslagen
+    wijzigingen:
+      - { parameter: kinderbijslag.niveau, wijziging: { type: zet, waarde: 0 } }
+      - { parameter: toeslagen.kindgebondenBudget.niveau, wijziging: { type: zet, waarde: 0 } }
+    bron: { document: CPB, pagina: 261 }
+    zekerheid: hoog
+  # CPB-code: CU_206; 207 op p. 272
+  - id: hypotheekrente
+    omschrijving: "Hypotheekrenteaftrek verdwijnt in vijftien jaar; in 2030 is 26,7% weg en wat overblijft telt tegen hoogstens 33,3%"
+    categorie: wonen
+    wijzigingen:
+      - { parameter: eigenWoning.aftrekMaxTarief, wijziging: { type: zet, waarde: 24.42 } }
+      - { parameter: eigenWoning.hillenAftrek, wijziging: { type: zet, waarde: 0 } }
+    bron: { document: CPB, pagina: 271 }
+    zekerheid: middel
+    toelichting: "Vier stappen van 6,67% per jaar. Wij verlagen het hoogste aftrektarief met hetzelfde deel. Ook de extra aftrek bij een kleine hypotheek vervalt."
+  # CPB-code: CU_199
+  - id: eigenwoningforfait
+    omschrijving: "Eigenwoningforfait 0% tot een WOZ-waarde van € 500.000 en 0,5% daarboven"
+    categorie: wonen
+    wijzigingen:
+      - {
+          parameter: eigenWoning.forfait.tabel,
+          wijziging:
+            { type: zet, waarde: [{ "vanaf": 0, "percentage": 0 }, { "vanaf": 500000, "percentage": 0.5 }] },
+        }
+      - { parameter: eigenWoning.forfait.villataks.vanaf, wijziging: { type: zet, waarde: 1300000 } }
+    bron: { document: CPB, pagina: 271 }
+    zekerheid: hoog
+  # CPB-code: CU_203
+  - id: ondernemers
+    omschrijving: "Zelfstandigenaftrek en startersaftrek afgeschaft"
+    categorie: belasting
+    wijzigingen:
+      - { parameter: ondernemers.zelfstandigenaftrek, wijziging: { type: zet, waarde: 0 } }
+      - { parameter: ondernemers.startersaftrek, wijziging: { type: zet, waarde: 0 } }
+    bron: { document: CPB, pagina: 270 }
+    zekerheid: hoog
+  # CPB-code: CU_189 en 338; CU_105 op p. 261
+  - id: uitkeringen
+    omschrijving: "AOW en bijstand lager omdat de algemene heffingskorting vervalt; bijstand daarna 5% omhoog door een hoger minimumloon"
+    categorie: uitkeringen
+    wijzigingen:
+      - { parameter: uitkeringen.niveau.aow, wijziging: { type: zet, waarde: 87 } }
+      - { parameter: uitkeringen.niveau.bijstand, wijziging: { type: zet, waarde: 91 } }
+    bron: { document: CPB, pagina: 269 }
+    zekerheid: laag
+    toelichting: "De AOW en de bijstand volgen het netto minimumloon. Zonder algemene heffingskorting dalen ze mee; daar staat de nieuwe korting tegenover. Het CPB noemt geen percentage. Afschaffen mét dit effect levert € 34,8 miljard op, bij de SGP zonder dit effect € 25,6 miljard. Het verschil is ongeveer 13% van deze uitkeringen."
+  # CPB-code: CU_200
+  - id: box3
+    omschrijving: "Tarief in box 3 naar 35%"
+    categorie: belasting
+    wijzigingen:
+      - { parameter: box3.tarief, wijziging: { type: zet, waarde: 35 } }
+    bron: { document: CPB, pagina: 271 }
+    zekerheid: hoog
+niet_gemodelleerd:
+  - "Eigen risico van € 170 naar € 385 in 2030"
+  - "Kinderopvang (we rekenen dit voor geen enkele partij door: het startpunt van 2030 wijkt te veel af van de regels van 2026)"
+  - "Huursubsidie in plaats van huurtoeslag, met hogere bedragen (€ 0,9 miljard; geen bedragen genoemd)"
+  - "De netto AOW daalt volgens het CPB; het bedrag staat er niet bij"
+  - "Ozb voor bewoners (€ 4 miljard voor gezinnen; geen bedrag per huis)"
+  - "Pensioenpremie aftrekbaar tegen hoogstens 33,3%"
+  - "1% belasting op vermogen boven € 1 miljoen"
+  - "WW: twee jaar, maar lager; kilometerheffing"

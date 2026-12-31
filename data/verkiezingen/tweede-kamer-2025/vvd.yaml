@@ -1,0 +1,123 @@
+# VVD: Tweede Kamerverkiezing 2025, volgens het CPB. Concept: nog niet door een tweede persoon gecontroleerd.
+id: vvd
+naam: "VVD"
+programma:
+  titel: "CPB, Keuzes in Kaart 2027-2030, bijlage met maatregelen per partij"
+  url: https://www.cpb.nl/system/files/cpbmedia/H13_Bijlagen%20per%20partij.pdf
+  geraadpleegd: 2026-12-26
+bronnen:
+  CPB: https://www.cpb.nl/system/files/cpbmedia/H13_Bijlagen%20per%20partij.pdf
+status: concept
+cpb:
+  koopkracht: 0.8
+  perGroep: [0.6, 0.8, 0.8, 0.8, 0.8]
+  armoede: 3.5
+maatregelen:
+  # CPB-code: VVD_338
+  - id: eerste-schijf
+    omschrijving: "Tarief eerste schijf van 35,36% naar 32,74%"
+    categorie: belasting
+    wijzigingen:
+      - { parameter: box1.schijven.0.tarief, wijziging: { type: zet, waarde: 32.74 } }
+    bron: { document: CPB, pagina: 194 }
+    zekerheid: hoog
+  # CPB-code: VVD_183
+  - id: derde-schijf
+    omschrijving: "Hoogste tarief begint eerder: vanaf € 74.880 in plaats van € 82.760"
+    categorie: belasting
+    wijzigingen:
+      - { parameter: box1.schijven.1.tot, wijziging: { type: zet, waarde: 74880 } }
+    bron: { document: CPB, pagina: 194 }
+    zekerheid: hoog
+  # CPB-code: VVD_178
+  - id: combinatiekorting
+    omschrijving: "Combinatiekorting voor werkende ouders € 935 hoger"
+    categorie: belasting
+    wijzigingen:
+      - { parameter: heffingskortingen.combinatie.maximum, wijziging: { type: zet, waarde: 2715 } }
+    bron: { document: CPB, pagina: 194 }
+    zekerheid: hoog
+  # CPB-code: VVD_115
+  - id: kinderbijslag
+    omschrijving: "Kinderbijslag € 140 per kind per jaar hoger"
+    categorie: toeslagen
+    wijzigingen:
+      - { parameter: kinderbijslag.perKwartaal.0.eersteHalfjaar, wijziging: { type: plus, waarde: 35.0 } }
+      - { parameter: kinderbijslag.perKwartaal.0.tweedeHalfjaar, wijziging: { type: plus, waarde: 35.0 } }
+      - { parameter: kinderbijslag.perKwartaal.1.eersteHalfjaar, wijziging: { type: plus, waarde: 35.0 } }
+      - { parameter: kinderbijslag.perKwartaal.1.tweedeHalfjaar, wijziging: { type: plus, waarde: 35.0 } }
+      - { parameter: kinderbijslag.perKwartaal.2.eersteHalfjaar, wijziging: { type: plus, waarde: 35.0 } }
+      - { parameter: kinderbijslag.perKwartaal.2.tweedeHalfjaar, wijziging: { type: plus, waarde: 35.0 } }
+    bron: { document: CPB, pagina: 185 }
+    zekerheid: middel
+    toelichting: "We nemen aan dat het bedrag per kind geldt."
+  # CPB-code: VVD_114
+  - id: kindgebonden-budget
+    omschrijving: "Kindgebonden budget € 400 per kind lager, maar het loopt minder snel af met je inkomen"
+    categorie: toeslagen
+    wijzigingen:
+      - { parameter: toeslagen.kindgebondenBudget.perKind, wijziging: { type: plus, waarde: -400 } }
+      - { parameter: toeslagen.kindgebondenBudget.afbouw, wijziging: { type: zet, waarde: 6.75 } }
+    bron: { document: CPB, pagina: 186 }
+    zekerheid: hoog
+  # CPB-code: VVD_113
+  - id: drie-kinderen
+    omschrijving: "Kinderbijslag en kindgebonden budget voor hoogstens drie kinderen"
+    categorie: toeslagen
+    wijzigingen:
+      - { parameter: kinderbijslag.maxKinderen, wijziging: { type: zet, waarde: 3 } }
+      - {
+          parameter: toeslagen.kindgebondenBudget.volgendeKinderen,
+          wijziging: { type: zet, waarde: { "vanafKind": 4, "perKind": 0, "verhoging": false } },
+        }
+    bron: { document: CPB, pagina: 186 }
+    zekerheid: hoog
+  # CPB-code: VVD_116
+  - id: vermogensgrens
+    omschrijving: "Lagere vermogensgrens voor zorgtoeslag en kindgebonden budget, gelijk aan die van de huurtoeslag"
+    categorie: toeslagen
+    wijzigingen:
+      - { parameter: toeslagen.zorgtoeslag.maxVermogen.alleenstaand, wijziging: { type: zet, waarde: 38479 } }
+      - { parameter: toeslagen.zorgtoeslag.maxVermogen.partners, wijziging: { type: zet, waarde: 76958 } }
+      - {
+          parameter: toeslagen.kindgebondenBudget.maxVermogen.alleenstaand,
+          wijziging: { type: zet, waarde: 38479 },
+        }
+      - {
+          parameter: toeslagen.kindgebondenBudget.maxVermogen.partners,
+          wijziging: { type: zet, waarde: 76958 },
+        }
+    bron: { document: CPB, pagina: 185 }
+    zekerheid: hoog
+  # CPB-code: VVD_119
+  - id: huurtoeslag
+    omschrijving: "Huurtoeslag: twee huurgrenzen € 50 per maand lager"
+    categorie: toeslagen
+    wijzigingen:
+      - { parameter: toeslagen.huurtoeslag.kwaliteitskortingsgrens, wijziging: { type: plus, waarde: -50 } }
+      - {
+          parameter: toeslagen.huurtoeslag.aftoppingsgrens.eenOfTweePersonen,
+          wijziging: { type: plus, waarde: -50 },
+        }
+      - {
+          parameter: toeslagen.huurtoeslag.aftoppingsgrens.drieOfMeerPersonen,
+          wijziging: { type: plus, waarde: -50 },
+        }
+    bron: { document: CPB, pagina: 186 }
+    zekerheid: hoog
+  # CPB-code: VVD_337
+  - id: bijstand
+    omschrijving: "Bijstand stijgt twee jaar niet en daarna alleen met de prijzen"
+    categorie: uitkeringen
+    wijzigingen:
+      - { parameter: uitkeringen.niveau.bijstand, wijziging: { type: zet, waarde: 92 } }
+    bron: { document: CPB, pagina: 186 }
+    zekerheid: laag
+    toelichting: "Eigen berekening: de lonen stijgen in het startpunt van het CPB 3,3% per jaar en de prijzen 2,2%. Vier jaar loonstijging is 13,9%, twee jaar inflatie 4,4%. Dat scheelt ongeveer 8% in 2030."
+niet_gemodelleerd:
+  - "Eigen risico van € 170 naar € 440 in 2030"
+  - "Kinderopvang (we rekenen dit voor geen enkele partij door: het startpunt van 2030 wijkt te veel af van de regels van 2026)"
+  - "WW hoogstens één jaar, en aflopend"
+  - "Andere uitkeringen dan AOW en WIA stijgen met de prijzen in plaats van de lonen (€ 0,6 miljard)"
+  - "Lager tarief in box 3 (geen percentage genoemd)"
+  - "Lagere accijns op brandstof tot 2030 en lagere energiebelasting"

@@ -1,0 +1,181 @@
+# SGP: Tweede Kamerverkiezing 2025, volgens het CPB. Concept: nog niet door een tweede persoon gecontroleerd.
+id: sgp
+naam: "SGP"
+programma:
+  titel: "CPB, Keuzes in Kaart 2027-2030, bijlage met maatregelen per partij"
+  url: https://www.cpb.nl/system/files/cpbmedia/H13_Bijlagen%20per%20partij.pdf
+  geraadpleegd: 2026-12-31
+bronnen:
+  CPB: https://www.cpb.nl/system/files/cpbmedia/H13_Bijlagen%20per%20partij.pdf
+status: concept
+cpb:
+  koopkracht: 0.6
+  perGroep: [0.8, 0.6, 0.7, 0.5, 0.6]
+  armoede: 2.6
+maatregelen:
+  # CPB-code: SGP_105
+  - id: kinderbijdrage
+    omschrijving: "Nieuwe kinderbijdrage: per kind € 3.100 vast, plus hoogstens € 5.030 (tot en met 5 jaar) of € 2.040 (vanaf 6 jaar) dat afloopt boven € 29.000 inkomen; voor alleenstaande ouders het dubbele"
+    categorie: toeslagen
+    wijzigingen:
+      - {
+          parameter: kinderbijdrage.perKind,
+          wijziging:
+            {
+              type: zet,
+              waarde:
+                [
+                  { "totLeeftijd": 6, "vast": 3100, "variabel": 5030, "afbouw": 6.0 },
+                  { "totLeeftijd": 18, "vast": 3100, "variabel": 2040, "afbouw": 2.25 },
+                ],
+            },
+        }
+      - { parameter: kinderbijdrage.drempelinkomen, wijziging: { type: zet, waarde: 29000 } }
+      - { parameter: kinderbijdrage.vermogensgrens, wijziging: { type: zet, waarde: 105000 } }
+      - { parameter: kinderbijdrage.factorAlleenstaandeOuder, wijziging: { type: zet, waarde: 2 } }
+    bron: { document: CPB, pagina: 248 }
+    zekerheid: middel
+    toelichting: "Het variabele deel loopt per kind af en stopt bij nul; het vaste deel blijft altijd. Met € 105.000 vermogen of meer krijg je alleen het vaste deel. Het CPB noemt geen hoogste leeftijd; wij rekenen tot 18 jaar, net als bij de kinderbijslag en het kindgebonden budget die de SGP afschaft."
+  # CPB-code: SGP_121
+  - id: zwemles
+    omschrijving: "€ 1.143 per kind van 4 jaar, voor zwemles"
+    categorie: toeslagen
+    wijzigingen:
+      - {
+          parameter: kinderbijdrage.extra,
+          wijziging: { type: zet, waarde: [{ "leeftijd": 4, "bedrag": 1143 }] },
+        }
+    bron: { document: CPB, pagina: 248 }
+    zekerheid: hoog
+  # CPB-code: SGP_101 en 102
+  - id: kinderregelingen
+    omschrijving: "Kinderbijslag en kindgebonden budget afgeschaft"
+    categorie: toeslagen
+    wijzigingen:
+      - { parameter: kinderbijslag.niveau, wijziging: { type: zet, waarde: 0 } }
+      - { parameter: toeslagen.kindgebondenBudget.niveau, wijziging: { type: zet, waarde: 0 } }
+    bron: { document: CPB, pagina: 249 }
+    zekerheid: hoog
+  # CPB-code: SGP_104
+  - id: kinderopvangtoeslag
+    omschrijving: "Kinderopvangtoeslag afgeschaft"
+    categorie: toeslagen
+    wijzigingen:
+      - { parameter: toeslagen.kinderopvangtoeslag.niveau, wijziging: { type: zet, waarde: 0 } }
+    bron: { document: CPB, pagina: 248 }
+    zekerheid: hoog
+  # CPB-code: SGP_180
+  - id: draagkrachtkorting
+    omschrijving: "Nieuwe draagkrachtkorting per huishouden: € 6.200 voor een paar en € 4.340 alleen, aflopend met 5,51% tussen € 49.700 en € 115.000; voor gepensioneerden € 2.500 en € 1.750, aflopend met 2,75%"
+    categorie: belasting
+    wijzigingen:
+      - {
+          parameter: draagkrachtkorting.bedrag,
+          wijziging: { type: zet, waarde: { "alleenstaand": 4340, "partners": 6200 } },
+        }
+      - {
+          parameter: draagkrachtkorting.bedragAow,
+          wijziging: { type: zet, waarde: { "alleenstaand": 1750, "partners": 2500 } },
+        }
+      - { parameter: draagkrachtkorting.afbouw, wijziging: { type: zet, waarde: 5.51 } }
+      - { parameter: draagkrachtkorting.afbouwAow, wijziging: { type: zet, waarde: 2.75 } }
+      - { parameter: draagkrachtkorting.afbouwVanaf, wijziging: { type: zet, waarde: 49700 } }
+      - { parameter: draagkrachtkorting.afbouwTot, wijziging: { type: zet, waarde: 115000 } }
+      - { parameter: draagkrachtkorting.metBijstand, wijziging: { type: zet, waarde: false } }
+    bron: { document: CPB, pagina: 256 }
+    zekerheid: middel
+    toelichting: "De korting gaat af van de belasting die je samen betaalt en wordt niet uitbetaald. Boven € 115.000 blijft het restant staan, voor een paar € 2.602. Met bijstand krijg je de korting niet. Is één van de partners gepensioneerd, dan rekenen we met het gemiddelde van beide bedragen."
+  # CPB-code: SGP_185
+  - id: algemene-heffingskorting
+    omschrijving: "Algemene heffingskorting afgeschaft, zonder dat de AOW en de bijstand daardoor lager worden"
+    categorie: belasting
+    wijzigingen:
+      - { parameter: heffingskortingen.algemeen.niveau, wijziging: { type: zet, waarde: 0 } }
+      - { parameter: uitkeringen.nettoKoppeling.aow, wijziging: { type: zet, waarde: false } }
+    bron: { document: CPB, pagina: 256 }
+    zekerheid: hoog
+  # CPB-code: SGP_181
+  - id: splitsing
+    omschrijving: "Partners tellen hun belastbaar inkomen op en betalen ieder belasting over de helft"
+    categorie: belasting
+    wijzigingen:
+      - { parameter: box1.splitsing, wijziging: { type: zet, waarde: partners } }
+    bron: { document: CPB, pagina: 256 }
+    zekerheid: middel
+    toelichting: "De arbeidskorting en de andere persoonlijke kortingen blijven op je eigen inkomen gebaseerd. We splitsen alleen als dat minder belasting geeft, net als bij JA21. Splitsen kan ook nadeel geven: wie een deel van het inkomen aan de partner overdraagt, houdt minder belasting over om de eigen arbeidskorting af te trekken. Dan splitsen we niet."
+  # CPB-code: SGP_182 en 183
+  - id: tarieven
+    omschrijving: "Eerste schijf 35,08% en tweede schijf 37,12%"
+    categorie: belasting
+    wijzigingen:
+      - { parameter: box1.schijven.0.tarief, wijziging: { type: zet, waarde: 35.08 } }
+      - { parameter: box1.schijven.1.tarief, wijziging: { type: zet, waarde: 37.12 } }
+    bron: { document: CPB, pagina: 256 }
+    zekerheid: hoog
+  # CPB-code: SGP_188
+  - id: ouderenkorting
+    omschrijving: "Ouderenkorting € 61,50 hoger"
+    categorie: belasting
+    wijzigingen:
+      - { parameter: heffingskortingen.ouderen.staffel.0.bedrag, wijziging: { type: plus, waarde: 61.5 } }
+      - { parameter: heffingskortingen.ouderen.staffel.1.bedrag, wijziging: { type: plus, waarde: 61.5 } }
+    bron: { document: CPB, pagina: 256 }
+    zekerheid: hoog
+  # CPB-code: SGP_189
+  - id: aow-premie
+    omschrijving: "AOW'ers gaan stapsgewijs AOW-premie betalen: 1 procentpunt per jaar, 4 procentpunt in 2030"
+    categorie: belasting
+    wijzigingen:
+      - { parameter: box1.aowVerlagingEersteSchijf, wijziging: { type: zet, waarde: 13.9 } }
+    bron: { document: CPB, pagina: 256 }
+    zekerheid: middel
+    toelichting: "Voor heel Nederland levert dit bij ons ongeveer € 3,8 miljard op; het CPB komt op € 1,2 miljard. Het CPB legt niet uit hoe het de stappen rekent. Voor AOW'ers kan het bedrag hier dus te ongunstig zijn."
+  # CPB-code: SGP_119 en 120
+  - id: uitkeringen
+    omschrijving: "AOW 0,3% en bijstand 4,4% hoger"
+    categorie: uitkeringen
+    wijzigingen:
+      - { parameter: uitkeringen.niveau.aow, wijziging: { type: zet, waarde: 100.3 } }
+      - { parameter: uitkeringen.niveau.bijstand, wijziging: { type: zet, waarde: 104.4 } }
+    bron: { document: CPB, pagina: 248 }
+    zekerheid: hoog
+  # CPB-code: SGP_113
+  - id: vermogensgrens-zorgtoeslag
+    omschrijving: "Vermogensgrens van de zorgtoeslag even hoog als die van de huurtoeslag"
+    categorie: zorg
+    wijzigingen:
+      - {
+          parameter: toeslagen.zorgtoeslag.maxVermogen,
+          wijziging: { type: zet, waarde: { "alleenstaand": 38479, "partners": 76958 } },
+        }
+    bron: { document: CPB, pagina: 249 }
+    zekerheid: hoog
+  # CPB-code: SGP_114
+  - id: huurtoeslag-grenzen
+    omschrijving: "Grenzen van de huurtoeslag vier jaar bevroren"
+    categorie: wonen
+    wijzigingen:
+      - {
+          parameter: toeslagen.huurtoeslag.kwaliteitskortingsgrens,
+          wijziging: { type: factor, waarde: 0.917 },
+        }
+      - {
+          parameter: toeslagen.huurtoeslag.aftoppingsgrens.eenOfTweePersonen,
+          wijziging: { type: factor, waarde: 0.917 },
+        }
+      - {
+          parameter: toeslagen.huurtoeslag.aftoppingsgrens.drieOfMeerPersonen,
+          wijziging: { type: factor, waarde: 0.917 },
+        }
+      - { parameter: toeslagen.huurtoeslag.huurgrens, wijziging: { type: factor, waarde: 0.917 } }
+    bron: { document: CPB, pagina: 249 }
+    zekerheid: middel
+    toelichting: "De kwaliteitskortingsgrens, de aftoppingsgrenzen en de huurgrens stijgen vier jaar niet mee met de prijzen. Ons vergelijkingspunt rekent met bedragen van nu; daarom verlagen we de grenzen met vier jaar inflatie van 2,2%."
+niet_gemodelleerd:
+  - "Eigen risico van € 170 naar € 385 in 2030"
+  - "WW hoogstens één jaar, met een hogere uitkering in de eerste maanden"
+  - "Minder fiscale pensioenopbouw boven € 96.000 loon"
+  - "Aftrek van zorgkosten afgeschaft"
+  - "Lager tarief in box 3 (€ 0,2 miljard; geen percentage genoemd)"
+  - "Lagere motorrijtuigenbelasting"
+  - "Lagere vermogensgrens van het kindgebonden budget: geen effect, want de SGP schaft het kindgebonden budget af"

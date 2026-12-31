@@ -1,4 +1,4 @@
-import type { Parameters } from "./parameters/schema.ts";
+import type { Parameters, Schijf } from "./parameters/schema.ts";
 import { simuleer, type Basis } from "./simulatie.ts";
 
 export type Oplossing =
@@ -31,9 +31,21 @@ export function budgetneutraalViaVrijstelling(basis: Basis, scenario: Parameters
 
 /** Zoekt de factor waarmee alle schijftarieven vermenigvuldigd moeten worden voor een saldo van nul. */
 export function budgetneutraalViaTarieven(basis: Basis, scenario: Parameters, maxFactor = 2.5): Oplossing {
+  const schaal = (schijven: readonly Schijf[], k: number) =>
+    schijven.map((s) => ({ ...s, tarief: s.tarief * k }));
+  const perRol = scenario.box1.schijvenPerRol;
+  // Schijven per rol (D-115) gaan mee, anders verandert er voor die scenario's niets.
   const met = (k: number): Parameters => ({
     ...scenario,
-    box1: { ...scenario.box1, schijven: scenario.box1.schijven.map((s) => ({ ...s, tarief: s.tarief * k })) },
+    box1: {
+      ...scenario.box1,
+      schijven: schaal(scenario.box1.schijven, k),
+      schijvenPerRol: perRol && {
+        alleenstaand: schaal(perRol.alleenstaand, k),
+        meestverdiener: schaal(perRol.meestverdiener, k),
+        minstverdiener: schaal(perRol.minstverdiener, k),
+      },
+    },
   });
   const saldo = (k: number) => simuleer(basis, met(k)).saldoMld;
   if (saldo(0) > 0 || saldo(maxFactor) < 0) {

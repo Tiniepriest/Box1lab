@@ -31,6 +31,11 @@ export const actueel =
     .map((id) => laadVerkiezing(id).verkiezing)
     .filter((v) => !v.fictief)
     .sort((a, b) => b.datum.localeCompare(a.datum))[0] ?? null;
+/** Andere echte verkiezingen met partijen om te tonen (concepten alleen in een previewbuild); elk een tabblad (D-115). */
+export const andereVerkiezingen = laadVerkiezingen()
+  .map((id) => laadVerkiezing(id, import.meta.env.PUBLIC_VERKIEZINGEN_PREVIEW === "1"))
+  .filter(({ verkiezing: v, partijen }) => !v.fictief && v.id !== actueel?.id && partijen.length > 0)
+  .map(({ verkiezing }) => verkiezing);
 /** Parameters van volgend jaar, als die er al zijn (vaak eerst voorlopig): voor "Wat verandert er?". */
 export const volgendJaar = parameterJaren().includes(JAAR + 1) ? laadParameters(JAAR + 1) : null;
 /** Het nieuwste jaar met regels voor box 3 op werkelijk rendement: een eigen tabblad (fase 41). */

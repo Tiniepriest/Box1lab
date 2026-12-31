@@ -302,6 +302,14 @@ Voorstellen 11 en 12 van 2 november 2026 (D-073).
 - [x] De eigenaar koos geen van de vier richtingen, maar "Lichtblauw lint": een lichtblauwe kopbalk, kaarten met een rand en alles in Inter (D-111)
 - [x] Uitkomst op "Jouw situatie" als rekensom (bruto − belasting = wat je overhoudt), per maand of per jaar, met wat elke maand en wat één keer per jaar binnenkomt (D-113)
 
+## Fase 47: test met echte partijen (Tweede Kamer 2025) — bezig
+
+- [x] BBB, CDA, ChristenUnie, D66, GroenLinks-PvdA, NSC en VVD volgens Keuzes in Kaart 2027-2030, als concept (D-115)
+- [x] SGP, Volt en JA21, met zes nieuwe onderdelen in de engine: kinderbijdrage, draagkrachtkorting, splitsing, schijven per rol, huishoudtoelage en een los belast eigenwoningforfait (D-115)
+- [ ] Verschil met het CPB bij JA21 (premies, schijven en kortingen samen, ongeveer € 16 miljard, vooral bij AOW'ers; D-115): uitzoeken of laten staan, besluit van de eigenaar
+- [ ] Open vragen uit de controle van PR #76 (D-115, "Open vragen"): besluit van de eigenaar
+- [ ] Besluit van de eigenaar over het vier-ogen-principe en publicatie
+
 ## Open vragen voor de eigenaar
 
 - Uit de expertreview (D-089): standaard niet onthouden op het apparaat (nu aan, D-077)? Meer voorbeelden van de andere kant bij de voorstellen, of de keuze van de voorstellen uitleggen? Een manier om fouten te melden zonder GitHub-account (e-mail of formulier)? ("Weet ik niet" bij de pensioenpremie is opgelost: D-104.)

@@ -257,40 +257,73 @@
           {/if}
 
           <h3>Wat doet het voor Nederland?</h3>
-          <div class="kerngetallen klein">
-            <div class="kerngetal">
-              <div class="l">Overheid per saldo</div>
-              <div class="w">{miljard(m.saldoMld)}</div>
+          {#if verkiezing.cpb && e.partij.cpb}
+            {@const cb = verkiezing.cpb.basispad}
+            {@const cp = e.partij.cpb}
+            <p class="notitie">
+              Koopkracht per jaar in 2027 tot en met 2030 volgens het CPB, met het hele programma. De helft
+              van de huishoudens zit boven dit cijfer en de helft eronder.
+            </p>
+            <div class="tabel-wrap">
+              <table class="data">
+                <thead><tr><th>Inkomen</th><th>Zonder nieuw beleid</th><th>{e.partij.naam}</th></tr></thead>
+                <tbody>
+                  <tr
+                    ><td>Alle huishoudens</td><td class="num">{procentVerschil(cb.koopkracht)}</td><td
+                      class="num">{procentVerschil(cp.koopkracht)}</td
+                    ></tr
+                  >
+                  {#each verkiezing.cpb.groepen as g, i (g)}
+                    <tr
+                      ><td>{g}</td><td class="num">{procentVerschil(cb.perGroep[i]!)}</td><td class="num"
+                        >{procentVerschil(cp.perGroep[i]!)}</td
+                      ></tr
+                    >
+                  {/each}
+                  <tr
+                    ><td>Mensen in armoede in 2030</td><td class="num">{procent(cb.armoede)}</td><td
+                      class="num">{procent(cp.armoede)}</td
+                    ></tr
+                  >
+                </tbody>
+              </table>
             </div>
-            <div class="kerngetal">
-              <div class="l">Onder de armoedegrens</div>
-              <div class="w">{procent(m.armoedeNu)} → {procent(m.armoede)}</div>
-            </div>
-            <div class="kerngetal">
-              <div class="l">Gini</div>
-              <div class="w">{getal(m.giniNu, 3)} → {getal(m.gini, 3)}</div>
-              <div class="t">
-                In de wereld: plek {m.giniPlekNu} → {m.giniPlek} van {m.landen} landen (1 = gelijkst)
+          {:else}
+            <div class="kerngetallen klein">
+              <div class="kerngetal">
+                <div class="l">Overheid per saldo</div>
+                <div class="w">{miljard(m.saldoMld)}</div>
+              </div>
+              <div class="kerngetal">
+                <div class="l">Onder de armoedegrens</div>
+                <div class="w">{procent(m.armoedeNu)} → {procent(m.armoede)}</div>
+              </div>
+              <div class="kerngetal">
+                <div class="l">Gini</div>
+                <div class="w">{getal(m.giniNu, 3)} → {getal(m.gini, 3)}</div>
+                <div class="t">
+                  In de wereld: plek {m.giniPlekNu} → {m.giniPlek} van {m.landen} landen (1 = gelijkst)
+                </div>
               </div>
             </div>
-          </div>
-          <table class="data decielen">
-            <thead
-              ><tr
-                ><th>Inkomensgroep</th>{#each m.decielen as _, i (i)}<th>{i + 1}</th>{/each}</tr
-              ></thead
-            >
-            <tbody
-              ><tr
-                ><td>Verandering</td>{#each m.decielen as d, i (i)}<td class="num">{procentVerschil(d)}</td
-                  >{/each}</tr
-              ></tbody
-            >
-          </table>
+            <table class="data decielen">
+              <thead
+                ><tr
+                  ><th>Inkomensgroep</th>{#each m.decielen as _, i (i)}<th>{i + 1}</th>{/each}</tr
+                ></thead
+              >
+              <tbody
+                ><tr
+                  ><td>Verandering</td>{#each m.decielen as d, i (i)}<td class="num">{procentVerschil(d)}</td
+                    >{/each}</tr
+                ></tbody
+              >
+            </table>
+          {/if}
 
           <p class="notitie">
-            {W.Bron}: <a href={e.partij.programma.url} rel="noopener">{e.partij.programma.titel}</a>,
-            geraadpleegd op
+            {verkiezing.cpb ? "Bron" : W.Bron}:
+            <a href={e.partij.programma.url} rel="noopener">{e.partij.programma.titel}</a>, geraadpleegd op
             {new Date(e.partij.programma.geraadpleegd).toLocaleDateString("nl-NL", {
               day: "numeric",
               month: "long",
@@ -333,33 +366,48 @@
                     class="num">{euroVerschil(b.totaal)}</td
                   ></tr
                 >
-                <tr
-                  ><td>Overheid per saldo</td><td class="num">{miljard(ma.saldoMld)}</td><td class="num"
-                    >{miljard(mb.saldoMld)}</td
-                  ></tr
-                >
-                <tr
-                  ><td>Onder de armoedegrens</td><td class="num">{procent(ma.armoede)}</td><td class="num"
-                    >{procent(mb.armoede)}</td
-                  ></tr
-                >
-                <tr
-                  ><td>Gini</td><td class="num">{getal(ma.gini, 3)}</td><td class="num"
-                    >{getal(mb.gini, 3)}</td
-                  ></tr
-                >
-                <tr
-                  ><td>Gini: plek in de wereld</td><td class="num">{ma.giniPlek} van {ma.landen}</td><td
-                    class="num">{mb.giniPlek} van {mb.landen}</td
-                  ></tr
-                >
-                {#each ma.decielen as d, i (i)}
+                {#if verkiezing.cpb && a.partij.cpb && b.partij.cpb}
                   <tr
-                    ><td>Inkomensgroep {i + 1}</td><td class="num">{procentVerschil(d)}</td><td class="num"
-                      >{procentVerschil(mb.decielen[i]!)}</td
+                    ><td>Koopkracht per jaar, alle huishoudens (CPB)</td><td class="num"
+                      >{procentVerschil(a.partij.cpb.koopkracht)}</td
+                    ><td class="num">{procentVerschil(b.partij.cpb.koopkracht)}</td></tr
+                  >
+                  {#each verkiezing.cpb.groepen as g, i (g)}
+                    <tr
+                      ><td>{g} (CPB)</td><td class="num">{procentVerschil(a.partij.cpb.perGroep[i]!)}</td><td
+                        class="num">{procentVerschil(b.partij.cpb.perGroep[i]!)}</td
+                      ></tr
+                    >
+                  {/each}
+                {:else}
+                  <tr
+                    ><td>Overheid per saldo</td><td class="num">{miljard(ma.saldoMld)}</td><td class="num"
+                      >{miljard(mb.saldoMld)}</td
                     ></tr
                   >
-                {/each}
+                  <tr
+                    ><td>Onder de armoedegrens</td><td class="num">{procent(ma.armoede)}</td><td class="num"
+                      >{procent(mb.armoede)}</td
+                    ></tr
+                  >
+                  <tr
+                    ><td>Gini</td><td class="num">{getal(ma.gini, 3)}</td><td class="num"
+                      >{getal(mb.gini, 3)}</td
+                    ></tr
+                  >
+                  <tr
+                    ><td>Gini: plek in de wereld</td><td class="num">{ma.giniPlek} van {ma.landen}</td><td
+                      class="num">{mb.giniPlek} van {mb.landen}</td
+                    ></tr
+                  >
+                  {#each ma.decielen as d, i (i)}
+                    <tr
+                      ><td>Inkomensgroep {i + 1}</td><td class="num">{procentVerschil(d)}</td><td class="num"
+                        >{procentVerschil(mb.decielen[i]!)}</td
+                      ></tr
+                    >
+                  {/each}
+                {/if}
               </tbody>
             </table>
           </div>
@@ -383,6 +431,22 @@
             ? "De dekking (box 2, bezuinigingen) zit er meestal niet in; het saldo voor de overheid is dus zonder dekking."
             : "Het CPB (Keuzes in Kaart) is leidend."}
         </li>
+        {#if verkiezing.cpb}
+          <li>
+            <strong>Ruwer dan het CPB.</strong> Elke partij heeft ook maatregelen die we niet per huishouden kunnen
+            berekenen, zoals een hoger eigen risico. Onze bedragen kunnen daardoor te gunstig zijn, bij de ene partij
+            meer dan bij de andere.
+          </li>
+          {#if verkiezing.cpb.aantalPartijen}
+            <li>
+              <strong>Niet alle partijen.</strong>
+              {partijen.length >= verkiezing.cpb.aantalPartijen
+                ? `Hier staan alle ${verkiezing.cpb.aantalPartijen} partijen die hun programma door het CPB lieten doorrekenen.`
+                : `Hier staan ${partijen.length} van de ${verkiezing.cpb.aantalPartijen} partijen die hun programma door het CPB lieten doorrekenen.`}
+              {verkiezing.cpb.nietMeegedaan ?? ""}
+            </li>
+          {/if}
+        {/if}
       {/if}
       <li><strong>Basispad.</strong> {verkiezing.basispad.toelichting}</li>
       <li>
