@@ -444,6 +444,7 @@
                 ? `Hier staan alle ${verkiezing.cpb.aantalPartijen} partijen die hun programma door het CPB lieten doorrekenen.`
                 : `Hier staan ${partijen.length} van de ${verkiezing.cpb.aantalPartijen} partijen die hun programma door het CPB lieten doorrekenen.`}
               {verkiezing.cpb.nietMeegedaan ?? ""}
+              {partijen.length < verkiezing.cpb.aantalPartijen ? (verkiezing.cpb.nietGepubliceerd ?? "") : ""}
             </li>
           {/if}
         {/if}

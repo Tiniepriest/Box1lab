@@ -7,7 +7,8 @@ programma:
   geraadpleegd: 2026-12-31
 bronnen:
   CPB: https://www.cpb.nl/system/files/cpbmedia/H13_Bijlagen%20per%20partij.pdf
-status: concept
+status: gepubliceerd
+gecontroleerd_door: "een onafhankelijke AI-agent"
 cpb:
   koopkracht: 0.6
   perGroep: [0.8, 0.6, 0.7, 0.5, 0.6]
@@ -55,14 +56,6 @@ maatregelen:
       - { parameter: kinderbijslag.niveau, wijziging: { type: zet, waarde: 0 } }
       - { parameter: toeslagen.kindgebondenBudget.niveau, wijziging: { type: zet, waarde: 0 } }
     bron: { document: CPB, pagina: 249 }
-    zekerheid: hoog
-  # CPB-code: SGP_104
-  - id: kinderopvangtoeslag
-    omschrijving: "Kinderopvangtoeslag afgeschaft"
-    categorie: toeslagen
-    wijzigingen:
-      - { parameter: toeslagen.kinderopvangtoeslag.niveau, wijziging: { type: zet, waarde: 0 } }
-    bron: { document: CPB, pagina: 248 }
     zekerheid: hoog
   # CPB-code: SGP_180
   - id: draagkrachtkorting
@@ -173,6 +166,7 @@ maatregelen:
     toelichting: "De kwaliteitskortingsgrens, de aftoppingsgrenzen en de huurgrens stijgen vier jaar niet mee met de prijzen. Ons vergelijkingspunt rekent met bedragen van nu; daarom verlagen we de grenzen met vier jaar inflatie van 2,2%."
 niet_gemodelleerd:
   - "Eigen risico van € 170 naar € 385 in 2030"
+  - "Kinderopvangtoeslag afgeschaft (SGP_104; we rekenen dit voor geen enkele partij door: het startpunt van 2030 wijkt te veel af van de regels van 2026)"
   - "WW hoogstens één jaar, met een hogere uitkering in de eerste maanden"
   - "Minder fiscale pensioenopbouw boven € 96.000 loon"
   - "Aftrek van zorgkosten afgeschaft"
