@@ -44,6 +44,7 @@ Is het plan aangenomen, zet dan in `verkiezing.yaml` `aangenomen: true` en `datu
 - Iedereen mag een partij toevoegen met `status: concept`.
 - Een tweede persoon controleert elke maatregel tegen de bron en zet `status: gecontroleerd`.
 - Na akkoord van de eigenaar: `status: gepubliceerd` en `gecontroleerd_door: <naam of initialen>`. De build weigert `gepubliceerd` zonder controleur.
+- Een onafhankelijke AI-agent telt als controleur (D-116): `gecontroleerd_door: een onafhankelijke AI-agent`. Dat is een aparte sessie die alleen leest en rekent.
 - Alleen de eigenaar kan het vier-ogen-principe voor een verkiezing of akkoord uitzetten (`vierOgen: false`); de pagina meldt dan "Niet onafhankelijk gecontroleerd".
 - De site toont alleen gepubliceerde partijen. Een previewbuild met concepten maak je met `PUBLIC_VERKIEZINGEN_PREVIEW=1 npm run build`.
 

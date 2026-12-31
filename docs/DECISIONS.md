@@ -1306,7 +1306,7 @@ Op verzoek van de eigenaar (26 december 2026): een tabblad per verkiezing met he
 
 - SGP: kinderbijdrage −13,8 (−16,5), kinderbijslag en kindgebonden budget +8,5 (+9,2), kinderopvangtoeslag +5,7 (+6,3), draagkrachtkorting −20,7 (−27,9), algemene heffingskorting +24,4 (+25,6), splitsing −4,0 (−4,4), tarieven −1,6 (−1,6), AOW-premie +3,8 (+1,2), AOW en bijstand −0,2 (−0,6), huurtoeslaggrenzen +0,6 (+1,0).
 - Volt: huishoudtoelage −55,5 (−59,9), toeslagen +20,4 (+24,6), forfait −3,3 (−3,8), Wet Hillen +0,5 (+0,6). Schijven, kortingen en premies kun je alleen samen vergelijken, omdat ons tarief van de eerste schijf de premies al bevat: +40,0 (+31,8). Lager uitgevallen: hypotheekrenteaftrek +7,6 (+16,0) en uitkeringen +1,0 (+3,4; in de bevolking zitten weinig mensen met bijstand of WIA). Hoger: aftrekposten +7,1 (+3,3), vooral de mkb-winstvrijstelling.
-- JA21: huishoudtoelage −33,1 (−40,4), toeslagen +26,1 (+33,6), heffingskortingen apart +66,1 (+82; zonder dat AOW en bijstand netto meegaan +74). **Premies, schijven, splitsing en kortingen samen: +5 bij ons, −11 bij het CPB.** Bij ons betalen huishoudens met dit deel dus meer belasting, bij het CPB minder; een verschil van ongeveer € 16 miljard. Het zit bijna helemaal bij huishoudens met een AOW'er: hun box 1-belasting stijgt bij ons € 7,9 miljard, bij de andere huishoudens daalt die € 0,3 miljard. Waarom het CPB dat anders rekent, weten we niet. De bedragen voor AOW'ers bij JA21 kunnen daardoor te ongunstig zijn. Ondernemersaftrek en mkb-winstvrijstelling +4,2 (+2,5).
+- JA21: huishoudtoelage −33,1 (−40,4), toeslagen +26,1 (+33,6), heffingskortingen apart +66,1 (+82; zonder dat AOW en bijstand netto meegaan +74). **Premies, schijven, splitsing en kortingen samen: +5 bij ons, −11 bij het CPB.** Bij ons betalen huishoudens met dit deel dus meer belasting, bij het CPB minder; een verschil van ongeveer € 16 miljard. Het zit bijna helemaal bij huishoudens met een AOW'er: hun box 1-belasting stijgt bij ons € 7,9 miljard, bij de andere huishoudens daalt die € 0,3 miljard. Uitgezocht in D-117. Ondernemersaftrek en mkb-winstvrijstelling +4,2 (+2,5).
 
 **Open vragen voor de eigenaar** (uit een onafhankelijke controle; niet aangepast, omdat ze afwijken van het handoff-document of de tabel "Volgens Box1lab" veranderen):
 
@@ -1318,4 +1318,45 @@ Op verzoek van de eigenaar (26 december 2026): een tabblad per verkiezing met he
 6. **Maximaal aftrektarief.** Bij de SGP blijft het 37,44%, terwijl de tweede schijf 37,12% wordt. Bij de ChristenUnie (patch) blijft `ondernemers.aftrekMaxTarief` 37,44%, terwijl CU_177 33,3% noemt; bij de hypotheekrente is dat wel toegepast.
 7. **CDA, bevriezen van de kortingen (CDA_103, € 7,6 miljard)** is niet apart gemodelleerd: het zit in de keuze voor € 2.660 (hierboven). Bevriezen raakt ook de arbeidskorting en de alleenstaande-ouderenkorting, dus de verdeling over huishoudens is anders.
 
-**Nog te doen voor publicatie:** het besluit van de eigenaar over het vier-ogen-principe, over de open vragen hierboven, en of het verschil met het CPB bij JA21 (hierboven) eerst uitgezocht moet worden.
+**Nog te doen voor publicatie:** het besluit van de eigenaar over de open vragen hierboven en over het verschil met het CPB bij JA21 (D-117). Het vier-ogen-principe: zie D-116.
+
+### D-116 Controle door een onafhankelijke AI-agent in plaats van een tweede persoon
+
+Besluit van de eigenaar (31 december 2026), voor de Tweede Kamerverkiezing 2025: geen vier-ogen-principe met een tweede persoon. De controle doet een onafhankelijke AI-agent: een aparte sessie die alleen leest en rekent, elke maatregel naast de bron legt en de toetsgevallen opnieuw uitrekent (zoals bij PR #76).
+
+- Het mechanisme blijft: `vierOgen` blijft `true`, en een partij kan alleen `gepubliceerd` zijn met `gecontroleerd_door`. Daar komt dan "een onafhankelijke AI-agent" te staan, en de site toont "Gecontroleerd door een onafhankelijke AI-agent." Zo ziet een bezoeker wie er controleerde.
+- Niet `vierOgen: false`: dan meldt de pagina "Niet onafhankelijk gecontroleerd", en dat klopt niet als er wel een aparte controle was.
+- Na elke wijziging aan een partijbestand opnieuw een controle door een AI-agent, voordat de wijziging gepubliceerd wordt.
+
+### D-117 JA21: waar het verschil met het CPB vandaan komt
+
+Vraag van de eigenaar (31 december 2026): zoek het verschil bij JA21 uit (D-115) en geef advies. Alles hieronder met bruto inkomens vast (zonder netto-koppeling), zoals de lasten bij het CPB. Bronnen: H13 (p. 296-306) en H11 (p. 143) van Keuzes in Kaart, en het databestand van het CPB (figuur 11.1).
+
+**De rekenregels per persoon kloppen.** De toetsgevallen kloppen tot op de cent, en een rekensom met de hand bij € 40.000 (werknemer) geeft hetzelfde als het model. Bij JA21 betaalt een werknemer met € 25.000 tot € 60.000 meer belasting (tot +€ 1.700 bij € 30.000), iemand met € 100.000 of meer minder. Een AOW'er met € 25.000 tot € 150.000 betaalt € 1.700 tot € 4.400 meer. Het CPB schrijft hetzelfde: de middeninkomens gaan erop achteruit, en gepensioneerden "ondervinden een behoorlijke daling van de koopkracht".
+
+**Box 1 per maatregel** (miljard euro voor de overheid; tussen haakjes het CPB):
+
+|                                                            | Model | CPB   |
+| ---------------------------------------------------------- | ----- | ----- |
+| Kortingen afgeschaft (JA21_103 tot en met 107), apart      | +74,1 | +81,9 |
+| Daarna: premies weg, nieuwe schijven, splitsing (JA21_101) | −67,4 | −93,2 |
+| Samen                                                      | +6,7  | −11,3 |
+
+- In welke volgorde het CPB rekent, staat er niet bij. Met de kortingen eerst lijkt het patroon het meest op dat van het CPB.
+- Per korting (elk apart): arbeidskorting +40,7 (+37,5), algemene heffingskorting +24,9 (+35,3), ouderenkorting +5,7 (+6,5), combinatiekorting +1,1 (+1,7), alleenstaande-ouderenkorting +0,6 (+0,9).
+- Van het verschil van € 18 miljard zit +€ 7,6 miljard bij huishoudens met een AOW'er en −€ 0,8 miljard bij de andere.
+- Het totaal van box 1 in het model past bij CBS en de Miljoenennota (kalibratierapport). In de bevolking zitten 14,4 miljoen personen met een inkomen, ook 2,0 miljoen thuiswonende kinderen met een bijbaan of baan. Met de openbare stukken kunnen we het verschil niet verder verklaren: het CPB rekent met eigen microdata voor 2030 (meer AOW'ers, hogere inkomens) en publiceert geen uitsplitsing van JA21_101 naar groepen.
+
+**Koopkracht** (mediaan, effect van het pakket, % per jaar):
+
+|                   | Alle | 1-20% | 21-40% | 41-60% | 61-80% | 81-100% | AOW'ers              |
+| ----------------- | ---- | ----- | ------ | ------ | ------ | ------- | -------------------- |
+| CPB (figuur 11.1) | +0,4 | +2,1  | +1,1   | −0,3   | −0,2   | +0,5    | "behoorlijke daling" |
+| Model             | 0,0  | +3,1  | +0,9   | −0,3   | −1,2   | −0,5    | +0,5                 |
+
+- Bij de AOW'ers gaat het model de andere kant op dan het CPB. Ze betalen meer belasting, maar de huishoudtoelage maakt dat meer dan goed (gemiddeld +9,9% van het besteedbaar inkomen). Het CPB noemt juist de toelage, "die voor gepensioneerden snel afbouwt", als oorzaak van de daling. Het CPB zegt niet hoe het "netto-inkomen" voor de afbouw precies berekent. Wij nemen bruto min pensioenpremie, box 1-belasting en Zvw-bijdrage, zonder de toelage zelf. Dit is het belangrijkste open punt: de bedragen voor AOW'ers bij JA21 zijn waarschijnlijk te gunstig, niet te ongunstig, zoals D-115 eerst zei.
+- **Box 3 (JA21_109) is fout vertaald.** Het CPB schrijft "verlaagt het tarief in box 3 naar 32% en schaft het heffingsvrij inkomen af": een lastenverlichting van € 0,7 miljard. Met "heffingsvrij inkomen" bedoelt het CPB de vrijstelling in het box 3-stelsel van het basispad (2030), niet het heffingsvrij vermogen van nu (€ 59.357). Wij schrappen dat heffingsvrij vermogen, en dan wordt het een verzwaring van € 1,9 miljard. Alleen het tarief naar 32%: −€ 1,1 miljard, dicht bij het CPB. Daarmee komen ook de groepen 41-100% dichter bij het CPB (−0,0, −0,8 en −0,2).
+- **Kinderopvangtoeslag.** Bij JA21 en de SGP schrappen we die wel, terwijl de andere partijen "Kinderopvang: voor geen enkele partij doorgerekend" hebben (D-115). Op de koopkracht per groep maakt het weinig uit (tot 0,2 punt).
+- De rest van het verschil in groep 61-100% is niet verklaard. Mogelijk zitten er effecten op lonen en prijzen in (bij JA21 bij het CPB −0,3 en −0,1 procentpunt per jaar) en maatregelen die wij niet doorrekenen.
+
+**Advies:** zie de pull request van deze fase; het besluit van de eigenaar komt hier.
