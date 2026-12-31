@@ -1,0 +1,7 @@
+id: exemple
+nom: { fr: "Exemple fictif", en: "Made-up example" }
+tours: [2027-04-11, 2027-04-25]
+dates_officielles: false
+base_annee: 2027
+fictif: true
+controle: agents

@@ -1,0 +1,9 @@
+id: presidentielle-2027
+nom: { fr: "Présidentielle 2027", en: "2027 presidential election" }
+# Aangekondigd door het Élysée op 23 december 2026. Het decreet volgt uiterlijk 31 januari 2027.
+tours: [2027-04-11, 2027-04-25]
+dates_officielles: false
+base_annee: 2027
+fictif: false
+# Besluit van de eigenaar (26 december 2026): Claude maakt, aparte agents controleren.
+controle: agents

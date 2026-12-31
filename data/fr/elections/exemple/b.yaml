@@ -1,0 +1,19 @@
+id: b
+nom: "Candidate B"
+parti: "Mouvement fictif"
+statut_candidat: officiel
+statut_programme: partiel
+statut: publie
+mesures:
+  - id: csg
+    libelle: { fr: "CSG sur les salaires en hausse d'un point", en: "CSG on pay up by one point" }
+    categorie: csg
+    changements: [{ parametre: csg.activite.deductible, type: plus, valeur: 0.01 }]
+    source: { type: discours, titre: "Discours fictif", date: 2027-01-02, url: "https://example.org/b" }
+    certitude: haute
+  - id: prime
+    libelle: { fr: "Prime d'activité relevée de 15 %", en: "In-work benefit (prime d'activité) up 15%" }
+    categorie: prime_activite
+    changements: [{ parametre: prime_activite.montant_de_base, type: facteur, valeur: 1.15 }]
+    source: { type: discours, titre: "Discours fictif", date: 2027-01-02, url: "https://example.org/b" }
+    certitude: haute

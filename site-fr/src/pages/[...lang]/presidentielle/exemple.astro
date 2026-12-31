@@ -1,0 +1,16 @@
+---
+import Programmes from "../../../components/Programmes.svelte";
+import Base from "../../../layouts/Base.astro";
+import { exemple, params } from "../../../lib/data.ts";
+import { cheminsLangues, textes } from "../../../lib/langue.ts";
+
+export const getStaticPaths = cheminsLangues;
+const { langue } = Astro.props;
+const t = textes(langue).election;
+---
+
+<Base {langue} page="presidentielle/exemple" titre={exemple.election.nom[langue]} description={t.fictif}>
+  <h1>{exemple.election.nom[langue]}</h1>
+  <p class="waarschuwing">{t.fictif}</p>
+  <Programmes client:load {params} candidats={exemple.candidats} {langue} />
+</Base>

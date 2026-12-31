@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { formatteerFouten, type Parameters } from "./parameters/schema.ts";
-import { leesParameter } from "./parameters/wijzig.ts";
+import type { Parameters } from "./parameters/schema.ts";
+import { leesParameter, formatteerFouten } from "@box1lab/kern";
 
 /*
  * De knoppen in het scenariolab (data/lab/knoppen.yaml). Elke knop wijst naar één parameter. Een nieuwe regeling

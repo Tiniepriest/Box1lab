@@ -1,5 +1,6 @@
 import { z } from "zod";
-import { formatteerFouten, type Parameters } from "../parameters/schema.ts";
+import { formatteerFouten } from "@box1lab/kern";
+import type { Parameters } from "../parameters/schema.ts";
 import { box3 } from "./box3.ts";
 
 /*

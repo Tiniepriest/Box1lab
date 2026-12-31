@@ -1,0 +1,121 @@
+# Knoppen van het Labo. De beginwaarde komt uit data/fr/parameters; hier staan alleen bereik en tekst.
+boutons:
+  - id: t11
+    parametre: impot.bareme.1.taux
+    type: taux
+    min: 0
+    max: 0.2
+    pas: 0.005
+    libelle: { fr: "Taux de la 1re tranche", en: "Rate of the first tax band" }
+  - id: t30
+    parametre: impot.bareme.2.taux
+    type: taux
+    min: 0.15
+    max: 0.45
+    pas: 0.005
+    libelle: { fr: "Taux de la 2e tranche", en: "Rate of the second tax band" }
+  - id: s0
+    parametre: impot.bareme.1.seuil
+    type: montant
+    min: 8000
+    max: 20000
+    pas: 100
+    libelle: { fr: "Début de l'impôt, par part", en: "Income where tax starts, per share" }
+  - id: csg
+    parametre: csg.activite.deductible
+    type: taux
+    min: 0
+    max: 0.1
+    pas: 0.002
+    libelle: { fr: "CSG déductible sur les salaires", en: "Deductible CSG on pay" }
+  - id: ex
+    parametre: csg.activite.exoneration_mensuelle
+    type: montant
+    min: 0
+    max: 4000
+    pas: 100
+    libelle: { fr: "Salaire brut mensuel exonéré de CSG", en: "Gross monthly pay exempt from CSG" }
+  - id: p2
+    parametre: impot.parts.enfant_2
+    type: parts
+    min: 0
+    max: 1
+    pas: 0.5
+    libelle: { fr: "Parts pour le 2e enfant", en: "Tax shares for the second child" }
+  - id: plaf
+    parametre: impot.plafonnement.demi_part
+    type: montant
+    min: 0
+    max: 4000
+    pas: 50
+    libelle: { fr: "Avantage maximal par demi-part", en: "Maximum advantage per half-share" }
+  - id: af
+    parametre: familles.allocations_familiales.deux_enfants
+    type: taux
+    min: 0
+    max: 0.8
+    pas: 0.02
+    libelle:
+      {
+        fr: "Allocations familiales pour 2 enfants (part du montant de base)",
+        en: "Child benefit for 2 children (share of the base amount)",
+      }
+  - id: pa
+    parametre: prime_activite.montant_de_base
+    type: montant
+    min: 400
+    max: 900
+    pas: 10
+    libelle: { fr: "Montant de base de la prime d'activité", en: "Base amount of the in-work benefit" }
+exemples:
+  - {
+      id: smic,
+      libelle: { fr: "Seul, au SMIC", en: "Single, minimum wage" },
+      foyer: { adultes: [{ age: 28, situation: salarie, brut: 22768 }] },
+    }
+  - {
+      id: seul,
+      libelle: { fr: "Seul, 3 000 € brut par mois", en: "Single, €3,000 gross a month" },
+      foyer: { adultes: [{ age: 39, situation: salarie, brut: 36000 }] },
+    }
+  - {
+      id: cadre,
+      libelle: { fr: "Seul, cadre, 5 000 € brut par mois", en: "Single, executive, €5,000 gross a month" },
+      foyer: { adultes: [{ age: 45, situation: salarie, brut: 60000, cadre: true }] },
+    }
+  - {
+      id: isole,
+      libelle:
+        {
+          fr: "Parent seul, 1 enfant, 2 300 € brut par mois",
+          en: "Single parent, 1 child, €2,300 gross a month",
+        },
+      foyer: { adultes: [{ age: 36, situation: salarie, brut: 27600 }], enfants: [7] },
+    }
+  - {
+      id: famille,
+      libelle:
+        {
+          fr: "Couple, 2 enfants, 5 500 € brut par mois à deux",
+          en: "Couple, 2 children, €5,500 gross a month together",
+        },
+      foyer:
+        {
+          adultes:
+            [{ age: 40, situation: salarie, brut: 36000 }, { age: 38, situation: salarie, brut: 30000 }],
+          enfants: [5, 9],
+        },
+    }
+  - {
+      id: retraites,
+      libelle:
+        {
+          fr: "Couple de retraités, 3 600 € brut par mois à deux",
+          en: "Retired couple, €3,600 gross a month together",
+        },
+      foyer:
+        {
+          adultes:
+            [{ age: 70, situation: retraite, brut: 24000 }, { age: 68, situation: retraite, brut: 19200 }],
+        },
+    }

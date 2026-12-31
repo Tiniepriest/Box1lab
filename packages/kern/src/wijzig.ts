@@ -1,5 +1,4 @@
 import { z } from "zod";
-import { valideerParameters, type Parameters } from "./schema.ts";
 
 /*
  * Een scenario (preset, partijprogramma, of een instelling in het lab) is een lijst wijzigingen op een
@@ -67,7 +66,7 @@ export function bestaatParameter(params: unknown, parameter: string): boolean {
   }
 }
 
-function pasEenToe(params: Parameters, w: Wijziging): void {
+function pasEenToe(params: unknown, w: Wijziging): void {
   const s = segmenten(w.parameter);
   const laatste = s.pop()!;
   const ouder = s.length ? leesParameter(params, s.join(".")) : params;
@@ -89,18 +88,18 @@ function pasEenToe(params: Parameters, w: Wijziging): void {
 }
 
 /**
- * Past wijzigingen toe op een kopie van de parameters en controleert het resultaat opnieuw tegen het schema.
- * Zonder wijzigingen komt hetzelfde object terug, zodat "huidig beleid" herkenbaar blijft als basis.
+ * Past wijzigingen toe op een kopie van de parameters. Zonder wijzigingen komt hetzelfde object terug, zodat
+ * "huidig beleid" herkenbaar blijft als basis. Controleert het resultaat niet: dat doet elk land met het eigen schema.
  */
-export function pasToe(params: Parameters, wijzigingen: readonly Wijziging[], bron = "scenario"): Parameters {
+export function pasWijzigingenToe<T>(params: T, wijzigingen: readonly Wijziging[]): T {
   if (wijzigingen.length === 0) return params;
   const nieuw = kopie(params);
   for (const w of wijzigingen) pasEenToe(nieuw, w);
-  return valideerParameters(nieuw, bron);
+  return nieuw;
 }
 
 /**
- * Het omgekeerde van pasToe: welke wijzigingen maken van `basis` het `scenario`? Lijsten (zoals de schijven)
+ * Het omgekeerde van pasWijzigingenToe: welke wijzigingen maken van `basis` het `scenario`? Lijsten (zoals de schijven)
  * worden in hun geheel vergeleken. Bronvermeldingen tellen niet mee. Gebruikt voor de deelbare scenariocode.
  */
 export function verschil(basis: unknown, scenario: unknown, prefix = ""): Wijziging[] {

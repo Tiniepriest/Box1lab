@@ -1,6 +1,5 @@
 import { z } from "zod";
-import { datumSchema } from "./datum.ts";
-import { formatteerFouten } from "./parameters/schema.ts";
+import { datumSchema, formatteerFouten } from "@box1lab/kern";
 import { MODEL_VERSIE } from "./versie.ts";
 
 /*

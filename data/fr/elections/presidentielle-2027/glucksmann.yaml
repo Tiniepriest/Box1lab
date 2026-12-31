@@ -1,0 +1,10 @@
+id: glucksmann
+nom: Raphaël Glucksmann
+parti: Place publique
+statut_candidat: annonce
+statut_programme: partiel
+statut: concept
+mesures: []
+non_calcule:
+  - fr: "Baisse de la CSG sur les salaires jusqu'à 4 000 € nets : aucun barème publié"
+    en: "Lower CSG on pay up to €4,000 net: no scale published"

@@ -1,0 +1,12 @@
+/* Dezelfde stijl als de Nederlandse site ("Lichtblauw lint", D-111). */
+@import "../../../site/src/styles/global.css";
+
+h1 {
+  margin: 0 0 6px;
+  max-width: 30ch;
+}
+.intro {
+  color: var(--muted);
+  margin: 0 0 20px;
+  max-width: 65ch;
+}

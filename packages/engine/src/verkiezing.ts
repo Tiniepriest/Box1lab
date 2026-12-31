@@ -1,8 +1,8 @@
 import { z } from "zod";
 import { berekenHuishouden, type Huishouden } from "./huishouden.ts";
-import { datumSchema as datum } from "./datum.ts";
-import { formatteerFouten, type Parameters } from "./parameters/schema.ts";
-import { bestaatParameter, pasToe, type Wijziging } from "./parameters/wijzig.ts";
+import type { Parameters } from "./parameters/schema.ts";
+import { bestaatParameter, datumSchema as datum, type Wijziging, formatteerFouten } from "@box1lab/kern";
+import { pasToe } from "./parameters/pastoe.ts";
 
 /*
  * Verkiezingsmodule (HANDOFF §4). Elke partij is een scenario als lijst maatregelen op het basispad, in een eigen

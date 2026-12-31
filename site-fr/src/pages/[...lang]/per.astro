@@ -1,0 +1,16 @@
+---
+import Per from "../../components/Per.svelte";
+import Base from "../../layouts/Base.astro";
+import { params, perDefaut } from "../../lib/data.ts";
+import { cheminsLangues, textes } from "../../lib/langue.ts";
+
+export const getStaticPaths = cheminsLangues;
+const { langue } = Astro.props;
+const t = textes(langue).per;
+---
+
+<Base {langue} page="per" titre={t.titre} description={t.description}>
+  <h1>{t.h1}</h1>
+  <p class="intro">{t.intro}</p>
+  <Per client:load {params} defaut={perDefaut} {langue} />
+</Base>

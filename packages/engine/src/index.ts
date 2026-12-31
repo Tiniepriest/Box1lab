@@ -4,11 +4,10 @@
  */
 
 export * from "./versie.ts";
-export * from "./datum.ts";
+export * from "@box1lab/kern";
 
 export * from "./parameters/schema.ts";
-export * from "./parameters/wijzig.ts";
-export * from "./parameters/yaml.ts";
+export * from "./parameters/pastoe.ts";
 export * from "./regels/box1.ts";
 export * from "./regels/box3.ts";
 export * from "./regels/box3werkelijk.ts";

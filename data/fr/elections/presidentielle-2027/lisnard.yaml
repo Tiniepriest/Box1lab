@@ -1,0 +1,57 @@
+id: lisnard
+nom: David Lisnard
+parti: Nouvelle Énergie
+statut_candidat: annonce
+statut_programme: partiel
+statut: concept
+mesures:
+  - id: csg-6-2
+    libelle:
+      fr: "CSG sur les revenus d'activité de 9,2 % à 6,2 %"
+      en: "CSG levy on earnings from 9.2% to 6.2%"
+    categorie: csg
+    changements:
+      - { parametre: csg.activite.deductible, type: plus, valeur: -0.03 }
+    source:
+      type: discours
+      titre: "Meeting de Lyon, Eurexpo Chassieu"
+      date: 2026-12-13
+      url: "https://dlives.fr/agenda/meeting-david-lisnard-lyon-13-decembre-2026"
+    certitude: moyenne
+    explication:
+      fr: "Le candidat citait 6,6 % en novembre et 6,2 % le 13 décembre. Nous prenons le chiffre le plus récent."
+      en: "The candidate mentioned 6.6% in November and 6.2% on 13 December. We use the most recent figure."
+  - id: csg-deductible
+    libelle:
+      fr: "CSG et CRDS entièrement déductibles de l'impôt sur le revenu"
+      en: "CSG and CRDS fully deductible from income tax"
+    categorie: ir
+    changements:
+      - { parametre: csg.activite.integralement_deductible, type: valeur, valeur: true }
+    source:
+      type: site
+      titre: "Changer de logiciel fiscal"
+      date: 2026-04-16
+      url: "https://www.unenouvelleenergie.fr/changer-de-logiciel-fiscal/"
+    certitude: moyenne
+    explication:
+      fr: "Appliqué aux salaires. Le texte ne dit rien des pensions."
+      en: "Applied to pay. The text does not mention pensions."
+  - id: quotient-familial
+    libelle:
+      fr: "Quotient familial sans plafond"
+      en: "No cap on the family tax advantage"
+    categorie: ir
+    changements:
+      - { parametre: impot.plafonnement.actif, type: valeur, valeur: false }
+    source:
+      type: site
+      titre: "Changer de logiciel fiscal"
+      date: 2026-04-16
+      url: "https://www.unenouvelleenergie.fr/changer-de-logiciel-fiscal/"
+    certitude: haute
+non_calcule:
+  - fr: "Allègement de la tranche à 30 %, sans taux ni seuil publiés"
+    en: "Relief for the 30% band, with no rate or threshold published"
+  - fr: "Suppression de niches fiscales, sans liste"
+    en: "Removal of tax breaks, with no list"

@@ -1,0 +1,207 @@
+# Franse regels voor 2027 (vasteland, werknemers in de privésector en gepensioneerden).
+# annee_impot 2027: de schijven gelden wettelijk voor het inkomen van 2026. De site past ze toe op een heel jaar
+# met de premies en toeslagen van 2027 (D-119). Elk bedrag heeft een bron; statut:
+#   officiel  gelezen in een officiële tekst
+#   calcule   berekend met een wettelijke indexeringsregel, nog niet als bedrag gepubliceerd gevonden
+#   secondaire  overgenomen uit OpenFisca of een vakpublicatie; nog naast de officiële tekst leggen
+annee: 2027
+annee_impot: 2027
+annee_revenus: 2026
+
+plafond_securite_sociale:
+  annuel: 48900
+  # Het plafond van vorig jaar bepaalt de aftrekruimte voor de PER.
+  annuel_precedent: 48060
+  bron:
+    {
+      statut: secondaire,
+      texte: "PASS 2027 : 48 900 € ; PASS 2026 : 48 060 €",
+      url: "https://hayot-expertise.fr/blog/pass-2027-plafond-securite-sociale",
+    }
+
+smic:
+  horaire: 12.51
+  mensuel: 1897.35
+  bron:
+    {
+      statut: secondaire,
+      texte: "SMIC inchangé au 1er janvier 2027 : 12,51 € brut par heure",
+      url: "https://fiche-paie.fr/blog/smic-1er-janvier-2027",
+    }
+
+cotisations:
+  vieillesse_plafonnee: 0.069
+  vieillesse_deplafonnee: 0.004
+  agirc_arrco: { tranche_1: 0.0315, tranche_2: 0.0864 }
+  ceg: { tranche_1: 0.0086, tranche_2: 0.0108 }
+  # CET: over het hele loon tot 8 PASS, alleen als het loon boven 1 PASS ligt.
+  cet: 0.0014
+  apec: 0.00024
+  plafond_tranche_2: 8
+  plafond_apec: 4
+  bron:
+    {
+      statut: secondaire,
+      texte: "Taux salariaux inchangés au 1er janvier 2027",
+      url: "https://www.nexco-expertise.com/taux-cotisations-sociales-2027",
+    }
+
+csg:
+  activite:
+    deductible: 0.068
+    non_deductible: 0.024
+    abattement: 0.0175
+    # In PASS: boven deze grens geen abattement meer.
+    abattement_plafond: 4
+    # Bruto maandloon waarover geen CSG wordt geheven (nu 0; knop voor plannen).
+    exoneration_mensuelle: 0
+    # Is alle CSG en CRDS aftrekbaar voor de inkomstenbelasting?
+    integralement_deductible: false
+  retraite:
+    reduit: { deductible: 0.038, non_deductible: 0 }
+    median: { deductible: 0.042, non_deductible: 0.024 }
+    normal: { deductible: 0.059, non_deductible: 0.024 }
+    # Grenzen van het revenu fiscal de référence voor 1 part, en per extra halve part.
+    seuils:
+      reduit: { base: 13165, demi_part: 3515 }
+      median: { base: 17211, demi_part: 4596 }
+      normal: { base: 26710, demi_part: 7130 }
+    casa: 0.003
+    maladie_complementaire: 0.01
+  crds: 0.005
+  bron:
+    {
+      statut: secondaire,
+      texte: "Taux CSG/CRDS inchangés ; seuils 2027 pour les retraites (RFR 2025)",
+      url: "https://calcunet.fr/simulateur-taux-csg-retraite/",
+    }
+
+impot:
+  bareme:
+    - { seuil: 0, taux: 0 }
+    - { seuil: 11855, taux: 0.11 }
+    - { seuil: 30230, taux: 0.30 }
+    - { seuil: 86438, taux: 0.41 }
+    - { seuil: 185919, taux: 0.45 }
+  parts:
+    enfant_1: 0.5
+    enfant_2: 0.5
+    enfant_3_et_plus: 1
+    parent_isole: 0.5
+  plafonnement:
+    actif: true
+    demi_part: 1847
+    parent_isole_premier_enfant: 4356
+  decote: { celibataire: 915, couple: 1513, taux: 0.4525 }
+  seuil_recouvrement: 61
+  bron:
+    {
+      statut: officiel,
+      texte: "Loi n° 2026-1330 du 30 décembre 2026, article 2 (CGI, art. 197)",
+      url: "https://www.budget.gouv.fr/documentation/file-download/34655",
+    }
+
+abattements:
+  salaires: { taux: 0.1, minimum: 520, maximum: 14875 }
+  pensions:
+    taux: 0.1
+    minimum: 454
+    # Per huishouden. Het oude maximum blijft gelden voor wie geen belasting betaalde (art. 7, II).
+    maximum: 1000
+    maximum_non_imposables: 4537
+  plus_de_65_ans:
+    age: 65
+    paliers:
+      - { revenu_jusqu_a: 18060, montant: 2884 }
+      - { revenu_jusqu_a: 29060, montant: 1442 }
+  bron:
+    {
+      statut: calcule,
+      texte: "Pensions : loi n° 2026-1330, art. 7. Salaires et plus de 65 ans : montants 2026 relevés comme la 1re tranche (11 855 / 11 600, CGI art. 83 et 157 bis)",
+      url: "https://www.budget.gouv.fr/documentation/file-download/34655",
+    }
+
+familles:
+  bmaf: 478.16
+  age_limite: 20
+  allocations_familiales:
+    actif: true
+    deux_enfants: 0.32
+    par_enfant_supplementaire: 0.41
+    plafonds: { tranche_1: 67252, tranche_2: 94115, par_enfant: 6724 }
+    modulation: { tranche_2: 0.5, tranche_3: 0.25 }
+    # Kinderen geboren vóór maart 2012 krijgen de verhoging vanaf 14, latere kinderen vanaf 18. In 2027 is dat vanaf 15.
+    majoration: { age: 15, taux: 0.16 }
+  complement_familial:
+    actif: true
+    enfants_minimum: 3
+    age_minimum: 3
+    taux_base: 0.4165
+    taux_majore: 0.6248
+    plafond: { base: 25077, par_enfant: 6269, a_partir_du_3e: 7523, deux_revenus_ou_isole: 10079 }
+    plafond_majore: { base: 12541, par_enfant: 3135, a_partir_du_3e: 3762, deux_revenus_ou_isole: 5040 }
+    revenu_minimum_deux_revenus: 6405.60
+  rentree_scolaire:
+    actif: true
+    plafond: { base: 22474, par_enfant: 6742 }
+    montants:
+      - { age_de: 6, age_a: 10, taux: 0.8972 }
+      - { age_de: 11, age_a: 14, taux: 0.9467 }
+      - { age_de: 15, age_a: 17, taux: 0.9795 }
+    minimum: 15
+  soutien_familial: { taux: 0.422 }
+  bron:
+    {
+      statut: officiel,
+      texte: "Plafonds 2027 : instruction interministérielle n° DSS/2B/2026/193 du 28 décembre 2026. Montants gelés en 2027 ; taux : OpenFisca-France 177.1.9",
+      url: "https://www.bulletins-officiels.social.gouv.fr/sites/textes-officiels/files/2026-12/SFHS2634285J.pdf",
+    }
+
+prime_activite:
+  montant_de_base: 638.28
+  majorations:
+    {
+      deuxieme_personne: 0.5,
+      troisieme_personne: 0.3,
+      quatrieme_personne_couple: 0.3,
+      personne_supplementaire: 0.4,
+    }
+  # Alleenstaande ouder met een kind onder 3 jaar.
+  isole: { age_enfant: 3, base: 1.28412, par_enfant: 0.42804 }
+  part_revenus_activite: 0.5985
+  bonification: { seuil_heures: 59, plafond_heures: 138, taux: 0.377 }
+  forfait_logement: { une_personne: 0.12, deux_personnes: 0.16, trois_personnes: 0.165 }
+  forfait_soutien_familial: 0.225
+  enfants_comptes: true
+  minimum_mensuel: 15
+  bron:
+    {
+      statut: secondaire,
+      texte: "Montants 2026, gelés en 2027 (décision n° 2026-919 DC du 30 décembre 2026)",
+      url: "https://www.jechange.fr/banques/news/apl-prime-activite-gelees-2027-conseil-constitutionnel-supprime-hausse-decret",
+    }
+
+per:
+  taux: 0.1
+  # In PASS van vorig jaar.
+  plafond_en_pass: 8
+  minimum_en_pass: 0.1
+  age_limite: 70
+  bron:
+    {
+      statut: secondaire,
+      texte: "CGI, art. 163 quatervicies",
+      url: "https://hayot-expertise.fr/blog/plan-epargne-retraite-per-2027-plafonds",
+    }
+
+# Bestaat nu niet: een vast bedrag per kind, voor plannen van kandidaten.
+revenu_familial:
+  montant_mensuel: 0
+  montant_mensuel_3e: 0
+  age_limite: 18
+  bron:
+    {
+      statut: officiel,
+      texte: "N'existe pas dans le droit actuel",
+      url: "https://www.service-public.gouv.fr/particuliers/vosdroits/N156",
+    }

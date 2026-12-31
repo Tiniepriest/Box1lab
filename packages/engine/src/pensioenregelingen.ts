@@ -1,6 +1,6 @@
 import { z } from "zod";
+import { formatteerFouten } from "@box1lab/kern";
 import type { PersoonInvoer } from "./invoer.ts";
-import { formatteerFouten } from "./parameters/schema.ts";
 import type { PopulatieHuishouden } from "./populatie.ts";
 import { pensioenpremieUitRegeling } from "./regels/pensioen.ts";
 

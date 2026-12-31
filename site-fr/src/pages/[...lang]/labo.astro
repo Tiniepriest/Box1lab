@@ -1,0 +1,16 @@
+---
+import Labo from "../../components/Labo.svelte";
+import Base from "../../layouts/Base.astro";
+import { labo, params } from "../../lib/data.ts";
+import { cheminsLangues, textes } from "../../lib/langue.ts";
+
+export const getStaticPaths = cheminsLangues;
+const { langue } = Astro.props;
+const t = textes(langue).labo;
+---
+
+<Base {langue} page="labo" titre={t.titre} description={t.description}>
+  <h1>{t.h1}</h1>
+  <p class="intro">{t.intro}</p>
+  <Labo client:load {params} boutons={labo.boutons} exemples={labo.exemples} {langue} />
+</Base>

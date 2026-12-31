@@ -1,0 +1,13 @@
+# Beginwaarden van de PER-pagina. De bezoeker kan ze aanpassen; het zijn aannames, geen voorspelling.
+versement: 2000
+annees: 25
+rendement: 0.03
+taux_sortie: 0.11
+# Flat tax op de winst bij opname: 12,8% inkomstenbelasting + 18,6% sociale heffingen.
+taux_gains: 0.314
+bron:
+  {
+    statut: secondaire,
+    texte: "PFU 31,4 % (12,8 % + 18,6 % de prélèvements sociaux)",
+    url: "https://lafacture2027.fr/programme-fiscal-bruno-retailleau-2027",
+  }

@@ -1,6 +1,7 @@
 import { z } from "zod";
-import { formatteerFouten, type Parameters } from "../parameters/schema.ts";
-import { bestaatParameter, pasToe, wijzigingSchema } from "../parameters/wijzig.ts";
+import type { Parameters } from "../parameters/schema.ts";
+import { bestaatParameter, wijzigingSchema, formatteerFouten } from "@box1lab/kern";
+import { pasToe } from "../parameters/pastoe.ts";
 
 /*
  * Een preset is een bekend voorstel ("vlaktaks", "zonder huurtoeslag") als lijst wijzigingen op de parameters.

@@ -1,0 +1,28 @@
+id: attal
+nom: Gabriel Attal
+parti: Renaissance
+statut_candidat: annonce
+statut_programme: partiel
+statut: concept
+mesures:
+  - id: csg-3000
+    libelle:
+      fr: "Supprimer la CSG sur les 3 000 premiers euros bruts mensuels de chaque salaire"
+      en: "Remove the CSG levy on the first €3,000 of gross monthly pay"
+    categorie: csg
+    changements:
+      - { parametre: csg.activite.exoneration_mensuelle, type: valeur, valeur: 3000 }
+    source:
+      type: site
+      titre: "Le droit au brut"
+      date: 2026-12-02
+      url: "https://attalpresident.fr/programme/mesures/droit-au-brut"
+    certitude: haute
+    explication:
+      fr: "La CRDS n'est pas citée et reste donc due. La CSG déductible disparaît sur cette part : le salaire imposable augmente, et l'impôt avec."
+      en: "The plan does not mention the CRDS, so it still applies. The tax-deductible CSG goes on this part of pay, so taxable pay rises, and income tax with it."
+    entree_en_vigueur:
+      { fr: "Dès l'été 2027, selon le candidat", en: "From summer 2027, according to the candidate" }
+non_calcule:
+  - fr: "Gel d'un an des prestations sociales, cité comme financement"
+    en: "One-year freeze of social benefits, listed as part of the funding"

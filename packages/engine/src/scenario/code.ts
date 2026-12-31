@@ -1,6 +1,7 @@
 import { z } from "zod";
 import type { Parameters } from "../parameters/schema.ts";
-import { pasToe, wijzigingSchema, type Wijziging } from "../parameters/wijzig.ts";
+import { wijzigingSchema, type Wijziging } from "@box1lab/kern";
+import { pasToe } from "../parameters/pastoe.ts";
 
 /*
  * Deelbare scenariocode: de lijst wijzigingen als base64url-JSON, voor achter een # in de link.

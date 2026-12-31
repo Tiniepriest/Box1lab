@@ -1,0 +1,6598 @@
+{
+  "bron": "OpenFisca-France 177.1.9",
+  "parameters": "data/fr/parameters/2027.yaml",
+  "gevallen": [
+    {
+      "naam": "alleenstaand 24.000",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 39,
+            "situation": "salarie",
+            "brut": 24000,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 18998.34,
+        "impot": 0,
+        "parts": 1.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 2494.46
+      }
+    },
+    {
+      "naam": "alleenstaand 36.000",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 39,
+            "situation": "salarie",
+            "brut": 36000,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 28497.51,
+        "impot": 1437.0,
+        "parts": 1.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "alleenstaand cadre 60.000",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 39,
+            "situation": "salarie",
+            "brut": 60000,
+            "cadre": true,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 47529.57,
+        "impot": 6247.0,
+        "parts": 1.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "paar 36.000 + 30.000, 2 kinderen",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 39,
+            "situation": "salarie",
+            "brut": 36000,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 39,
+            "situation": "salarie",
+            "brut": 30000,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [5, 9],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 52245.44,
+        "impot": 587.0,
+        "parts": 3.0,
+        "allocationsFamiliales": 1826.94,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "paar cadre 60.000 + 0, 3 kinderen",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 39,
+            "situation": "salarie",
+            "brut": 60000,
+            "cadre": true,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 39,
+            "situation": "sans",
+            "brut": 0,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [4, 8, 12],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 47529.57,
+        "impot": 0,
+        "parts": 4.0,
+        "allocationsFamiliales": 4167.78,
+        "complementFamilial": 2377.85,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "alleenstaande ouder 28.000, 1 kind",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 39,
+            "situation": "salarie",
+            "brut": 28000,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [7],
+        "logementSansCharge": false,
+        "soutienFamilial": true
+      },
+      "verwacht": {
+        "net": 22164.73,
+        "impot": 0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 426.86,
+        "soutienFamilial": 2409.3,
+        "primeActivite": 4165.5
+      }
+    },
+    {
+      "naam": "willekeurig 1",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 51,
+            "situation": "salarie",
+            "brut": 25500,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 3500
+          },
+          {
+            "age": 48,
+            "situation": "salarie",
+            "brut": 18200,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 2000
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": true,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 34592.84,
+        "impot": 0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 2",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 42,
+            "situation": "salarie",
+            "brut": 12400,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 3500
+          }
+        ],
+        "enfants": [11, 9, 14],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 9815.81,
+        "impot": 0,
+        "parts": 3.5,
+        "allocationsFamiliales": 4167.78,
+        "complementFamilial": 3567.07,
+        "rentreeScolaire": 1327.68,
+        "soutienFamilial": 0.0,
+        "primeActivite": 6080.87
+      }
+    },
+    {
+      "naam": "willekeurig 3",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 49,
+            "situation": "salarie",
+            "brut": 164500,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 29,
+            "situation": "salarie",
+            "brut": 18800,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [12],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 146245.27,
+        "impot": 24954.0,
+        "parts": 2.5,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 4",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 43,
+            "situation": "salarie",
+            "brut": 18000,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 2000
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 14248.76,
+        "impot": 0,
+        "parts": 1.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 3239.67
+      }
+    },
+    {
+      "naam": "willekeurig 5",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 57,
+            "situation": "salarie",
+            "brut": 12400,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": true,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 9815.81,
+        "impot": 0,
+        "parts": 1.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 3020.68
+      }
+    },
+    {
+      "naam": "willekeurig 6",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 27,
+            "situation": "salarie",
+            "brut": 36500,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 2000
+          }
+        ],
+        "enfants": [14, 18],
+        "logementSansCharge": true,
+        "soutienFamilial": true
+      },
+      "verwacht": {
+        "net": 28893.23,
+        "impot": 0,
+        "parts": 2.5,
+        "allocationsFamiliales": 1826.94,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 450.41,
+        "soutienFamilial": 4818.59,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 7",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 50,
+            "situation": "salarie",
+            "brut": 34600,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 500
+          }
+        ],
+        "enfants": [18, 9, 19],
+        "logementSansCharge": true,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 27389.34,
+        "impot": 0,
+        "parts": 3.5,
+        "allocationsFamiliales": 5994.73,
+        "complementFamilial": 3567.07,
+        "rentreeScolaire": 426.86,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 8",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 61,
+            "situation": "salarie",
+            "brut": 195500,
+            "cadre": true,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 31,
+            "situation": "salarie",
+            "brut": 13900,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [12, 18],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 167184.5,
+        "impot": 29351.0,
+        "parts": 3.0,
+        "allocationsFamiliales": 456.73,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 9",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 48,
+            "situation": "salarie",
+            "brut": 22800,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 59,
+            "situation": "salarie",
+            "brut": 42400,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [8, 13, 9, 8],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 51612.15,
+        "impot": 0,
+        "parts": 5.0,
+        "allocationsFamiliales": 6508.49,
+        "complementFamilial": 2377.85,
+        "rentreeScolaire": 1730.99,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 10",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 50,
+            "situation": "salarie",
+            "brut": 94500,
+            "cadre": true,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 32,
+            "situation": "salarie",
+            "brut": 14200,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": true,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 86434.45,
+        "impot": 10078.0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 11",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 39,
+            "situation": "salarie",
+            "brut": 29600,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 33,
+            "situation": "salarie",
+            "brut": 29400,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 3500
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 46704.2,
+        "impot": 1097.0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 12",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 68,
+            "situation": "retraite",
+            "brut": 55900,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 74,
+            "situation": "retraite",
+            "brut": 36100,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 83628.0,
+        "impot": 11576.0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 13",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 81,
+            "situation": "retraite",
+            "brut": 17700,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 17700.0,
+        "impot": 0,
+        "parts": 1.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 14",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 29,
+            "situation": "salarie",
+            "brut": 15800,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 12507.18,
+        "impot": 0,
+        "parts": 1.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 3512.93
+      }
+    },
+    {
+      "naam": "willekeurig 15",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 32,
+            "situation": "salarie",
+            "brut": 23600,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [6, 14],
+        "logementSansCharge": true,
+        "soutienFamilial": true
+      },
+      "verwacht": {
+        "net": 18681.7,
+        "impot": 0,
+        "parts": 2.5,
+        "allocationsFamiliales": 1826.94,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 877.27,
+        "soutienFamilial": 4818.59,
+        "primeActivite": 1981.44
+      }
+    },
+    {
+      "naam": "willekeurig 16",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 30,
+            "situation": "salarie",
+            "brut": 34400,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 500
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 27230.96,
+        "impot": 1168.0,
+        "parts": 1.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 17",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 35,
+            "situation": "salarie",
+            "brut": 161000,
+            "cadre": true,
+            "complementaire": 0,
+            "per": 500
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 128517.19,
+        "impot": 32355.0,
+        "parts": 1.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 18",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 30,
+            "situation": "salarie",
+            "brut": 35500,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 27,
+            "situation": "salarie",
+            "brut": 32600,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [18, 5],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 53907.82,
+        "impot": 836.0,
+        "parts": 3.0,
+        "allocationsFamiliales": 1826.94,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 19",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 42,
+            "situation": "salarie",
+            "brut": 18700,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 14802.96,
+        "impot": 0,
+        "parts": 1.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 3152.72
+      }
+    },
+    {
+      "naam": "willekeurig 20",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 56,
+            "situation": "salarie",
+            "brut": 42300,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": true,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 33484.43,
+        "impot": 2318.0,
+        "parts": 1.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 21",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 36,
+            "situation": "salarie",
+            "brut": 10800,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 3500
+          }
+        ],
+        "enfants": [8],
+        "logementSansCharge": true,
+        "soutienFamilial": true
+      },
+      "verwacht": {
+        "net": 8549.25,
+        "impot": 0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 426.86,
+        "soutienFamilial": 2409.3,
+        "primeActivite": 4902.6
+      }
+    },
+    {
+      "naam": "willekeurig 22",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 37,
+            "situation": "salarie",
+            "brut": 41900,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 29,
+            "situation": "salarie",
+            "brut": 139000,
+            "cadre": true,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [5, 14, 9, 17],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 144044.11,
+        "impot": 15106.0,
+        "parts": 5.0,
+        "allocationsFamiliales": 1855.49,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 23",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 57,
+            "situation": "salarie",
+            "brut": 27100,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 500
+          },
+          {
+            "age": 33,
+            "situation": "salarie",
+            "brut": 39100,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 3500
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": true,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 52403.93,
+        "impot": 1867.0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 24",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 38,
+            "situation": "salarie",
+            "brut": 35600,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 500
+          },
+          {
+            "age": 30,
+            "situation": "salarie",
+            "brut": 47000,
+            "cadre": true,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 65374.62,
+        "impot": 4042.0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 25",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 45,
+            "situation": "salarie",
+            "brut": 123000,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [15, 16, 16],
+        "logementSansCharge": false,
+        "soutienFamilial": true
+      },
+      "verwacht": {
+        "net": 98076.12,
+        "impot": 11030.0,
+        "parts": 3.5,
+        "allocationsFamiliales": 3454.1,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 7227.89,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 26",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 49,
+            "situation": "salarie",
+            "brut": 13600,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 2000
+          },
+          {
+            "age": 53,
+            "situation": "salarie",
+            "brut": 173000,
+            "cadre": true,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": true,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 148905.19,
+        "impot": 26944.0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 27",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 69,
+            "situation": "retraite",
+            "brut": 34300,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 31178.7,
+        "impot": 2335.0,
+        "parts": 1.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 28",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 27,
+            "situation": "salarie",
+            "brut": 39500,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 500
+          },
+          {
+            "age": 36,
+            "situation": "salarie",
+            "brut": 169000,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 3500
+          }
+        ],
+        "enfants": [15, 8, 19, 10],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 166240.56,
+        "impot": 20111.0,
+        "parts": 5.0,
+        "allocationsFamiliales": 2083.86,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 29",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 27,
+            "situation": "salarie",
+            "brut": 14700,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 500
+          }
+        ],
+        "enfants": [10, 16, 16, 16],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 11636.46,
+        "impot": 0,
+        "parts": 4.5,
+        "allocationsFamiliales": 9248.92,
+        "complementFamilial": 3567.07,
+        "rentreeScolaire": 1824.91,
+        "soutienFamilial": 0.0,
+        "primeActivite": 6956.86
+      }
+    },
+    {
+      "naam": "willekeurig 30",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 36,
+            "situation": "salarie",
+            "brut": 17000,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 3500
+          },
+          {
+            "age": 41,
+            "situation": "salarie",
+            "brut": 19800,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 2000
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 29130.67,
+        "impot": 0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 2569.47
+      }
+    },
+    {
+      "naam": "willekeurig 31",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 50,
+            "situation": "salarie",
+            "brut": 34000,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [19],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 26914.31,
+        "impot": 0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 3552.65
+      }
+    },
+    {
+      "naam": "willekeurig 32",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 30,
+            "situation": "salarie",
+            "brut": 193000,
+            "cadre": true,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [14, 8],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 154176.59,
+        "impot": 36609.0,
+        "parts": 2.5,
+        "allocationsFamiliales": 456.73,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 33",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 49,
+            "situation": "salarie",
+            "brut": 20700,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 40,
+            "situation": "sans",
+            "brut": 0,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": true,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 16386.04,
+        "impot": 0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 4885.81
+      }
+    },
+    {
+      "naam": "willekeurig 34",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 46,
+            "situation": "salarie",
+            "brut": 23500,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 3500
+          },
+          {
+            "age": 47,
+            "situation": "salarie",
+            "brut": 30800,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 2000
+          }
+        ],
+        "enfants": [4, 19],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 42983.84,
+        "impot": 0,
+        "parts": 3.0,
+        "allocationsFamiliales": 1826.94,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 2245.79
+      }
+    },
+    {
+      "naam": "willekeurig 35",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 37,
+            "situation": "salarie",
+            "brut": 43000,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": true,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 34038.75,
+        "impot": 2474.0,
+        "parts": 1.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 36",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 39,
+            "situation": "salarie",
+            "brut": 39600,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 31347.26,
+        "impot": 1861.0,
+        "parts": 1.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 37",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 55,
+            "situation": "salarie",
+            "brut": 53000,
+            "cadre": true,
+            "complementaire": 0,
+            "per": 3500
+          }
+        ],
+        "enfants": [17, 16],
+        "logementSansCharge": false,
+        "soutienFamilial": true
+      },
+      "verwacht": {
+        "net": 41916.57,
+        "impot": 0,
+        "parts": 2.5,
+        "allocationsFamiliales": 2740.42,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 4818.59,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 38",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 28,
+            "situation": "salarie",
+            "brut": 145000,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [19, 11, 18, 13],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 115722.27,
+        "impot": 14079.0,
+        "parts": 4.5,
+        "allocationsFamiliales": 4167.72,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 39",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 36,
+            "situation": "salarie",
+            "brut": 190000,
+            "cadre": true,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [6, 17, 9],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 151771.05,
+        "impot": 31894.0,
+        "parts": 3.5,
+        "allocationsFamiliales": 1270.31,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 40",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 46,
+            "situation": "salarie",
+            "brut": 10500,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 40,
+            "situation": "sans",
+            "brut": 0,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": true,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 8311.8,
+        "impot": 0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 4949.74
+      }
+    },
+    {
+      "naam": "willekeurig 41",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 58,
+            "situation": "salarie",
+            "brut": 44800,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 40,
+            "situation": "sans",
+            "brut": 0,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [6, 9, 14],
+        "logementSansCharge": true,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 35463.56,
+        "impot": 0,
+        "parts": 4.0,
+        "allocationsFamiliales": 4167.78,
+        "complementFamilial": 2377.85,
+        "rentreeScolaire": 1304.13,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 42",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 77,
+            "situation": "retraite",
+            "brut": 54600,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 49631.39,
+        "impot": 8066.0,
+        "parts": 1.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 43",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 46,
+            "situation": "salarie",
+            "brut": 114000,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 3500
+          }
+        ],
+        "enfants": [4, 13, 10],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 90857.24,
+        "impot": 7414.0,
+        "parts": 3.5,
+        "allocationsFamiliales": 4167.78,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 44",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 40,
+            "situation": "salarie",
+            "brut": 26200,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 2000
+          },
+          {
+            "age": 37,
+            "situation": "salarie",
+            "brut": 15400,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [5, 10, 7, 8],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 32930.58,
+        "impot": 0,
+        "parts": 5.0,
+        "allocationsFamiliales": 6508.49,
+        "complementFamilial": 3567.07,
+        "rentreeScolaire": 1280.58,
+        "soutienFamilial": 0.0,
+        "primeActivite": 3743.9
+      }
+    },
+    {
+      "naam": "willekeurig 45",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 44,
+            "situation": "salarie",
+            "brut": 41700,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [16, 13, 14, 16],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 33009.64,
+        "impot": 0,
+        "parts": 4.5,
+        "allocationsFamiliales": 8335.45,
+        "complementFamilial": 3567.07,
+        "rentreeScolaire": 1832.85,
+        "soutienFamilial": 0.0,
+        "primeActivite": 614.39
+      }
+    },
+    {
+      "naam": "willekeurig 46",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 27,
+            "situation": "salarie",
+            "brut": 35500,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 500
+          }
+        ],
+        "enfants": [12, 5],
+        "logementSansCharge": true,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 28101.8,
+        "impot": 0,
+        "parts": 2.5,
+        "allocationsFamiliales": 1826.94,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 450.41,
+        "soutienFamilial": 0.0,
+        "primeActivite": 1274.18
+      }
+    },
+    {
+      "naam": "willekeurig 47",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 35,
+            "situation": "salarie",
+            "brut": 9500,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 3500
+          }
+        ],
+        "enfants": [16, 14],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 7520.02,
+        "impot": 0,
+        "parts": 2.5,
+        "allocationsFamiliales": 1826.94,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 916.43,
+        "soutienFamilial": 0.0,
+        "primeActivite": 4478.23
+      }
+    },
+    {
+      "naam": "willekeurig 48",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 51,
+            "situation": "salarie",
+            "brut": 35100,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [16, 6, 19, 13],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 27785.04,
+        "impot": 0,
+        "parts": 4.5,
+        "allocationsFamiliales": 8335.45,
+        "complementFamilial": 3567.07,
+        "rentreeScolaire": 1343.29,
+        "soutienFamilial": 0.0,
+        "primeActivite": 2701.58
+      }
+    },
+    {
+      "naam": "willekeurig 49",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 52,
+            "situation": "salarie",
+            "brut": 38900,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 2000
+          }
+        ],
+        "enfants": [15, 14],
+        "logementSansCharge": true,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 30793.05,
+        "impot": 0,
+        "parts": 2.5,
+        "allocationsFamiliales": 1826.94,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 916.43,
+        "soutienFamilial": 0.0,
+        "primeActivite": 199.05
+      }
+    },
+    {
+      "naam": "willekeurig 50",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 52,
+            "situation": "salarie",
+            "brut": 20500,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 16227.9,
+        "impot": 0,
+        "parts": 1.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 2929.14
+      }
+    },
+    {
+      "naam": "willekeurig 51",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 50,
+            "situation": "salarie",
+            "brut": 19500,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 2000
+          },
+          {
+            "age": 31,
+            "situation": "salarie",
+            "brut": 78500,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 500
+          }
+        ],
+        "enfants": [10, 11, 15],
+        "logementSansCharge": true,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 77818.71,
+        "impot": 2102.0,
+        "parts": 4.0,
+        "allocationsFamiliales": 5081.25,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 52",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 41,
+            "situation": "salarie",
+            "brut": 42000,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [4, 16, 14, 13],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 33247.1,
+        "impot": 0,
+        "parts": 4.5,
+        "allocationsFamiliales": 7421.97,
+        "complementFamilial": 3567.07,
+        "rentreeScolaire": 1366.84,
+        "soutienFamilial": 0.0,
+        "primeActivite": 519.53
+      }
+    },
+    {
+      "naam": "willekeurig 53",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 51,
+            "situation": "salarie",
+            "brut": 35600,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [8, 18],
+        "logementSansCharge": true,
+        "soutienFamilial": true
+      },
+      "verwacht": {
+        "net": 28180.88,
+        "impot": 0,
+        "parts": 2.5,
+        "allocationsFamiliales": 1826.94,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 426.86,
+        "soutienFamilial": 4818.59,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 54",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 33,
+            "situation": "salarie",
+            "brut": 64500,
+            "cadre": true,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [13],
+        "logementSansCharge": true,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 51137.99,
+        "impot": 2900.0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 55",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 61,
+            "situation": "salarie",
+            "brut": 29400,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [11],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 23272.91,
+        "impot": 0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 450.41,
+        "soutienFamilial": 0.0,
+        "primeActivite": 5007.36
+      }
+    },
+    {
+      "naam": "willekeurig 56",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 48,
+            "situation": "salarie",
+            "brut": 32200,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 47,
+            "situation": "salarie",
+            "brut": 9600,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [7, 8],
+        "logementSansCharge": true,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 33088.84,
+        "impot": 0,
+        "parts": 3.0,
+        "allocationsFamiliales": 1826.94,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 853.72,
+        "soutienFamilial": 0.0,
+        "primeActivite": 1568.22
+      }
+    },
+    {
+      "naam": "willekeurig 57",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 60,
+            "situation": "salarie",
+            "brut": 17100,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [13, 5, 8, 14],
+        "logementSansCharge": false,
+        "soutienFamilial": true
+      },
+      "verwacht": {
+        "net": 13536.29,
+        "impot": 0,
+        "parts": 4.5,
+        "allocationsFamiliales": 6508.49,
+        "complementFamilial": 3567.07,
+        "rentreeScolaire": 1327.68,
+        "soutienFamilial": 9637.18,
+        "primeActivite": 1520.46
+      }
+    },
+    {
+      "naam": "willekeurig 58",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 75,
+            "situation": "retraite",
+            "brut": 59900,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 81,
+            "situation": "retraite",
+            "brut": 54900,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 104353.21,
+        "impot": 18013.0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 59",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 79,
+            "situation": "retraite",
+            "brut": 28200,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 72,
+            "situation": "retraite",
+            "brut": 31900,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 54630.91,
+        "impot": 3503.0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 60",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 30,
+            "situation": "salarie",
+            "brut": 26500,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [7, 5, 15],
+        "logementSansCharge": true,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 20977.48,
+        "impot": 0,
+        "parts": 3.5,
+        "allocationsFamiliales": 5081.25,
+        "complementFamilial": 3567.07,
+        "rentreeScolaire": 892.88,
+        "soutienFamilial": 0.0,
+        "primeActivite": 2449.99
+      }
+    },
+    {
+      "naam": "willekeurig 61",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 36,
+            "situation": "salarie",
+            "brut": 69500,
+            "cadre": true,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 27,
+            "situation": "salarie",
+            "brut": 16300,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 500
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 68050.29,
+        "impot": 4788.0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 62",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 79,
+            "situation": "retraite",
+            "brut": 19700,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": true,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 18852.9,
+        "impot": 0,
+        "parts": 1.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 63",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 55,
+            "situation": "salarie",
+            "brut": 43300,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 500
+          },
+          {
+            "age": 40,
+            "situation": "sans",
+            "brut": 0,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [13, 15, 15, 5],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 34276.32,
+        "impot": 0,
+        "parts": 5.0,
+        "allocationsFamiliales": 8335.45,
+        "complementFamilial": 2377.85,
+        "rentreeScolaire": 1382.44,
+        "soutienFamilial": 0.0,
+        "primeActivite": 2394.68
+      }
+    },
+    {
+      "naam": "willekeurig 64",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 28,
+            "situation": "salarie",
+            "brut": 9700,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 2000
+          },
+          {
+            "age": 52,
+            "situation": "salarie",
+            "brut": 25200,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [7, 6, 5],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 27626.91,
+        "impot": 0,
+        "parts": 4.0,
+        "allocationsFamiliales": 4167.78,
+        "complementFamilial": 3567.07,
+        "rentreeScolaire": 853.72,
+        "soutienFamilial": 0.0,
+        "primeActivite": 4163.78
+      }
+    },
+    {
+      "naam": "willekeurig 65",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 28,
+            "situation": "salarie",
+            "brut": 35700,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [8, 9, 14],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 28260.05,
+        "impot": 0,
+        "parts": 3.5,
+        "allocationsFamiliales": 4167.78,
+        "complementFamilial": 3567.07,
+        "rentreeScolaire": 1304.13,
+        "soutienFamilial": 0.0,
+        "primeActivite": 1804.11
+      }
+    },
+    {
+      "naam": "willekeurig 66",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 50,
+            "situation": "salarie",
+            "brut": 190000,
+            "cadre": true,
+            "complementaire": 0,
+            "per": 2000
+          },
+          {
+            "age": 39,
+            "situation": "salarie",
+            "brut": 18900,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [10],
+        "logementSansCharge": true,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 166732.27,
+        "impot": 30335.0,
+        "parts": 2.5,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 67",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 41,
+            "situation": "salarie",
+            "brut": 33200,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 27,
+            "situation": "salarie",
+            "brut": 36000,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [14, 9, 5],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 54778.55,
+        "impot": 0,
+        "parts": 4.0,
+        "allocationsFamiliales": 4167.78,
+        "complementFamilial": 2377.85,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 68",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 59,
+            "situation": "salarie",
+            "brut": 140000,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 2000
+          },
+          {
+            "age": 47,
+            "situation": "salarie",
+            "brut": 143500,
+            "cadre": true,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 226196.47,
+        "impot": 52515.0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 69",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 53,
+            "situation": "salarie",
+            "brut": 172500,
+            "cadre": true,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 51,
+            "situation": "salarie",
+            "brut": 18900,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 152699.83,
+        "impot": 28606.0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 70",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 42,
+            "situation": "salarie",
+            "brut": 25800,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 3500
+          },
+          {
+            "age": 60,
+            "situation": "salarie",
+            "brut": 31100,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [5],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 45041.8,
+        "impot": 0,
+        "parts": 2.5,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 1405.17
+      }
+    },
+    {
+      "naam": "willekeurig 71",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 78,
+            "situation": "retraite",
+            "brut": 59700,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": true,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 54267.3,
+        "impot": 9506.0,
+        "parts": 1.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 72",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 57,
+            "situation": "salarie",
+            "brut": 30700,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 52,
+            "situation": "salarie",
+            "brut": 104000,
+            "cadre": true,
+            "complementaire": 0,
+            "per": 500
+          }
+        ],
+        "enfants": [9, 13],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 107113.45,
+        "impot": 12017.0,
+        "parts": 3.0,
+        "allocationsFamiliales": 913.47,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 73",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 26,
+            "situation": "salarie",
+            "brut": 134500,
+            "cadre": true,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 55,
+            "situation": "salarie",
+            "brut": 11200,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [17, 11, 8],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 116133.9,
+        "impot": 10993.0,
+        "parts": 4.0,
+        "allocationsFamiliales": 2540.63,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 74",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 61,
+            "situation": "salarie",
+            "brut": 25600,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 2000
+          }
+        ],
+        "enfants": [14, 12],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 20264.89,
+        "impot": 0,
+        "parts": 2.5,
+        "allocationsFamiliales": 1826.94,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 900.82,
+        "soutienFamilial": 0.0,
+        "primeActivite": 6565.65
+      }
+    },
+    {
+      "naam": "willekeurig 75",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 40,
+            "situation": "salarie",
+            "brut": 33900,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 2000
+          },
+          {
+            "age": 32,
+            "situation": "salarie",
+            "brut": 24200,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 3500
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 45991.73,
+        "impot": 672.0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 76",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 37,
+            "situation": "salarie",
+            "brut": 9100,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 34,
+            "situation": "salarie",
+            "brut": 36000,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [9],
+        "logementSansCharge": true,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 35701.14,
+        "impot": 0,
+        "parts": 2.5,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 77",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 44,
+            "situation": "salarie",
+            "brut": 61500,
+            "cadre": true,
+            "complementaire": 0,
+            "per": 500
+          },
+          {
+            "age": 52,
+            "situation": "salarie",
+            "brut": 108000,
+            "cadre": true,
+            "complementaire": 0,
+            "per": 3500
+          }
+        ],
+        "enfants": [6],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 134751.03,
+        "impot": 20544.0,
+        "parts": 2.5,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 78",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 68,
+            "situation": "retraite",
+            "brut": 52500,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": true,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 47722.5,
+        "impot": 7473.0,
+        "parts": 1.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 79",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 42,
+            "situation": "salarie",
+            "brut": 24800,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 3500
+          },
+          {
+            "age": 44,
+            "situation": "salarie",
+            "brut": 34600,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [19, 17],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 47020.96,
+        "impot": 0,
+        "parts": 3.0,
+        "allocationsFamiliales": 2740.42,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 882.61
+      }
+    },
+    {
+      "naam": "willekeurig 80",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 83,
+            "situation": "retraite",
+            "brut": 52700,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 47904.3,
+        "impot": 7529.0,
+        "parts": 1.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 81",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 32,
+            "situation": "salarie",
+            "brut": 18700,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 2000
+          }
+        ],
+        "enfants": [18, 8, 4],
+        "logementSansCharge": true,
+        "soutienFamilial": true
+      },
+      "verwacht": {
+        "net": 14802.96,
+        "impot": 0,
+        "parts": 3.5,
+        "allocationsFamiliales": 5081.25,
+        "complementFamilial": 3567.07,
+        "rentreeScolaire": 426.86,
+        "soutienFamilial": 7227.89,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 82",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 52,
+            "situation": "salarie",
+            "brut": 35600,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 47,
+            "situation": "salarie",
+            "brut": 25200,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [8, 19],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 48129.13,
+        "impot": 0,
+        "parts": 3.0,
+        "allocationsFamiliales": 1826.94,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 516.72
+      }
+    },
+    {
+      "naam": "willekeurig 83",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 56,
+            "situation": "salarie",
+            "brut": 35800,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 3500
+          }
+        ],
+        "enfants": [11, 12, 16],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 28339.26,
+        "impot": 0,
+        "parts": 3.5,
+        "allocationsFamiliales": 5081.25,
+        "complementFamilial": 3567.07,
+        "rentreeScolaire": 1366.84,
+        "soutienFamilial": 0.0,
+        "primeActivite": 1772.47
+      }
+    },
+    {
+      "naam": "willekeurig 84",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 45,
+            "situation": "salarie",
+            "brut": 20200,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 40,
+            "situation": "sans",
+            "brut": 0,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [4, 16, 16, 16],
+        "logementSansCharge": true,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 15990.33,
+        "impot": 0,
+        "parts": 5.0,
+        "allocationsFamiliales": 9248.92,
+        "complementFamilial": 3567.07,
+        "rentreeScolaire": 1398.05,
+        "soutienFamilial": 0.0,
+        "primeActivite": 6296.59
+      }
+    },
+    {
+      "naam": "willekeurig 85",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 64,
+            "situation": "retraite",
+            "brut": 36100,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": true,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 32814.89,
+        "impot": 2843.0,
+        "parts": 1.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 86",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 83,
+            "situation": "retraite",
+            "brut": 51100,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 81,
+            "situation": "retraite",
+            "brut": 37400,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 80446.5,
+        "impot": 10588.0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 87",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 51,
+            "situation": "salarie",
+            "brut": 9200,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 500
+          },
+          {
+            "age": 40,
+            "situation": "sans",
+            "brut": 0,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [16],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 7282.7,
+        "impot": 0,
+        "parts": 2.5,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 466.02,
+        "soutienFamilial": 0.0,
+        "primeActivite": 4336.9
+      }
+    },
+    {
+      "naam": "willekeurig 88",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 34,
+            "situation": "salarie",
+            "brut": 163000,
+            "cadre": true,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 52,
+            "situation": "salarie",
+            "brut": 28600,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 500
+          }
+        ],
+        "enfants": [4, 19],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 152760.62,
+        "impot": 24780.0,
+        "parts": 3.0,
+        "allocationsFamiliales": 456.73,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 89",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 56,
+            "situation": "salarie",
+            "brut": 19000,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 2000
+          },
+          {
+            "age": 40,
+            "situation": "sans",
+            "brut": 0,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 15040.42,
+        "impot": 0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 6925.99
+      }
+    },
+    {
+      "naam": "willekeurig 90",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 55,
+            "situation": "salarie",
+            "brut": 10500,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 2000
+          },
+          {
+            "age": 40,
+            "situation": "sans",
+            "brut": 0,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [18, 7],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 8311.8,
+        "impot": 0,
+        "parts": 3.0,
+        "allocationsFamiliales": 1826.94,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 426.86,
+        "soutienFamilial": 0.0,
+        "primeActivite": 4949.74
+      }
+    },
+    {
+      "naam": "willekeurig 91",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 37,
+            "situation": "salarie",
+            "brut": 28900,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 2000
+          }
+        ],
+        "enfants": [10],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 22877.32,
+        "impot": 0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 426.86,
+        "soutienFamilial": 0.0,
+        "primeActivite": 5165.4
+      }
+    },
+    {
+      "naam": "willekeurig 92",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 28,
+            "situation": "salarie",
+            "brut": 39200,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 2000
+          }
+        ],
+        "enfants": [7],
+        "logementSansCharge": false,
+        "soutienFamilial": true
+      },
+      "verwacht": {
+        "net": 31030.63,
+        "impot": 0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 426.86,
+        "soutienFamilial": 2409.3,
+        "primeActivite": 623.64
+      }
+    },
+    {
+      "naam": "willekeurig 93",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 52,
+            "situation": "salarie",
+            "brut": 30800,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 30,
+            "situation": "salarie",
+            "brut": 34800,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [15, 8],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 51928.8,
+        "impot": 541.0,
+        "parts": 3.0,
+        "allocationsFamiliales": 1826.94,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 94",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 69,
+            "situation": "retraite",
+            "brut": 49600,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": true,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 45086.39,
+        "impot": 6654.0,
+        "parts": 1.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 95",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 81,
+            "situation": "retraite",
+            "brut": 10400,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 73,
+            "situation": "retraite",
+            "brut": 19500,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 28614.3,
+        "impot": 0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 96",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 32,
+            "situation": "salarie",
+            "brut": 35300,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [11],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 27943.31,
+        "impot": 0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 450.41,
+        "soutienFamilial": 0.0,
+        "primeActivite": 3141.58
+      }
+    },
+    {
+      "naam": "willekeurig 97",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 26,
+            "situation": "salarie",
+            "brut": 78500,
+            "cadre": true,
+            "complementaire": 0,
+            "per": 3500
+          }
+        ],
+        "enfants": [14, 4],
+        "logementSansCharge": true,
+        "soutienFamilial": true
+      },
+      "verwacht": {
+        "net": 62363.87,
+        "impot": 3141.0,
+        "parts": 2.5,
+        "allocationsFamiliales": 1826.94,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 4818.59,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 98",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 56,
+            "situation": "salarie",
+            "brut": 23100,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 2000
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 18285.75,
+        "impot": 0,
+        "parts": 1.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 2606.27
+      }
+    },
+    {
+      "naam": "willekeurig 99",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 42,
+            "situation": "salarie",
+            "brut": 40500,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 39,
+            "situation": "salarie",
+            "brut": 15600,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 500
+          }
+        ],
+        "enfants": [4],
+        "logementSansCharge": true,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 44408.65,
+        "impot": 288.0,
+        "parts": 2.5,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 100",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 30,
+            "situation": "salarie",
+            "brut": 21900,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 2000
+          },
+          {
+            "age": 40,
+            "situation": "sans",
+            "brut": 0,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": true,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 17335.84,
+        "impot": 0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 4736.78
+      }
+    },
+    {
+      "naam": "willekeurig 101",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 56,
+            "situation": "salarie",
+            "brut": 29700,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 2000
+          }
+        ],
+        "enfants": [7, 19, 11],
+        "logementSansCharge": false,
+        "soutienFamilial": true
+      },
+      "verwacht": {
+        "net": 23510.48,
+        "impot": 0,
+        "parts": 3.5,
+        "allocationsFamiliales": 5081.25,
+        "complementFamilial": 3567.07,
+        "rentreeScolaire": 877.27,
+        "soutienFamilial": 7227.89,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 102",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 77,
+            "situation": "retraite",
+            "brut": 30500,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 70,
+            "situation": "retraite",
+            "brut": 47300,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 70720.2,
+        "impot": 7567.0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 103",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 37,
+            "situation": "salarie",
+            "brut": 126500,
+            "cadre": true,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 44,
+            "situation": "salarie",
+            "brut": 33100,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 2000
+          }
+        ],
+        "enfants": [18],
+        "logementSansCharge": true,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 127055.0,
+        "impot": 18990.0,
+        "parts": 2.5,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 104",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 42,
+            "situation": "salarie",
+            "brut": 13800,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [15, 19],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 10924.11,
+        "impot": 0,
+        "parts": 2.5,
+        "allocationsFamiliales": 2740.42,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 466.02,
+        "soutienFamilial": 0.0,
+        "primeActivite": 7009.74
+      }
+    },
+    {
+      "naam": "willekeurig 105",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 78,
+            "situation": "retraite",
+            "brut": 25500,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 83,
+            "situation": "retraite",
+            "brut": 18800,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 40268.7,
+        "impot": 1199.0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 106",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 69,
+            "situation": "retraite",
+            "brut": 23200,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 21483.2,
+        "impot": 352.0,
+        "parts": 1.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 107",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 31,
+            "situation": "salarie",
+            "brut": 34400,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [7, 7],
+        "logementSansCharge": false,
+        "soutienFamilial": true
+      },
+      "verwacht": {
+        "net": 27230.96,
+        "impot": 0,
+        "parts": 2.5,
+        "allocationsFamiliales": 1826.94,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 853.72,
+        "soutienFamilial": 4818.59,
+        "primeActivite": 1316.38
+      }
+    },
+    {
+      "naam": "willekeurig 108",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 41,
+            "situation": "salarie",
+            "brut": 33700,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 500
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": true,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 26676.99,
+        "impot": 1085.0,
+        "parts": 1.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 109",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 44,
+            "situation": "salarie",
+            "brut": 43100,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [13, 12, 5, 19],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 34117.7,
+        "impot": 0,
+        "parts": 4.5,
+        "allocationsFamiliales": 7421.97,
+        "complementFamilial": 2377.85,
+        "rentreeScolaire": 900.82,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 110",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 43,
+            "situation": "salarie",
+            "brut": 21000,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 500
+          },
+          {
+            "age": 57,
+            "situation": "salarie",
+            "brut": 100500,
+            "cadre": true,
+            "complementaire": 0,
+            "per": 2000
+          }
+        ],
+        "enfants": [7, 4, 4],
+        "logementSansCharge": true,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 96628.46,
+        "impot": 4791.0,
+        "parts": 4.0,
+        "allocationsFamiliales": 2083.89,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 111",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 61,
+            "situation": "salarie",
+            "brut": 193000,
+            "cadre": true,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 53,
+            "situation": "salarie",
+            "brut": 16800,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 2000
+          }
+        ],
+        "enfants": [4, 10, 18, 16],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 167475.44,
+        "impot": 21383.0,
+        "parts": 5.0,
+        "allocationsFamiliales": 2083.86,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 112",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 29,
+            "situation": "salarie",
+            "brut": 39000,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 3500
+          }
+        ],
+        "enfants": [5],
+        "logementSansCharge": false,
+        "soutienFamilial": true
+      },
+      "verwacht": {
+        "net": 30872.25,
+        "impot": 0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 2409.3,
+        "primeActivite": 686.91
+      }
+    },
+    {
+      "naam": "willekeurig 113",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 40,
+            "situation": "salarie",
+            "brut": 43000,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [15, 5],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 34038.75,
+        "impot": 0,
+        "parts": 2.5,
+        "allocationsFamiliales": 1826.94,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 466.02,
+        "soutienFamilial": 0.0,
+        "primeActivite": 1165.87
+      }
+    },
+    {
+      "naam": "willekeurig 114",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 58,
+            "situation": "salarie",
+            "brut": 18700,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 2000
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 14802.96,
+        "impot": 0,
+        "parts": 1.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 3152.72
+      }
+    },
+    {
+      "naam": "willekeurig 115",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 28,
+            "situation": "salarie",
+            "brut": 14100,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 11161.55,
+        "impot": 0,
+        "parts": 1.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 3724.06
+      }
+    },
+    {
+      "naam": "willekeurig 116",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 38,
+            "situation": "salarie",
+            "brut": 140000,
+            "cadre": true,
+            "complementaire": 0,
+            "per": 2000
+          },
+          {
+            "age": 44,
+            "situation": "salarie",
+            "brut": 88500,
+            "cadre": true,
+            "complementaire": 0,
+            "per": 500
+          }
+        ],
+        "enfants": [4, 17],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 182060.75,
+        "impot": 32375.0,
+        "parts": 3.0,
+        "allocationsFamiliales": 456.73,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 117",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 39,
+            "situation": "salarie",
+            "brut": 13900,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 44,
+            "situation": "salarie",
+            "brut": 9700,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 2000
+          }
+        ],
+        "enfants": [9, 17],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 18681.95,
+        "impot": 0,
+        "parts": 3.0,
+        "allocationsFamiliales": 1826.94,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 892.88,
+        "soutienFamilial": 0.0,
+        "primeActivite": 7237.55
+      }
+    },
+    {
+      "naam": "willekeurig 118",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 31,
+            "situation": "salarie",
+            "brut": 9400,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 500
+          }
+        ],
+        "enfants": [5],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 7441.08,
+        "impot": 0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 4431.22
+      }
+    },
+    {
+      "naam": "willekeurig 119",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 36,
+            "situation": "salarie",
+            "brut": 22600,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 3500
+          }
+        ],
+        "enfants": [16],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 17890.17,
+        "impot": 0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 466.02,
+        "soutienFamilial": 0.0,
+        "primeActivite": 6478.86
+      }
+    },
+    {
+      "naam": "willekeurig 120",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 53,
+            "situation": "salarie",
+            "brut": 115000,
+            "cadre": true,
+            "complementaire": 0,
+            "per": 500
+          }
+        ],
+        "enfants": [15],
+        "logementSansCharge": false,
+        "soutienFamilial": true
+      },
+      "verwacht": {
+        "net": 91631.73,
+        "impot": 14071.0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 2409.3,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 121",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 57,
+            "situation": "salarie",
+            "brut": 16700,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 60,
+            "situation": "salarie",
+            "brut": 22000,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [19],
+        "logementSansCharge": true,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 30634.67,
+        "impot": 0,
+        "parts": 2.5,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 2356.36
+      }
+    },
+    {
+      "naam": "willekeurig 122",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 47,
+            "situation": "salarie",
+            "brut": 21400,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 500
+          }
+        ],
+        "enfants": [14, 13],
+        "logementSansCharge": true,
+        "soutienFamilial": true
+      },
+      "verwacht": {
+        "net": 16940.25,
+        "impot": 0,
+        "parts": 2.5,
+        "allocationsFamiliales": 1826.94,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 900.82,
+        "soutienFamilial": 4818.59,
+        "primeActivite": 2254.68
+      }
+    },
+    {
+      "naam": "willekeurig 123",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 39,
+            "situation": "salarie",
+            "brut": 181500,
+            "cadre": true,
+            "complementaire": 0,
+            "per": 500
+          },
+          {
+            "age": 42,
+            "situation": "salarie",
+            "brut": 104000,
+            "cadre": true,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [12],
+        "logementSansCharge": true,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 227766.52,
+        "impot": 51940.0,
+        "parts": 2.5,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 124",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 59,
+            "situation": "salarie",
+            "brut": 36500,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 27,
+            "situation": "salarie",
+            "brut": 122000,
+            "cadre": true,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": true,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 126137.97,
+        "impot": 21181.0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 125",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 31,
+            "situation": "salarie",
+            "brut": 43200,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 46,
+            "situation": "salarie",
+            "brut": 122500,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [4, 10],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 131872.12,
+        "impot": 19090.0,
+        "parts": 3.0,
+        "allocationsFamiliales": 456.73,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 126",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 46,
+            "situation": "salarie",
+            "brut": 35300,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 3500
+          },
+          {
+            "age": 48,
+            "situation": "salarie",
+            "brut": 29400,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 500
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 51216.22,
+        "impot": 1690.0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 127",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 37,
+            "situation": "salarie",
+            "brut": 44500,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 3500
+          }
+        ],
+        "enfants": [14, 11],
+        "logementSansCharge": true,
+        "soutienFamilial": true
+      },
+      "verwacht": {
+        "net": 35226.24,
+        "impot": 0,
+        "parts": 2.5,
+        "allocationsFamiliales": 1826.94,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 900.82,
+        "soutienFamilial": 4818.59,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 128",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 41,
+            "situation": "salarie",
+            "brut": 20300,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 50,
+            "situation": "salarie",
+            "brut": 196000,
+            "cadre": true,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [15, 16, 8],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 172650.91,
+        "impot": 27199.0,
+        "parts": 4.0,
+        "allocationsFamiliales": 1498.68,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 129",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 31,
+            "situation": "salarie",
+            "brut": 68000,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 2000
+          }
+        ],
+        "enfants": [5, 11],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 53960.75,
+        "impot": 2054.0,
+        "parts": 2.5,
+        "allocationsFamiliales": 1826.94,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 130",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 79,
+            "situation": "retraite",
+            "brut": 52400,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 47631.61,
+        "impot": 7445.0,
+        "parts": 1.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 131",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 26,
+            "situation": "salarie",
+            "brut": 25900,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": true,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 20502.47,
+        "impot": 246.0,
+        "parts": 1.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 1341.53
+      }
+    },
+    {
+      "naam": "willekeurig 132",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 55,
+            "situation": "salarie",
+            "brut": 39400,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [17, 9],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 31189.01,
+        "impot": 0,
+        "parts": 2.5,
+        "allocationsFamiliales": 1826.94,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 892.88,
+        "soutienFamilial": 0.0,
+        "primeActivite": 2304.33
+      }
+    },
+    {
+      "naam": "willekeurig 133",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 78,
+            "situation": "retraite",
+            "brut": 13400,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 70,
+            "situation": "retraite",
+            "brut": 39500,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 48086.1,
+        "impot": 2493.0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 134",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 32,
+            "situation": "salarie",
+            "brut": 13000,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 45,
+            "situation": "salarie",
+            "brut": 23100,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [12, 4, 10, 9],
+        "logementSansCharge": true,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 28576.58,
+        "impot": 0,
+        "parts": 5.0,
+        "allocationsFamiliales": 6508.49,
+        "complementFamilial": 3567.07,
+        "rentreeScolaire": 1304.13,
+        "soutienFamilial": 0.0,
+        "primeActivite": 2176.05
+      }
+    },
+    {
+      "naam": "willekeurig 135",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 58,
+            "situation": "salarie",
+            "brut": 44500,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 500
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 35226.24,
+        "impot": 2656.0,
+        "parts": 1.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 136",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 82,
+            "situation": "retraite",
+            "brut": 21100,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 70,
+            "situation": "retraite",
+            "brut": 15400,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 33799.0,
+        "impot": 0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 137",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 81,
+            "situation": "retraite",
+            "brut": 11900,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 85,
+            "situation": "retraite",
+            "brut": 17800,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 28422.9,
+        "impot": 0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 138",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 58,
+            "situation": "salarie",
+            "brut": 42500,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [7, 16, 18],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 33642.8,
+        "impot": 0,
+        "parts": 3.5,
+        "allocationsFamiliales": 5994.73,
+        "complementFamilial": 2377.85,
+        "rentreeScolaire": 892.88,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 139",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 61,
+            "situation": "salarie",
+            "brut": 25700,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 2000
+          },
+          {
+            "age": 61,
+            "situation": "salarie",
+            "brut": 98000,
+            "cadre": true,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [19, 10],
+        "logementSansCharge": true,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 98344.12,
+        "impot": 9115.0,
+        "parts": 3.0,
+        "allocationsFamiliales": 913.47,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 140",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 45,
+            "situation": "salarie",
+            "brut": 198000,
+            "cadre": true,
+            "complementaire": 0,
+            "per": 3500
+          }
+        ],
+        "enfants": [11, 11, 7],
+        "logementSansCharge": false,
+        "soutienFamilial": true
+      },
+      "verwacht": {
+        "net": 158182.44,
+        "impot": 33182.0,
+        "parts": 3.5,
+        "allocationsFamiliales": 1041.94,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 7227.89,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 141",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 79,
+            "situation": "retraite",
+            "brut": 59400,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 75,
+            "situation": "retraite",
+            "brut": 46500,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 96263.11,
+        "impot": 15500.0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 142",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 37,
+            "situation": "salarie",
+            "brut": 17900,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 2000
+          }
+        ],
+        "enfants": [13],
+        "logementSansCharge": false,
+        "soutienFamilial": true
+      },
+      "verwacht": {
+        "net": 14169.44,
+        "impot": 0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 450.41,
+        "soutienFamilial": 2409.3,
+        "primeActivite": 5778.07
+      }
+    },
+    {
+      "naam": "willekeurig 143",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 32,
+            "situation": "salarie",
+            "brut": 38800,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 3500
+          },
+          {
+            "age": 40,
+            "situation": "sans",
+            "brut": 0,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 30713.98,
+        "impot": 0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 2034.71
+      }
+    },
+    {
+      "naam": "willekeurig 144",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 54,
+            "situation": "salarie",
+            "brut": 128000,
+            "cadre": true,
+            "complementaire": 0,
+            "per": 2000
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": true,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 102055.88,
+        "impot": 21629.0,
+        "parts": 1.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 145",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 26,
+            "situation": "salarie",
+            "brut": 43400,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 34355.27,
+        "impot": 2562.0,
+        "parts": 1.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 146",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 49,
+            "situation": "salarie",
+            "brut": 39200,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 49,
+            "situation": "salarie",
+            "brut": 195000,
+            "cadre": true,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [8, 15],
+        "logementSansCharge": true,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 186810.97,
+        "impot": 35106.0,
+        "parts": 3.0,
+        "allocationsFamiliales": 456.73,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 147",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 49,
+            "situation": "salarie",
+            "brut": 14900,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 500
+          }
+        ],
+        "enfants": [7, 14, 12],
+        "logementSansCharge": false,
+        "soutienFamilial": true
+      },
+      "verwacht": {
+        "net": 11794.71,
+        "impot": 0,
+        "parts": 3.5,
+        "allocationsFamiliales": 4167.78,
+        "complementFamilial": 3567.07,
+        "rentreeScolaire": 1327.68,
+        "soutienFamilial": 7227.89,
+        "primeActivite": 2370.59
+      }
+    },
+    {
+      "naam": "willekeurig 148",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 53,
+            "situation": "salarie",
+            "brut": 14800,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 3500
+          },
+          {
+            "age": 49,
+            "situation": "salarie",
+            "brut": 13800,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [7, 13, 19, 8],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 22639.75,
+        "impot": 0,
+        "parts": 5.0,
+        "allocationsFamiliales": 7421.97,
+        "complementFamilial": 3567.07,
+        "rentreeScolaire": 1304.13,
+        "soutienFamilial": 0.0,
+        "primeActivite": 5371.0
+      }
+    },
+    {
+      "naam": "willekeurig 149",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 34,
+            "situation": "salarie",
+            "brut": 12200,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [11, 4],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 9657.43,
+        "impot": 0,
+        "parts": 2.5,
+        "allocationsFamiliales": 1826.94,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 450.41,
+        "soutienFamilial": 0.0,
+        "primeActivite": 5948.13
+      }
+    },
+    {
+      "naam": "willekeurig 150",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 79,
+            "situation": "retraite",
+            "brut": 53500,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": true,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 48631.5,
+        "impot": 7755.0,
+        "parts": 1.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 151",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 60,
+            "situation": "salarie",
+            "brut": 43500,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 500
+          }
+        ],
+        "enfants": [9],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 34434.35,
+        "impot": 347.0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 548.46
+      }
+    },
+    {
+      "naam": "willekeurig 152",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 79,
+            "situation": "retraite",
+            "brut": 52000,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 76,
+            "situation": "retraite",
+            "brut": 57400,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 99444.61,
+        "impot": 16488.0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 153",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 73,
+            "situation": "retraite",
+            "brut": 50200,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 66,
+            "situation": "retraite",
+            "brut": 36100,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 78446.69,
+        "impot": 9967.0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 154",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 56,
+            "situation": "salarie",
+            "brut": 39300,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [5, 10, 12, 5],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 31109.81,
+        "impot": 0,
+        "parts": 4.5,
+        "allocationsFamiliales": 6508.49,
+        "complementFamilial": 3567.07,
+        "rentreeScolaire": 877.27,
+        "soutienFamilial": 0.0,
+        "primeActivite": 1373.36
+      }
+    },
+    {
+      "naam": "willekeurig 155",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 37,
+            "situation": "salarie",
+            "brut": 42300,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 500
+          }
+        ],
+        "enfants": [16],
+        "logementSansCharge": false,
+        "soutienFamilial": true
+      },
+      "verwacht": {
+        "net": 33484.43,
+        "impot": 205.0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 2409.3,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 156",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 48,
+            "situation": "salarie",
+            "brut": 35800,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 500
+          }
+        ],
+        "enfants": [9, 16, 7],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 28339.26,
+        "impot": 0,
+        "parts": 3.5,
+        "allocationsFamiliales": 5081.25,
+        "complementFamilial": 3567.07,
+        "rentreeScolaire": 1319.74,
+        "soutienFamilial": 0.0,
+        "primeActivite": 1772.47
+      }
+    },
+    {
+      "naam": "willekeurig 157",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 27,
+            "situation": "salarie",
+            "brut": 39800,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 2000
+          },
+          {
+            "age": 54,
+            "situation": "salarie",
+            "brut": 22600,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 2000
+          }
+        ],
+        "enfants": [7, 10],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 49395.68,
+        "impot": 0,
+        "parts": 3.0,
+        "allocationsFamiliales": 1826.94,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 158",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 31,
+            "situation": "salarie",
+            "brut": 27500,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 33,
+            "situation": "salarie",
+            "brut": 12200,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [5],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 31426.2,
+        "impot": 0,
+        "parts": 2.5,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 4233.57
+      }
+    },
+    {
+      "naam": "willekeurig 159",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 55,
+            "situation": "salarie",
+            "brut": 39200,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 3500
+          }
+        ],
+        "enfants": [11, 6],
+        "logementSansCharge": false,
+        "soutienFamilial": true
+      },
+      "verwacht": {
+        "net": 31030.63,
+        "impot": 0,
+        "parts": 2.5,
+        "allocationsFamiliales": 1826.94,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 877.27,
+        "soutienFamilial": 4818.59,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 160",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 31,
+            "situation": "salarie",
+            "brut": 35900,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 61,
+            "situation": "salarie",
+            "brut": 42800,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [10],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 62298.58,
+        "impot": 3032.0,
+        "parts": 2.5,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 161",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 59,
+            "situation": "salarie",
+            "brut": 33100,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 500
+          },
+          {
+            "age": 50,
+            "situation": "salarie",
+            "brut": 74000,
+            "cadre": true,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [4],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 84957.53,
+        "impot": 7670.0,
+        "parts": 2.5,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 162",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 48,
+            "situation": "salarie",
+            "brut": 76500,
+            "cadre": true,
+            "complementaire": 0,
+            "per": 2000
+          },
+          {
+            "age": 50,
+            "situation": "salarie",
+            "brut": 12100,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [11, 7, 6, 18],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 70338.62,
+        "impot": 0,
+        "parts": 5.0,
+        "allocationsFamiliales": 7421.97,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 163",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 39,
+            "situation": "salarie",
+            "brut": 65500,
+            "cadre": true,
+            "complementaire": 0,
+            "per": 500
+          },
+          {
+            "age": 40,
+            "situation": "sans",
+            "brut": 0,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 51939.85,
+        "impot": 2356.0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 164",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 41,
+            "situation": "salarie",
+            "brut": 30900,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 45,
+            "situation": "salarie",
+            "brut": 19800,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 40133.96,
+        "impot": 677.0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 165",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 40,
+            "situation": "salarie",
+            "brut": 19700,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 40,
+            "situation": "sans",
+            "brut": 0,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": true,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 15594.38,
+        "impot": 0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 5010.02
+      }
+    },
+    {
+      "naam": "willekeurig 166",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 55,
+            "situation": "salarie",
+            "brut": 62000,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 500
+          },
+          {
+            "age": 40,
+            "situation": "sans",
+            "brut": 0,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": true,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 49148.17,
+        "impot": 1941.0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 167",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 81,
+            "situation": "retraite",
+            "brut": 55600,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 81,
+            "situation": "retraite",
+            "brut": 15300,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 64448.09,
+        "impot": 5620.0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 168",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 62,
+            "situation": "retraite",
+            "brut": 32600,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 29633.4,
+        "impot": 1932.0,
+        "parts": 1.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 169",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 72,
+            "situation": "retraite",
+            "brut": 30900,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 28088.1,
+        "impot": 1447.0,
+        "parts": 1.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 170",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 58,
+            "situation": "salarie",
+            "brut": 131000,
+            "cadre": true,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 104461.47,
+        "impot": 23368.0,
+        "parts": 1.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 171",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 40,
+            "situation": "salarie",
+            "brut": 75500,
+            "cadre": true,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 30,
+            "situation": "salarie",
+            "brut": 154500,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 3500
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 183300.55,
+        "impot": 36115.0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 172",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 81,
+            "situation": "retraite",
+            "brut": 30400,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": true,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 28150.4,
+        "impot": 1454.0,
+        "parts": 1.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 173",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 53,
+            "situation": "salarie",
+            "brut": 13700,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 500
+          },
+          {
+            "age": 49,
+            "situation": "salarie",
+            "brut": 10200,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 3500
+          }
+        ],
+        "enfants": [7, 15, 7],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 18919.04,
+        "impot": 0,
+        "parts": 4.0,
+        "allocationsFamiliales": 5081.25,
+        "complementFamilial": 3567.07,
+        "rentreeScolaire": 1319.74,
+        "soutienFamilial": 0.0,
+        "primeActivite": 5434.08
+      }
+    },
+    {
+      "naam": "willekeurig 174",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 35,
+            "situation": "salarie",
+            "brut": 21300,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 2000
+          },
+          {
+            "age": 48,
+            "situation": "salarie",
+            "brut": 95500,
+            "cadre": true,
+            "complementaire": 0,
+            "per": 500
+          }
+        ],
+        "enfants": [16, 12],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 92856.62,
+        "impot": 7430.0,
+        "parts": 3.0,
+        "allocationsFamiliales": 913.47,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 175",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 45,
+            "situation": "salarie",
+            "brut": 11100,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 59,
+            "situation": "salarie",
+            "brut": 11300,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [7],
+        "logementSansCharge": true,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 17731.67,
+        "impot": 0,
+        "parts": 2.5,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 426.86,
+        "soutienFamilial": 0.0,
+        "primeActivite": 4396.48
+      }
+    },
+    {
+      "naam": "willekeurig 176",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 39,
+            "situation": "salarie",
+            "brut": 25800,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 2000
+          },
+          {
+            "age": 40,
+            "situation": "sans",
+            "brut": 0,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [13, 4],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 20423.28,
+        "impot": 0,
+        "parts": 3.0,
+        "allocationsFamiliales": 1826.94,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 450.41,
+        "soutienFamilial": 0.0,
+        "primeActivite": 8826.34
+      }
+    },
+    {
+      "naam": "willekeurig 177",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 72,
+            "situation": "retraite",
+            "brut": 33500,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 78,
+            "situation": "retraite",
+            "brut": 46100,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": true,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 72356.4,
+        "impot": 8076.0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 178",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 27,
+            "situation": "salarie",
+            "brut": 11800,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [7, 19, 7],
+        "logementSansCharge": false,
+        "soutienFamilial": true
+      },
+      "verwacht": {
+        "net": 9340.91,
+        "impot": 0,
+        "parts": 3.5,
+        "allocationsFamiliales": 5081.25,
+        "complementFamilial": 3567.07,
+        "rentreeScolaire": 853.72,
+        "soutienFamilial": 7227.89,
+        "primeActivite": 2755.59
+      }
+    },
+    {
+      "naam": "willekeurig 179",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 61,
+            "situation": "salarie",
+            "brut": 15400,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 2000
+          }
+        ],
+        "enfants": [8, 4, 11],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 12190.66,
+        "impot": 0,
+        "parts": 3.5,
+        "allocationsFamiliales": 4167.78,
+        "complementFamilial": 3567.07,
+        "rentreeScolaire": 877.27,
+        "soutienFamilial": 0.0,
+        "primeActivite": 6162.19
+      }
+    },
+    {
+      "naam": "willekeurig 180",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 48,
+            "situation": "salarie",
+            "brut": 155500,
+            "cadre": true,
+            "complementaire": 0,
+            "per": 2000
+          },
+          {
+            "age": 39,
+            "situation": "salarie",
+            "brut": 55500,
+            "cadre": true,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [12, 6, 12, 10],
+        "logementSansCharge": true,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 168028.17,
+        "impot": 21213.0,
+        "parts": 5.0,
+        "allocationsFamiliales": 1627.12,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 181",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 73,
+            "situation": "retraite",
+            "brut": 46800,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 42541.2,
+        "impot": 5864.0,
+        "parts": 1.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 182",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 66,
+            "situation": "retraite",
+            "brut": 31900,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 63,
+            "situation": "retraite",
+            "brut": 18300,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": true,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 45631.8,
+        "impot": 2086.0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 183",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 38,
+            "situation": "salarie",
+            "brut": 148000,
+            "cadre": true,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 30,
+            "situation": "salarie",
+            "brut": 11400,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 500
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 127117.29,
+        "impot": 21302.0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 184",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 48,
+            "situation": "salarie",
+            "brut": 21800,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 500
+          }
+        ],
+        "enfants": [19],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 17256.76,
+        "impot": 0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 6578.25
+      }
+    },
+    {
+      "naam": "willekeurig 185",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 54,
+            "situation": "salarie",
+            "brut": 186500,
+            "cadre": true,
+            "complementaire": 0,
+            "per": 2000
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 148964.47,
+        "impot": 39779.0,
+        "parts": 1.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 186",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 35,
+            "situation": "salarie",
+            "brut": 9300,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 42,
+            "situation": "salarie",
+            "brut": 10900,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 2000
+          }
+        ],
+        "enfants": [5, 4, 10, 14],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 15990.45,
+        "impot": 0,
+        "parts": 5.0,
+        "allocationsFamiliales": 6508.49,
+        "complementFamilial": 3567.07,
+        "rentreeScolaire": 877.27,
+        "soutienFamilial": 0.0,
+        "primeActivite": 6826.63
+      }
+    },
+    {
+      "naam": "willekeurig 187",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 85,
+            "situation": "retraite",
+            "brut": 12600,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 65,
+            "situation": "retraite",
+            "brut": 39800,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 47631.6,
+        "impot": 2417.0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 188",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 54,
+            "situation": "salarie",
+            "brut": 12200,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 58,
+            "situation": "salarie",
+            "brut": 32900,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [8, 12],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 35700.9,
+        "impot": 0,
+        "parts": 3.0,
+        "allocationsFamiliales": 1826.94,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 877.27,
+        "soutienFamilial": 0.0,
+        "primeActivite": 2985.24
+      }
+    },
+    {
+      "naam": "willekeurig 189",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 29,
+            "situation": "salarie",
+            "brut": 25900,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 3500
+          },
+          {
+            "age": 33,
+            "situation": "salarie",
+            "brut": 10000,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 28418.44,
+        "impot": 0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 2904.22
+      }
+    },
+    {
+      "naam": "willekeurig 190",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 29,
+            "situation": "salarie",
+            "brut": 44900,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 500
+          }
+        ],
+        "enfants": [4, 17, 7],
+        "logementSansCharge": false,
+        "soutienFamilial": true
+      },
+      "verwacht": {
+        "net": 35542.64,
+        "impot": 0,
+        "parts": 3.5,
+        "allocationsFamiliales": 5081.25,
+        "complementFamilial": 2377.85,
+        "rentreeScolaire": 892.88,
+        "soutienFamilial": 7227.89,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 191",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 47,
+            "situation": "salarie",
+            "brut": 23100,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 3500
+          }
+        ],
+        "enfants": [19, 5],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 18285.75,
+        "impot": 0,
+        "parts": 2.5,
+        "allocationsFamiliales": 1826.94,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 6876.18
+      }
+    },
+    {
+      "naam": "willekeurig 192",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 33,
+            "situation": "salarie",
+            "brut": 75000,
+            "cadre": true,
+            "complementaire": 0,
+            "per": 500
+          },
+          {
+            "age": 40,
+            "situation": "sans",
+            "brut": 0,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 59557.45,
+        "impot": 3445.0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 193",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 31,
+            "situation": "salarie",
+            "brut": 34200,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 44,
+            "situation": "salarie",
+            "brut": 40800,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 2000
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": true,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 59369.77,
+        "impot": 3224.0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 194",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 82,
+            "situation": "retraite",
+            "brut": 10600,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 10600.0,
+        "impot": 0,
+        "parts": 1.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 195",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 41,
+            "situation": "salarie",
+            "brut": 39300,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 58,
+            "situation": "salarie",
+            "brut": 43400,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 2000
+          }
+        ],
+        "enfants": [5, 15, 9, 8],
+        "logementSansCharge": true,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 65465.08,
+        "impot": 0,
+        "parts": 5.0,
+        "allocationsFamiliales": 7421.97,
+        "complementFamilial": 2377.85,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 196",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 72,
+            "situation": "retraite",
+            "brut": 32600,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 29633.4,
+        "impot": 1932.0,
+        "parts": 1.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 197",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 33,
+            "situation": "salarie",
+            "brut": 25600,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 40,
+            "situation": "sans",
+            "brut": 0,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [7, 4, 13],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 20264.89,
+        "impot": 0,
+        "parts": 4.0,
+        "allocationsFamiliales": 4167.78,
+        "complementFamilial": 3567.07,
+        "rentreeScolaire": 877.27,
+        "soutienFamilial": 0.0,
+        "primeActivite": 7181.66
+      }
+    },
+    {
+      "naam": "willekeurig 198",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 65,
+            "situation": "retraite",
+            "brut": 35600,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 62,
+            "situation": "retraite",
+            "brut": 31700,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 61175.7,
+        "impot": 4603.0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 199",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 44,
+            "situation": "salarie",
+            "brut": 148000,
+            "cadre": true,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 40,
+            "situation": "sans",
+            "brut": 0,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [14, 19],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 118093.02,
+        "impot": 15234.0,
+        "parts": 3.0,
+        "allocationsFamiliales": 456.73,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "willekeurig 200",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 64,
+            "situation": "retraite",
+            "brut": 12300,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": true,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 12300.0,
+        "impot": 0,
+        "parts": 1.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    }
+  ]
+}

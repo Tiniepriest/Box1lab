@@ -1,0 +1,96 @@
+---
+import Base from "../../layouts/Base.astro";
+import { params } from "../../lib/data.ts";
+import { euro } from "../../lib/format.ts";
+import { cheminsLangues, textes } from "../../lib/langue.ts";
+
+export const getStaticPaths = cheminsLangues;
+const { langue } = Astro.props;
+const t = textes(langue).methode;
+const blocs = Object.entries(t.blocs).map(([k, naam]) => ({
+  naam,
+  bron: (
+    params as unknown as Record<
+      string,
+      { bron: { statut: keyof typeof t.etats; texte: string; url: string } }
+    >
+  )[k]!.bron,
+}));
+const seuil = euro(params.impot.seuil_recouvrement, langue);
+---
+
+<Base {langue} page="methode" titre={t.titre} description={t.description}>
+  <div class="tekst">
+    <h1>{t.h1}</h1>
+    <p class="intro">{t.intro}</p>
+    <h2>{t.etapes_titre}</h2>
+    <ol>
+      {t.etapes.map((x) => (
+        <li>{x.replace("{seuil}", seuil)}</li>
+      ))}
+    </ol>
+    <h2>{t.choix_titre}</h2>
+    <ul>
+      {t.choix.map((x) => (
+        <li>{x}</li>
+      ))}
+    </ul>
+    <h2>{t.hors_titre}</h2>
+    <ul>
+      {t.hors.map((x) => (
+        <li>{x}</li>
+      ))}
+    </ul>
+    <h2>{t.controle_titre}</h2>
+    <p>{t.controle}</p>
+    <p>{t.controle_ia}</p>
+    <h2>{t.sources_titre}</h2>
+  </div>
+  <div class="tabel">
+    <table class="data">
+      <thead>
+        <tr>
+          <th>{t.col_regle}</th>
+          <th>{t.col_source}</th>
+          <th>{t.col_etat}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {blocs.map((b) => (
+          <tr>
+            <td>{b.naam}</td>
+            <td lang="fr">
+              <a href={b.bron.url}>{b.bron.texte}</a>
+            </td>
+            <td>{t.etats[b.bron.statut]}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</Base>
+
+<style>
+  .tekst {
+    max-width: 68ch;
+  }
+  h2 {
+    font-size: 22px;
+    margin: 28px 0 8px;
+  }
+  li + li {
+    margin-top: 6px;
+  }
+  .tabel {
+    overflow-x: auto;
+  }
+  table.data td {
+    white-space: normal;
+    text-align: left;
+    font-size: 14px;
+    vertical-align: top;
+  }
+  table.data th {
+    text-align: left;
+  }
+</style>

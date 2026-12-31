@@ -1,0 +1,321 @@
+---
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/500.css";
+import "@fontsource/inter/600.css";
+import "@fontsource/inter/700.css";
+import "../styles/global.css";
+import { chemin, LANGUES, textes, type Langue } from "../lib/langue.ts";
+import { SITE } from "../lib/site.ts";
+
+interface Props {
+  langue: Langue;
+  /** Pagina zonder taal, bijvoorbeeld "per" of "" voor de startpagina. */
+  page: string;
+  titre: string;
+  description: string;
+}
+const { langue, page, titre, description } = Astro.props;
+const t = textes(langue);
+const url = (l: Langue) => new URL(chemin(l, page), Astro.site).href;
+const onglets = [
+  { page: "", label: t.nav.situation },
+  { page: "per", label: t.nav.per },
+  { page: "labo", label: t.nav.labo },
+  { page: "presidentielle", label: t.nav.election },
+];
+const liens = [
+  { page: "methode", label: t.nav.methode },
+  { page: "a-propos", label: t.nav.apropos },
+];
+const actief = (p: string) =>
+  page === p ? "page" : p !== "" && page.startsWith(`${p}/`) ? "true" : undefined;
+const nomLangue = { fr: "Français", en: "English" };
+---
+
+<!doctype html>
+<html lang={langue}>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="connect-src 'self'" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#d7e7f6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1a3050" media="(prefers-color-scheme: dark)" />
+    {!SITE.enLigne && <meta name="robots" content="noindex" />}
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/favicon.svg`}
+    />
+    <link rel="canonical" href={url(langue)} />
+    {LANGUES.map((l) => (
+      <link rel="alternate" hreflang={l} href={url(l)} />
+    ))}
+    <title>{`${titre} — ${SITE.nom}`}</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={titre} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url(langue)} />
+    <meta property="og:locale" content={langue === "fr" ? "fr_FR" : "en_GB"} />
+    <script is:inline>
+      try {
+        const thema = localStorage.getItem("box1lab-thema");
+        if (thema === "light" || thema === "dark") document.documentElement.dataset.theme = thema;
+      } catch {
+        /* geen opslag: de kleur van het apparaat */
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#contenu">
+      {t.nav.contenu}
+    </a>
+    <header class="site-header">
+      <div class="wrap kop">
+        <a class="logo" href={chemin(langue)}>
+          {SITE.nom}
+        </a>
+        <ul class="liens">
+          {liens.map((l) => (
+            <li>
+              <a href={chemin(langue, l.page)} aria-current={actief(l.page)}>
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <button
+          type="button"
+          class="thema"
+          aria-pressed="false"
+          aria-label={t.nav.sombre}
+          title={t.nav.sombre}
+        >
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+            <circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"></circle>
+            <path d="M10 3a7 7 0 0 1 0 14Z" fill="currentColor"></path>
+          </svg>
+        </button>
+        <nav class="langues" aria-label={t.nav.langue}>
+          {LANGUES.map((l) => (
+            <a
+              href={chemin(l, page)}
+              hreflang={l}
+              lang={l}
+              aria-label={nomLangue[l]}
+              aria-current={l === langue ? "true" : undefined}
+              data-langue
+            >
+              {l.toUpperCase()}
+            </a>
+          ))}
+        </nav>
+      </div>
+      <nav aria-label={t.nav.principal} class="wrap tabbladen">
+        <ul>
+          {onglets.map((o) => (
+            <li>
+              <a href={chemin(langue, o.page)} aria-current={actief(o.page)}>
+                {o.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </header>
+    <main id="contenu" class="wrap">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>{t.pied.regles}</p>
+        <p>
+          {t.pied.pas_officiel} <a href={chemin(langue, "methode")}>{t.nav.methode}</a> ·{" "}
+          <a href={SITE.depot}>{t.pied.code}</a> · <a href={`${SITE.depot}/issues/new`}>{t.pied.signaler}</a>
+        </p>
+      </div>
+    </footer>
+    <script>
+      // Van taal wisselen op dezelfde pagina, met behoud van de instellingen in de link (Labo).
+      for (const a of document.querySelectorAll<HTMLAnchorElement>("[data-langue]"))
+        a.addEventListener("click", () => {
+          a.hash = location.hash;
+        });
+      const knop = document.querySelector<HTMLButtonElement>(".thema")!;
+      const html = document.documentElement;
+      const systeem = matchMedia("(prefers-color-scheme: dark)");
+      const donker = () => (html.dataset.theme ?? (systeem.matches ? "dark" : "light")) === "dark";
+      const toon = () => knop.setAttribute("aria-pressed", String(donker()));
+      toon();
+      systeem.addEventListener("change", toon);
+      knop.addEventListener("click", () => {
+        html.dataset.theme = donker() ? "light" : "dark";
+        try {
+          localStorage.setItem("box1lab-thema", html.dataset.theme);
+        } catch {
+          /* geen opslag: alleen voor deze pagina */
+        }
+        toon();
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  .wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding-inline: 16px;
+  }
+  .skip {
+    position: absolute;
+    left: -9999px;
+  }
+  .skip:focus {
+    left: 16px;
+    top: 8px;
+    background: var(--panel);
+    padding: 8px 12px;
+    z-index: 10;
+  }
+  .site-header {
+    background: var(--lint);
+    padding-bottom: 8px;
+  }
+  .kop {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    padding-block: 10px 4px;
+  }
+  .logo {
+    margin-right: auto;
+    font-weight: 700;
+    font-size: 24px;
+    letter-spacing: -0.01em;
+    color: var(--lint-tekst);
+    text-decoration: none;
+  }
+  .liens {
+    display: flex;
+    gap: 4px 16px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .liens a {
+    display: inline-block;
+    padding: 6px 0;
+    color: var(--lint-zacht);
+    font-size: 14px;
+    text-decoration: none;
+  }
+  .liens a:hover,
+  .liens a[aria-current] {
+    color: var(--lint-tekst);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .thema {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid color-mix(in srgb, var(--lint-tekst) 35%, transparent);
+    background: none;
+    color: var(--lint-tekst);
+  }
+  .thema[aria-pressed="true"] {
+    background: none;
+    border-color: color-mix(in srgb, var(--lint-tekst) 35%, transparent);
+    color: var(--lint-tekst);
+  }
+  .langues {
+    display: flex;
+    border: 1px solid color-mix(in srgb, var(--lint-tekst) 35%, transparent);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .langues a {
+    display: grid;
+    place-items: center;
+    min-width: 40px;
+    height: 34px;
+    color: var(--lint-tekst);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .langues a:hover {
+    background: color-mix(in srgb, var(--lint-tekst) 10%, transparent);
+  }
+  .langues a[aria-current] {
+    background: var(--accent);
+    color: var(--panel);
+  }
+  .langues a:focus-visible {
+    outline-offset: -3px;
+  }
+  .tabbladen ul {
+    list-style: none;
+    display: flex;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+  }
+  .tabbladen a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 8px 16px;
+    border-radius: var(--radius);
+    color: var(--lint-tekst);
+    font-weight: 500;
+    text-align: center;
+    text-decoration: none;
+  }
+  .tabbladen a:hover {
+    background: color-mix(in srgb, var(--lint-tekst) 10%, transparent);
+  }
+  .tabbladen a[aria-current] {
+    background: var(--accent);
+    color: var(--panel);
+  }
+  @media (max-width: 640px) {
+    .logo {
+      font-size: 21px;
+    }
+    /* Uitleg en Over op een eigen regel; de taalknop blijft rechtsboven. */
+    .liens {
+      order: 1;
+      width: 100%;
+    }
+    .tabbladen ul {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .tabbladen a {
+      font-size: 14px;
+      line-height: 1.25;
+      padding: 8px 4px;
+    }
+  }
+  main {
+    padding-block: 28px 56px;
+    min-height: 60vh;
+  }
+  .site-footer {
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .site-footer p {
+    margin: 6px 0;
+  }
+  .site-footer .wrap {
+    padding-block: 18px;
+  }
+</style>

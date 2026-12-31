@@ -1,0 +1,27 @@
+---
+import Base from "../../layouts/Base.astro";
+import { cheminsLangues, textes } from "../../lib/langue.ts";
+import { SITE } from "../../lib/site.ts";
+
+export const getStaticPaths = cheminsLangues;
+const { langue } = Astro.props;
+const t = textes(langue);
+---
+
+<Base {langue} page="a-propos" titre={t.apropos.titre} description={t.apropos.description}>
+  <div class="tekst">
+    <h1>{t.apropos.h1}</h1>
+    {t.apropos.texte.map((x) => (
+      <p>{x}</p>
+    ))}
+    <p>
+      {t.apropos.erreur} <a href={`${SITE.depot}/issues/new`}>{t.pied.signaler}</a>
+    </p>
+  </div>
+</Base>
+
+<style>
+  .tekst {
+    max-width: 68ch;
+  }
+</style>

@@ -1,6 +1,6 @@
 import { z } from "zod";
+import { formatteerFouten } from "@box1lab/kern";
 import type { Huishouden } from "./huishouden.ts";
-import { formatteerFouten } from "./parameters/schema.ts";
 
 /*
  * De synthetische populatie (data/populatie/<jaar>.json). Gemaakt en herwogen door `npm run kalibreer`;

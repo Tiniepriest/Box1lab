@@ -1,6 +1,7 @@
 import { z } from "zod";
+import { formatteerFouten } from "@box1lab/kern";
 import { vulBijstandIn, type Huishouden, type Lid } from "./huishouden.ts";
-import { formatteerFouten, type Parameters } from "./parameters/schema.ts";
+import type { Parameters } from "./parameters/schema.ts";
 import type { Kinderopvang } from "./regels/toeslagen/kot.ts";
 import { aowPerJaar } from "./regels/uitkeringen.ts";
 import { box3 } from "./regels/box3.ts";

@@ -1,6 +1,6 @@
 import { z } from "zod";
+import { formatteerFouten } from "@box1lab/kern";
 import type { EenvoudigeInvoer } from "./huishouden.ts";
-import { formatteerFouten } from "./parameters/schema.ts";
 
 /* Voorbeeldhuishoudens (data/voorbeelden/huishoudens.yaml). */
 

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { formatteerFouten } from "../parameters/schema.ts";
+import { formatteerFouten } from "@box1lab/kern";
 
 /*
  * De Gini van Nederland op een wereldranglijst (D-097). De landencijfers komen van de Wereldbank

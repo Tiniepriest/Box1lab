@@ -1,0 +1,10 @@
+id: philippe
+nom: Édouard Philippe
+parti: Horizons
+statut_candidat: annonce
+statut_programme: partiel
+statut: concept
+mesures: []
+non_calcule:
+  - fr: "Mesures pour les familles avec un jeune enfant : plafond et règles non publiés"
+    en: "Measures for families with a young child: cap and rules not published"

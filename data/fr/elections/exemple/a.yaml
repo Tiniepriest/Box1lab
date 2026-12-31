@@ -1,0 +1,24 @@
+id: a
+nom: "Candidat A"
+parti: "Parti fictif"
+statut_candidat: officiel
+statut_programme: partiel
+statut: publie
+mesures:
+  - id: tranche
+    libelle: { fr: "Première tranche de 11 % à 9 %", en: "First tax band from 11% to 9%" }
+    categorie: ir
+    changements: [{ parametre: impot.bareme.1.taux, type: valeur, valeur: 0.09 }]
+    source: { type: programme, titre: "Programme fictif", date: 2027-01-01, url: "https://example.org/a" }
+    certitude: haute
+  - id: af
+    libelle: { fr: "Allocations familiales en baisse de 10 %", en: "Child benefit cut by 10%" }
+    categorie: famille
+    changements:
+      - { parametre: familles.allocations_familiales.deux_enfants, type: facteur, valeur: 0.9 }
+      - { parametre: familles.allocations_familiales.par_enfant_supplementaire, type: facteur, valeur: 0.9 }
+    source: { type: programme, titre: "Programme fictif", date: 2027-01-01, url: "https://example.org/a" }
+    certitude: moyenne
+    explication: { fr: "Le texte parle d'« environ 10 % ».", en: "The text says 'about 10%'." }
+non_calcule:
+  - { fr: "Simplifier les aides, sans précision", en: "Simplify benefits, with no details" }

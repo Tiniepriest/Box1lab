@@ -1,0 +1,16 @@
+---
+import Situation from "../../components/Situation.svelte";
+import Base from "../../layouts/Base.astro";
+import { params } from "../../lib/data.ts";
+import { cheminsLangues, textes } from "../../lib/langue.ts";
+
+export const getStaticPaths = cheminsLangues;
+const { langue } = Astro.props;
+const t = textes(langue).situation;
+---
+
+<Base {langue} page="" titre={t.titre} description={t.description}>
+  <h1>{t.h1}</h1>
+  <p class="intro">{t.intro}</p>
+  <Situation client:load {params} {langue} />
+</Base>

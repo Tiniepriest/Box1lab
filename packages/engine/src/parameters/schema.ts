@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { formatteerFouten } from "@box1lab/kern";
 
 /*
  * Schema van een parameterbestand (data/parameters/<jaar>.yaml).
@@ -582,12 +583,6 @@ export const kalibratieSchema = z.strictObject({
 export type Kalibratie = z.infer<typeof kalibratieSchema>;
 
 /** Zet zod-fouten om in een leesbare Nederlandse melding met het pad naar de waarde. */
-export function formatteerFouten(error: z.ZodError, bestand = "parameters"): string {
-  return error.issues
-    .map((i) => `${bestand}: ${i.path.length ? i.path.join(".") : "(bestand)"} — ${i.message}`)
-    .join("\n");
-}
-
 export function valideerParameters(data: unknown, bestand?: string): Parameters {
   const r = parametersSchema.safeParse(data);
   if (!r.success) throw new Error(formatteerFouten(r.error, bestand));
