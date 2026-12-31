@@ -89,22 +89,24 @@ maatregelen:
     toelichting: "De korting gaat af van de belasting die je samen betaalt en wordt niet uitbetaald. Boven € 115.000 blijft het restant staan, voor een paar € 2.602. Met bijstand krijg je de korting niet. Is één van de partners gepensioneerd, dan rekenen we met het gemiddelde van beide bedragen."
   # CPB-code: SGP_185
   - id: algemene-heffingskorting
-    omschrijving: "Algemene heffingskorting afgeschaft, zonder dat de AOW en de bijstand daardoor lager worden"
+    omschrijving: "Algemene heffingskorting afgeschaft; de AOW en de bijstand houden hun bruto bedrag"
     categorie: belasting
     wijzigingen:
       - { parameter: heffingskortingen.algemeen.niveau, wijziging: { type: zet, waarde: 0 } }
       - { parameter: uitkeringen.nettoKoppeling.aow, wijziging: { type: zet, waarde: false } }
+      - { parameter: uitkeringen.nettoKoppeling.bijstand, wijziging: { type: zet, waarde: false } }
     bron: { document: CPB, pagina: 256 }
     zekerheid: hoog
+    toelichting: "De AOW en de bijstand houden hun bruto bedrag. Netto gaan ze erop achteruit, omdat de korting verdwijnt; de draagkrachtkorting vangt dat voor AOW'ers deels op, maar met bijstand krijg je die niet. Zo beschrijft het CPB het: zonder doorwerking op de bijstand en de AOW."
   # CPB-code: SGP_181
   - id: splitsing
     omschrijving: "Partners tellen hun belastbaar inkomen op en betalen ieder belasting over de helft"
     categorie: belasting
     wijzigingen:
-      - { parameter: box1.splitsing, wijziging: { type: zet, waarde: partners } }
+      - { parameter: box1.splitsing, wijziging: { type: zet, waarde: partnersVerplicht } }
     bron: { document: CPB, pagina: 256 }
     zekerheid: middel
-    toelichting: "De arbeidskorting en de andere persoonlijke kortingen blijven op je eigen inkomen gebaseerd. We splitsen alleen als dat minder belasting geeft, net als bij JA21. Splitsen kan ook nadeel geven: wie een deel van het inkomen aan de partner overdraagt, houdt minder belasting over om de eigen arbeidskorting af te trekken. Dan splitsen we niet."
+    toelichting: "De arbeidskorting en de andere persoonlijke kortingen blijven op je eigen inkomen gebaseerd. Bij de SGP moeten partners splitsen, ook als dat nadeel geeft. Dat kan: wie een deel van het inkomen aan de partner overdraagt, houdt minder belasting over om de eigen arbeidskorting af te trekken. Bij JA21 is splitsen een keuze."
   # CPB-code: SGP_182 en 183
   - id: tarieven
     omschrijving: "Eerste schijf 35,08% en tweede schijf 37,12%"
@@ -112,8 +114,11 @@ maatregelen:
     wijzigingen:
       - { parameter: box1.schijven.0.tarief, wijziging: { type: zet, waarde: 35.08 } }
       - { parameter: box1.schijven.1.tarief, wijziging: { type: zet, waarde: 37.12 } }
+      - { parameter: eigenWoning.aftrekMaxTarief, wijziging: { type: zet, waarde: 37.12 } }
+      - { parameter: ondernemers.aftrekMaxTarief, wijziging: { type: zet, waarde: 37.12 } }
     bron: { document: CPB, pagina: 256 }
     zekerheid: hoog
+    toelichting: "De hypotheekrenteaftrek en de ondernemersaftrek werken nu tegen hoogstens het tarief van de tweede schijf. Dat blijft zo: ze gaan mee naar 37,12%."
   # CPB-code: SGP_188
   - id: ouderenkorting
     omschrijving: "Ouderenkorting € 61,50 hoger"
@@ -123,6 +128,7 @@ maatregelen:
       - { parameter: heffingskortingen.ouderen.staffel.1.bedrag, wijziging: { type: plus, waarde: 61.5 } }
     bron: { document: CPB, pagina: 256 }
     zekerheid: hoog
+    toelichting: "Omdat AOW'ers bij de SGP ook AOW-premie gaan betalen, rekenen we in het hele programma met ruim een vijfde meer: tot € 2.616 (zie de maatregel AOW-premie)."
   # CPB-code: SGP_189
   - id: aow-premie
     omschrijving: "AOW'ers gaan stapsgewijs AOW-premie betalen: 1 procentpunt per jaar, 4 procentpunt in 2030"
@@ -131,7 +137,7 @@ maatregelen:
       - { parameter: box1.aowVerlagingEersteSchijf, wijziging: { type: zet, waarde: 13.9 } }
     bron: { document: CPB, pagina: 256 }
     zekerheid: middel
-    toelichting: "Voor heel Nederland levert dit bij ons ongeveer € 3,8 miljard op; het CPB komt op € 1,2 miljard. Het CPB legt niet uit hoe het de stappen rekent. Voor AOW'ers kan het bedrag hier dus te ongunstig zijn."
+    toelichting: "Wie AOW-premie betaalt, krijgt ook een groter deel van de heffingskortingen, net als iemand onder de AOW-leeftijd. Daarom stijgen de kortingen van AOW'ers mee. Voor heel Nederland levert de maatregel bij ons ongeveer € 1,85 miljard op; het CPB komt op € 1,2 miljard. Het CPB legt niet uit hoe het de stappen rekent. Voor AOW'ers kan het bedrag hier dus iets te ongunstig zijn."
   # CPB-code: SGP_119 en 120
   - id: uitkeringen
     omschrijving: "AOW 0,3% en bijstand 4,4% hoger"
@@ -172,7 +178,7 @@ maatregelen:
       - { parameter: toeslagen.huurtoeslag.huurgrens, wijziging: { type: factor, waarde: 0.917 } }
     bron: { document: CPB, pagina: 249 }
     zekerheid: middel
-    toelichting: "De kwaliteitskortingsgrens, de aftoppingsgrenzen en de huurgrens stijgen vier jaar niet mee met de prijzen. Ons vergelijkingspunt rekent met bedragen van nu; daarom verlagen we de grenzen met vier jaar inflatie van 2,2%."
+    toelichting: "De kwaliteitskortingsgrens, de aftoppingsgrenzen en de huurgrens stijgen vier jaar niet mee met de prijzen. Ons vergelijkingspunt rekent met bedragen van nu; daarom verlagen we de grenzen met vier jaar inflatie van 2,2% (het basispad van het CPB, tabel 11.2.1 op p. 143)."
 niet_gemodelleerd:
   - "Eigen risico van € 170 naar € 385 in 2030"
   - "WW hoogstens één jaar, met een hogere uitkering in de eerste maanden"

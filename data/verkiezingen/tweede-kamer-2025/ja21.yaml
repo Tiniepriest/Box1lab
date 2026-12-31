@@ -74,6 +74,7 @@ maatregelen:
       - { parameter: box1.premieVolksverzekeringen, wijziging: { type: zet, waarde: 0 } }
     bron: { document: CPB, pagina: 303 }
     zekerheid: hoog
+    toelichting: "Wie AOW-premie betaalt, krijgt ook evenveel heffingskorting als iemand onder de AOW-leeftijd (D-118). Bij deze maatregel krijgen AOW'ers daardoor meer korting; dat verdwijnt weer bij het afschaffen van de heffingskortingen."
   # CPB-code: JA21_101
   - id: drie-schijven
     omschrijving: "0% tot € 20.000, 39% tot € 50.000, 44,5% tot € 100.000 en 47,5% daarboven"

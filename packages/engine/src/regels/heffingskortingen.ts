@@ -64,7 +64,23 @@ export interface Kortingen {
 }
 
 /**
- * Alle heffingskortingen van één persoon, inclusief de niveau-knop per korting.
+ * Factor voor de kortingen van een AOW'er. De kortingen met de AOW-leeftijd zijn lager omdat AOW'ers geen AOW-premie
+ * betalen: ze horen bij het tarief van de eerste schijf zonder die premie (`aowGrondslag`: tarief min AOW-verlaging,
+ * van het jaar zelf). Betalen AOW'ers in een scenario een deel van de AOW-premie wel (een kleinere
+ * `box1.aowVerlagingEersteSchijf`), dan groeien hun kortingen mee: (tarief − verlaging) / (tarief − grondslag). Het
+ * tarief is dat van het jaar, niet dat van het scenario, zodat andere schijven de factor niet veranderen. Zonder zo'n
+ * wijziging is de factor 1 (D-118).
+ */
+export function aowKortingFactor(p: Parameters): number {
+  const { tarief, aowVerlaging } = p.heffingskortingen.aowGrondslag;
+  const v = p.box1.aowVerlagingEersteSchijf;
+  if (v === aowVerlaging || tarief <= aowVerlaging) return 1;
+  return Math.max(0, (tarief - v) / (tarief - aowVerlaging));
+}
+
+/**
+ * Alle heffingskortingen van één persoon, inclusief de niveau-knop per korting. Voor een AOW'er schalen ze mee met de
+ * AOW-premie in de eerste schijf (`aowKortingFactor`).
  *
  * @param inkomen verzamelinkomen (bepaalt algemene heffingskorting en ouderenkorting)
  * @param arbeidsinkomen inkomen uit werk (bepaalt arbeidskorting en combinatiekorting)
@@ -76,7 +92,8 @@ export function heffingskortingen(
   k: PersoonKenmerken,
 ): Kortingen {
   const h = p.heffingskortingen;
-  const n = (niveau: number) => niveau / 100;
+  const f = k.aow ? aowKortingFactor(p) : 1;
+  const n = (niveau: number) => (niveau / 100) * f;
   const algemeen =
     staffelWaarde(k.aow ? h.algemeen.staffelAow : h.algemeen.staffel, inkomen) * n(h.algemeen.niveau);
   const arbeid =

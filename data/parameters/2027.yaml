@@ -25,7 +25,8 @@ box1:
     - { tot: 80819, tarief: 38.02 }
     - { tot: null, tarief: 49.5 }
   # Alleen voor scenario's (D-115): eigen schijven voor alleenstaand, meestverdiener en minstverdiener (null = niet),
-  # en partners die hun belastbaar inkomen gelijk verdelen (uit, partners of partnersMetKinderen).
+  # en partners die hun belastbaar inkomen gelijk verdelen (uit, partners, partnersMetKinderen of
+  # partnersVerplicht: ook als het meer belasting geeft).
   schijvenPerRol: null
   splitsing: uit
   # AOW'ers betalen geen AOW-premie: hun tarief in de eerste schijf is zoveel procentpunt lager
@@ -41,6 +42,14 @@ box1:
 # De korting is nooit lager dan 0 en nooit hoger dan "maximum" (als dat er staat).
 # "staffelAow" geldt voor wie het hele jaar de AOW-leeftijd heeft.
 heffingskortingen:
+  # De kortingen voor AOW'ers hieronder (staffelAow, ouderenkorting, alleenstaande-ouderenkorting) horen bij dit
+  # tarief van de eerste schijf en deze AOW-verlaging. Altijd gelijk aan box1.schijven[0].tarief en
+  # box1.aowVerlagingEersteSchijf; een basispad dat die verandert, past ze hier ook aan. Een scenario dat de verlaging verandert, laat de kortingen van AOW'ers meeschalen
+  # (D-118).
+  aowGrondslag:
+    bron: "Zelfde waarden als box1.schijven[0].tarief en box1.aowVerlagingEersteSchijf (zie de bron van box1). Rekenregel: docs/DECISIONS.md, D-118"
+    tarief: 35.84
+    aowVerlaging: 17.9
   algemeen:
     bron: "Belastingdienst, Fiscale informatie 2027, hoofdstuk 21 Heffingskortingen (https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/heffingskortingen), geraadpleegd 8 december 2026: maximaal € 3.164, afbouw 6,340% boven € 30.910, nul boven € 80.819; met de AOW-leeftijd maximaal € 1.585 en afbouw 3,174%. Dat is de inflatiecorrectie 1,015548 uit de derde nota van wijziging (37 022, nr. 29; https://www.tweedekamer.nl/downloads/document?id=2026D55208). Aangenomen door de Eerste Kamer op 15 december 2026 (https://www.eerstekamer.nl/wetsvoorstel/37022_belastingplan_2027)."
     niveau: 100

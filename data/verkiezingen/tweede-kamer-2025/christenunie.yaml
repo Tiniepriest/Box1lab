@@ -75,7 +75,7 @@ maatregelen:
         }
     bron: { document: CPB, pagina: 268 }
     zekerheid: middel
-    toelichting: "Voor werkende AOW'ers rekenen we met half zoveel korting, net als in de huidige wet."
+    toelichting: "Voor werkende AOW'ers rekenen we met half zoveel korting, net als in de huidige wet. Omdat AOW'ers bij de ChristenUnie ook AOW-premie gaan betalen, wordt dat in het hele programma ongeveer twee derde (zie de maatregel AOW-premie)."
   # CPB-code: CU_177; 187 op p. 269, 188 op p. 270
   - id: tarieven
     omschrijving: "Schijven: 33,3% tot € 45.000, 41,6% tot € 90.000 en 49,9% daarboven"
@@ -94,8 +94,10 @@ maatregelen:
                 ],
             },
         }
+      - { parameter: ondernemers.aftrekMaxTarief, wijziging: { type: zet, waarde: 33.3 } }
     bron: { document: CPB, pagina: 268 }
     zekerheid: hoog
+    toelichting: "Volgens het CPB zijn aftrekposten aftrekbaar tegen het tarief van de eerste schijf, 33,3%. Daarom werkt bij ons ook de mkb-winstvrijstelling tegen hoogstens 33,3%. Voor de hypotheekrenteaftrek: zie de maatregel Hypotheekrenteaftrek."
   # CPB-code: CU_179
   - id: ouderenkorting
     omschrijving: "Ouderenkorting € 800 hoger, aflopend vanaf € 40.000 met 12%"
@@ -115,6 +117,7 @@ maatregelen:
         }
     bron: { document: CPB, pagina: 269 }
     zekerheid: hoog
+    toelichting: "Omdat AOW'ers bij de ChristenUnie ook AOW-premie gaan betalen, rekenen we in het hele programma met een derde meer: tot € 3.852 (zie de maatregel AOW-premie)."
   # CPB-code: CU_193
   - id: aow-premie
     omschrijving: "AOW'ers gaan stapsgewijs AOW-premie betalen: 6 procentpunt in 2030"
@@ -122,7 +125,8 @@ maatregelen:
     wijzigingen:
       - { parameter: box1.aowVerlagingEersteSchijf, wijziging: { type: zet, waarde: 11.9 } }
     bron: { document: CPB, pagina: 270 }
-    zekerheid: hoog
+    zekerheid: middel
+    toelichting: "Stappen van 1,5 procentpunt per jaar. Wie AOW-premie betaalt, krijgt ook een groter deel van de heffingskortingen, net als iemand onder de AOW-leeftijd. Daarom stijgen de kortingen van AOW'ers mee. Voor heel Nederland levert de maatregel bij ons ongeveer € 2,8 miljard op; het CPB komt op € 2,1 miljard."
   # CPB-code: CU_180
   - id: zorgpremie
     omschrijving: "Vaste zorgpremie naar € 1.200 per jaar"

@@ -8,7 +8,10 @@ import { rolVan, type PersoonKenmerken } from "./heffingskortingen.ts";
  * inkomen gebaseerd.
  */
 
-/** Mogen deze partners splitsen? Bij "partnersMetKinderen" alleen met een minderjarig kind in huis. */
+/**
+ * Mogen (of moeten) deze partners splitsen? Bij "partnersMetKinderen" alleen met een minderjarig kind in huis. Of het
+ * ook moet als het meer belasting geeft, zegt `splitsingVerplicht`.
+ */
 export function splitsingGeldt(
   partners: boolean,
   aantalPartners: number,
@@ -17,7 +20,12 @@ export function splitsingGeldt(
 ): boolean {
   const s = p.box1.splitsing;
   if (s === "uit" || !partners || aantalPartners !== 2) return false;
-  return s === "partners" || kinderLeeftijden.some((l) => l < p.zorg.volwassenVanaf);
+  return s !== "partnersMetKinderen" || kinderLeeftijden.some((l) => l < p.zorg.volwassenVanaf);
+}
+
+/** Splitsen partners ook als het meer belasting geeft ("partnersVerplicht", D-118)? Anders alleen als het voordeel geeft. */
+export function splitsingVerplicht(p: Parameters): boolean {
+  return p.box1.splitsing === "partnersVerplicht";
 }
 
 export interface SplitsDeel {

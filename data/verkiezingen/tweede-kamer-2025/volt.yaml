@@ -39,7 +39,7 @@ maatregelen:
       - { parameter: zorg.zvwBijdrage, wijziging: { type: zet, waarde: 0 } }
     bron: { document: CPB, pagina: 287 }
     zekerheid: middel
-    toelichting: "De nieuwe schijven zijn al de hele belasting; AOW'ers betalen hetzelfde tarief. Werkgevers betalen geen premies meer. Het CPB verwacht daardoor dat de lonen 5,5% per jaar stijgen in plaats van 3,3%. Wij rekenen met het loon dat je invult."
+    toelichting: "De nieuwe schijven zijn al de hele belasting; AOW'ers betalen hetzelfde tarief. Werkgevers betalen geen premies meer. Het CPB verwacht daardoor dat de lonen 5,5% per jaar stijgen in plaats van 3,3%. Wij rekenen met het loon dat je invult. Voor AOW'ers: wie AOW-premie betaalt, krijgt ook evenveel heffingskorting als iemand onder de AOW-leeftijd (D-118). Bij deze maatregel gaan AOW'ers er daardoor op vooruit; dat verdwijnt weer bij het afschaffen van de heffingskortingen."
   # CPB-code: Volt_126
   - id: zeven-schijven
     omschrijving: "Zeven schijven met een belastingvrije voet tot € 11.738, met eigen tarieven voor een alleenstaande, de meestverdiener en de minstverdiener"
@@ -137,15 +137,18 @@ maatregelen:
     toelichting: "De AOW houdt haar bruto bedrag en wordt dan 2% lager; wat je netto overhoudt, volgt uit de nieuwe schijven. De bijstand blijft netto gelijk en wordt dan 2% lager."
   # CPB-code: Volt_111_a, b en e
   - id: aftrekposten
-    omschrijving: "Zelfstandigenaftrek, mkb-winstvrijstelling en persoonsgebonden aftrek afgeschaft"
+    omschrijving: "Zelfstandigenaftrek, startersaftrek, meewerkaftrek, mkb-winstvrijstelling en persoonsgebonden aftrek afgeschaft"
     categorie: belasting
     wijzigingen:
       - { parameter: ondernemers.zelfstandigenaftrek, wijziging: { type: zet, waarde: 0 } }
       - { parameter: ondernemers.startersaftrek, wijziging: { type: zet, waarde: 0 } }
       - { parameter: ondernemers.mkbWinstvrijstelling, wijziging: { type: zet, waarde: 0 } }
-      - { parameter: overigeAftrekposten.niveau, wijziging: { type: zet, waarde: 0 } }
+      - { parameter: overigeAftrekposten.posten.persoonsgebondenAftrek, wijziging: { type: zet, waarde: 0 } }
+      - { parameter: overigeAftrekposten.posten.startersaftrek, wijziging: { type: zet, waarde: 0 } }
+      - { parameter: overigeAftrekposten.posten.meewerkaftrek, wijziging: { type: zet, waarde: 0 } }
     bron: { document: CPB, pagina: 288 }
-    zekerheid: hoog
+    zekerheid: middel
+    toelichting: "Het CPB noemt onder meer de zelfstandigenaftrek, de mkb-winstvrijstelling en de persoonsgebonden aftrek. Wij schrappen ook de startersaftrek en de meewerkaftrek, die bij de zelfstandigenaftrek horen. De lijfrentepremieaftrek en de aftrek van een arbeidsongeschiktheidsverzekering blijven bij ons bestaan. De persoonsgebonden aftrek, de startersaftrek en de meewerkaftrek zijn samen € 0,93 miljard waard; het CPB noemt € 0,9 miljard lastenverzwaring voor gezinnen. De zelfstandigenaftrek en de mkb-winstvrijstelling rekenen we per huishouden."
   # CPB-code: Volt_118_b en 119 op p. 289, Volt_120 op p. 290
   - id: eigen-woning
     omschrijving: "Hypotheekrenteaftrek, eigenwoningforfait en de aftrek bij een kleine hypotheek (Wet Hillen) afgeschaft"
