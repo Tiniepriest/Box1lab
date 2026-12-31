@@ -2,42 +2,11 @@
  * De pagina-kant van de rekenwerker: start de worker één keer en geeft beloftes terug voor elke vraag.
  * Bij snel schuiven telt alleen de laatste vraag; oudere antwoorden worden genegeerd.
  */
-import {
-  kopie,
-  type Armoede,
-  type BelastingPerDeciel,
-  type DecielEffect,
-  type Kalibratie,
-  type Oplossing,
-  type Parameters,
-  type PostId,
-} from "@box1lab/engine";
+import { kopie, type Kalibratie, type Oplossing, type Parameters } from "@box1lab/engine";
 
-export interface UitkomstSamenvatting {
-  posten: Record<PostId, number>;
-  saldoMld: number;
-  armoede: Armoede;
-  gini: number;
-  decielen: DecielEffect[];
-  /** Per indeling uit `indelingen(params)` het effect per groep (D-094). */
-  groepen: DecielEffect[][];
-  winnaars: number[];
-  /** Box 1 en box 3 per inkomensgroep in het scenario (D-080). */
-  belasting: BelastingPerDeciel;
-}
+import type { BasisSamenvatting, UitkomstSamenvatting } from "./samenvatting.ts";
 
-export interface BasisSamenvatting {
-  aantal: number;
-  /** Aantal volwassenen in de nagebootste bevolking (wie een basisinkomen zou krijgen). */
-  volwassenen: number;
-  armoede: Armoede;
-  gini: number;
-  /** Gestandaardiseerd besteedbaar inkomen per huishouden, voor "je plek in Nederland". */
-  gestandaardiseerd: number[];
-  persoonsgewichten: number[];
-  /** Box 1 en box 3 per inkomensgroep nu (D-080). */
-  belasting: BelastingPerDeciel;
-}
+export type { BasisSamenvatting, UitkomstSamenvatting } from "./samenvatting.ts";
 
 export type Bericht =
   | { soort: "klaar"; basis: BasisSamenvatting }

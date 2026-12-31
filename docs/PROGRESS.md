@@ -317,7 +317,7 @@ Voorstellen 11 en 12 van 2 november 2026 (D-073).
 Plan van de eigenaar (31 december 2026), alle aanbevolen keuzes: zowel de verkiezingenpagina als het Scenariolab; een overzicht van alle partijen plus twee partijen naast elkaar; in het lab standaard tegen het basispad, met een knop voor 2026; het saldo tonen met uitleg.
 
 - [x] Fase 51: een andere zorgpremie door beleid telt mee in de bevolkingscijfers (D-119)
-- [ ] Fase 52: verkiezingenpagina met een overzicht van alle partijen en de blokken van het Scenariolab voor twee partijen naast elkaar
+- [x] Fase 52: verkiezingenpagina met een overzicht van alle partijen en de blokken van het Scenariolab voor twee partijen naast elkaar (D-120)
 - [ ] Fase 53: partijen in het Scenariolab onder "Begin bij een voorstel", tegen het basispad of 2026
 
 ## Open vragen voor de eigenaar

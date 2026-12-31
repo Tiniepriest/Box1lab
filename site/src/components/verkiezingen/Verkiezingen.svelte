@@ -8,6 +8,7 @@
     type Parameters,
     type Partij,
     type Verkiezing,
+    type Voorbeelden,
   } from "@box1lab/engine";
   import { euroVerschil, getal, miljard, procent, procentVerschil } from "../../lib/format.ts";
   import { SITUATIE_GEWIJZIGD, leesInvoer, voorbeeldInvoer } from "../../lib/opslag.ts";
@@ -18,25 +19,16 @@
   import JaarVergelijking from "../JaarVergelijking.svelte";
   import RegelWijzigingen from "../RegelWijzigingen.svelte";
   import type { RegelWijzigingen as Wijzigingen } from "../../lib/regelwijzigingen.ts";
-
-  interface Macro {
-    saldoMld: number;
-    armoede: number;
-    armoedeNu: number;
-    gini: number;
-    giniNu: number;
-    /** Plek van Nederland in de wereld op de Gini (1 = gelijkst), nu en met het plan, van `landen` landen. */
-    giniPlek: number;
-    giniPlekNu: number;
-    landen: number;
-    decielen: number[];
-  }
+  import type { Macro, VerkiezingData } from "../../lib/verkiezingen.ts";
+  import Vergelijking from "./Vergelijking.svelte";
 
   let {
     params,
     verkiezing,
     partijen,
     macro,
+    basispad,
+    voorbeelden,
     preview,
     vooraf = null,
     wijzigingen = null,
@@ -45,6 +37,8 @@
     verkiezing: Verkiezing;
     partijen: Partij[];
     macro: Record<string, Macro>;
+    basispad: VerkiezingData["basispad"];
+    voorbeelden: Voorbeelden;
     preview: boolean;
     /**
      * Basispad in volgend jaar (zoals het Belastingplan): eerst wat dat met jou doet ten opzichte van nu (stap 1),
@@ -67,8 +61,13 @@
   // Het voorbeeld verdient modaal van dit jaar, net als in de kolom ernaast.
   const voorbeeld = () => voorbeeldInvoer(vooraf?.huidig ?? params);
   let invoer = $state<Invoer>(voorbeeld());
+  let eigen = $state(false);
   $effect(() => {
-    const lees = () => (invoer = leesInvoer() ?? voorbeeld());
+    const lees = () => {
+      const eigenInvoer = leesInvoer();
+      eigen = eigenInvoer !== null;
+      invoer = eigenInvoer ?? voorbeeld();
+    };
     lees();
     window.addEventListener(SITUATIE_GEWIJZIGD, lees);
     return () => window.removeEventListener(SITUATIE_GEWIJZIGD, lees);
@@ -103,8 +102,8 @@
     return document === "programma" ? p.programma.url : (p.bronnen[document] ?? p.programma.url);
   }
 
-  let vergelijkA = $state(partijen[0]?.id ?? "");
-  let vergelijkB = $state(partijen[1]?.id ?? "");
+  const achteruit = (m: Macro) => m.uitkomst.winnaars[0]! + m.uitkomst.winnaars[1]!;
+  const vooruit = (m: Macro) => m.uitkomst.winnaars[3]! + m.uitkomst.winnaars[4]!;
 </script>
 
 <div class="verkiezingen">
@@ -203,6 +202,65 @@
         {/snippet}
       </Figuur>
     </div>
+
+    <section class="kaart" aria-labelledby="titel-op-een-rij">
+      <h2 id="titel-op-een-rij">Alle {W.meer} op een rij</h2>
+      <p class="notitie">
+        Voor Nederland, tegen het basispad. {verkiezing.cpb
+          ? "De koopkracht komt van het CPB, met het hele programma. De andere cijfers komen van Box1lab: alleen de maatregelen die we doorrekenen, zonder de dekking."
+          : "Alleen de maatregelen die we doorrekenen, zonder de dekking."}
+      </p>
+      <div class="tabel-wrap">
+        <table class="data op-een-rij">
+          <thead>
+            <tr>
+              <th>{W.Een}</th>
+              <th>Voor jou, per jaar</th>
+              {#if verkiezing.cpb}<th>Koopkracht (CPB)</th>{/if}
+              <th>Overheid per saldo</th>
+              <th>Achteruit</th>
+              <th>Vooruit</th>
+              <th>Onder de armoedegrens</th>
+              <th>Gini</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="basispad">
+              <td>Basispad</td>
+              <td class="num">–</td>
+              {#if verkiezing.cpb}<td class="num">{procentVerschil(verkiezing.cpb.basispad.koopkracht)}</td
+                >{/if}
+              <td class="num">–</td>
+              <td class="num">–</td>
+              <td class="num">–</td>
+              <td class="num">{procent(basispad.macro.armoede)}</td>
+              <td class="num">{getal(basispad.macro.gini, 3)}</td>
+            </tr>
+            {#each effecten as e (e.partij.id)}
+              {@const m = macro[e.partij.id]!}
+              <tr>
+                <td>{e.partij.naam}</td>
+                <td class="num">{euroVerschil(e.totaal)}</td>
+                {#if verkiezing.cpb}<td class="num"
+                    >{e.partij.cpb ? procentVerschil(e.partij.cpb.koopkracht) : "–"}</td
+                  >{/if}
+                <td class="num" class:achteruit={m.saldoMld < -0.05}>{miljard(m.saldoMld)}</td>
+                <td class="num achteruit">{getal(achteruit(m))}%</td>
+                <td class="num vooruit">{getal(vooruit(m))}%</td>
+                <td class="num">{procent(m.armoede)}</td>
+                <td class="num">{getal(m.gini, 3)}</td>
+              </tr>
+            {/each}
+          </tbody>
+        </table>
+      </div>
+      <p class="notitie">
+        Achteruit en vooruit: aandeel van alle personen met meer dan {getal(
+          params.methodiek.winnaarsGrenzen[2]!,
+        )}% verschil in besteedbaar inkomen. Een andere zorgpremie telt mee. Overheid: plus is meer inkomsten
+        of minder uitgaven. Hieronder kun je twee {W.meer} naast elkaar zetten.
+      </p>
+    </section>
 
     <section class="partijen" aria-label="Per {W.een}">
       {#each effecten as e (e.partij.id)}
@@ -337,85 +395,17 @@
       {/each}
     </section>
 
-    {#if partijen.length >= 2}
-      <section class="kaart">
-        <h2>Twee {W.meer} naast elkaar</h2>
-        <div class="vergelijk-keuze">
-          <label
-            >{W.Een} 1
-            <select bind:value={vergelijkA}
-              >{#each partijen as p (p.id)}<option value={p.id}>{p.naam}</option>{/each}</select
-            ></label
-          >
-          <label
-            >{W.Een} 2
-            <select bind:value={vergelijkB}
-              >{#each partijen as p (p.id)}<option value={p.id}>{p.naam}</option>{/each}</select
-            ></label
-          >
-        </div>
-        {#if vergelijkA && vergelijkB}
-          {@const a = effecten.find((x) => x.partij.id === vergelijkA)!}
-          {@const b = effecten.find((x) => x.partij.id === vergelijkB)!}
-          {@const ma = macro[vergelijkA]!}
-          {@const mb = macro[vergelijkB]!}
-          <div class="tabel-wrap">
-            <table class="data">
-              <thead><tr><th></th><th>{a.partij.naam}</th><th>{b.partij.naam}</th></tr></thead>
-              <tbody>
-                <tr
-                  ><td>Voor jouw huishouden, per jaar</td><td class="num">{euroVerschil(a.totaal)}</td><td
-                    class="num">{euroVerschil(b.totaal)}</td
-                  ></tr
-                >
-                {#if verkiezing.cpb && a.partij.cpb && b.partij.cpb}
-                  <tr
-                    ><td>Koopkracht per jaar, alle huishoudens (CPB)</td><td class="num"
-                      >{procentVerschil(a.partij.cpb.koopkracht)}</td
-                    ><td class="num">{procentVerschil(b.partij.cpb.koopkracht)}</td></tr
-                  >
-                  {#each verkiezing.cpb.groepen as g, i (g)}
-                    <tr
-                      ><td>{g} (CPB)</td><td class="num">{procentVerschil(a.partij.cpb.perGroep[i]!)}</td><td
-                        class="num">{procentVerschil(b.partij.cpb.perGroep[i]!)}</td
-                      ></tr
-                    >
-                  {/each}
-                {:else}
-                  <tr
-                    ><td>Overheid per saldo</td><td class="num">{miljard(ma.saldoMld)}</td><td class="num"
-                      >{miljard(mb.saldoMld)}</td
-                    ></tr
-                  >
-                  <tr
-                    ><td>Onder de armoedegrens</td><td class="num">{procent(ma.armoede)}</td><td class="num"
-                      >{procent(mb.armoede)}</td
-                    ></tr
-                  >
-                  <tr
-                    ><td>Gini</td><td class="num">{getal(ma.gini, 3)}</td><td class="num"
-                      >{getal(mb.gini, 3)}</td
-                    ></tr
-                  >
-                  <tr
-                    ><td>Gini: plek in de wereld</td><td class="num">{ma.giniPlek} van {ma.landen}</td><td
-                      class="num">{mb.giniPlek} van {mb.landen}</td
-                    ></tr
-                  >
-                  {#each ma.decielen as d, i (i)}
-                    <tr
-                      ><td>Inkomensgroep {i + 1}</td><td class="num">{procentVerschil(d)}</td><td class="num"
-                        >{procentVerschil(mb.decielen[i]!)}</td
-                      ></tr
-                    >
-                  {/each}
-                {/if}
-              </tbody>
-            </table>
-          </div>
-        {/if}
-      </section>
-    {/if}
+    <Vergelijking
+      {params}
+      {verkiezing}
+      {partijen}
+      {macro}
+      {basispad}
+      {voorbeelden}
+      {invoer}
+      {eigen}
+      woorden={W}
+    />
   {/if}
 
   <section class="kaart disclaimer" aria-label="Belangrijk">
@@ -568,17 +558,8 @@
   .tabel-wrap td:first-child {
     white-space: normal;
   }
-  .vergelijk-keuze {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 20px;
-    margin-bottom: 10px;
-  }
-  .vergelijk-keuze label {
-    max-width: 100%;
-  }
-  .vergelijk-keuze select {
-    max-width: 100%;
+  .op-een-rij .basispad td {
+    color: var(--muted);
   }
   .disclaimer ul {
     margin: 0;
