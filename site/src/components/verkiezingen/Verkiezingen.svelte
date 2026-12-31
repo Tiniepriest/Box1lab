@@ -1,9 +1,13 @@
 <script lang="ts">
   import {
     MODEL_VERSIE,
+    codeerScenario,
     effectVoorHuishouden,
     huishoudenUitInvoer,
     invoerSchema,
+    pasToe,
+    partijWijzigingen,
+    verschil,
     type Invoer,
     type Parameters,
     type Partij,
@@ -30,6 +34,7 @@
     basispad,
     voorbeelden,
     preview,
+    inLab = false,
     vooraf = null,
     wijzigingen = null,
   }: {
@@ -40,6 +45,8 @@
     basispad: VerkiezingData["basispad"];
     voorbeelden: Voorbeelden;
     preview: boolean;
+    /** Het Scenariolab kan de partijen van deze verkiezing openen (fase 53, D-121). */
+    inLab?: boolean;
     /**
      * Basispad in volgend jaar (zoals het Belastingplan): eerst wat dat met jou doet ten opzichte van nu (stap 1),
      * dan wat de partijen of routes daaraan veranderen (stap 2). D-064.
@@ -314,6 +321,15 @@
             <ul>
               {#each e.partij.niet_gemodelleerd as n (n)}<li>{n}</li>{/each}
             </ul>
+          {/if}
+
+          {#if inLab && e.partij.maatregelen.length}
+            <p>
+              <a
+                href={`${pad("lab")}#${codeerScenario(verschil(params, pasToe(params, partijWijzigingen(e.partij))), verkiezing.id)}`}
+                >Open {e.partij.naam} in het Scenariolab</a
+              >: bekijk alle grafieken en pas het programma zelf aan.
+            </p>
           {/if}
 
           <h3>Wat doet het voor Nederland?</h3>

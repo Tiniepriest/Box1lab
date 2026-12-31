@@ -312,13 +312,13 @@ Voorstellen 11 en 12 van 2 november 2026 (D-073).
 - [x] Open vragen uit de controle van PR #76 (D-115, "Open vragen"): alle zeven besloten en uitgewerkt (D-118)
 - [x] Vier-ogen-principe: controle door een onafhankelijke AI-agent (D-116)
 
-## Fasen 51–53: partijen vergelijken zoals in het Scenariolab — bezig
+## Fasen 51–53: partijen vergelijken zoals in het Scenariolab
 
 Plan van de eigenaar (31 december 2026), alle aanbevolen keuzes: zowel de verkiezingenpagina als het Scenariolab; een overzicht van alle partijen plus twee partijen naast elkaar; in het lab standaard tegen het basispad, met een knop voor 2026; het saldo tonen met uitleg.
 
 - [x] Fase 51: een andere zorgpremie door beleid telt mee in de bevolkingscijfers (D-119)
 - [x] Fase 52: verkiezingenpagina met een overzicht van alle partijen en de blokken van het Scenariolab voor twee partijen naast elkaar (D-120)
-- [ ] Fase 53: partijen in het Scenariolab onder "Begin bij een voorstel", tegen het basispad of 2026
+- [x] Fase 53: partijen in het Scenariolab onder "Begin bij een voorstel", tegen het basispad of 2026 (D-121)
 
 ## Open vragen voor de eigenaar
 

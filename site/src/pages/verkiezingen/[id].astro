@@ -7,7 +7,13 @@ import { JAAR, pad, params as nu, voorbeelden } from "../../lib/data.ts";
 import { nogNietOfficieel } from "../../lib/secties.ts";
 import { pensioenHulp } from "../../lib/basis.ts";
 import { regelWijzigingen } from "../../lib/regelwijzigingen.ts";
-import { PREVIEW, verkiezingData, verkiezingIds, type VerkiezingData } from "../../lib/verkiezingen.ts";
+import {
+  PREVIEW,
+  labVerkiezingen,
+  verkiezingData,
+  verkiezingIds,
+  type VerkiezingData,
+} from "../../lib/verkiezingen.ts";
 
 export function getStaticPaths() {
   return verkiezingIds.map((id) => ({ params: { id }, props: { data: verkiezingData(id) } }));
@@ -65,6 +71,7 @@ const datum = new Date(verkiezing.datum).toLocaleDateString("nl-NL", {
       {vooraf}
       {wijzigingen}
       preview={PREVIEW}
+      inLab={labVerkiezingen.some((v) => v.id === verkiezing.id)}
     />
   </div>
 </Base>

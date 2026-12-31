@@ -5,6 +5,7 @@
     invoerSchema,
     pasToe,
     statisch,
+    verschilBesteedbaar,
     type Invoer,
     type Parameters,
     type Wijziging,
@@ -24,6 +25,7 @@
     scenario,
     wijzigingen,
     situatie,
+    nuNaam = "Nu",
   }: {
     params: Parameters;
     /** Het scenario als parameterset (lab) ... */
@@ -32,6 +34,8 @@
     wijzigingen?: Wijziging[];
     /** De situatie uit de kolom op dezelfde pagina; zonder deze lezen we hem uit de browser. */
     situatie?: { invoer: Invoer; eigen: boolean };
+    /** Kop van de kolom waarmee je vergelijkt, bijvoorbeeld "Basispad" in het Scenariolab (D-121). */
+    nuNaam?: string;
   } = $props();
 
   let bewaard = $state<Invoer | null>(null);
@@ -54,7 +58,8 @@
     const a = berekenHuishouden(h, params);
     // Statisch: je bruto inkomen is wat je invult; het gedragseffect hoort bij de bevolkingscijfers.
     const b = nieuw === params ? a : berekenHuishouden(h, statisch(nieuw), params);
-    return { a, b, d: b.besteedbaar - a.besteedbaar };
+    // Een andere zorgpremie door beleid telt mee in het verschil (D-119), maar niet in "Te besteden" (D-093).
+    return { a, b, d: verschilBesteedbaar(a, b) };
   });
   /*
    * De regels van het overzicht, zo dat ze optellen tot "Te besteden". Een regel die nu en hiermee 0 is, valt weg,
@@ -102,7 +107,7 @@
       {/if}
     </p>
     <table class="data">
-      <thead><tr><th>Per jaar</th><th>Nu</th><th>Hiermee</th></tr></thead>
+      <thead><tr><th>Per jaar</th><th>{nuNaam}</th><th>Hiermee</th></tr></thead>
       <tbody>
         {#each regels as r (r.label)}
           <tr
@@ -116,8 +121,21 @@
             >{euro(uitkomst.b.besteedbaar)}</td
           ></tr
         >
+        {#if uitkomst.a.zorgpremie !== uitkomst.b.zorgpremie}
+          <tr
+            ><td>Premie zorgverzekering</td><td class="num">{euro(uitkomst.a.zorgpremie)}</td><td class="num"
+              >{euro(uitkomst.b.zorgpremie)}</td
+            ></tr
+          >
+        {/if}
       </tbody>
     </table>
+    {#if uitkomst.a.zorgpremie !== uitkomst.b.zorgpremie}
+      <p class="notitie">
+        De premie van de zorgverzekering zit niet in "Te besteden", maar verandert hier door het plan. Daarom
+        telt het verschil in de premie mee in wat je meer of minder overhoudt.
+      </p>
+    {/if}
   {/if}
   <button type="button" class:primair={!ingevuld} onclick={openSituatie}>
     {ingevuld ? "Pas je situatie aan" : "Vul je situatie in"}

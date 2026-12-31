@@ -3,6 +3,7 @@ import {
   aandeelOnder,
   aandeelUitVerdeling,
   aowPerJaar,
+  basisVanScenario,
   berekenHuishouden,
   codeerScenario,
   decodeerScenario,
@@ -160,6 +161,15 @@ describe("scenariocode", () => {
   it("heen en terug geeft dezelfde wijzigingen", () => {
     expect(decodeerScenario(codeerScenario(w), p)).toEqual(w);
     expect(decodeerScenario("#" + codeerScenario(w), p)).toEqual(w);
+  });
+  it("een code kan een basispad noemen; zonder blijft hij werken zoals eerst (D-121)", () => {
+    const met = codeerScenario(w, "tweede-kamer-2025");
+    expect(basisVanScenario(met)).toBe("tweede-kamer-2025");
+    expect(basisVanScenario("#" + met)).toBe("tweede-kamer-2025");
+    expect(decodeerScenario(met, p)).toEqual(w);
+    expect(basisVanScenario(codeerScenario(w))).toBeNull();
+    expect(basisVanScenario("!!!")).toBeNull();
+    expect(codeerScenario(w)).toBe(codeerScenario(w, undefined));
   });
   it("de code bevat alleen tekens die veilig zijn in een link", () => {
     expect(codeerScenario(w)).toMatch(/^[A-Za-z0-9_-]+$/);

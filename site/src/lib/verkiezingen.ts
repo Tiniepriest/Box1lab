@@ -3,6 +3,7 @@
  * macrobeeld per partij uitrekenen op de volledige populatie.
  */
 import {
+  alsWijzigingen,
   belastingPerDeciel,
   giniWereldPlek,
   maakBasis,
@@ -14,6 +15,7 @@ import {
   type Parameters,
   type Partij,
   type Verkiezing,
+  type Wijziging,
 } from "@box1lab/engine";
 import { laadParameters, laadPopulatie, laadVerkiezing, laadVerkiezingen } from "@box1lab/engine/node";
 import { basis } from "./basis.ts";
@@ -95,4 +97,50 @@ export function verkiezingData(id: string): VerkiezingData {
 export const verkiezingIds = laadVerkiezingen().filter((id) => {
   const { verkiezing, partijen } = laadVerkiezing(id, PREVIEW);
   return verkiezing.aangenomen || partijen.length > 0;
+});
+
+/** Een verkiezing zoals het Scenariolab haar kan openen (fase 53, D-121). */
+export interface LabVerkiezing {
+  id: string;
+  naam: string;
+  /** Het jaar waarvan het basispad de regels neemt. */
+  jaar: number;
+  /** Parameters van het basispad: daartegen rekent het lab als je een partij kiest. */
+  params: Parameters;
+  partijen: {
+    id: string;
+    naam: string;
+    wijzigingen: Wijziging[];
+    /** Per maatregel de omschrijving en de parameters, om te zeggen wat je niet met een knop kunt instellen. */
+    maatregelen: { omschrijving: string; parameters: string[] }[];
+  }[];
+}
+
+/**
+ * Verkiezingen met echte partijen (geen akkoord, geen voorbeeld) die het Scenariolab als voorstel aanbiedt. Het
+ * basispad volgt dezelfde regel als op de verkiezingenpagina.
+ */
+export const labVerkiezingen: LabVerkiezing[] = verkiezingIds.flatMap((id) => {
+  const { verkiezing, partijen, params: basispad } = laadVerkiezing(id, PREVIEW);
+  if (verkiezing.soort === "akkoord" || verkiezing.fictief || partijen.length === 0) return [];
+  const jaar = verkiezing.basispad.jaar;
+  const p =
+    verkiezing.basispad.wijzigingen.length > 0 ? basispad : jaar === JAAR ? params : laadParameters(jaar);
+  return [
+    {
+      id,
+      naam: verkiezing.menu ?? verkiezing.naam,
+      jaar,
+      params: p,
+      partijen: partijen.map((x) => ({
+        id: x.id,
+        naam: x.naam,
+        wijzigingen: partijWijzigingen(x),
+        maatregelen: x.maatregelen.map((m) => ({
+          omschrijving: m.omschrijving,
+          parameters: alsWijzigingen(m).map((w) => w.parameter),
+        })),
+      })),
+    },
+  ];
 });

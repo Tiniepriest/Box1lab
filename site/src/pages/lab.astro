@@ -5,6 +5,7 @@ import MeldFout from "../components/MeldFout.astro";
 import Base from "../layouts/Base.astro";
 import { giniLanden, kalibratie, labKnoppen, pad, params, presets, voorbeelden } from "../lib/data.ts";
 import { pensioenHulp } from "../lib/basis.ts";
+import { labVerkiezingen } from "../lib/verkiezingen.ts";
 ---
 
 <Base
@@ -28,6 +29,7 @@ import { pensioenHulp } from "../lib/basis.ts";
     {voorbeelden}
     {giniLanden}
     {pensioenHulp}
+    verkiezingen={labVerkiezingen}
   />
   <MeldFout />
 </Base>

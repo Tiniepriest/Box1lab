@@ -10,6 +10,7 @@ export type { BasisSamenvatting, UitkomstSamenvatting } from "./samenvatting.ts"
 
 export type Bericht =
   | { soort: "klaar"; basis: BasisSamenvatting }
+  | { soort: "basis"; id: number; basis: BasisSamenvatting }
   | { soort: "uitkomst"; id: number; uitkomst: UitkomstSamenvatting }
   | { soort: "neutraal"; id: number; oplossing: Oplossing }
   | { soort: "fout"; id?: number; melding: string };
@@ -36,7 +37,8 @@ export function startRekenen(
       if (!w) return;
       wachtend.delete(b.id!);
       if (b.soort === "fout") w.fout(new Error(b.melding));
-      else w.goed((b.soort === "uitkomst" ? b.uitkomst : b.oplossing) as never);
+      else
+        w.goed((b.soort === "uitkomst" ? b.uitkomst : b.soort === "basis" ? b.basis : b.oplossing) as never);
     };
   });
   werker.postMessage({ soort: "start", url, params: kopie(params), kalibratie: kopie(kalibratie) });
@@ -51,20 +53,33 @@ function vraag<T>(bericht: Record<string, unknown>): Promise<T> {
   });
 }
 
+/** De basis "nu" is het huidige jaar; een andere sleutel is het basispad van een verkiezing (fase 53, D-121). */
+export const NU = "nu";
+
+/** Bouwt (één keer per sleutel) een basis om tegen te rekenen, en geeft de samenvatting. */
+export async function kiesBasis(sleutel: string, params: Parameters): Promise<BasisSamenvatting> {
+  await klaar;
+  return vraag<BasisSamenvatting>({ soort: "basis", sleutel, params: kopie(params) });
+}
+
 let laatsteSimulatie = 0;
 
 /** Rekent een scenario door. Geeft null als er inmiddels een nieuwere vraag is gesteld. */
-export async function simuleerScenario(params: Parameters): Promise<UitkomstSamenvatting | null> {
+export async function simuleerScenario(
+  params: Parameters,
+  sleutel: string = NU,
+): Promise<UitkomstSamenvatting | null> {
   await klaar;
   const mijn = ++laatsteSimulatie;
-  const u = await vraag<UitkomstSamenvatting>({ soort: "simuleer", params: kopie(params) });
+  const u = await vraag<UitkomstSamenvatting>({ soort: "simuleer", sleutel, params: kopie(params) });
   return mijn === laatsteSimulatie ? u : null;
 }
 
 export async function maakBudgetneutraal(
   params: Parameters,
   via: "vrijstelling" | "tarieven",
+  sleutel: string = NU,
 ): Promise<Oplossing> {
   await klaar;
-  return vraag<Oplossing>({ soort: "neutraal", params: kopie(params), via });
+  return vraag<Oplossing>({ soort: "neutraal", sleutel, params: kopie(params), via });
 }
