@@ -41,6 +41,17 @@ export interface PersoonKenmerken {
   alleenstaand: boolean;
   /** Krijgt de inkomensafhankelijke combinatiekorting (werkende ouder met jong kind). */
   combinatiekorting: boolean;
+  /**
+   * Rol in het huishouden, voor schijven per rol (`box1.schijvenPerRol`, alleen in scenario's). Ontbreekt het, dan
+   * "alleenstaand" zonder partner en anders "meestverdiener".
+   */
+  rol?: Rol;
+}
+
+export type Rol = "alleenstaand" | "meestverdiener" | "minstverdiener";
+
+export function rolVan(k: PersoonKenmerken): Rol {
+  return k.rol ?? (k.alleenstaand ? "alleenstaand" : "meestverdiener");
 }
 
 export interface Kortingen {

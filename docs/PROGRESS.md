@@ -305,7 +305,8 @@ Voorstellen 11 en 12 van 2 november 2026 (D-073).
 ## Fase 47: test met echte partijen (Tweede Kamer 2025) — bezig
 
 - [x] BBB, CDA, ChristenUnie, D66, GroenLinks-PvdA, NSC en VVD volgens Keuzes in Kaart 2027-2030, als concept (D-115)
-- [ ] SGP, Volt en JA21: eerst engine uitbreiden
+- [x] SGP, Volt en JA21, met zes nieuwe onderdelen in de engine: kinderbijdrage, draagkrachtkorting, splitsing, schijven per rol, huishoudtoelage en een los belast eigenwoningforfait (D-115)
+- [ ] Verschil met het CPB bij JA21 (schijven en kortingen samen, ongeveer € 18 miljard; D-115): uitzoeken of laten staan, besluit van de eigenaar
 - [ ] Besluit van de eigenaar over het vier-ogen-principe en publicatie
 
 ## Open vragen voor de eigenaar

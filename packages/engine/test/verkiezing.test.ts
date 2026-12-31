@@ -2,15 +2,30 @@ import { describe, expect, it } from "vitest";
 import {
   alsWijzigingen,
   berekenHuishouden,
+  draagkrachtkorting,
   effectVoorHuishouden,
+  eigenWoningSaldo,
+  heffingVoorKortingen,
+  huishoudtoelage,
+  kinderbijdrage,
   maakBasis,
   maakHuishouden,
   pasToe,
   partijWijzigingen,
   simuleer,
+  splitsingsVerschil,
   valideerPartij,
+  verzilverbareKorting,
+  type Huishouden,
+  type PersoonKenmerken,
 } from "../src/index.ts";
-import { laadKalibratie, laadParameters, laadPopulatie, laadVerkiezing } from "../src/node/index.ts";
+import {
+  laadKalibratie,
+  laadParameters,
+  laadPopulatie,
+  laadVerkiezing,
+  laadVoorbeelden,
+} from "../src/node/index.ts";
 
 const p = laadParameters(2026);
 
@@ -138,9 +153,13 @@ describe("Tweede Kamerverkiezing 2025 (D-115)", () => {
       "ChristenUnie",
       "D66",
       "GroenLinks-PvdA",
+      "JA21",
       "NSC",
+      "SGP",
+      "Volt",
       "VVD",
     ]);
+    expect(partijen.every((x) => x.status === "concept")).toBe(true);
   });
 
   it("het basispad heeft de tarieven die het CPB noemt", () => {
@@ -223,5 +242,179 @@ describe("Tweede Kamerverkiezing 2025 (D-115)", () => {
     );
     expect(u.saldoMld).toBeGreaterThan(-4.8);
     expect(u.saldoMld).toBeLessThan(-3.8);
+  });
+});
+
+describe("Tweede Kamerverkiezing 2025: SGP, Volt en JA21 (toetsgevallen uit het handoff-document, D-115)", () => {
+  const { partijen, params } = laadVerkiezing("tweede-kamer-2025", true);
+  const metPartij = (id: string) => pasToe(params, partijWijzigingen(partijen.find((x) => x.id === id)!));
+  const sgp = metPartij("sgp");
+  const volt = metPartij("volt");
+  const ja21 = metPartij("ja21");
+  const persoon = (aow = false): PersoonKenmerken => ({
+    werkt: true,
+    aow,
+    alleenstaand: false,
+    combinatiekorting: false,
+  });
+  /** Een paar of alleenstaande zonder pensioenpremie, met deze bruto inkomens. */
+  const huishouden = (inkomens: number[], kinderen: number[] = []): Huishouden => ({
+    leden: inkomens.map((inkomen) => ({ inkomen, soort: "werk", uitkering: 0 })),
+    partners: inkomens.length === 2,
+    kinderen,
+    huurPerMaand: 0,
+    hypotheekrente: 0,
+    woz: 0,
+    kinderopvang: [],
+    vermogen: 0,
+  });
+
+  it("de nieuwe onderdelen doen niets in de huidige wet", () => {
+    for (const jaar of [2026, 2027]) {
+      const pj = laadParameters(jaar);
+      for (const v of laadVoorbeelden().huishoudens) {
+        const r = berekenHuishouden(maakHuishouden(v.invoer, pj), pj);
+        expect([r.kinderbijdrage, r.draagkrachtkorting, r.huishoudtoelage]).toEqual([0, 0, 0]);
+      }
+    }
+    const paar = huishouden([90000, 0], [3]);
+    expect(berekenHuishouden(paar, params).belasting).toBeCloseTo(
+      berekenHuishouden(paar, pasToe(params, [{ parameter: "box1.splitsing", zet: "uit" }])).belasting,
+      9,
+    );
+  });
+
+  it("SGP: kinderbijdrage, met afbouw per kind, vermogenstoets en het dubbele voor een alleenstaande ouder", () => {
+    expect(kinderbijdrage(29000, [3, 8], true, 0, sgp)).toBeCloseTo(13270, 6);
+    expect(kinderbijdrage(60000, [3, 8], true, 0, sgp)).toBeCloseTo(10712.5, 6);
+    expect(kinderbijdrage(60000, [3, 8], true, 105000, sgp)).toBeCloseTo(6200, 6);
+    expect(kinderbijdrage(60000, [3, 8], true, 104999, sgp)).toBeCloseTo(10712.5, 6);
+    expect(kinderbijdrage(29000, [3, 8], false, 0, sgp)).toBeCloseTo(26540, 6);
+    // Het variabele deel stopt bij nul; het vaste deel blijft.
+    expect(kinderbijdrage(500000, [3, 8], true, 0, sgp)).toBeCloseTo(6200, 6);
+    // Vanaf 18 jaar telt een kind niet meer mee; een kind van 4 krijgt € 1.143 extra.
+    expect(kinderbijdrage(29000, [18], true, 0, sgp)).toBe(0);
+    expect(kinderbijdrage(29000, [4], true, 0, sgp)).toBeCloseTo(3100 + 5030 + 1143, 6);
+  });
+
+  it("SGP: draagkrachtkorting per huishouden, met eigen bedragen voor gepensioneerden", () => {
+    expect(draagkrachtkorting(80000, true, 0, false, sgp)).toBeCloseTo(4530.47, 2);
+    expect(draagkrachtkorting(200000, true, 0, false, sgp)).toBeCloseTo(2601.97, 2);
+    expect(draagkrachtkorting(80000, false, 0, false, sgp)).toBeCloseTo(2670.47, 2);
+    expect(draagkrachtkorting(80000, true, 1, false, sgp)).toBeCloseTo(1666.75, 2);
+    // Eén van de twee gepensioneerd: het gemiddelde. Met bijstand: niets.
+    expect(draagkrachtkorting(80000, true, 0.5, false, sgp)).toBeCloseTo((4530.47 + 1666.75) / 2, 2);
+    expect(draagkrachtkorting(20000, false, 0, true, sgp)).toBe(0);
+  });
+
+  it("SGP: de draagkrachtkorting wordt niet uitbetaald", () => {
+    const r = berekenHuishouden(huishouden([12000]), sgp, params);
+    expect(r.draagkrachtkorting).toBeLessThan(4340);
+    expect(r.belasting).toBeCloseTo(0, 6);
+  });
+
+  it("SGP: splitsing, € 90.000 en € 0: heffing vóór kortingen € 31.821,57 in plaats van € 33.511,10", () => {
+    const delen = [90000, 0].map((inkomen) => ({ inkomen, posten: [], k: persoon() }));
+    const zonder = delen.reduce((s, d) => s + heffingVoorKortingen(d.inkomen, sgp, false), 0);
+    const verschil = splitsingsVerschil(delen, sgp);
+    expect(zonder).toBeCloseTo(33511.1, 2);
+    expect(zonder + verschil[0]! + verschil[1]!).toBeCloseTo(31821.57, 2);
+    // In het huishouden: dezelfde besparing.
+    const zonderSplitsing = pasToe(sgp, [{ parameter: "box1.splitsing", zet: "uit" }]);
+    const paar = huishouden([90000, 0]);
+    expect(
+      berekenHuishouden(paar, zonderSplitsing, params).belasting -
+        berekenHuishouden(paar, sgp, params).belasting,
+    ).toBeCloseTo(33511.1 - 31821.57, 1);
+  });
+
+  it("Volt: belasting per rol (alleenstaand, meestverdiener, minstverdiener)", () => {
+    const tabel: [number, number, number, number][] = [
+      [20000, 578.34, 578.34, 578.34],
+      [30000, 5400.25, 3662.11, 2770.94],
+      [48000, 15531.94, 14696.11, 10735.7],
+      [80000, 32778.06, 32193.47, 27933.5],
+      [150000, 72425.26, 70410.79, 66150.82],
+    ];
+    for (const [inkomen, alleen, meest, minst] of tabel) {
+      expect(heffingVoorKortingen(inkomen, volt, false, "alleenstaand")).toBeCloseTo(alleen, 2);
+      expect(heffingVoorKortingen(inkomen, volt, false, "meestverdiener")).toBeCloseTo(meest, 2);
+      expect(heffingVoorKortingen(inkomen, volt, false, "minstverdiener")).toBeCloseTo(minst, 2);
+      // AOW'ers betalen hetzelfde.
+      expect(heffingVoorKortingen(inkomen, volt, true, "alleenstaand")).toBeCloseTo(alleen, 2);
+    }
+  });
+
+  it("Volt: in een huishouden krijgt het hoogste inkomen de tarieven van de meestverdiener", () => {
+    const belasting = (inkomens: number[]) => berekenHuishouden(huishouden(inkomens), volt, params).belasting;
+    const toelage = 3240 + 2 * 1262;
+    expect(belasting([48000, 30000])).toBeCloseTo(14696.11 + 2770.94 - toelage, 2);
+    expect(belasting([30000, 48000])).toBeCloseTo(14696.11 + 2770.94 - toelage, 2);
+    // Gelijke inkomens: de eerste is de meestverdiener.
+    expect(belasting([30000, 30000])).toBeCloseTo(3662.11 + 2770.94 - toelage, 2);
+    expect(belasting([30000])).toBeCloseTo(5400.25 - 3240 - 1262, 2);
+  });
+
+  it("Volt: huishoudtoelage, los van het inkomen", () => {
+    expect(verzilverbareKorting(1, [], false, volt)).toBeCloseTo(4502, 6);
+    expect(verzilverbareKorting(2, [], true, volt)).toBeCloseTo(5764, 6);
+    expect(verzilverbareKorting(2, [3, 9], true, volt)).toBeCloseTo(12038, 6);
+    expect(verzilverbareKorting(1, [3, 9], false, volt)).toBeCloseTo(14750, 6);
+  });
+
+  it("JA21: drie schijven met een belastingvrije voet, en splitsing alleen voor partners met kinderen", () => {
+    expect(heffingVoorKortingen(30000, ja21, false)).toBeCloseTo(3900, 6);
+    expect(heffingVoorKortingen(48000, ja21, false)).toBeCloseTo(10920, 6);
+    expect(heffingVoorKortingen(80000, ja21, false)).toBeCloseTo(25050, 6);
+    const delen = [80000, 0].map((inkomen) => ({ inkomen, posten: [], k: persoon() }));
+    const verschil = splitsingsVerschil(delen, ja21);
+    expect(heffingVoorKortingen(80000, ja21, false) + verschil[0]! + verschil[1]!).toBeCloseTo(15600, 6);
+    const belasting = (kinderen: number[]) =>
+      berekenHuishouden(huishouden([80000, 0], kinderen), ja21, params).belasting +
+      berekenHuishouden(huishouden([80000, 0], kinderen), ja21, params).huishoudtoelage;
+    expect(belasting([5])).toBeCloseTo(15600, 6);
+    expect(belasting([])).toBeCloseTo(25050, 6);
+    expect(belasting([18])).toBeCloseTo(25050, 6);
+  });
+
+  it("JA21: huishoudtoelage per persoon, aflopend met het inkomen", () => {
+    expect(huishoudtoelage(25000, [false], [], false, ja21)).toBeCloseTo(7700, 6);
+    expect(huishoudtoelage(37500, [false], [], false, ja21)).toBeCloseTo(3850, 6);
+    expect(huishoudtoelage(40000, [false, false], [2, 7], true, ja21)).toBeCloseTo(15950, 6);
+    expect(huishoudtoelage(65000, [false, false], [2, 7], true, ja21)).toBeCloseTo(8662.5, 6);
+    expect(huishoudtoelage(40000, [false], [2, 7], false, ja21)).toBeCloseTo(11330, 6);
+    expect(huishoudtoelage(52500, [true, true], [], true, ja21)).toBeCloseTo(7700, 6);
+    expect(huishoudtoelage(25000, [true], [], false, ja21)).toBeCloseTo(12100, 6);
+    // Een kind van 18 telt als kind, van 19 niet.
+    expect(huishoudtoelage(0, [false], [18], false, ja21)).toBeCloseTo(7700 + 3850, 6);
+    expect(huishoudtoelage(0, [false], [19], false, ja21)).toBeCloseTo(7700, 6);
+    expect(huishoudtoelage(200000, [false, false], [2], true, ja21)).toBe(0);
+  });
+
+  it("JA21: het inkomen voor de toelage is netto, plus box 3 en 5% van de WOZ-waarde", () => {
+    const h = { ...huishouden([30000]), woz: 300000, hypotheekrente: 0 };
+    const r = berekenHuishouden(h, ja21, params);
+    const netto = r.bruto - r.pensioenpremie - (r.belasting + r.huishoudtoelage) - r.zvw;
+    expect(r.huishoudtoelage).toBeCloseTo(
+      huishoudtoelage(netto + 0.05 * 300000, [false], [], false, ja21),
+      6,
+    );
+  });
+
+  it("JA21: forfait boven € 500.000 apart belast tegen 47,5%; de rente blijft aftrekbaar", () => {
+    expect(eigenWoningSaldo(0, 400000, ja21)).toMatchObject({ forfait: 0, losseHeffing: 0, saldo: 0 });
+    expect(eigenWoningSaldo(5000, 600000, ja21)).toMatchObject({
+      forfait: 1000,
+      hillenAftrek: 0,
+      saldo: -5000,
+    });
+    expect(eigenWoningSaldo(5000, 600000, ja21).losseHeffing).toBeCloseTo(475, 6);
+    const h = { ...huishouden([60000]), woz: 600000 };
+    const zonderWoning = berekenHuishouden(huishouden([60000]), ja21, params);
+    const r = berekenHuishouden(h, ja21, params);
+    expect(r.eigenWoning).toBeCloseTo(-475, 6);
+    expect(
+      r.belasting + r.huishoudtoelage - (zonderWoning.belasting + zonderWoning.huishoudtoelage),
+    ).toBeCloseTo(475, 6);
   });
 });

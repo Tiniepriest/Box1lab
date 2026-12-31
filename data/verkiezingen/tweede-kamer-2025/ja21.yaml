@@ -1,0 +1,200 @@
+# JA21: Tweede Kamerverkiezing 2025, volgens het CPB. Concept: nog niet door een tweede persoon gecontroleerd.
+id: ja21
+naam: "JA21"
+programma:
+  titel: "CPB, Keuzes in Kaart 2027-2030, bijlage met maatregelen per partij"
+  url: https://www.cpb.nl/system/files/cpbmedia/H13_Bijlagen%20per%20partij.pdf
+  geraadpleegd: 2026-12-31
+bronnen:
+  CPB: https://www.cpb.nl/system/files/cpbmedia/H13_Bijlagen%20per%20partij.pdf
+status: concept
+cpb:
+  koopkracht: 1.1
+  perGroep: [2.7, 1.6, 0.4, 0.5, 1.3]
+  armoede: 2.6
+maatregelen:
+  # CPB-code: JA21_142
+  - id: huishoudtoelage
+    omschrijving: "Huishoudtoelage per persoon: hoogstens € 7.700 voor een alleenstaande, € 3.850 per volwassene met een partner, € 12.100 of € 7.700 voor AOW'ers, € 4.400 per kind tot 4 jaar en € 3.850 per kind van 4 tot en met 18 jaar; aflopend met het inkomen"
+    categorie: toeslagen
+    wijzigingen:
+      - {
+          parameter: huishoudtoelage.volwassene,
+          wijziging: { type: zet, waarde: { "alleenstaand": 7700, "partners": 3850 } },
+        }
+      - {
+          parameter: huishoudtoelage.aow,
+          wijziging: { type: zet, waarde: { "alleenstaand": 12100, "partners": 7700 } },
+        }
+      - {
+          parameter: huishoudtoelage.kinderen,
+          wijziging:
+            {
+              type: zet,
+              waarde: [{ "totLeeftijd": 4, "bedrag": 4400 }, { "totLeeftijd": 19, "bedrag": 3850 }],
+            },
+        }
+      - {
+          parameter: huishoudtoelage.afbouw,
+          wijziging:
+            {
+              type: zet,
+              waarde:
+                {
+                  "volwassene":
+                    {
+                      "alleenstaand": { "van": 25000, "tot": 50000 },
+                      "partners": { "van": 45000, "tot": 85000 },
+                    },
+                  "aow":
+                    {
+                      "alleenstaand": { "van": 25000, "tot": 50000 },
+                      "partners": { "van": 35000, "tot": 70000 },
+                    },
+                  "kinderen":
+                    {
+                      "alleenstaand": { "van": 45000, "tot": 85000 },
+                      "partners": { "van": 40000, "tot": 100000 },
+                    },
+                },
+            },
+        }
+      - { parameter: huishoudtoelage.wozPercentage, wijziging: { type: zet, waarde: 5 } }
+    bron: { document: CPB, pagina: 296 }
+    zekerheid: middel
+    toelichting: "Elk bedrag is vol tot een ondergrens en loopt daarna in een rechte lijn af naar nul. Het inkomen daarvoor is wat het huishouden netto verdient (bruto min pensioenpremie, belasting en Zvw-bijdrage, zonder de toelage zelf), plus het inkomen uit box 3, plus 5% van de WOZ-waarde als je een koophuis hebt. Kinderen van 19 jaar en ouder die thuis wonen, krijgen bij ons geen toelage; het CPB zegt alleen dat er een toelage is per lid van het huishouden."
+  # CPB-code: JA21_101
+  - id: drie-schijven
+    omschrijving: "0% tot € 20.000, 39% tot € 50.000, 44,5% tot € 100.000 en 47,5% daarboven"
+    categorie: belasting
+    wijzigingen:
+      - {
+          parameter: box1.schijven,
+          wijziging:
+            {
+              type: zet,
+              waarde:
+                [
+                  { "tot": 20000, "tarief": 0 },
+                  { "tot": 50000, "tarief": 39.0 },
+                  { "tot": 100000, "tarief": 44.5 },
+                  { "tot": null, "tarief": 47.5 },
+                ],
+            },
+        }
+    bron: { document: CPB, pagina: 303 }
+    zekerheid: hoog
+  # CPB-code: JA21_101
+  - id: splitsing
+    omschrijving: "Partners met kinderen mogen hun belastbaar inkomen optellen en ieder belasting betalen over de helft"
+    categorie: belasting
+    wijzigingen:
+      - { parameter: box1.splitsing, wijziging: { type: zet, waarde: partnersMetKinderen } }
+    bron: { document: CPB, pagina: 303 }
+    zekerheid: hoog
+    toelichting: "We splitsen alleen als dat minder belasting geeft, en alleen met een kind jonger dan 18 jaar."
+  # CPB-code: JA21_101
+  - id: premies-volksverzekeringen
+    omschrijving: "Premies volksverzekeringen afgeschaft: de schijven zijn de hele belasting, ook voor AOW'ers"
+    categorie: belasting
+    wijzigingen:
+      - { parameter: box1.aowVerlagingEersteSchijf, wijziging: { type: zet, waarde: 0 } }
+      - { parameter: box1.premieVolksverzekeringen, wijziging: { type: zet, waarde: 0 } }
+    bron: { document: CPB, pagina: 303 }
+    zekerheid: hoog
+  # CPB-code: JA21_103 tot en met 107
+  - id: heffingskortingen
+    omschrijving: "Algemene heffingskorting, arbeidskorting, ouderenkorting, alleenstaande-ouderenkorting en combinatiekorting afgeschaft"
+    categorie: belasting
+    wijzigingen:
+      - { parameter: heffingskortingen.algemeen.niveau, wijziging: { type: zet, waarde: 0 } }
+      - { parameter: heffingskortingen.arbeid.niveau, wijziging: { type: zet, waarde: 0 } }
+      - { parameter: heffingskortingen.ouderen.niveau, wijziging: { type: zet, waarde: 0 } }
+      - { parameter: heffingskortingen.alleenstaandeOuderen.niveau, wijziging: { type: zet, waarde: 0 } }
+      - { parameter: heffingskortingen.combinatie.niveau, wijziging: { type: zet, waarde: 0 } }
+    bron: { document: CPB, pagina: 304 }
+    zekerheid: hoog
+  # CPB-code: JA21_145 tot en met 149
+  - id: toeslagen
+    omschrijving: "Zorgtoeslag, huurtoeslag, kinderopvangtoeslag, kinderbijslag en kindgebonden budget afgeschaft"
+    categorie: toeslagen
+    wijzigingen:
+      - { parameter: toeslagen.zorgtoeslag.niveau, wijziging: { type: zet, waarde: 0 } }
+      - { parameter: toeslagen.huurtoeslag.niveau, wijziging: { type: zet, waarde: 0 } }
+      - { parameter: toeslagen.kinderopvangtoeslag.niveau, wijziging: { type: zet, waarde: 0 } }
+      - { parameter: kinderbijslag.niveau, wijziging: { type: zet, waarde: 0 } }
+      - { parameter: toeslagen.kindgebondenBudget.niveau, wijziging: { type: zet, waarde: 0 } }
+    bron: { document: CPB, pagina: 297 }
+    zekerheid: hoog
+  # CPB-code: JA21_151
+  - id: aow
+    omschrijving: "Netto AOW 1% lager dan zonder nieuw beleid"
+    categorie: uitkeringen
+    wijzigingen:
+      - { parameter: uitkeringen.nettoKoppeling.aow, wijziging: { type: zet, waarde: true } }
+      - { parameter: uitkeringen.niveau.aow, wijziging: { type: zet, waarde: 99 } }
+    bron: { document: CPB, pagina: 297 }
+    zekerheid: hoog
+    toelichting: "De AOW gaat eerst zoveel omhoog of omlaag dat je er netto hetzelfde aan overhoudt als nu, en wordt dan 1% lager."
+  # Geen CPB-code: het CPB noemt bij JA21 geen wijziging van de bijstand.
+  - id: bijstand
+    omschrijving: "Bijstand blijft netto even hoog"
+    categorie: uitkeringen
+    wijzigingen:
+      - { parameter: uitkeringen.nettoKoppeling.bijstand, wijziging: { type: zet, waarde: true } }
+    bron: { document: CPB, pagina: 297 }
+    zekerheid: middel
+    toelichting: "Het CPB noemt bij JA21 geen wijziging van de bijstand. Wij gaan ervan uit dat de bijstand netto gelijk blijft, zoals nu: de bruto bijstand gaat mee met de nieuwe belasting."
+  # CPB-code: JA21_122 en 123 op p. 304, JA21_124 op p. 305
+  - id: ondernemers
+    omschrijving: "Mkb-winstvrijstelling, zelfstandigenaftrek en startersaftrek afgeschaft"
+    categorie: belasting
+    wijzigingen:
+      - { parameter: ondernemers.mkbWinstvrijstelling, wijziging: { type: zet, waarde: 0 } }
+      - { parameter: ondernemers.zelfstandigenaftrek, wijziging: { type: zet, waarde: 0 } }
+      - { parameter: ondernemers.startersaftrek, wijziging: { type: zet, waarde: 0 } }
+    bron: { document: CPB, pagina: 304 }
+    zekerheid: hoog
+  # CPB-code: JA21_201
+  - id: zvw-maximum
+    omschrijving: "Geen maximum meer voor de inkomensafhankelijke bijdrage Zvw"
+    categorie: zorg
+    wijzigingen:
+      - { parameter: zorg.zvwMaximumInkomen, wijziging: { type: zet, waarde: 1000000000 } }
+    bron: { document: CPB, pagina: 304 }
+    zekerheid: hoog
+  # CPB-code: JA21_109
+  - id: box3
+    omschrijving: "Tarief in box 3 naar 32%, zonder heffingsvrij vermogen"
+    categorie: belasting
+    wijzigingen:
+      - { parameter: box3.tarief, wijziging: { type: zet, waarde: 32 } }
+      - { parameter: box3.heffingsvrijVermogen, wijziging: { type: zet, waarde: 0 } }
+    bron: { document: CPB, pagina: 305 }
+    zekerheid: hoog
+  # CPB-code: JA21_134
+  - id: eigenwoningforfait
+    omschrijving: "Eigenwoningforfait 0% tot een WOZ-waarde van € 500.000 en 1% over het deel daarboven, apart belast tegen 47,5%"
+    categorie: wonen
+    wijzigingen:
+      - {
+          parameter: eigenWoning.forfait.tabel,
+          wijziging: { type: zet, waarde: [{ "vanaf": 0, "percentage": 0 }] },
+        }
+      - {
+          parameter: eigenWoning.forfait.villataks,
+          wijziging: { type: zet, waarde: { "vanaf": 500000, "percentage": 1 } },
+        }
+      - { parameter: eigenWoning.forfait.losTarief, wijziging: { type: zet, waarde: 47.5 } }
+    bron: { document: CPB, pagina: 306 }
+    zekerheid: middel
+    toelichting: "Het forfait telt niet meer mee in box 1. De hypotheekrente blijft aftrekbaar, tegen hoogstens 37,44%. De extra aftrek bij een kleine hypotheek (Wet Hillen) rekenen we niet meer mee: die verlaagt het forfait in box 1, en daar zit het forfait niet meer."
+niet_gemodelleerd:
+  - "Eigen risico van € 170 naar € 440 in 2030"
+  - "Tijdelijke korting voor nieuwe huurcontracten, hoogstens € 1.200"
+  - "WIA, WAO, Wajong en Ziektewet 5% lager (het model kent WW en WIA als één soort uitkering)"
+  - "WW hoogstens één jaar"
+  - "Eenmalige kosten van een hypotheek niet meer aftrekbaar"
+  - "Minder fiscale pensioenopbouw boven € 72.000 loon"
+  - "Erfbelasting, schenkbelasting en overdrachtsbelasting afgeschaft"
+  - "Btw naar 20,5%, lagere energiebelasting en accijns"

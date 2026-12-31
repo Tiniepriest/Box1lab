@@ -1,0 +1,166 @@
+# Volt: Tweede Kamerverkiezing 2025, volgens het CPB. Concept: nog niet door een tweede persoon gecontroleerd.
+id: volt
+naam: "Volt"
+programma:
+  titel: "CPB, Keuzes in Kaart 2027-2030, bijlage met maatregelen per partij"
+  url: https://www.cpb.nl/system/files/cpbmedia/H13_Bijlagen%20per%20partij.pdf
+  geraadpleegd: 2026-12-31
+bronnen:
+  CPB: https://www.cpb.nl/system/files/cpbmedia/H13_Bijlagen%20per%20partij.pdf
+status: concept
+cpb:
+  koopkracht: 1.6
+  perGroep: [1.9, 1.9, 1.6, 1.5, 1.3]
+  armoede: 2.2
+maatregelen:
+  # CPB-code: Volt_205
+  - id: huishoudtoelage
+    omschrijving: "Huishoudtoelage, los van je inkomen: € 3.240 per huishouden, € 1.262 per volwassene, € 3.137 per kind en € 3.974 extra voor een alleenstaande ouder"
+    categorie: toeslagen
+    wijzigingen:
+      - { parameter: verzilverbareKorting.perHuishouden, wijziging: { type: zet, waarde: 3240 } }
+      - { parameter: verzilverbareKorting.perVolwassene, wijziging: { type: zet, waarde: 1262 } }
+      - {
+          parameter: verzilverbareKorting.perKind,
+          wijziging: { type: zet, waarde: [{ "totLeeftijd": 18, "bedrag": 3137 }] },
+        }
+      - { parameter: verzilverbareKorting.alleenstaandeOuder, wijziging: { type: zet, waarde: 3974 } }
+    bron: { document: CPB, pagina: 279 }
+    zekerheid: middel
+    toelichting: "Studenten met een uitwonende beurs krijgen de toelage niet. De site vraagt niet of je student bent; daar rekenen we dus niet mee."
+  # CPB-code: Volt_126
+  - id: zeven-schijven
+    omschrijving: "Zeven schijven met een belastingvrije voet tot € 11.738, met eigen tarieven voor een alleenstaande, de meestverdiener en de minstverdiener"
+    categorie: belasting
+    wijzigingen:
+      - {
+          parameter: box1.schijvenPerRol,
+          wijziging:
+            {
+              type: zet,
+              waarde:
+                {
+                  "alleenstaand":
+                    [
+                      { "tot": 11738, "tarief": 0 },
+                      { "tot": 22409, "tarief": 7.0 },
+                      { "tot": 33080, "tarief": 61.3 },
+                      { "tot": 40550, "tarief": 57.0 },
+                      { "tot": 77898, "tarief": 53.5 },
+                      { "tot": 122716, "tarief": 59.5 },
+                      { "tot": 140856, "tarief": 53.5 },
+                      { "tot": null, "tarief": 49.5 },
+                    ],
+                  "meestverdiener":
+                    [
+                      { "tot": 11738, "tarief": 0 },
+                      { "tot": 25610, "tarief": 7.0 },
+                      { "tot": 42684, "tarief": 61.3 },
+                      { "tot": 51221, "tarief": 61.3 },
+                      { "tot": 77898, "tarief": 53.5 },
+                      { "tot": 99240, "tarief": 59.5 },
+                      { "tot": 122716, "tarief": 56.5 },
+                      { "tot": null, "tarief": 49.5 },
+                    ],
+                  "minstverdiener":
+                    [
+                      { "tot": 11738, "tarief": 0 },
+                      { "tot": 25610, "tarief": 7.0 },
+                      { "tot": 42684, "tarief": 41.0 },
+                      { "tot": 51221, "tarief": 52.0 },
+                      { "tot": 77898, "tarief": 53.5 },
+                      { "tot": 99240, "tarief": 59.5 },
+                      { "tot": 122716, "tarief": 56.5 },
+                      { "tot": null, "tarief": 49.5 },
+                    ],
+                },
+            },
+        }
+    bron: { document: CPB, pagina: 288 }
+    zekerheid: hoog
+    toelichting: "Volwassen kinderen die thuis wonen, gebruiken de tarieven voor een alleenstaande, zoals het CPB schrijft. Verdienen partners evenveel, dan is de eerste persoon de meestverdiener."
+  # CPB-code: Volt_105
+  - id: heffingskortingen
+    omschrijving: "Algemene heffingskorting, arbeidskorting, combinatiekorting, ouderenkorting en alleenstaande-ouderenkorting afgeschaft"
+    categorie: belasting
+    wijzigingen:
+      - { parameter: heffingskortingen.algemeen.niveau, wijziging: { type: zet, waarde: 0 } }
+      - { parameter: heffingskortingen.arbeid.niveau, wijziging: { type: zet, waarde: 0 } }
+      - { parameter: heffingskortingen.combinatie.niveau, wijziging: { type: zet, waarde: 0 } }
+      - { parameter: heffingskortingen.ouderen.niveau, wijziging: { type: zet, waarde: 0 } }
+      - { parameter: heffingskortingen.alleenstaandeOuderen.niveau, wijziging: { type: zet, waarde: 0 } }
+    bron: { document: CPB, pagina: 287 }
+    zekerheid: hoog
+  # CPB-code: Volt_103
+  - id: premies
+    omschrijving: "Premies volksverzekeringen, inkomensafhankelijke bijdrage Zvw en premies werknemersverzekeringen afgeschaft"
+    categorie: belasting
+    wijzigingen:
+      - { parameter: box1.aowVerlagingEersteSchijf, wijziging: { type: zet, waarde: 0 } }
+      - { parameter: box1.premieVolksverzekeringen, wijziging: { type: zet, waarde: 0 } }
+      - { parameter: zorg.zvwBijdrage, wijziging: { type: zet, waarde: 0 } }
+    bron: { document: CPB, pagina: 287 }
+    zekerheid: middel
+    toelichting: "De nieuwe schijven zijn al de hele belasting; AOW'ers betalen hetzelfde tarief. Werkgevers betalen geen premies meer. Het CPB verwacht daardoor dat de lonen 5,5% per jaar stijgen in plaats van 3,3%. Wij rekenen met het loon dat je invult."
+  # CPB-code: Volt_101
+  - id: zorgpremie
+    omschrijving: "Vaste zorgpremie naar gemiddeld € 330 per jaar"
+    categorie: zorg
+    wijzigingen:
+      - { parameter: zorg.nominalePremiePerVolwassene, wijziging: { type: zet, waarde: 330 } }
+    bron: { document: CPB, pagina: 287 }
+    zekerheid: middel
+    toelichting: "We vergelijken met ongeveer € 2.250, onze schatting van de premie in 2030 zonder nieuw beleid."
+  # CPB-code: Volt_201_a tot en met d
+  - id: toeslagen
+    omschrijving: "Zorgtoeslag, huurtoeslag, kinderbijslag en kindgebonden budget afgeschaft"
+    categorie: toeslagen
+    wijzigingen:
+      - { parameter: toeslagen.zorgtoeslag.niveau, wijziging: { type: zet, waarde: 0 } }
+      - { parameter: toeslagen.huurtoeslag.niveau, wijziging: { type: zet, waarde: 0 } }
+      - { parameter: kinderbijslag.niveau, wijziging: { type: zet, waarde: 0 } }
+      - { parameter: toeslagen.kindgebondenBudget.niveau, wijziging: { type: zet, waarde: 0 } }
+    bron: { document: CPB, pagina: 279 }
+    zekerheid: hoog
+  # CPB-code: Volt_207_a tot en met d, Volt_211
+  - id: uitkeringen
+    omschrijving: "AOW en bijstand 2% lager; WW, WIA, Ziektewet en andere uitkeringen 6,5% lager"
+    categorie: uitkeringen
+    wijzigingen:
+      - { parameter: uitkeringen.niveau.aow, wijziging: { type: zet, waarde: 98 } }
+      - { parameter: uitkeringen.niveau.bijstand, wijziging: { type: zet, waarde: 98 } }
+      - { parameter: uitkeringen.niveau.werknemersverzekering, wijziging: { type: zet, waarde: 93.5 } }
+      - { parameter: uitkeringen.nettoKoppeling.aow, wijziging: { type: zet, waarde: false } }
+    bron: { document: CPB, pagina: 279 }
+    zekerheid: middel
+    toelichting: "De AOW houdt haar bruto bedrag en wordt dan 2% lager; wat je netto overhoudt, volgt uit de nieuwe schijven. De bijstand blijft netto gelijk en wordt dan 2% lager."
+  # CPB-code: Volt_111_a, b en e
+  - id: aftrekposten
+    omschrijving: "Zelfstandigenaftrek, mkb-winstvrijstelling en persoonsgebonden aftrek afgeschaft"
+    categorie: belasting
+    wijzigingen:
+      - { parameter: ondernemers.zelfstandigenaftrek, wijziging: { type: zet, waarde: 0 } }
+      - { parameter: ondernemers.startersaftrek, wijziging: { type: zet, waarde: 0 } }
+      - { parameter: ondernemers.mkbWinstvrijstelling, wijziging: { type: zet, waarde: 0 } }
+      - { parameter: overigeAftrekposten.niveau, wijziging: { type: zet, waarde: 0 } }
+    bron: { document: CPB, pagina: 288 }
+    zekerheid: hoog
+  # CPB-code: Volt_118_b en 119 op p. 289, Volt_120 op p. 290
+  - id: eigen-woning
+    omschrijving: "Hypotheekrenteaftrek, eigenwoningforfait en de aftrek bij een kleine hypotheek (Wet Hillen) afgeschaft"
+    categorie: wonen
+    wijzigingen:
+      - { parameter: eigenWoning.aftrekMaxTarief, wijziging: { type: zet, waarde: 0 } }
+      - { parameter: eigenWoning.forfait.niveau, wijziging: { type: zet, waarde: 0 } }
+      - { parameter: eigenWoning.hillenAftrek, wijziging: { type: zet, waarde: 0 } }
+    bron: { document: CPB, pagina: 289 }
+    zekerheid: hoog
+niet_gemodelleerd:
+  - "Eigen risico van € 170 naar € 440 in 2030"
+  - "Kinderopvang (we rekenen dit voor geen enkele partij door: het startpunt van 2030 wijkt te veel af van de regels van 2026)"
+  - "Eigen woning naar box 3 (geen percentage genoemd)"
+  - "Belasting op vermogen boven € 1 miljoen, ook over de eigen woning"
+  - "Minimumloon 11,6% hoger"
+  - "Minder fiscale pensioenopbouw boven € 80.000 loon"
+  - "Lagere onbelaste reiskostenvergoeding"
+  - "Eén btw-tarief, hogere energiebelasting en kilometerheffing"

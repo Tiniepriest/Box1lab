@@ -438,8 +438,8 @@
             meer dan bij de andere.
           </li>
           <li>
-            <strong>Niet alle partijen.</strong> Dit zijn partijen die hun programma door het CPB lieten doorrekenen.
-            Tien partijen deden dat; de PVV niet.
+            <strong>Niet alle partijen.</strong> Hier staan alle tien partijen die hun programma door het CPB lieten
+            doorrekenen. De PVV deed dat niet.
           </li>
         {/if}
       {/if}

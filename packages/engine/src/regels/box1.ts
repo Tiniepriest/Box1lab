@@ -1,5 +1,5 @@
-import type { Parameters } from "../parameters/schema.ts";
-import { heffingskortingen, type PersoonKenmerken } from "./heffingskortingen.ts";
+import type { Parameters, Schijf } from "../parameters/schema.ts";
+import { heffingskortingen, rolVan, type PersoonKenmerken, type Rol } from "./heffingskortingen.ts";
 
 /** Een stuk inkomen met één tarief: [onder, boven) tegen `tarief` procent. */
 export interface TariefStuk {
@@ -8,26 +8,35 @@ export interface TariefStuk {
   tarief: number;
 }
 
+const ROLLEN: readonly Rol[] = ["alleenstaand", "meestverdiener", "minstverdiener"];
+
+/** De schijven voor deze rol: `box1.schijven`, of de schijven per rol als een scenario die heeft (D-115). */
+export function schijvenVoor(p: Parameters, rol: Rol = "alleenstaand"): Schijf[] {
+  return p.box1.schijvenPerRol?.[rol] ?? p.box1.schijven;
+}
+
 /**
  * De schijven zoals ze voor deze persoon gelden: met de vrijstelling eruit en, voor AOW'ers, het lagere
- * tarief in de eerste schijf.
+ * tarief in de eerste schijf. De rol telt alleen bij schijven per rol.
  */
-export function tariefStukken(p: Parameters, aow: boolean): TariefStuk[] {
+export function tariefStukken(p: Parameters, aow: boolean, rol: Rol = "alleenstaand"): TariefStuk[] {
   // Per parameterset één keer uitrekenen: dit draait voor elke persoon in elke berekening (prestatie, D-088).
   // Parametersets worden na het maken niet meer aangepast (pasToe en valideerParameters maken een kopie).
-  const bewaard = STUKKEN.get(p.box1)?.[aow ? 1 : 0];
+  const i = (aow ? 1 : 0) + (p.box1.schijvenPerRol ? 2 * ROLLEN.indexOf(rol) : 0);
+  const bewaard = STUKKEN.get(p.box1)?.[i];
   if (bewaard) return bewaard;
-  const stukken = maakStukken(p, aow);
-  const paar = STUKKEN.get(p.box1) ?? [undefined, undefined];
-  paar[aow ? 1 : 0] = stukken;
-  STUKKEN.set(p.box1, paar);
+  const stukken = maakStukken(p, aow, rol);
+  const lijst = STUKKEN.get(p.box1) ?? [];
+  lijst[i] = stukken;
+  STUKKEN.set(p.box1, lijst);
   return stukken;
 }
 
-const STUKKEN = new WeakMap<object, [TariefStuk[] | undefined, TariefStuk[] | undefined]>();
+const STUKKEN = new WeakMap<object, (TariefStuk[] | undefined)[]>();
 
-function maakStukken(p: Parameters, aow: boolean): TariefStuk[] {
-  const { vrijstelling, schijven, aowVerlagingEersteSchijf } = p.box1;
+function maakStukken(p: Parameters, aow: boolean, rol: Rol): TariefStuk[] {
+  const { vrijstelling, aowVerlagingEersteSchijf } = p.box1;
+  const schijven = schijvenVoor(p, rol);
   const stukken: TariefStuk[] = [];
   let vorige = 0;
   schijven.forEach((s, i) => {
@@ -42,10 +51,10 @@ function maakStukken(p: Parameters, aow: boolean): TariefStuk[] {
 }
 
 /** Inkomstenbelasting + premies volksverzekeringen over het belastbaar inkomen, vóór heffingskortingen. */
-export function heffingVoorKortingen(inkomen: number, p: Parameters, aow: boolean): number {
+export function heffingVoorKortingen(inkomen: number, p: Parameters, aow: boolean, rol?: Rol): number {
   if (inkomen <= 0) return 0;
   let heffing = 0;
-  for (const s of tariefStukken(p, aow)) {
+  for (const s of tariefStukken(p, aow, rol)) {
     const deel = Math.min(inkomen, s.boven) - s.onder;
     if (deel > 0) heffing += (deel * s.tarief) / 100;
   }
@@ -86,7 +95,7 @@ export function box1Uitkomst(
   extraHeffing = 0,
   overigInkomen = 0,
 ): Box1Uitkomst {
-  const heffing = heffingVoorKortingen(inkomen, p, k.aow) + extraHeffing;
+  const heffing = heffingVoorKortingen(inkomen, p, k.aow, rolVan(k)) + extraHeffing;
   const kortingen = heffingskortingen(Math.max(0, inkomen) + overigInkomen, arbeidsinkomen, p, k).totaal;
   const belasting = heffing <= 0 ? 0 : Math.max(0, heffing - kortingen);
   return { heffing, kortingen, belasting, onbenut: Math.max(0, kortingen - Math.max(0, heffing)) };
@@ -136,13 +145,14 @@ export function tariefsaanpassing(
   posten: readonly BeperkteAftrek[],
   p: Parameters,
   aow: boolean,
+  rol?: Rol,
 ): number {
   let onder = belastbaar;
   let extra = 0;
   for (const post of posten) {
     if (post.bedrag <= 0) continue;
     const boven = onder + post.bedrag;
-    for (const s of tariefStukken(p, aow)) {
+    for (const s of tariefStukken(p, aow, rol)) {
       if (s.tarief <= post.maxTarief) continue;
       const deel = Math.min(boven, s.boven) - Math.max(onder, s.onder);
       if (deel > 0) extra += (deel * (s.tarief - post.maxTarief)) / 100;
@@ -156,8 +166,9 @@ export function tariefsaanpassing(
  * Tarief van de schijf waarin dit inkomen valt (in procent), 0 onder de vrijstelling. Zonder kortingen en
  * zonder AOW-verlaging; gebruikt voor het gedragseffect.
  */
-export function schijfTarief(inkomen: number, p: Parameters): number {
-  const { vrijstelling, schijven } = p.box1;
+export function schijfTarief(inkomen: number, p: Parameters, rol?: Rol): number {
+  const { vrijstelling } = p.box1;
+  const schijven = schijvenVoor(p, rol);
   if (inkomen <= vrijstelling) return 0;
   let vorige = 0;
   for (const s of schijven) {

@@ -57,6 +57,24 @@ Is het plan aangenomen, zet dan in `verkiezing.yaml` `aangenomen: true` en `datu
 
 Welke parameters er zijn, zie je in `data/parameters/<jaar>.yaml`. Ontbreekt er een (bijvoorbeeld voor een nieuwe regeling)? Zie `docs/NIEUWE-REGELING.md`.
 
+### Regelingen die alleen in scenario's bestaan
+
+Voor de verkiezing van 2025 kwamen er regelingen bij die de huidige wet niet kent (D-115). Ze staan in elk parameterbestand op 0, leeg of `null`, en doen dan niets. Een partij zet ze aan met `zet`.
+
+| Parameter                       | Wat                                                                                                      |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `verzilverbareKorting`          | Vast bedrag per huishouden, volwassene en kind, ook als je weinig belasting betaalt                      |
+| `werknemersaftrek`              | Aftrek voor werknemers vanaf een bepaald loon                                                            |
+| `kinderbijdrage`                | Per kind een vast en een variabel deel; afbouw per kind, vermogenstoets, factor voor alleenstaande ouder |
+| `draagkrachtkorting`            | Korting per huishouden met afbouw tussen twee inkomens; niet uitbetaald                                  |
+| `huishoudtoelage`               | Bedrag per persoon naar leeftijd en gezinsvorm, afbouw op het netto-inkomen                              |
+| `box1.splitsing`                | `partners` of `partnersMetKinderen`: partners verdelen hun belastbaar inkomen gelijk                     |
+| `box1.schijvenPerRol`           | Eigen schijven voor alleenstaande, meestverdiener en minstverdiener                                      |
+| `eigenWoning.forfait.losTarief` | Het forfait apart belasten tegen een eigen tarief, buiten box 1                                          |
+| `uitkeringen.niveau`            | AOW, bijstand of werknemersverzekeringen een percentage hoger of lager                                   |
+
+Zulke bedragen gaan in het model van de belasting af, ook als het een uitkering is (zoals de kinderbijdrage). Het besteedbaar inkomen klopt daardoor vanzelf; het saldo voor de overheid ook.
+
 ## Weergave (HANDOFF §4.1)
 
 - Standaard alfabetisch, met een knop om op uitkomst te sorteren.

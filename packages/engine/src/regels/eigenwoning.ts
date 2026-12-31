@@ -27,15 +27,36 @@ export interface EigenWoningSaldo {
   hillenAftrek: number;
   /** Inkomen uit eigen woning: forfait − rente − Hillen-aftrek. Negatief = aftrekpost. */
   saldo: number;
+  /**
+   * Belasting over het forfait buiten box 1, als een scenario dat heeft (`forfait.losTarief`); anders 0. Het forfait
+   * zit dan niet in `saldo` en er is geen Hillen-aftrek: die bestaat om het forfait in box 1 te verlagen.
+   */
+  losseHeffing: number;
 }
 
 /** Het inkomen uit eigen woning dat bij het belastbaar inkomen van de hoofdverdiener wordt opgeteld. */
 export function eigenWoningSaldo(hypotheekrente: number, woz: number, p: Parameters): EigenWoningSaldo {
   const forfait = eigenwoningforfait(woz, p);
   const aftrekbareRente = p.eigenWoning.aftrekMaxTarief > 0 ? hypotheekrente : 0;
+  const los = p.eigenWoning.forfait.losTarief;
+  if (los !== null) {
+    return {
+      forfait,
+      aftrekbareRente,
+      hillenAftrek: 0,
+      saldo: 0 - aftrekbareRente,
+      losseHeffing: (los / 100) * forfait,
+    };
+  }
   const hillenAftrek =
     forfait > aftrekbareRente ? (p.eigenWoning.hillenAftrek / 100) * (forfait - aftrekbareRente) : 0;
-  return { forfait, aftrekbareRente, hillenAftrek, saldo: forfait - aftrekbareRente - hillenAftrek };
+  return {
+    forfait,
+    aftrekbareRente,
+    hillenAftrek,
+    saldo: forfait - aftrekbareRente - hillenAftrek,
+    losseHeffing: 0,
+  };
 }
 
 /**
