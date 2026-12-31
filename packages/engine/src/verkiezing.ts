@@ -120,6 +120,8 @@ export const partijSchema = z.strictObject({
   gecontroleerd_door: z.string().default(""),
   maatregelen: z.array(maatregelSchema),
   niet_gemodelleerd: z.array(z.string().min(1)).default([]),
+  /** Korte noot bovenaan de partij, bijvoorbeeld waar onze uitkomst afwijkt van die van het CPB (D-117). */
+  noot: z.string().min(1).optional(),
   /** Uitkomst van het CPB voor heel Nederland met het hele programma. */
   cpb: cpbCijfers.optional(),
 });

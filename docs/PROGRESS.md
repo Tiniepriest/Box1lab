@@ -308,8 +308,7 @@ Voorstellen 11 en 12 van 2 november 2026 (D-073).
 - [x] SGP, Volt en JA21, met zes nieuwe onderdelen in de engine: kinderbijdrage, draagkrachtkorting, splitsing, schijven per rol, huishoudtoelage en een los belast eigenwoningforfait (D-115)
 - [x] Verschil met het CPB bij JA21 uitgezocht (D-117)
 - [x] Advies bij JA21 uitgevoerd: box 3, kinderopvangtoeslag, zekerheid van de huishoudtoelage, uitleg (D-117)
-- [x] Negen partijen gepubliceerd na controle door een AI-agent; JA21 nog als concept (D-117)
-- [ ] JA21 publiceren: besluit van de eigenaar
+- [x] Alle tien partijen gepubliceerd na controle door een AI-agent; JA21 met een noot over het verschil met het CPB (D-117)
 - [ ] Open vragen uit de controle van PR #76 (D-115, "Open vragen"): besluit van de eigenaar
 - [x] Vier-ogen-principe: controle door een onafhankelijke AI-agent (D-116)
 

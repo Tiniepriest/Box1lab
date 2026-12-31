@@ -7,7 +7,9 @@ programma:
   geraadpleegd: 2026-12-31
 bronnen:
   CPB: https://www.cpb.nl/system/files/cpbmedia/H13_Bijlagen%20per%20partij.pdf
-status: concept
+status: gepubliceerd
+gecontroleerd_door: "een onafhankelijke AI-agent"
+noot: "Onze uitkomst wijkt af van die van het CPB. We rekenen met de regels zoals het CPB ze beschrijft. Daarmee gaan de meeste AOW'ers er bij ons op vooruit, vooral door de huishoudtoelage. Volgens het CPB gaan gepensioneerden er juist behoorlijk op achteruit. Ook voor heel Nederland komen wij op een ander bedrag. Hoe het CPB rekent, staat niet in de doorrekening. Voor heel Nederland tonen we de cijfers van het CPB."
 cpb:
   koopkracht: 1.1
   perGroep: [2.7, 1.6, 0.4, 0.5, 1.3]
