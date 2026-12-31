@@ -18,6 +18,7 @@ import {
   simuleer,
   splitsingsVerschil,
   valideerPartij,
+  verschilBesteedbaar,
   verzilverbareKorting,
   type Huishouden,
   type PersoonKenmerken,
@@ -551,5 +552,33 @@ describe("Tweede Kamerverkiezing 2025: SGP, Volt en JA21 (toetsgevallen uit het 
     expect(
       r.belasting + r.huishoudtoelage - (zonderWoning.belasting + zonderWoning.huishoudtoelage),
     ).toBeCloseTo(475, 6);
+  });
+
+  it("bevolking: een lagere zorgpremie door beleid telt mee bij groepen, winnaars en Gini (D-119)", () => {
+    const basis = maakBasis(p, laadPopulatie(2026).huishoudens, laadKalibratie(2026));
+    const premie = p.zorg.nominalePremiePerVolwassene;
+    const u = simuleer(
+      basis,
+      pasToe(p, [{ parameter: "zorg.nominalePremiePerVolwassene", zet: premie - 120 }]),
+    );
+    // De premie is geen post van de overheid; de zorgtoeslag hangt aan de standaardpremie.
+    expect(Math.abs(u.saldoMld)).toBeLessThan(1e-9);
+    // Niemand gaat erop achteruit, en elke inkomensgroep gaat erop vooruit.
+    expect(u.winnaars[0]! + u.winnaars[1]!).toBe(0);
+    for (const d of u.decielen) expect(d.gemiddeld).toBeGreaterThan(0);
+    // Een vast bedrag per volwassene maakt de inkomens iets gelijker.
+    expect(u.gini).toBeLessThan(basis.gini);
+    // Per huishouden: € 120 per volwassene, net als bij effectVoorHuishouden.
+    // Een stel zonder kinderen dat belasting betaalt.
+    const i = basis.populatie.findIndex(
+      (h, j) => h.leden.length === 2 && h.kinderen.length === 0 && basis.resultaten[j]!.belasting > 10000,
+    );
+    expect(verschilBesteedbaar(basis.resultaten[i]!, u.resultaten[i]!)).toBeCloseTo(240, 6);
+    // Zonder ander premiebedrag is het gewoon het verschil in besteedbaar inkomen.
+    const z = simuleer(basis, pasToe(p, [{ parameter: "box1.schijven.0.tarief", zet: 37 }]));
+    expect(z.resultaten[i]!.besteedbaar).toBeLessThan(basis.resultaten[i]!.besteedbaar);
+    expect(verschilBesteedbaar(basis.resultaten[i]!, z.resultaten[i]!)).toBe(
+      z.resultaten[i]!.besteedbaar - basis.resultaten[i]!.besteedbaar,
+    );
   });
 });

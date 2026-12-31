@@ -1412,3 +1412,18 @@ Besluit van de eigenaar (31 december 2026): bij alle zeven open vragen uit D-115
 - **Alle partijen:** AOW-huishoudens hoogstens € 34 per AOW'er (punt 5).
 
 **Controle (D-116).** Een onafhankelijke AI-agent heeft de wijziging nagerekend. Hij vond de ontsporende factor (punt 2), het bedrag van CDA_102 (+0,4, niet +0,5), teksten die niet meer klopten (CDA, SGP, Volt, ChristenUnie, changelog, D-115) en een ontbrekende test voor de berekening per post. Alles is aangepast. Een tweede controle vond nog kleinere punten: het tarief van de grondslag in het basispad (nu 35,36), een afrondingsfout bij de ChristenUnie, de uitleg bij "premies" en enkele teksten. Ook die zijn aangepast. De punten over de ouderenkortingen (punt 2), de verhoudingen voor AOW'ers (punt 5 en 7) en het aftrektarief bij andere partijen (punt 6) staan hierboven als eigen keuze of open punt.
+
+### D-119 Een andere zorgpremie door beleid telt mee in de bevolkingscijfers
+
+Voorbereiding op het vergelijken van partijen met de blokken van het Scenariolab (plan van de eigenaar, 31 december 2026: fase 51 rekenkern, fase 52 verkiezingenpagina, fase 53 scenariolab).
+
+- **Probleem.** De nominale zorgpremie hoort niet bij `besteedbaar` (D-093). Voor één huishouden telt een verandering van de premie door beleid wel mee (`effectVoorHuishouden`, D-115), maar in `simuleer` niet. Bij de ChristenUnie, GroenLinks-PvdA, NSC en Volt zagen de effecten per inkomensgroep, de winnaars en de Gini er daardoor uit alsof alleen de zorgtoeslag verdween. Zij verlagen de premie met € 15,5, € 24,4, € 24,4 en € 28,4 miljard (alle volwassenen samen, in het model).
+- **Rekenregel.** Nieuw: `verschilBesteedbaar(a, b)` = verschil in `besteedbaar` min verschil in `zorgpremie`. `simuleer` gebruikt dat voor de decielen, de brede groepen en de winnaars, en de Gini rekent met het besteedbaar inkomen van de basis plus dat verschil. De armoede telde de premie al mee (`metrics/armoede.ts`). Het saldo verandert niet: de premie is geen post van de overheid. De partijen betalen een lagere premie meestal uit een hogere inkomensafhankelijke bijdrage. Die betaalt vooral de werkgever, maar AOW'ers en zelfstandigen betalen hem zelf. Die stijging zit niet in het model (bij de ChristenUnie, GroenLinks-PvdA en NSC staat dat bij de maatregel; bij Volt staat het er niet bij). De winst voor AOW'ers en zelfstandigen is daardoor te groot, en daarmee ook een deel van de verschuiving naar "vooruit" hieronder.
+- **Golden** blijft gelijk: in de presets en het Scenariolab verandert de premie niet. `MODEL_VERSIE` 0.12.0.
+- **Partijen (tegen het basispad)**, aandeel personen achteruit / vooruit, eerst zonder en dan met de premie:
+  - ChristenUnie: 15% / 66% → 4% / 92%; Gini 0,2163 → 0,2115; laagste inkomensgroep +4,9% → +10,4%.
+  - GroenLinks-PvdA: 33% / 55% → 11% / 82%; Gini 0,2031 → 0,1961; laagste groep +4,1% → +12,7%, hoogste −5,4% → −2,8%.
+  - NSC: 83% / 10% → 16% / 51%; Gini 0,2268 → 0,2186; laagste groep −6,7% → +1,9%.
+  - Volt: 67% / 20% → 25% / 58%; Gini 0,2120 → 0,2037; laagste groep +3,0% → +13,0%.
+  - De andere zes partijen veranderen de premie niet en blijven gelijk.
+- **Op de site** waren deze cijfers nog niet te zien: bij de verkiezingen van 2025 staat de koopkracht van het CPB. Ze komen in beeld in fase 52.
