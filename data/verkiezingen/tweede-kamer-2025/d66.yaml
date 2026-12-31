@@ -1,4 +1,4 @@
-# D66: Tweede Kamerverkiezing 2025, volgens het CPB. Concept: nog niet door een tweede persoon gecontroleerd.
+# D66: Tweede Kamerverkiezing 2025, volgens het CPB. Gecontroleerd door een onafhankelijke AI-agent (D-116).
 id: d66
 naam: "D66"
 programma:
@@ -99,7 +99,7 @@ maatregelen:
         }
     bron: { document: CPB, pagina: 208 }
     zekerheid: middel
-    toelichting: "De hypotheekrente telt bij D66 niet mee voor het inkomen; dat zit er niet in. Alleenstaande ouders krijgen € 5.930 extra per kind. De vermogensgrens rekenen we per volwassene."
+    toelichting: "De hypotheekrente en het eigenwoningforfait tellen bij D66 niet mee voor het inkomen; dat zit er niet in. Alleenstaande ouders krijgen € 5.930 extra per kind. De vermogensgrens rekenen we per volwassene."
   # CPB-code: D66_262
   - id: ouderenkorting
     omschrijving: "Ouderenkorting stopt direct boven de inkomensgrens"
@@ -140,6 +140,6 @@ niet_gemodelleerd:
   - "Eigen risico van € 170 naar € 385 in 2030"
   - "Kinderopvang (we rekenen dit voor geen enkele partij door: het startpunt van 2030 wijkt te veel af van de regels van 2026)"
   - "Ozb voor bewoners (€ 3 miljard voor gezinnen; geen bedrag per huis)"
-  - "Box 3: hoger tarief en belasting op vermogen boven € 1 miljoen"
+  - "Box 3: hoger tarief en belasting op vermogen boven € 1 miljoen (het model kent één tarief in box 3)"
   - "WW korter en eerst hoger"
   - "Kilometerheffing, en belasting op vlees, zuivel en suiker"

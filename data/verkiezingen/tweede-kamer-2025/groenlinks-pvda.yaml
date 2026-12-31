@@ -1,4 +1,4 @@
-# GroenLinks-PvdA: Tweede Kamerverkiezing 2025, volgens het CPB. Concept: nog niet door een tweede persoon gecontroleerd.
+# GroenLinks-PvdA: Tweede Kamerverkiezing 2025, volgens het CPB. Gecontroleerd door een onafhankelijke AI-agent (D-116).
 id: groenlinks-pvda
 naam: "GroenLinks-PvdA"
 programma:
@@ -139,7 +139,7 @@ maatregelen:
     toelichting: "Voor werkende AOW'ers rekenen we met half zoveel korting, net als in de huidige wet."
   # CPB-code: GL-PvdA_220_d, e, f en 221
   - id: ouderen
-    omschrijving: "Eén voordeel van € 3.322 voor AOW'ers in plaats van de algemene korting en de ouderenkorting"
+    omschrijving: "Eén voordeel van € 3.322 voor AOW'ers in plaats van de algemene korting en de ouderenkorting; de alleenstaande-ouderenkorting € 663 hoger"
     categorie: belasting
     wijzigingen:
       - {

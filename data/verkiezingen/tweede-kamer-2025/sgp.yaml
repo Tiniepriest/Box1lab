@@ -1,4 +1,4 @@
-# SGP: Tweede Kamerverkiezing 2025, volgens het CPB. Concept: nog niet door een tweede persoon gecontroleerd.
+# SGP: Tweede Kamerverkiezing 2025, volgens het CPB. Gecontroleerd door een onafhankelijke AI-agent (D-116).
 id: sgp
 naam: "SGP"
 programma:
@@ -57,6 +57,15 @@ maatregelen:
       - { parameter: toeslagen.kindgebondenBudget.niveau, wijziging: { type: zet, waarde: 0 } }
     bron: { document: CPB, pagina: 249 }
     zekerheid: hoog
+  # CPB-code: SGP_104
+  - id: kinderopvangtoeslag
+    omschrijving: "Kinderopvangtoeslag afgeschaft"
+    categorie: toeslagen
+    wijzigingen:
+      - { parameter: toeslagen.kinderopvangtoeslag.niveau, wijziging: { type: zet, waarde: 0 } }
+    bron: { document: CPB, pagina: 248 }
+    zekerheid: hoog
+    toelichting: "Bij andere partijen rekenen we wijzigingen in de kinderopvangtoeslag niet door, omdat de toeslag in 2030 heel anders is dan in 2026. Helemaal afschaffen rekenen we wel door, met de regels van 2026. In 2030 is de toeslag hoger, dus het verlies kan groter zijn dan wij laten zien."
   # CPB-code: SGP_180
   - id: draagkrachtkorting
     omschrijving: "Nieuwe draagkrachtkorting per huishouden: € 6.200 voor een paar en € 4.340 alleen, aflopend met 5,51% tussen € 49.700 en € 115.000; voor gepensioneerden € 2.500 en € 1.750, aflopend met 2,75%"
@@ -166,7 +175,6 @@ maatregelen:
     toelichting: "De kwaliteitskortingsgrens, de aftoppingsgrenzen en de huurgrens stijgen vier jaar niet mee met de prijzen. Ons vergelijkingspunt rekent met bedragen van nu; daarom verlagen we de grenzen met vier jaar inflatie van 2,2%."
 niet_gemodelleerd:
   - "Eigen risico van € 170 naar € 385 in 2030"
-  - "Kinderopvangtoeslag afgeschaft (SGP_104; we rekenen dit voor geen enkele partij door: het startpunt van 2030 wijkt te veel af van de regels van 2026)"
   - "WW hoogstens één jaar, met een hogere uitkering in de eerste maanden"
   - "Minder fiscale pensioenopbouw boven € 96.000 loon"
   - "Aftrek van zorgkosten afgeschaft"

@@ -214,6 +214,7 @@
               >{euroVerschil(e.totaal)} per jaar</span
             >
             {#if e.partij.status !== "gepubliceerd"}<span class="status">{e.partij.status}</span>{/if}
+            {#if e.partij.noot}<span class="status">let op</span>{/if}
           </summary>
 
           {#if e.partij.noot}<p class="noot" role="note"><strong>Let op.</strong> {e.partij.noot}</p>{/if}

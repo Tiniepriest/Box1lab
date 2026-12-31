@@ -1,4 +1,4 @@
-# CDA: Tweede Kamerverkiezing 2025, volgens het CPB. Concept: nog niet door een tweede persoon gecontroleerd.
+# CDA: Tweede Kamerverkiezing 2025, volgens het CPB. Gecontroleerd door een onafhankelijke AI-agent (D-116).
 id: cda
 naam: "CDA"
 programma:
@@ -132,7 +132,7 @@ maatregelen:
           parameter: toeslagen.kindgebondenBudget.maxVermogen.partners,
           wijziging: { type: zet, waarde: 100000 },
         }
-    bron: { document: CPB, pagina: 235 }
+    bron: { document: CPB, pagina: 234 }
     zekerheid: hoog
   # CPB-code: CDA_112
   - id: hypotheekrente
