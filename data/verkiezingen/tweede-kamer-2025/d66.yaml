@@ -138,7 +138,7 @@ maatregelen:
     toelichting: "De uitkering volgt het minimumloon. We verhogen de bruto uitkering met hetzelfde percentage. Het hogere minimumloon zelf zit er niet in: we rekenen met het loon dat je invult. De kleinere korting in de AOW (€ 1,6 miljard) is ongeveer 3% van alle AOW-uitgaven; per saldo blijft 2% over."
 niet_gemodelleerd:
   - "Eigen risico van € 170 naar € 385 in 2030"
-  - "Kinderopvang (we rekenen dit voor geen enkele partij door: het startpunt van 2030 wijkt te veel af van de regels van 2026)"
+  - "Kinderopvang (wijzigingen in de toeslag rekenen we niet door: in 2030 is de toeslag heel anders dan in 2026)"
   - "Ozb voor bewoners (€ 3 miljard voor gezinnen; geen bedrag per huis)"
   - "Box 3: hoger tarief en belasting op vermogen boven € 1 miljoen (het model kent één tarief in box 3)"
   - "WW korter en eerst hoger"
