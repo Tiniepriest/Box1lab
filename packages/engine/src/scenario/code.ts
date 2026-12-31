@@ -8,7 +8,15 @@ import { pasToe, wijzigingSchema, type Wijziging } from "../parameters/wijzig.ts
  * zolang de parameters met dezelfde naam blijven bestaan.
  */
 
-const codeSchema = z.strictObject({ v: z.literal(1), w: z.array(wijzigingSchema) });
+/**
+ * `b` (optioneel): de wijzigingen staan op het basispad van deze verkiezing in plaats van op het huidige jaar
+ * (fase 53, D-121). Oude links zonder `b` blijven werken.
+ */
+const codeSchema = z.strictObject({
+  v: z.literal(1),
+  w: z.array(wijzigingSchema),
+  b: z.string().min(1).optional(),
+});
 
 /** Instellingen die het lab niet meer kent (D-100). Een oude link opent dan zonder die instelling. */
 const VERVALLEN = new Set(["box1.negatieveBelasting"]);
@@ -27,8 +35,21 @@ function vanBase64Url(code: string): string {
   return new TextDecoder().decode(Uint8Array.from(binair, (c) => c.charCodeAt(0)));
 }
 
-export function codeerScenario(wijzigingen: readonly Wijziging[]): string {
-  return naarBase64Url(JSON.stringify({ v: 1, w: wijzigingen }));
+export function codeerScenario(wijzigingen: readonly Wijziging[], basis?: string): string {
+  return naarBase64Url(JSON.stringify(basis ? { v: 1, w: wijzigingen, b: basis } : { v: 1, w: wijzigingen }));
+}
+
+/**
+ * Op welke basis een scenariocode rekent: het id van een verkiezing (het basispad daarvan) of null voor het huidige
+ * jaar. Ook null bij een kapotte code; `decodeerScenario` meldt dan wat er mis is.
+ */
+export function basisVanScenario(code: string): string | null {
+  try {
+    const r = codeSchema.safeParse(JSON.parse(vanBase64Url(code)));
+    return r.success ? (r.data.b ?? null) : null;
+  } catch {
+    return null;
+  }
 }
 
 /**

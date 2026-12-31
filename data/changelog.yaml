@@ -8,6 +8,16 @@
 
 - datum: 2026-12-31
   soort: nieuw
+  titel: "Scenariolab: begin bij een partijprogramma"
+  tekst: >-
+    In het Scenariolab kun je onder "Begin bij een voorstel" nu ook het programma van een partij uit de verkiezingen
+    van 2025 kiezen. Het lab vergelijkt dan met het basispad, net als de verkiezingenpagina; met één knop zie je het
+    verschil met 2026. Je kunt het programma daarna zelf aanpassen en de link delen. Een melding zegt welke
+    maatregelen je niet met een knop kunt instellen. Bij elke partij op de verkiezingenpagina staat een link naar het
+    lab.
+
+- datum: 2026-12-31
+  soort: nieuw
   titel: "Verkiezingen 2025: partijen vergelijken zoals in het Scenariolab"
   tekst: >-
     Op de pagina over de verkiezingen van 2025 staan nu alle partijen op een rij: wat het programma de overheid

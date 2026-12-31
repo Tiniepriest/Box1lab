@@ -255,6 +255,26 @@ try {
     /Bijstand, eenoudergezin/.test(lab) && !/P10 ·/.test(lab) && !/Vergelijk met een voorstel/.test(lab),
     "lab: voorbeeldhuishoudens met een naam, geen P10; geen vergelijk-blok (D-094)",
   );
+  // Partijprogramma's in het lab: tegen het basispad, met een knop voor het huidige jaar (fase 53, D-121).
+  const keuze = pg.locator(".paneel-inhoud details.partijkeuze").first();
+  await keuze.locator("summary").click();
+  await keuze.getByRole("button", { name: "D66", exact: true }).click();
+  await pg.waitForTimeout(2000);
+  const metPad = (await pg.locator(".kernzin").textContent()) ?? "";
+  const linkMetPad = await pg.evaluate(() =>
+    atob(location.hash.slice(1).replace(/-/g, "+").replace(/_/g, "/")).includes('"b":"tweede-kamer-2025"'),
+  );
+  await pg.getByRole("button", { name: /^Vergelijk met \d{4}$/ }).click();
+  await pg.waitForTimeout(2000);
+  const metJaar = (await pg.locator(".kernzin").textContent()) ?? "";
+  controleer(
+    /programma van D66, tegen het basispad/.test(metPad) &&
+      linkMetPad &&
+      /programma van D66 gaat/.test(metJaar) &&
+      (await pg.getByRole("button", { name: "Vergelijk met het basispad" }).isVisible()),
+    "lab: partijprogramma tegen het basispad, met een knop voor het huidige jaar (fase 53)",
+  );
+  await pg.getByRole("button", { name: "Terug naar huidig" }).click();
   await pg.goto(`${BASIS}/uitleg/armoedeval`, { waitUntil: "networkidle" });
   const mini = pg.locator(".mini input[type=range]").first();
   await mini.scrollIntoViewIfNeeded();
