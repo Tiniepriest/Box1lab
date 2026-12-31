@@ -374,8 +374,9 @@ describe("Tweede Kamerverkiezing 2025: SGP, Volt en JA21 (toetsgevallen uit het 
   });
 
   it("met AOW-premie krijgen AOW'ers ook hogere kortingen, in dezelfde verhouding (D-118)", () => {
-    // 2026: eerste schijf 35,75%, AOW'ers 17,85%. Met 4 punt AOW-premie (verlaging 13,9): 21,85 / 17,85.
-    const factor = 21.85 / 17.85;
+    // Basispad: eerste schijf 35,36%, AOW'ers 17,46%. Met 4 punt AOW-premie (verlaging 13,9): 21,46 / 17,46.
+    expect(params.heffingskortingen.aowGrondslag.tarief).toBe(params.box1.schijven[0]!.tarief);
+    const factor = 21.46 / 17.46;
     expect(aowKortingFactor(params)).toBe(1);
     expect(aowKortingFactor(sgp)).toBeCloseTo(factor, 12);
     const premie = pasToe(params, [{ parameter: "box1.aowVerlagingEersteSchijf", zet: 13.9 }]);
@@ -401,19 +402,19 @@ describe("Tweede Kamerverkiezing 2025: SGP, Volt en JA21 (toetsgevallen uit het 
           { parameter: "box1.aowVerlagingEersteSchijf", zet: 0 },
         ]),
       );
-    // Geen AOW-premie meer apart: de kortingen van AOW'ers worden zo groot als die van anderen (35,75 / 17,85).
+    // Geen AOW-premie meer apart: de kortingen van AOW'ers worden zo groot als die van anderen (35,36 / 17,46).
     for (const schijf of [0, 17.95, 20, 35.36])
-      expect(zonderVerlaging(schijf)).toBeCloseTo(35.75 / 17.85, 12);
+      expect(zonderVerlaging(schijf)).toBeCloseTo(35.36 / 17.46, 12);
     // Een grotere verlaging geeft lagere kortingen, nooit onder 0.
     expect(
       aowKortingFactor(pasToe(params, [{ parameter: "box1.aowVerlagingEersteSchijf", zet: 30 }])),
-    ).toBeCloseTo(5.75 / 17.85, 12);
+    ).toBeCloseTo(5.36 / 17.46, 12);
     expect(aowKortingFactor(pasToe(params, [{ parameter: "box1.aowVerlagingEersteSchijf", zet: 40 }]))).toBe(
       0,
     );
     // Volt en JA21 schaffen de premies af: dezelfde factor, ook met hun schijven van 0%.
-    expect(aowKortingFactor(volt)).toBeCloseTo(35.75 / 17.85, 12);
-    expect(aowKortingFactor(ja21)).toBeCloseTo(35.75 / 17.85, 12);
+    expect(aowKortingFactor(volt)).toBeCloseTo(35.36 / 17.46, 12);
+    expect(aowKortingFactor(ja21)).toBeCloseTo(35.36 / 17.46, 12);
   });
 
   it("SGP: AOW en bijstand houden hun bruto bedrag als de algemene heffingskorting verdwijnt (D-118)", () => {

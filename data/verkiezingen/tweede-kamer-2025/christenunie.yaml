@@ -117,7 +117,7 @@ maatregelen:
         }
     bron: { document: CPB, pagina: 269 }
     zekerheid: hoog
-    toelichting: "Omdat AOW'ers bij de ChristenUnie ook AOW-premie gaan betalen, rekenen we in het hele programma met een derde meer: tot € 3.831 (zie de maatregel AOW-premie)."
+    toelichting: "Omdat AOW'ers bij de ChristenUnie ook AOW-premie gaan betalen, rekenen we in het hele programma met een derde meer: tot € 3.852 (zie de maatregel AOW-premie)."
   # CPB-code: CU_193
   - id: aow-premie
     omschrijving: "AOW'ers gaan stapsgewijs AOW-premie betalen: 6 procentpunt in 2030"

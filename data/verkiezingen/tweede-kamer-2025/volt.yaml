@@ -39,7 +39,7 @@ maatregelen:
       - { parameter: zorg.zvwBijdrage, wijziging: { type: zet, waarde: 0 } }
     bron: { document: CPB, pagina: 287 }
     zekerheid: middel
-    toelichting: "De nieuwe schijven zijn al de hele belasting; AOW'ers betalen hetzelfde tarief. Werkgevers betalen geen premies meer. Het CPB verwacht daardoor dat de lonen 5,5% per jaar stijgen in plaats van 3,3%. Wij rekenen met het loon dat je invult."
+    toelichting: "De nieuwe schijven zijn al de hele belasting; AOW'ers betalen hetzelfde tarief. Werkgevers betalen geen premies meer. Het CPB verwacht daardoor dat de lonen 5,5% per jaar stijgen in plaats van 3,3%. Wij rekenen met het loon dat je invult. Voor AOW'ers: wie AOW-premie betaalt, krijgt ook evenveel heffingskorting als iemand onder de AOW-leeftijd (D-118). Bij deze maatregel gaan AOW'ers er daardoor op vooruit; dat verdwijnt weer bij het afschaffen van de heffingskortingen."
   # CPB-code: Volt_126
   - id: zeven-schijven
     omschrijving: "Zeven schijven met een belastingvrije voet tot € 11.738, met eigen tarieven voor een alleenstaande, de meestverdiener en de minstverdiener"

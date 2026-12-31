@@ -36,6 +36,11 @@ basispad:
       }
     - { parameter: heffingskortingen.algemeen.staffelAow.1.bedrag, zet: 1522, bron: "Zie de regel hierboven" }
     - {
+        parameter: heffingskortingen.aowGrondslag.tarief,
+        zet: 35.36,
+        bron: "Gelijk aan box1.schijven.0.tarief hierboven: de kortingen voor AOW'ers horen bij deze eerste schijf (D-118)",
+      }
+    - {
         parameter: heffingskortingen.algemeen.staffelAow.1.tarief,
         zet: -3.159,
         bron: "Afgeleid (D-118): afbouw −6,398% × (35,36 − 17,90) / 35,36",

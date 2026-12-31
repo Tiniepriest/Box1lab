@@ -41,7 +41,7 @@ box1:
 heffingskortingen:
   # De kortingen voor AOW'ers hieronder (staffelAow, ouderenkorting, alleenstaande-ouderenkorting) horen bij dit
   # tarief van de eerste schijf en deze AOW-verlaging. Altijd gelijk aan box1.schijven[0].tarief en
-  # box1.aowVerlagingEersteSchijf. Een scenario dat de verlaging verandert, laat de kortingen van AOW'ers meeschalen
+  # box1.aowVerlagingEersteSchijf; een basispad dat die verandert, past ze hier ook aan. Een scenario dat de verlaging verandert, laat de kortingen van AOW'ers meeschalen
   # (D-118).
   aowGrondslag:
     bron: "Zelfde waarden als box1.schijven[0].tarief en box1.aowVerlagingEersteSchijf (zie de bron van box1). Rekenregel: docs/DECISIONS.md, D-118"
