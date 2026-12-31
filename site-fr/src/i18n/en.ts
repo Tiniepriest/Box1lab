@@ -220,6 +220,8 @@ export const en: typeof fr = {
     choix: [
       "The 2027 tax bands apply to 2026 income. We use them for your current income.",
       "Benefits depend on your past income. We assume your income has not changed.",
+      "The back-to-school allowance is due to be “refocused” in 2027. The rules are not known yet, so we keep the current amounts.",
+      "We count the age supplement to child benefit from age 15. In 2027 it depends on the month of birth.",
       "Your pay is the same every month.",
       "A single parent lives alone with the children.",
     ],

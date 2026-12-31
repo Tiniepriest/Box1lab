@@ -1436,3 +1436,12 @@ Besluit van de eigenaar (december 2026): eerst Frankrijk, daarna Polen. Geen men
 Verder: boven een drempel zegt de site nu dat je een grens passeert, en bij het plan van Retailleau telt de ASF niet meer als inkomen voor een prime zonder kinderen. Voor publicatie van dat plan nog te besluiten: het plafond voor alleenstaande ouders, en kinderen van 18 en 19 jaar.
 
 **Controle taal en neutraliteit (31 december 2026).** Ruim dertig teksten verbeterd in het Frans en Engels. Inhoudelijk: het rekenen met parts was verkeerd uitgelegd, "union libre" kreeg een fout advies, en de site zegt nu dat OpenFisca de formules controleert en niet de bedragen. Regels onder `non_calcule` hebben nu een bron nodig voor publicatie.
+
+**Controle bronnen (31 december 2026).** Een onafhankelijke agent zocht de bedragen eerst zelf op en vergeleek daarna. Schijven, décote, plafonds, PASS, SMIC, CSG-grenzen voor pensioen, inkomensgrenzen voor gezinnen en de prime d'activité klopten. Aangepast:
+
+- Het minimum van de aftrek op pensioen was niet geïndexeerd: 454 → 464 (statut `calcule`).
+- Bronnen vervangen door officiële pagina's waar die er zijn (SMIC, CSG op pensioen, prime d'activité, PER). De gezinsbijslagen staan nu op `secondaire`: alleen de inkomensgrenzen zijn officieel gelezen.
+- De ARS wordt in 2027 per decreet "recentré". De regels zijn onbekend; we houden de huidige bedragen en zeggen dat op de site.
+- Kandidaten (concept): de 6,2% van Lisnard komt van een site van supporters en telt daarom niet mee in het totaal; bij Le Pen, Lisnard, Mélenchon, Philippe en Retailleau zijn ontbrekende maatregelen toegevoegd.
+
+Niet gecontroleerd bij een officiële bron: zie `PROGRESS.md`, fase 51.

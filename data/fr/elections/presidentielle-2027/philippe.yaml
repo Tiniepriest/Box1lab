@@ -6,5 +6,7 @@ statut_programme: partiel
 statut: concept
 mesures: []
 non_calcule:
+  - fr: "Allocation familiale unique de 350 € dès le premier enfant, dégressive selon le revenu : règles non publiées"
+    en: "Single family allowance of €350 from the first child, falling with income: rules not published"
   - fr: "Mesures pour les familles avec un jeune enfant : plafond et règles non publiés"
     en: "Measures for families with a young child: cap and rules not published"

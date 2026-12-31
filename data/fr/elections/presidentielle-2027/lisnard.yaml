@@ -13,14 +13,14 @@ mesures:
     changements:
       - { parametre: csg.activite.deductible, type: plus, valeur: -0.03 }
     source:
-      type: discours
-      titre: "Meeting de Lyon, Eurexpo Chassieu"
+      type: media
+      titre: "Compte rendu du meeting de Lyon par un site de soutien indépendant"
       date: 2026-12-13
       url: "https://dlives.fr/agenda/meeting-david-lisnard-lyon-13-decembre-2026"
-    certitude: moyenne
+    certitude: basse
     explication:
-      fr: "Chiffre annoncé le 13 décembre 2026 ; il remplace celui de novembre (6,6 %)."
-      en: "Figure announced on 13 December 2026; it replaces the one from November (6.6%)."
+      fr: "Chiffre annoncé le 13 décembre 2026 ; il remplace celui de novembre (6,6 %). Source officielle à trouver. Nous supposons que la baisse porte sur la CSG déductible."
+      en: "Figure announced on 13 December 2026; it replaces the one from November (6.6%). An official source is still missing. We assume the cut applies to the deductible CSG."
   - id: csg-deductible
     libelle:
       fr: "CSG et CRDS entièrement déductibles de l'impôt sur le revenu"
@@ -51,6 +51,10 @@ mesures:
       url: "https://www.unenouvelleenergie.fr/changer-de-logiciel-fiscal/"
     certitude: haute
 non_calcule:
+  - fr: "Allocation sociale unique et plafonnée : montant et règles non publiés"
+    en: "Single, capped social benefit: amount and rules not published"
+  - fr: "Dix ans de résidence pour les prestations non contributives"
+    en: "Ten years of residence for non-contributory benefits"
   - fr: "Allègement de la tranche à 30 % : taux et seuil non publiés"
     en: "Relief for the 30% band: rate and threshold not published"
   - fr: "Suppression de niches fiscales : liste non publiée"

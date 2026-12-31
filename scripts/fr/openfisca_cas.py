@@ -76,6 +76,7 @@ def stelsel(maximum_pensioen):
     def pas_aan(p):
         regels(p)
         zet(p.impot_revenu.calcul_revenus_imposables.deductions.abatpen.max, maximum_pensioen)
+        zet(p.impot_revenu.calcul_revenus_imposables.deductions.abatpen.min, P["abattements"]["pensions"]["minimum"])
         return p
 
     class Regels2027(Reform):

@@ -31,7 +31,9 @@ mesures:
       fr: "Le document ne dit pas si la demi-part des parents isolés disparaît : nous la gardons, avec le plafond ordinaire. Nous supposons que le revenu familial ne compte pas comme ressource pour la prime d'activité."
       en: "The document does not say whether single parents lose their extra half-share, so we keep it, with the ordinary cap. We assume the family income does not count as income for the prime d'activité."
 non_calcule:
-  - fr: "Condition de cinq ans d'activité professionnelle"
-    en: "Requirement of five years of work"
+  - fr: "Déduction des intérêts d'emprunt de la résidence principale et congé de naissance allongé"
+    en: "Tax deduction for mortgage interest on the main home, and longer birth leave"
+  - fr: "Conditions de séjour régulier et de cinq ans d'activité professionnelle"
+    en: "Requirements of legal residence and five years of work"
   - fr: "Suppression des bourses de collège et de lycée et de la réduction d'impôt pour enfant scolarisé"
     en: "Removal of school grants and of the tax reduction for children at school"

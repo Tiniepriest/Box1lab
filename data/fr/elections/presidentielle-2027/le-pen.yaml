@@ -20,9 +20,16 @@ mesures:
       page: 7
     certitude: moyenne
     explication:
-      fr: "Mesure du groupe parlementaire, reprise dans son contre-budget 2027. Le plafond par demi-part n'est pas précisé : nous gardons celui de 2027."
-      en: "This comes from the parliamentary group and is repeated in its 2027 counter-budget. It does not mention the cap per half-share, so we keep the 2027 cap."
+      fr: "Mesure du groupe parlementaire. Le plafond par demi-part n'est pas précisé : nous gardons celui de 2027."
+      en: "This comes from the parliamentary group. It does not mention the cap per half-share, so we keep the 2027 cap."
 non_calcule:
+  - fr: "Maintien de l'abattement de 10 % des retraités, proposé avant le plafond de 1 000 € : montant à confirmer"
+    en: "Keeping the 10% allowance for pensioners, proposed before the €1,000 cap: amount to be confirmed"
+    source:
+      type: programme
+      titre: "Contre-budget 2026 du groupe Rassemblement national"
+      date: 2025-10-23
+      url: "https://rassemblementnational.fr/documents/GRN-CONTRE-BUDGET-2026.pdf"
   - fr: "Exonération d'impôt sur le revenu jusqu'à 30 ans, dans la limite de 4 SMIC : règles pour les couples et effet au-delà du plafond non publiés"
     en: "Income tax exemption up to age 30, capped at four times the minimum wage: the rules for couples and above the cap not published"
   - fr: "Demi-part supplémentaire pour les veuves et les veufs"

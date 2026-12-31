@@ -220,6 +220,8 @@ export const fr = {
     choix: [
       "Le barème de 2027 vise les revenus de 2026. Nous l'appliquons à votre revenu actuel.",
       "Les aides se fondent sur vos revenus passés. Nous supposons que vos revenus n'ont pas changé.",
+      "L'allocation de rentrée scolaire doit être « recentrée » en 2027. Les règles ne sont pas encore connues : nous gardons les montants actuels.",
+      "La majoration des allocations familiales pour l'âge est comptée dès 15 ans. En 2027, cela dépend du mois de naissance.",
       "Votre salaire est le même chaque mois.",
       "Un parent seul vit seul avec ses enfants.",
     ],

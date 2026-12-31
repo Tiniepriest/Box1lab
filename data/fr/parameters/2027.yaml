@@ -24,9 +24,9 @@ smic:
   mensuel: 1897.35
   bron:
     {
-      statut: secondaire,
+      statut: officiel,
       texte: "SMIC inchangé au 1er janvier 2027 : 12,51 € brut par heure",
-      url: "https://fiche-paie.fr/blog/smic-1er-janvier-2027",
+      url: "https://code.travail.gouv.fr/actualite/smic-une-augmentation-au-1er-decembre-2026-quelles-consequences-sur-les-salaires",
     }
 
 cotisations:
@@ -72,8 +72,8 @@ csg:
   bron:
     {
       statut: secondaire,
-      texte: "Taux CSG/CRDS inchangés ; seuils 2027 pour les retraites (RFR 2025)",
-      url: "https://calcunet.fr/simulateur-taux-csg-retraite/",
+      texte: "Seuils et taux 2027 sur les retraites : Assurance retraite. Taux sur les salaires inchangés, à vérifier auprès de l'Urssaf",
+      url: "https://www.lassuranceretraite.fr/portail-info/hors-menu/actualites-nationales/retraite/2026/prelevements-sociaux-en-2027-ce.html",
     }
 
 impot:
@@ -105,7 +105,8 @@ abattements:
   salaires: { taux: 0.1, minimum: 520, maximum: 14875 }
   pensions:
     taux: 0.1
-    minimum: 454
+    # 454 (inkomen 2025) x 11 855 / 11 600: het minimum volgt de eerste schijf (CGI, art. 158, 5 a).
+    minimum: 464
     # Per huishouden. Het oude maximum blijft gelden voor wie geen belasting betaalde (art. 7, II).
     maximum: 1000
     maximum_non_imposables: 4537
@@ -139,7 +140,7 @@ abattements:
   bron:
     {
       statut: calcule,
-      texte: "Pensions : loi n° 2026-1330, art. 7. Salaires et plus de 65 ans : montants 2026 relevés comme la 1re tranche (11 855 / 11 600, CGI art. 83 et 157 bis)",
+      texte: "Plafond des pensions : loi n° 2026-1330, art. 7. Minimum des pensions, salaires et plus de 65 ans : montants 2026 relevés comme la 1re tranche (11 855 / 11 600, CGI art. 83, 157 bis et 158)",
       url: "https://www.budget.gouv.fr/documentation/file-download/34655",
     }
 
@@ -162,6 +163,7 @@ familles:
     taux_majore: 0.6248
     plafond: { base: 25077, par_enfant: 6269, a_partir_du_3e: 7523, deux_revenus_ou_isole: 10079 }
     plafond_majore: { base: 12541, par_enfant: 3135, a_partir_du_3e: 3762, deux_revenus_ou_isole: 5040 }
+    # Niet in de instructie gevonden; de CAF noemt 6 306 voor 2026. Zie PROGRESS.md.
     revenu_minimum_deux_revenus: 6405.60
   rentree_scolaire:
     actif: true
@@ -174,8 +176,8 @@ familles:
   soutien_familial: { taux: 0.422 }
   bron:
     {
-      statut: officiel,
-      texte: "Plafonds 2027 : instruction interministérielle n° DSS/2B/2026/193 du 28 décembre 2026. Montants gelés en 2027 ; taux : OpenFisca-France 177.1.9",
+      statut: secondaire,
+      texte: "Plafonds 2027 : instruction interministérielle n° DSS/2B/2026/193 du 28 décembre 2026. Gel des montants : presse ; taux : OpenFisca-France 177.1.9",
       url: "https://www.bulletins-officiels.social.gouv.fr/sites/textes-officiels/files/2026-12/SFHS2634285J.pdf",
     }
 
@@ -200,7 +202,7 @@ prime_activite:
     {
       statut: secondaire,
       texte: "Montants 2026, gelés en 2027 (décision n° 2026-919 DC du 30 décembre 2026)",
-      url: "https://www.jechange.fr/banques/news/apl-prime-activite-gelees-2027-conseil-constitutionnel-supprime-hausse-decret",
+      url: "https://www.economie.gouv.fr/particuliers/estimation-prime-activite",
     }
 
 per:
@@ -212,8 +214,8 @@ per:
   bron:
     {
       statut: secondaire,
-      texte: "CGI, art. 163 quatervicies",
-      url: "https://hayot-expertise.fr/blog/plan-epargne-retraite-per-2027-plafonds",
+      texte: "Fin de la déduction à 70 ans : Service-Public. Plafonds : CGI, art. 163 quatervicies",
+      url: "https://www.service-public.gouv.fr/particuliers/actualites/A18841",
     }
 
 # Bestaat nu niet: een vast bedrag per kind, voor plannen van kandidaten.
