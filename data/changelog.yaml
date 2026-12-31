@@ -7,6 +7,17 @@
 # soort: nieuw | cijfers | model | correctie
 
 - datum: 2026-12-31
+  soort: nieuw
+  titel: "Verkiezingen 2025: partijen vergelijken zoals in het Scenariolab"
+  tekst: >-
+    Op de pagina over de verkiezingen van 2025 staan nu alle partijen op een rij: wat het programma de overheid
+    kost of oplevert, hoeveel mensen erop vooruit of achteruit gaan, de armoede en de ongelijkheid. Daaronder zet je
+    twee partijen naast elkaar, of een partij naast het basispad, met dezelfde grafieken als in het Scenariolab: per
+    inkomensgroep en per soort huishouden, voor de voorbeeldhuishoudens, het netto inkomen bij elk bruto inkomen,
+    wie de belasting betaalt en wat het betekent voor de overheid. Het saldo voor de overheid telt alleen de
+    maatregelen die we doorrekenen, zonder de dekking. De koopkracht van het CPB blijft leidend.
+
+- datum: 2026-12-31
   soort: model
   modelversie: 0.12.0
   titel: "Een andere zorgpremie telt mee voor heel Nederland"

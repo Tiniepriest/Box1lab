@@ -26,6 +26,7 @@
     labelBreedte = 150,
     neutraal = false,
     subAltijd = false,
+    maxWaarde = 0,
     beschrijving,
   }: {
     rijen: Rij[];
@@ -36,6 +37,8 @@
     neutraal?: boolean;
     /** De toelichting altijd tonen; past hij niet naast het label, dan op een eigen regel eronder. */
     subAltijd?: boolean;
+    /** De as loopt minstens tot deze waarde, zodat twee grafieken naast elkaar dezelfde schaal hebben. */
+    maxWaarde?: number;
     beschrijving: string;
   } = $props();
 
@@ -67,7 +70,7 @@
   const H = $derived(rijen.length * RIJ + 28);
   const half = $derived((B - LB - RAND - KOLOM) / 2);
   // Zonder verschillen (huidig beleid) toch een leesbare as van −1 tot +1. Een beetje lucht aan de buitenkant.
-  const grootste = $derived(Math.max(1, ...rijen.map((r) => Math.abs(r.waarde))));
+  const grootste = $derived(Math.max(1, maxWaarde, ...rijen.map((r) => Math.abs(r.waarde))));
   const schaal = $derived(half / (grootste * 1.08));
   const max = $derived(half / schaal);
   const midden = $derived(LB + half);

@@ -4,7 +4,6 @@
  * Alleen de samenvattingen gaan terug naar de pagina, niet de resultaten per huishouden.
  */
 import {
-  belastingPerDeciel,
   budgetneutraalViaTarieven,
   budgetneutraalViaVrijstelling,
   maakBasis,
@@ -14,34 +13,10 @@ import {
   type Parameters,
   type Populatie,
 } from "@box1lab/engine";
-import type { BasisSamenvatting, Bericht, UitkomstSamenvatting } from "./rekenen.ts";
+import type { Bericht } from "./rekenen.ts";
+import { samenvatBasis, samenvatUitkomst } from "./samenvatting.ts";
 
 let basis: Basis | null = null;
-
-function samenvatUitkomst(b: Basis, u: ReturnType<typeof simuleer>): UitkomstSamenvatting {
-  return {
-    posten: u.posten,
-    saldoMld: u.saldoMld,
-    armoede: u.armoede,
-    gini: u.gini,
-    decielen: u.decielen,
-    groepen: u.groepen,
-    winnaars: u.winnaars,
-    belasting: belastingPerDeciel(b, u.resultaten),
-  };
-}
-
-function samenvatBasis(b: Basis): BasisSamenvatting {
-  return {
-    aantal: b.populatie.length,
-    volwassenen: b.volwassenen,
-    armoede: b.armoede,
-    gini: b.gini,
-    gestandaardiseerd: b.resultaten.map((r) => r.besteedbaar / r.equivalentie),
-    persoonsgewichten: b.persoonsgewichten,
-    belasting: belastingPerDeciel(b),
-  };
-}
 
 function stuur(b: Bericht) {
   (self as unknown as Worker).postMessage(b);

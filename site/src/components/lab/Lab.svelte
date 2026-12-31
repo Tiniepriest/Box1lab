@@ -1,12 +1,10 @@
 <script lang="ts">
   import {
-    POSTEN,
     berekenHuishouden,
     codeerScenario,
     decodeerScenario,
     giniWereldPlek,
     huishoudenUitInvoer,
-    indelingen,
     inkomenscurve,
     invoerSchema,
     leesParameter,
@@ -26,7 +24,7 @@
     type Voorbeelden,
     type Wijziging,
   } from "@box1lab/engine";
-  import { euro, euroVerschil, getal, miljard, procent, procentVerschil } from "../../lib/format.ts";
+  import { euro, euroVerschil, getal, miljard, procent } from "../../lib/format.ts";
   import {
     maakBudgetneutraal,
     simuleerScenario,
@@ -39,10 +37,11 @@
   import Situatie from "../Situatie.svelte";
   import { pad } from "../../lib/pad.ts";
   import Figuur from "../grafieken/Figuur.svelte";
-  import Gestapeld, { KLASSEN } from "../grafieken/Gestapeld.svelte";
   import Lijnen from "../grafieken/Lijnen.svelte";
   import StavenDivergent from "../grafieken/StavenDivergent.svelte";
   import WieBetaalt from "./WieBetaalt.svelte";
+  import Groepen from "../blokken/Groepen.svelte";
+  import Posten from "../blokken/Posten.svelte";
   import Info from "../Info.svelte";
 
   let {
@@ -260,25 +259,6 @@
           ? `de overheid houdt ${miljard(saldo).replace("+", "")} per jaar over`
           : `het kost de overheid ${miljard(-saldo).replace("+", "")} per jaar`;
     return `Met dit scenario gaat ${getal(achteruit)}% van de mensen erop achteruit en ${getal(vooruit)}% erop vooruit; ${overheid}.`;
-  });
-
-  // Per groep: de tien inkomensgroepen of een van de brede indelingen (D-094).
-  const INDELINGEN = indelingen(params);
-  let indelingId = $state("inkomen");
-  const indeling = $derived(INDELINGEN.find((x) => x.id === indelingId) ?? null);
-  const groepRijen = $derived.by(() => {
-    if (!uitkomst) return [];
-    if (!indeling)
-      return uitkomst.decielen.map((e, i) => ({
-        label: `Groep ${i + 1}`,
-        kort: `Groep ${i + 1}`,
-        sub: i === 0 ? "laagste inkomens" : i === 9 ? "hoogste inkomens" : undefined,
-        e,
-      }));
-    const effecten = uitkomst.groepen[INDELINGEN.indexOf(indeling)]!;
-    return indeling.groepen
-      .map((g, i) => ({ ...g, sub: `${getal(effecten[i]!.omvang, 0)}% van de mensen`, e: effecten[i]! }))
-      .filter((r) => r.e.omvang > 0);
   });
 
   // Curves
@@ -577,110 +557,7 @@
         <JouwEffect {params} scenario={toestand.p} situatie={{ invoer, eigen }} />
 
         <div class="kaart">
-          <div class="indeling" role="group" aria-label="Groepen">
-            <span class="notitie">Bekijk per</span>
-            <button
-              type="button"
-              aria-pressed={indelingId === "inkomen"}
-              onclick={() => (indelingId = "inkomen")}>Inkomen</button
-            >
-            {#each INDELINGEN as ind (ind.id)}
-              <button type="button" aria-pressed={indelingId === ind.id} onclick={() => (indelingId = ind.id)}
-                >{ind.label}</button
-              >
-            {/each}
-          </div>
-          <div class="figuren-naast">
-            <Figuur
-              titel="Wie gaat erop vooruit of achteruit?"
-              uitleg={indeling
-                ? `Gemiddelde verandering van het besteedbaar inkomen per groep. ${indeling.uitleg}`
-                : "Gemiddelde verandering van het besteedbaar inkomen per groep. De groepen zijn tien even grote delen van de bevolking, van laag naar hoog inkomen (gecorrigeerd voor de grootte van het huishouden)."}
-            >
-              {#snippet legenda()}
-                <span><i class="legenda-blok" style="background: var(--gain)"></i>erop vooruit</span>
-                <span><i class="legenda-blok" style="background: var(--loss)"></i>erop achteruit</span>
-              {/snippet}
-              {#snippet grafiek()}
-                <StavenDivergent
-                  rijen={groepRijen.map((r) => ({
-                    label: r.label,
-                    sub: r.sub,
-                    waarde: r.e.relatief,
-                    tekst: `${procentVerschil(r.e.relatief)} · ${euroVerschil(r.e.gemiddeld)}`,
-                    tip: [
-                      r.sub ? `${r.label} (${r.sub})` : r.label,
-                      `${euroVerschil(r.e.gemiddeld)} per huishouden per jaar, ${euroVerschil(r.e.gemiddeld / 12)} per maand`,
-                      `${procentVerschil(r.e.relatief)} van het besteedbaar inkomen`,
-                      `${getal(r.e.aandelen[0]! + r.e.aandelen[1]!)}% van deze mensen gaat erop achteruit, ${getal(r.e.aandelen[3]! + r.e.aandelen[4]!)}% vooruit`,
-                    ],
-                  }))}
-                  asLabel={(v) => procentVerschil(v, Math.abs(v) < 1 && v !== 0 ? 1 : 0)}
-                  drempel={0.05}
-                  labelBreedte={indeling ? 240 : 120}
-                  subAltijd={!!indeling}
-                  beschrijving={`Verandering van het besteedbaar inkomen per groep: ${indeling?.label.toLowerCase() ?? "inkomen"}`}
-                />
-              {/snippet}
-              {#snippet tabel()}
-                <table class="data">
-                  <thead><tr><th>Groep</th><th>Per huishouden</th><th>In %</th></tr></thead>
-                  <tbody>
-                    {#each groepRijen as r (r.label)}
-                      <tr
-                        ><td
-                          >{r.label}{#if r.sub}&nbsp;<span class="notitie">{r.sub}</span>{/if}</td
-                        ><td class="num">{euroVerschil(r.e.gemiddeld)}</td><td class="num"
-                          >{procentVerschil(r.e.relatief)}</td
-                        ></tr
-                      >
-                    {/each}
-                  </tbody>
-                </table>
-              {/snippet}
-            </Figuur>
-            <Figuur
-              titel="Hoeveel mensen winnen en verliezen?"
-              uitleg="Aandeel personen per groep naar de grootte van hun verandering."
-            >
-              {#snippet legenda()}
-                {#each KLASSEN as k (k.naam)}<span
-                    ><i class="legenda-blok" style="background: {k.kleur}"></i>{k.naam}</span
-                  >{/each}
-              {/snippet}
-              {#snippet grafiek()}
-                <Gestapeld
-                  rijen={[
-                    ...groepRijen.map((r) => ({ label: r.kort, aandelen: r.e.aandelen })),
-                    { label: "Iedereen", aandelen: uitkomst.winnaars, vet: true },
-                  ]}
-                  labelBreedte={indeling ? 124 : 76}
-                  beschrijving={`Aandeel winnaars en verliezers per groep: ${indeling?.label.toLowerCase() ?? "inkomen"}`}
-                />
-              {/snippet}
-              {#snippet tabel()}
-                <table class="data">
-                  <thead
-                    ><tr
-                      ><th>Groep</th>{#each KLASSEN as k (k.naam)}<th>{k.naam}</th>{/each}</tr
-                    ></thead
-                  >
-                  <tbody>
-                    {#each groepRijen as r (r.label)}
-                      <tr
-                        ><td>{r.label}</td>{#each r.e.aandelen as a, j (j)}<td class="num">{getal(a)}%</td
-                          >{/each}</tr
-                      >
-                    {/each}
-                    <tr
-                      ><td>Iedereen</td>{#each uitkomst.winnaars as a, j (j)}<td class="num">{getal(a)}%</td
-                        >{/each}</tr
-                    >
-                  </tbody>
-                </table>
-              {/snippet}
-            </Figuur>
-          </div>
+          <Groepen {params} kolommen={[{ naam: "Scenario", uitkomst }]} />
         </div>
       {/if}
 
@@ -813,32 +690,10 @@
             Effect per jaar in miljarden euro; plus = meer inkomsten of minder uitgaven. Toeslagen zijn
             geschaald naar de raming van Dienst Toeslagen.
           </p>
-          <div class="tabel-wrap">
-            <table class="data posten">
-              <thead><tr><th>Post</th><th>Effect</th></tr></thead>
-              <tbody>
-                {#each POSTEN as post (post.id)}
-                  {@const v = uitkomst.posten[post.id]}
-                  <tr>
-                    <td
-                      >{post.label}{#if postInfo[post.id]}<Info
-                          tekst={postInfo[post.id]!}
-                          label="Uitleg bij {post.label}"
-                        />{/if}</td
-                    >
-                    <td class="num" class:vooruit={v > 0.05} class:achteruit={v < -0.05}
-                      >{Math.abs(v) < 0.05 ? "–" : miljard(v)}</td
-                    >
-                  </tr>
-                {/each}
-                <tr
-                  ><td><strong>Totaal</strong></td><td class="num"
-                    ><strong>{miljard(uitkomst.saldoMld)}</strong></td
-                  ></tr
-                >
-              </tbody>
-            </table>
-          </div>
+          <Posten
+            kolommen={[{ naam: "Scenario", posten: uitkomst.posten, saldoMld: uitkomst.saldoMld }]}
+            {postInfo}
+          />
           <p class="notitie">
             Statische doorrekening op {getal(basis!.aantal)} modelhuishoudens die samen Nederland in {params.jaar}
             nabootsen.
@@ -956,10 +811,6 @@
   .knop-uitleg {
     margin: -4px 0 4px;
   }
-  /* Lange namen van posten mogen afbreken, zodat het effect op een telefoon in beeld blijft. */
-  .posten td:first-child {
-    white-space: normal;
-  }
   .schakelaar-rij {
     display: flex;
     align-items: baseline;
@@ -1034,17 +885,6 @@
     line-height: 1.35;
     margin: 0;
     max-width: 70ch;
-  }
-  .indeling {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
-    margin-bottom: 14px;
-  }
-  .indeling button {
-    font-size: 13px;
-    padding: 5px 10px;
   }
   .kop-met-keuze {
     display: flex;

@@ -26,6 +26,7 @@ const PAGINAS = [
   "uitleg/inkomensgroepen",
   "uitleg/marginale-druk",
   "verkiezingen/voorbeeld",
+  "verkiezingen/tweede-kamer-2025",
   "verkiezingen/belastingplan-2027",
   "box3-2029",
   "methodiek",
@@ -268,6 +269,22 @@ try {
   controleer(
     partijen === 2 && !tekst.includes("Partij C"),
     `verkiezingen: ${partijen} gepubliceerde partijen, geen concept zichtbaar`,
+  );
+  // Verkiezingen 2025: alle partijen op een rij en twee naast elkaar, met de blokken van het lab (fase 52).
+  await pg.goto(`${BASIS}/verkiezingen/tweede-kamer-2025`, { waitUntil: "networkidle" });
+  const aantal = await pg.locator("details.partij").count();
+  const opEenRij = await pg.locator("table.op-een-rij tbody tr").count();
+  await pg.locator(".vergelijk-keuze select").first().selectOption("basispad");
+  const naast = (await pg.textContent("body")) ?? "";
+  controleer(
+    aantal >= 2 &&
+      opEenRij === aantal + 1 &&
+      /Twee partijen naast elkaar/.test(naast) &&
+      /Wie gaat erop vooruit of achteruit\?/.test(naast) &&
+      /Netto inkomen en marginale druk/.test(naast) &&
+      /Wat betekent het voor de overheid\?/.test(naast) &&
+      !/Jij · /.test(naast),
+    "verkiezingen 2025: alle partijen op een rij en twee naast elkaar (fase 52)",
   );
   await pg.goto(`${BASIS}/verkiezingen/belastingplan-2027`, { waitUntil: "networkidle" });
   controleer(

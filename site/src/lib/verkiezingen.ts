@@ -3,12 +3,14 @@
  * macrobeeld per partij uitrekenen op de volledige populatie.
  */
 import {
+  belastingPerDeciel,
   giniWereldPlek,
   maakBasis,
   pasToe,
   partijWijzigingen,
   simuleer,
   type Basis,
+  type BelastingPerDeciel,
   type Parameters,
   type Partij,
   type Verkiezing,
@@ -16,6 +18,7 @@ import {
 import { laadParameters, laadPopulatie, laadVerkiezing, laadVerkiezingen } from "@box1lab/engine/node";
 import { basis } from "./basis.ts";
 import { JAAR, giniLanden, kalibratie, params } from "./data.ts";
+import { samenvatUitkomst, type UitkomstSamenvatting } from "./samenvatting.ts";
 
 export const PREVIEW = import.meta.env.PUBLIC_VERKIEZINGEN_PREVIEW === "1";
 
@@ -30,6 +33,8 @@ export interface Macro {
   giniPlekNu: number;
   landen: number;
   decielen: number[];
+  /** Alles wat het Scenariolab van een doorrekening laat zien, tegen het basispad (fase 52). */
+  uitkomst: UitkomstSamenvatting;
 }
 
 export interface VerkiezingData {
@@ -38,6 +43,8 @@ export interface VerkiezingData {
   params: Parameters;
   partijen: Partij[];
   macro: Record<string, Macro>;
+  /** Het basispad zelf: geen verschillen, wel de armoede, de Gini en de belasting per inkomensgroep. */
+  basispad: { macro: Macro; belasting: BelastingPerDeciel; aantal: number };
 }
 
 /**
@@ -57,27 +64,31 @@ export function verkiezingData(id: string): VerkiezingData {
   const eigen = verkiezing.basispad.wijzigingen.length > 0;
   const basisParams = eigen ? basispad : jaarParams;
   const b = eigen ? maakBasis(basispad, laadPopulatie(JAAR).huishoudens, kalibratie) : jaarBasis;
+  const cijfers = (scenario: Parameters): Macro => {
+    const u = simuleer(b, scenario);
+    const plek = giniWereldPlek(giniLanden, u.gini, b.gini);
+    return {
+      saldoMld: u.saldoMld,
+      armoede: u.armoede.personen,
+      armoedeNu: b.armoede.personen,
+      gini: u.gini,
+      giniNu: b.gini,
+      giniPlek: plek.plek,
+      giniPlekNu: giniWereldPlek(giniLanden, b.gini, b.gini).plek,
+      landen: plek.van,
+      decielen: u.decielen.map((d) => d.relatief),
+      uitkomst: samenvatUitkomst(b, u),
+    };
+  };
   const macro = Object.fromEntries(
-    partijen.map((p) => {
-      const u = simuleer(b, pasToe(basisParams, partijWijzigingen(p)));
-      const plek = giniWereldPlek(giniLanden, u.gini, b.gini);
-      return [
-        p.id,
-        {
-          saldoMld: u.saldoMld,
-          armoede: u.armoede.personen,
-          armoedeNu: b.armoede.personen,
-          gini: u.gini,
-          giniNu: b.gini,
-          giniPlek: plek.plek,
-          giniPlekNu: giniWereldPlek(giniLanden, b.gini, b.gini).plek,
-          landen: plek.van,
-          decielen: u.decielen.map((d) => d.relatief),
-        },
-      ];
-    }),
+    partijen.map((p) => [p.id, cijfers(pasToe(basisParams, partijWijzigingen(p)))]),
   );
-  return { verkiezing, params: basisParams, partijen, macro };
+  const zonder = {
+    macro: cijfers(basisParams),
+    belasting: belastingPerDeciel(b),
+    aantal: b.populatie.length,
+  };
+  return { verkiezing, params: basisParams, partijen, macro, basispad: zonder };
 }
 
 /** Alleen verkiezingen met iets om te laten zien: een test met enkel concepten staat niet op de gewone site (D-115). */
