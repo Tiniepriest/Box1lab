@@ -137,15 +137,18 @@ maatregelen:
     toelichting: "De AOW houdt haar bruto bedrag en wordt dan 2% lager; wat je netto overhoudt, volgt uit de nieuwe schijven. De bijstand blijft netto gelijk en wordt dan 2% lager."
   # CPB-code: Volt_111_a, b en e
   - id: aftrekposten
-    omschrijving: "Zelfstandigenaftrek, mkb-winstvrijstelling en persoonsgebonden aftrek afgeschaft"
+    omschrijving: "Zelfstandigenaftrek, startersaftrek, meewerkaftrek, mkb-winstvrijstelling en persoonsgebonden aftrek afgeschaft"
     categorie: belasting
     wijzigingen:
       - { parameter: ondernemers.zelfstandigenaftrek, wijziging: { type: zet, waarde: 0 } }
       - { parameter: ondernemers.startersaftrek, wijziging: { type: zet, waarde: 0 } }
       - { parameter: ondernemers.mkbWinstvrijstelling, wijziging: { type: zet, waarde: 0 } }
-      - { parameter: overigeAftrekposten.niveau, wijziging: { type: zet, waarde: 0 } }
+      - { parameter: overigeAftrekposten.posten.persoonsgebondenAftrek, wijziging: { type: zet, waarde: 0 } }
+      - { parameter: overigeAftrekposten.posten.startersaftrek, wijziging: { type: zet, waarde: 0 } }
+      - { parameter: overigeAftrekposten.posten.meewerkaftrek, wijziging: { type: zet, waarde: 0 } }
     bron: { document: CPB, pagina: 288 }
-    zekerheid: hoog
+    zekerheid: middel
+    toelichting: "Het CPB noemt alleen deze aftrekposten; de lijfrentepremieaftrek en de aftrek van een arbeidsongeschiktheidsverzekering blijven bij ons bestaan. De drie posten die we hier schrappen, zijn samen ongeveer € 0,9 miljard waard; het CPB noemt € 0,9 miljard lastenverzwaring voor gezinnen. De zelfstandigenaftrek en de mkb-winstvrijstelling rekenen we per huishouden."
   # CPB-code: Volt_118_b en 119 op p. 289, Volt_120 op p. 290
   - id: eigen-woning
     omschrijving: "Hypotheekrenteaftrek, eigenwoningforfait en de aftrek bij een kleine hypotheek (Wet Hillen) afgeschaft"

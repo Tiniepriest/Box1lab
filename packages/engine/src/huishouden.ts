@@ -23,7 +23,7 @@ import { verzilverbareKorting } from "./regels/verzilverbare-korting.ts";
 import { kinderbijdrage } from "./regels/kinderbijdrage.ts";
 import { draagkrachtkorting } from "./regels/draagkrachtkorting.ts";
 import { huishoudtoelage, toelageInkomen } from "./regels/huishoudtoelage.ts";
-import { splitsingGeldt, splitsingsVerschil } from "./regels/splitsing.ts";
+import { splitsingGeldt, splitsingsVerschil, splitsingVerplicht } from "./regels/splitsing.ts";
 import { box3, type Box3Vermogen } from "./regels/box3.ts";
 
 export type InkomensSoort = "werk" | "uitkering" | "aow" | "geen";
@@ -406,7 +406,8 @@ export function berekenHuishouden(h: Huishouden, p: Parameters, basis?: Paramete
   const geenVermogen = box1.map(() => 0);
   let rij: readonly Box1Persoon[] = box1;
   let zonderVermogen = rekenMet(rij, geenVermogen, true);
-  // Splitsing met de partner (alleen in scenario's, D-115): vóór box 3, en alleen als het minder belasting geeft.
+  // Splitsing met de partner (alleen in scenario's, D-115): vóór box 3, en alleen als het minder belasting geeft, tenzij
+  // splitsen verplicht is (D-118).
   if (splitsingGeldt(h.partners, box1.length, h.kinderen, p)) {
     const met = splitsingsVerschil(
       box1.map((b) => ({
@@ -422,7 +423,7 @@ export function berekenHuishouden(h: Huishouden, p: Parameters, basis?: Paramete
     );
     const gesplitst = box1.map((b, i) => ({ ...b, splitsMet: met[i]!, splitsZonder: zonder[i]! }));
     const u = rekenMet(gesplitst, geenVermogen, true);
-    if (u.belasting < zonderVermogen.belasting) {
+    if (splitsingVerplicht(p) || u.belasting < zonderVermogen.belasting) {
       rij = gesplitst;
       zonderVermogen = u;
     }

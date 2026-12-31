@@ -20,7 +20,7 @@ groepen:
         }
       - parameter: box1.aowVerlagingEersteSchijf
         label: "AOW'ers: lager tarief in de eerste schijf"
-        uitleg: "In procentpunten; AOW'ers betalen geen AOW-premie."
+        uitleg: "In procentpunten; AOW'ers betalen geen AOW-premie. Betalen ze die wel, dan gaan hun heffingskortingen in dezelfde verhouding omhoog."
         eenheid: procent
         min: 0
         max: 30

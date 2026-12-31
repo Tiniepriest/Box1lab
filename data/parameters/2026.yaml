@@ -22,7 +22,8 @@ box1:
     - { tot: 78426, tarief: 37.56 }
     - { tot: null, tarief: 49.5 }
   # Alleen voor scenario's (D-115): eigen schijven voor alleenstaand, meestverdiener en minstverdiener (null = niet),
-  # en partners die hun belastbaar inkomen gelijk verdelen (uit, partners of partnersMetKinderen).
+  # en partners die hun belastbaar inkomen gelijk verdelen (uit, partners, partnersMetKinderen of
+  # partnersVerplicht: ook als het meer belasting geeft).
   schijvenPerRol: null
   splitsing: uit
   # AOW'ers betalen geen AOW-premie: hun tarief in de eerste schijf is zoveel procentpunt lager
@@ -38,6 +39,12 @@ box1:
 # De korting is nooit lager dan 0 en nooit hoger dan "maximum" (als dat er staat).
 # "staffelAow" geldt voor wie het hele jaar de AOW-leeftijd heeft.
 heffingskortingen:
+  # De kortingen voor AOW'ers hieronder (staffelAow, ouderenkorting, alleenstaande-ouderenkorting) horen bij deze
+  # AOW-verlaging van de eerste schijf. Altijd gelijk aan box1.aowVerlagingEersteSchijf. Een scenario dat die
+  # verlaging verandert, laat de kortingen van AOW'ers meeschalen (D-118).
+  aowGrondslag:
+    bron: "Zelfde waarde als box1.aowVerlagingEersteSchijf (zie de bron van box1): AOW-premie 17,90%. Rekenregel: docs/DECISIONS.md, D-118"
+    aowVerlaging: 17.9
   algemeen:
     bron: "Belastingdienst, Tabel algemene heffingskorting 2026 (https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/algemene_heffingskorting/tabel-algemene-heffingskorting-2026)"
     niveau: 100

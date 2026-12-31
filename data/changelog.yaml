@@ -7,6 +7,19 @@
 # soort: nieuw | cijfers | model | correctie
 
 - datum: 2026-12-31
+  soort: model
+  modelversie: 0.11.0
+  titel: "Verkiezingen 2025: zeven punten nauwkeuriger"
+  tekst: >-
+    Bij de verkiezingen rekenen we zeven punten nu zoals het CPB ze beschrijft. Betalen AOW'ers bij een partij
+    AOW-premie (SGP, ChristenUnie), dan stijgen hun heffingskortingen mee; dat geldt ook voor de knop in het
+    Scenariolab. Bij de SGP blijft ook de bijstand bruto gelijk, is splitsen met je partner verplicht en werken de
+    hypotheekrenteaftrek en de ondernemersaftrek tegen 37,12%. Bij de ChristenUnie werkt de mkb-winstvrijstelling
+    tegen 33,3%. Bij Volt vervallen alleen de aftrekposten die het CPB noemt. Bij het CDA rekenen we het bevriezen
+    van de heffingskortingen apart door. Voor AOW'ers is de algemene heffingskorting waarmee we vergelijken € 1.522,
+    in dezelfde verhouding als nu. De berekening met de regels van 2026 en 2027 verandert niet.
+
+- datum: 2026-12-31
   soort: nieuw
   titel: "Verkiezingen 2025"
   tekst: >-

@@ -94,8 +94,10 @@ maatregelen:
                 ],
             },
         }
+      - { parameter: ondernemers.aftrekMaxTarief, wijziging: { type: zet, waarde: 33.3 } }
     bron: { document: CPB, pagina: 268 }
     zekerheid: hoog
+    toelichting: "Volgens het CPB zijn aftrekposten aftrekbaar tegen het tarief van de eerste schijf, 33,3%. Daarom werkt bij ons ook de mkb-winstvrijstelling tegen hoogstens 33,3%. Voor de hypotheekrenteaftrek: zie de maatregel Hypotheekrenteaftrek."
   # CPB-code: CU_179
   - id: ouderenkorting
     omschrijving: "Ouderenkorting € 800 hoger, aflopend vanaf € 40.000 met 12%"
@@ -122,7 +124,8 @@ maatregelen:
     wijzigingen:
       - { parameter: box1.aowVerlagingEersteSchijf, wijziging: { type: zet, waarde: 11.9 } }
     bron: { document: CPB, pagina: 270 }
-    zekerheid: hoog
+    zekerheid: middel
+    toelichting: "Stappen van 1,5 procentpunt per jaar. Wie AOW-premie betaalt, krijgt ook een groter deel van de heffingskortingen, net als iemand onder de AOW-leeftijd. Daarom stijgen de kortingen van AOW'ers mee. Voor heel Nederland levert de maatregel bij ons ongeveer € 2,8 miljard op; het CPB komt op € 2,1 miljard."
   # CPB-code: CU_180
   - id: zorgpremie
     omschrijving: "Vaste zorgpremie naar € 1.200 per jaar"

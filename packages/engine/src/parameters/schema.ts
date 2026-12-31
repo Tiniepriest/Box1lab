@@ -85,9 +85,10 @@ export const parametersSchema = z.strictObject({
       .nullable(),
     /**
      * Alleen voor scenario's: partners verdelen hun belastbaar inkomen gelijk, als dat minder belasting geeft.
-     * "partnersMetKinderen": alleen met een minderjarig kind (SGP en JA21, 2025; D-115).
+     * "partnersMetKinderen": alleen met een minderjarig kind (JA21, 2025; D-115). "partnersVerplicht": altijd, ook als
+     * het meer belasting geeft (SGP, 2025; D-118).
      */
-    splitsing: z.enum(["uit", "partners", "partnersMetKinderen"]),
+    splitsing: z.enum(["uit", "partners", "partnersMetKinderen", "partnersVerplicht"]),
     aowVerlagingEersteSchijf: pct,
     /**
      * Premies volksverzekeringen in het tarief van de eerste schijf (AOW, Anw, Wlz; voor AOW'ers zonder de
@@ -98,6 +99,13 @@ export const parametersSchema = z.strictObject({
   }),
 
   heffingskortingen: z.strictObject({
+    /**
+     * De kortingen voor AOW'ers (`staffelAow`, de ouderenkortingen) horen bij deze AOW-verlaging van de eerste schijf:
+     * ze zijn lager omdat AOW'ers geen AOW-premie betalen. Zet een scenario `box1.aowVerlagingEersteSchijf` anders,
+     * dan schalen die kortingen mee met wat er van de eerste schijf overblijft (D-118). Gelijk aan
+     * `box1.aowVerlagingEersteSchijf` in elk jaarbestand.
+     */
+    aowGrondslag: z.strictObject({ bron, aowVerlaging: pct }),
     algemeen: z.strictObject({ bron, niveau, staffel, staffelAow: staffel }),
     arbeid: z.strictObject({ bron, niveau, staffel, staffelAow: staffel }),
     ouderen: z.strictObject({ bron, niveau, staffel }),

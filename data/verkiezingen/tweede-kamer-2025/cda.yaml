@@ -14,18 +14,18 @@ cpb:
   perGroep: [0.6, 0.5, 0.5, 0.6, 0.9]
   armoede: 2.5
 maatregelen:
-  # CPB-code: CDA_101, 102, 103 en 108
+  # CPB-code: CDA_101, 102 en 108; 102 en 108 op p. 243
   - id: kortingen
-    omschrijving: "Algemene korting lager maar voor elk inkomen gelijk, arbeidskorting hoogstens € 5.000 naar gewerkte uren, ouderenkorting naar € 1.500"
+    omschrijving: "Algemene korting voor elk inkomen gelijk, arbeidskorting hoogstens € 5.000 naar gewerkte uren, ouderenkorting naar € 1.500"
     categorie: belasting
     wijzigingen:
       - {
           parameter: heffingskortingen.algemeen.staffel,
-          wijziging: { type: zet, waarde: [{ "vanaf": 0, "bedrag": 2660, "tarief": 0 }] },
+          wijziging: { type: zet, waarde: [{ "vanaf": 0, "bedrag": 3250, "tarief": 0 }] },
         }
       - {
           parameter: heffingskortingen.algemeen.staffelAow,
-          wijziging: { type: zet, waarde: [{ "vanaf": 0, "bedrag": 1329, "tarief": 0 }] },
+          wijziging: { type: zet, waarde: [{ "vanaf": 0, "bedrag": 1605, "tarief": 0 }] },
         }
       - {
           parameter: heffingskortingen.arbeid.staffel,
@@ -65,7 +65,22 @@ maatregelen:
         }
     bron: { document: CPB, pagina: 242 }
     zekerheid: laag
-    toelichting: "Het CPB noemt het nieuwe bedrag van de algemene korting niet. We kozen € 2.660, zodat de kortingen en de vier schijven voor heel Nederland samen ongeveer evenveel kosten als bij het CPB. De arbeidskorting hangt bij het CDA af van je uren. Die vragen we niet. We geven de volle € 5.000 aan wie minstens een voltijds minimumloon verdient (€ 29.736). Werk je minder uren tegen een hoger loon, dan krijg je in het echt minder."
+    toelichting: "Het CPB noemt het nieuwe bedrag van de algemene korting niet. We kozen € 3.250 (AOW'ers € 1.605), zodat de kortingen, de bevriezing en de vier schijven voor heel Nederland samen ongeveer evenveel kosten als bij het CPB. Na de bevriezing hieronder is dat € 2.980, iets minder dan de € 3.082 waarmee we vergelijken. De arbeidskorting hangt bij het CDA af van je uren. Die vragen we niet. We geven de volle € 5.000 aan wie minstens een voltijds minimumloon verdient (€ 29.736). Werk je minder uren tegen een hoger loon, dan krijg je in het echt minder."
+  # CPB-code: CDA_103
+  - id: bevriezen
+    omschrijving: "Heffingskortingen vier jaar bevroren: ze stijgen niet mee met de prijzen"
+    categorie: belasting
+    wijzigingen:
+      - { parameter: heffingskortingen.algemeen.niveau, wijziging: { type: factor, waarde: 0.917 } }
+      - { parameter: heffingskortingen.arbeid.niveau, wijziging: { type: factor, waarde: 0.917 } }
+      - { parameter: heffingskortingen.ouderen.niveau, wijziging: { type: factor, waarde: 0.917 } }
+      - {
+          parameter: heffingskortingen.alleenstaandeOuderen.niveau,
+          wijziging: { type: factor, waarde: 0.917 },
+        }
+    bron: { document: CPB, pagina: 243 }
+    zekerheid: middel
+    toelichting: "Ons vergelijkingspunt rekent met bedragen van nu. Daarom verlagen we de algemene heffingskorting, de arbeidskorting, de ouderenkorting en de alleenstaande-ouderenkorting met vier jaar inflatie van 2,2%, net als bij de bevroren grenzen van de huurtoeslag bij de SGP. Dat geldt ook voor de nieuwe bedragen hierboven. De jonggehandicaptenkorting zit niet in het model."
   # CPB-code: CDA_105 en 148_c
   - id: vier-schijven
     omschrijving: "Vier schijven: 30,45% tot € 28.000, 36,50% tot € 40.000, 45,00% tot € 70.000 en daarboven 51,01%"

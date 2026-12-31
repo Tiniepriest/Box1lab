@@ -10,7 +10,7 @@ import {
   verschil,
   zorgtoeslag,
 } from "../src/index.ts";
-import { laadParameters, laadPresets } from "../src/node/index.ts";
+import { laadParameters, laadPresets, parameterJaren } from "../src/node/index.ts";
 
 const params = laadParameters(2026);
 
@@ -30,6 +30,14 @@ describe("parameterbestand", () => {
     };
     loop(params, "");
     expect(zonderBron).toEqual([]);
+  });
+
+  it("de AOW-kortingen horen bij de AOW-verlaging van hetzelfde jaar (D-118)", () => {
+    expect(parameterJaren().length).toBeGreaterThan(1);
+    for (const jaar of parameterJaren()) {
+      const pj = laadParameters(jaar);
+      expect(pj.heffingskortingen.aowGrondslag.aowVerlaging).toBe(pj.box1.aowVerlagingEersteSchijf);
+    }
   });
 
   it("geeft een leesbare fout bij een tikfout in een sleutel", () => {

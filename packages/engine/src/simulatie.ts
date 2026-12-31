@@ -239,13 +239,18 @@ export function simuleer(basis: Basis, scenario: Parameters): Uitkomst {
   const bt = basis.totalen;
   const resultaten = populatie.map((h) => berekenHuishouden(h, scenario, basis.params));
   const t = totalen(resultaten, populatie);
+  // Overige aftrekposten: wat het scenario van de posten overlaat (per post, en dan de niveau-knop), vergeleken met de
+  // basis (D-118).
   const overig = scenario.overigeAftrekposten;
+  const overigBasis = basis.params.overigeAftrekposten;
 
   const posten: Record<PostId, number> = {
     box1: (t.belasting + t.eigenWoning - (bt.belasting + bt.eigenWoning)) * schaal.ib,
     eigenWoning: (bt.eigenWoning - t.eigenWoning) * schaal.ib,
     box3: t.box3 - bt.box3,
-    overigeAftrek: totaalOverig(overig.posten) * (1 - overig.niveau / 100),
+    overigeAftrek:
+      totaalOverig(overigBasis.posten) * (overigBasis.niveau / 100) -
+      totaalOverig(overig.posten) * (overig.niveau / 100),
     zorgtoeslag: (bt.zorgtoeslag - t.zorgtoeslag) * schaal.zorgtoeslag,
     huurtoeslag: (bt.huurtoeslag - t.huurtoeslag) * schaal.huurtoeslag,
     kgb: (bt.kgb - t.kgb) * schaal.kgb,
