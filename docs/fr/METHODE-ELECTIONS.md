@@ -1,6 +1,6 @@
 # Werkwijze Franse presidentsverkiezing
 
-Geldt voor `data/fr/elections/`. Zie D-119 voor de besluiten.
+Geldt voor `data/fr/elections/`. Zie D-122 voor de besluiten.
 
 ## Vergelijking
 

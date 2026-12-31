@@ -1,12 +1,11 @@
 <script lang="ts">
   import {
-    POSTEN,
+    basisVanScenario,
     berekenHuishouden,
     codeerScenario,
     decodeerScenario,
     giniWereldPlek,
     huishoudenUitInvoer,
-    indelingen,
     inkomenscurve,
     invoerSchema,
     leesParameter,
@@ -14,6 +13,7 @@
     pasToe,
     statisch,
     verschil,
+    verschilBesteedbaar,
     type GiniLanden,
     type Huishouden,
     type Kalibratie,
@@ -26,8 +26,10 @@
     type Voorbeelden,
     type Wijziging,
   } from "@box1lab/engine";
-  import { euro, euroVerschil, getal, miljard, procent, procentVerschil } from "../../lib/format.ts";
+  import { euro, euroVerschil, getal, miljard, procent } from "../../lib/format.ts";
   import {
+    NU,
+    kiesBasis,
     maakBudgetneutraal,
     simuleerScenario,
     startRekenen,
@@ -39,11 +41,13 @@
   import Situatie from "../Situatie.svelte";
   import { pad } from "../../lib/pad.ts";
   import Figuur from "../grafieken/Figuur.svelte";
-  import Gestapeld, { KLASSEN } from "../grafieken/Gestapeld.svelte";
   import Lijnen from "../grafieken/Lijnen.svelte";
   import StavenDivergent from "../grafieken/StavenDivergent.svelte";
   import WieBetaalt from "./WieBetaalt.svelte";
+  import Groepen from "../blokken/Groepen.svelte";
+  import Posten from "../blokken/Posten.svelte";
   import Info from "../Info.svelte";
+  import type { LabVerkiezing } from "../../lib/verkiezingen.ts";
 
   let {
     params,
@@ -54,6 +58,7 @@
     voorbeelden,
     giniLanden,
     pensioenHulp = null,
+    verkiezingen = [],
   }: {
     params: Parameters;
     kalibratie: Kalibratie;
@@ -65,6 +70,8 @@
     giniLanden: GiniLanden;
     /** Voor de rekenhulp bij de pensioenpremie in het formulier (D-104). */
     pensioenHulp?: PensioenHulp | null;
+    /** Verkiezingen waarvan je een partijprogramma als voorstel kunt kiezen (fase 53, D-121). */
+    verkiezingen?: LabVerkiezing[];
   } = $props();
 
   // ---------- Scenario ----------
@@ -72,8 +79,22 @@
   const kloon = <T,>(x: T): T => JSON.parse(JSON.stringify(x)) as T;
 
   let scenario = $state<Parameters>(kloon(params));
-  let basis = $state<BasisSamenvatting | null>(null);
-  let uitkomst = $state<UitkomstSamenvatting | null>(null);
+  /**
+   * Waartegen het lab rekent: null is het huidige jaar, anders het id van een verkiezing, en dan haar basispad. Kies
+   * je een partij, dan is dat standaard het basispad, zoals op de verkiezingenpagina (D-121).
+   */
+  let vergelijkMet = $state<string | null>(null);
+  const vk = $derived(verkiezingen.find((v) => v.id === vergelijkMet) ?? null);
+  const ref = $derived(vk ? vk.params : params);
+  const sleutel = $derived(vk ? vk.id : NU);
+  /** Hoe het vertrekpunt heet in de grafieken en tabellen. */
+  const refNaam = $derived(vk ? "Basispad" : `Huidig ${params.jaar}`);
+  let basisNu = $state<BasisSamenvatting | null>(null);
+  let basisPaden = $state<Record<string, BasisSamenvatting>>({});
+  const basis = $derived(vk ? (basisPaden[vk.id] ?? null) : basisNu);
+  let ruw = $state<{ sleutel: string; u: UitkomstSamenvatting } | null>(null);
+  /** Alleen een uitkomst tegen het vertrekpunt dat nu gekozen is. */
+  const uitkomst = $derived(ruw && ruw.sleutel === sleutel ? ruw.u : null);
   /** Plek van Nederland in de wereld op de Gini, nu en met het scenario (D-097). */
   const giniPlek = $derived(
     basis && uitkomst
@@ -89,7 +110,16 @@
 
   $effect(() => {
     startRekenen(params, kalibratie, populatieUrl).then(
-      (b) => (basis = b),
+      (b) => (basisNu = b),
+      (e: Error) => (laadFout = e.message),
+    );
+  });
+  // Het basispad van een verkiezing: één keer per verkiezing een eigen basis in de rekenwerker.
+  $effect(() => {
+    const v = vk;
+    if (!v || basisPaden[v.id]) return;
+    kiesBasis(v.id, v.params).then(
+      (b) => (basisPaden = { ...basisPaden, [v.id]: b }),
       (e: Error) => (laadFout = e.message),
     );
   });
@@ -101,7 +131,12 @@
   $effect(() => {
     if (location.hash.length > 1) {
       try {
-        scenario = kloon(pasToe(params, decodeerScenario(location.hash, params)));
+        const b = basisVanScenario(location.hash);
+        const v = b ? verkiezingen.find((x) => x.id === b) : undefined;
+        if (b && !v) throw new Error("Deze link hoort bij een verkiezing die het lab niet kent.");
+        const r = v ? v.params : params;
+        scenario = kloon(pasToe(r, decodeerScenario(location.hash, r)));
+        vergelijkMet = v?.id ?? null;
       } catch (e) {
         melding = (e as Error).message;
       }
@@ -110,17 +145,17 @@
 
   const toestand = $derived.by(() => {
     try {
-      const w = verschil(params, $state.snapshot(scenario));
-      return { w, p: pasToe(params, w, "scenario"), fout: "" };
+      const w = verschil(ref, $state.snapshot(scenario));
+      return { w, p: pasToe(ref, w, "scenario"), fout: "" };
     } catch (e) {
-      return { w: [] as Wijziging[], p: params, fout: (e as Error).message };
+      return { w: [] as Wijziging[], p: ref, fout: (e as Error).message };
     }
   });
 
-  const code = $derived(codeerScenario(toestand.w));
+  const code = $derived(codeerScenario(toestand.w, vk?.id));
 
   $effect(() => {
-    const nieuw = toestand.w.length ? `#${code}` : " ";
+    const nieuw = toestand.w.length || vk ? `#${code}` : " ";
     if (nieuw.trim() !== location.hash)
       history.replaceState(null, "", nieuw === " " ? location.pathname : nieuw);
   });
@@ -134,9 +169,65 @@
   const actievePreset = $derived(presetCodes.find((pc) => pc.code === code)?.id ?? null);
 
   function kiesPreset(pr: Preset) {
+    vergelijkMet = null;
+    gekozen = null;
     scenario = kloon(pasToe(params, pr.wijzigingen));
     melding = "";
   }
+
+  // Partijprogramma's (fase 53, D-121). Een programma is een diff op het basispad van zijn verkiezing.
+  type LabPartij = LabVerkiezing["partijen"][number];
+  /** De laatst gekozen partij, ook als je het programma daarna aanpast. */
+  let gekozen = $state<{ v: LabVerkiezing; partij: LabPartij } | null>(null);
+  const partijCodes = $derived(
+    verkiezingen.flatMap((v) =>
+      v.partijen.map((x) => ({
+        v,
+        partij: x,
+        code: codeerScenario(verschil(v.params, pasToe(v.params, x.wijzigingen))),
+      })),
+    ),
+  );
+  /** Het scenario is precies het programma van een partij, waartegen je ook rekent. */
+  const actievePartij = $derived.by(() => {
+    const nu = $state.snapshot(scenario);
+    for (const v of verkiezingen) {
+      let c: string;
+      try {
+        c = codeerScenario(verschil(v.params, nu));
+      } catch {
+        continue;
+      }
+      // Een partij zonder doorgerekende maatregelen is gelijk aan het basispad; die tellen we niet als gekozen.
+      const x = partijCodes.find(
+        (pc) => pc.v.id === v.id && pc.code === c && pc.partij.wijzigingen.length > 0,
+      );
+      if (x) return { v: x.v, partij: x.partij };
+    }
+    return null;
+  });
+  function kiesPartij(v: LabVerkiezing, x: LabPartij) {
+    vergelijkMet = v.id;
+    gekozen = { v, partij: x };
+    scenario = kloon(pasToe(v.params, x.wijzigingen));
+    melding = "";
+  }
+  function terugNaarHuidig() {
+    vergelijkMet = null;
+    gekozen = null;
+    scenario = kloon(params);
+  }
+  /** Parameters die je met een knop of in de schijventabel kunt instellen. */
+  const instelbaar = new Set(knoppen.groepen.flatMap((g) => g.knoppen.map((k) => k.parameter)));
+  const programma = $derived(actievePartij ?? gekozen);
+  /** Maatregelen van het gekozen programma die je niet met een knop kunt instellen. */
+  const nietInstelbaar = $derived(
+    programma
+      ? programma.partij.maatregelen.filter((m) =>
+          m.parameters.some((p) => !instelbaar.has(p) && !p.startsWith("box1.schijven")),
+        )
+      : [],
+  );
 
   function waarde(k: Knop): number | boolean {
     return leesParameter(scenario, k.parameter) as number | boolean;
@@ -184,9 +275,9 @@
     if (!basis) return;
     bezig = true;
     neutraalMelding = "Bezig met rekenen…";
-    const o = await maakBudgetneutraal(toestand.p, via).finally(() => (bezig = false));
+    const o = await maakBudgetneutraal(toestand.p, via, sleutel).finally(() => (bezig = false));
     if (!o.gelukt) {
-      neutraalMelding = o.reden;
+      neutraalMelding = vk ? o.reden.replaceAll("het huidige beleid", "het basispad") : o.reden;
       return;
     }
     const nieuw = kloon(o.params);
@@ -216,9 +307,10 @@
   // Rekenen gebeurt in de rekenwerker; bij snel schuiven telt alleen het laatste antwoord.
   $effect(() => {
     const p = toestand.p;
+    const s = sleutel;
     if (!basis || toestand.fout) return;
-    simuleerScenario(p).then((u) => {
-      if (u) uitkomst = u;
+    simuleerScenario(p, s).then((u) => {
+      if (u) ruw = { sleutel: s, u };
     });
   });
   /** Uitleg achter de (i) bij een post in "Wat betekent het voor de overheid?". */
@@ -251,7 +343,9 @@
   const kernzin = $derived.by(() => {
     if (!uitkomst) return "";
     if (!toestand.w.length)
-      return "Dit is het huidige stelsel. Verander een instelling of kies een voorstel.";
+      return vk
+        ? "Dit is het basispad, zonder nieuw beleid. Kies een partij of verander een instelling."
+        : "Dit is het huidige stelsel. Verander een instelling of kies een voorstel.";
     const saldo = uitkomst.saldoMld;
     const overheid =
       Math.abs(saldo) < 0.05
@@ -259,26 +353,9 @@
         : saldo > 0
           ? `de overheid houdt ${miljard(saldo).replace("+", "")} per jaar over`
           : `het kost de overheid ${miljard(-saldo).replace("+", "")} per jaar`;
-    return `Met dit scenario gaat ${getal(achteruit)}% van de mensen erop achteruit en ${getal(vooruit)}% erop vooruit; ${overheid}.`;
-  });
-
-  // Per groep: de tien inkomensgroepen of een van de brede indelingen (D-094).
-  const INDELINGEN = indelingen(params);
-  let indelingId = $state("inkomen");
-  const indeling = $derived(INDELINGEN.find((x) => x.id === indelingId) ?? null);
-  const groepRijen = $derived.by(() => {
-    if (!uitkomst) return [];
-    if (!indeling)
-      return uitkomst.decielen.map((e, i) => ({
-        label: `Groep ${i + 1}`,
-        kort: `Groep ${i + 1}`,
-        sub: i === 0 ? "laagste inkomens" : i === 9 ? "hoogste inkomens" : undefined,
-        e,
-      }));
-    const effecten = uitkomst.groepen[INDELINGEN.indexOf(indeling)]!;
-    return indeling.groepen
-      .map((g, i) => ({ ...g, sub: `${getal(effecten[i]!.omvang, 0)}% van de mensen`, e: effecten[i]! }))
-      .filter((r) => r.e.omvang > 0);
+    const wat = actievePartij ? `het programma van ${actievePartij.partij.naam}` : "dit scenario";
+    const tegen = vk ? ", tegen het basispad," : "";
+    return `Met ${wat}${tegen} gaat ${getal(achteruit)}% van de mensen erop achteruit en ${getal(vooruit)}% erop vooruit; ${overheid}.`;
   });
 
   // Curves
@@ -288,13 +365,18 @@
     const maak = (b: number): Huishouden =>
       maakHuishouden(
         { ...c.invoer, inkomen1: b, inkomen2: c.partnerAandeel ? b * c.partnerAandeel : c.invoer.inkomen2 },
-        params,
+        ref,
       );
     const x: number[] = [];
     for (let v = 5000; v <= 150000; v += 1000) x.push(v);
-    const nu = inkomenscurve(maak, params, params, x, 1000);
-    const sc = inkomenscurve(maak, toestand.p, params, x, 1000);
-    return { x, nu, sc };
+    const nu = inkomenscurve(maak, ref, ref, x, 1000);
+    const sc = inkomenscurve(maak, toestand.p, ref, x, 1000);
+    // Een andere zorgpremie telt mee (D-119); die is voor dit huishouden bij elk inkomen even groot.
+    const premie =
+      berekenHuishouden(maak(x[0]!), toestand.p, ref).zorgpremie -
+      berekenHuishouden(maak(x[0]!), ref).zorgpremie;
+    if (premie) sc.besteedbaar = sc.besteedbaar.map((v) => v - premie);
+    return { x, nu, sc, premie };
   });
 
   // Jouw situatie (kolom links en "Wat betekent dit voor jou?") en de voorbeeldhuishoudens, met "jij" als je die hebt.
@@ -303,21 +385,22 @@
   const jij = $derived.by(() => {
     if (!eigen) return null;
     const geldig = invoerSchema.safeParse($state.snapshot(invoer));
-    return geldig.success ? huishoudenUitInvoer(geldig.data, params) : null;
+    return geldig.success ? huishoudenUitInvoer(geldig.data, ref) : null;
   });
   const huishoudens = $derived.by(() => {
     const alle: { label: string; sub: string; h: Huishouden; jij?: boolean }[] = voorbeelden.huishoudens.map(
-      (v) => ({ label: v.label, sub: v.omschrijving, h: maakHuishouden(v.invoer, params) }),
+      (v) => ({ label: v.label, sub: v.omschrijving, h: maakHuishouden(v.invoer, ref) }),
     );
     // Je eigen situatie doet mee, als je die hebt ingevuld.
     if (jij) alle.push({ label: "Jij", sub: "Jouw situatie", h: jij, jij: true });
     // Van meeste achteruit naar meeste vooruit; bij gelijke uitkomst in de volgorde van het bestand.
     return alle
       .map((x) => {
-        const a = berekenHuishouden(x.h, params);
+        const a = berekenHuishouden(x.h, ref);
         // Statisch: het gedragseffect hoort bij de bevolkingscijfers, niet bij één huishouden.
-        const b = toestand.p === params ? a : berekenHuishouden(x.h, statisch(toestand.p), params);
-        return { ...x, a, b, d: b.besteedbaar - a.besteedbaar };
+        const b = toestand.p === ref ? a : berekenHuishouden(x.h, statisch(toestand.p), ref);
+        // Een andere zorgpremie telt mee (D-119).
+        return { ...x, a, b, d: verschilBesteedbaar(a, b) };
       })
       .sort((p, q) => p.d - q.d);
   });
@@ -333,6 +416,31 @@
       .filter((g) => g.knoppen.length),
   );
 </script>
+
+{#snippet partijKeuze(open: boolean)}
+  {#each verkiezingen as v (v.id)}
+    <details class="partijkeuze" {open}>
+      <summary>Verkiezingsprogramma's: {v.naam}</summary>
+      <div class="presets">
+        {#each v.partijen as x (x.id)}
+          {#if x.wijzigingen.length}
+            <button
+              type="button"
+              aria-pressed={actievePartij?.v.id === v.id && actievePartij.partij.id === x.id}
+              onclick={() => kiesPartij(v, x)}>{x.naam}</button
+            >
+          {:else}
+            <button type="button" disabled title="Geen maatregelen die we kunnen doorrekenen">{x.naam}</button
+            >
+          {/if}
+        {/each}
+      </div>
+      <p class="notitie">
+        Tegen het basispad, zoals op de pagina <a href={pad(`verkiezingen/${v.id}`)}>{v.naam}</a>.
+      </p>
+    </details>
+  {/each}
+{/snippet}
 
 {#snippet knopVeld(k: Knop)}
   {@const v = waarde(k)}
@@ -398,6 +506,7 @@
               >
             {/each}
           </div>
+          {@render partijKeuze(!!vk)}
         </div>
 
         <div class="groep">
@@ -487,14 +596,11 @@
         <div class="groep">
           <h2 class="groepkop">Delen</h2>
           <div class="knoppenrij">
-            <button type="button" onclick={kopieerLink} disabled={!toestand.w.length}
+            <button type="button" onclick={kopieerLink} disabled={!toestand.w.length && !vk}
               >Kopieer link naar dit scenario</button
             >
-            <button
-              type="button"
-              class="stil"
-              onclick={() => (scenario = kloon(params))}
-              disabled={!toestand.w.length}>Terug naar huidig</button
+            <button type="button" class="stil" onclick={terugNaarHuidig} disabled={!toestand.w.length && !vk}
+              >Terug naar huidig</button
             >
           </div>
           <p class="notitie" role="status">{deelMelding}</p>
@@ -506,13 +612,50 @@
   <section class="uitkomsten" aria-live="polite" aria-labelledby="titel-uitkomsten">
     <h2 id="titel-uitkomsten" class="visueel-verborgen">Uitkomsten</h2>
     {#if melding}<p class="waarschuwing">{melding}</p>{/if}
+    {#if vk || programma}
+      {@const v = vk ?? programma!.v}
+      <div class="kaart vergelijking" role="note">
+        <p>
+          {#if actievePartij}Je bekijkt het programma van <strong>{actievePartij.partij.naam}</strong>.
+          {:else if gekozen}Je bekijkt een aangepast programma van <strong>{gekozen.partij.naam}</strong>.
+          {/if}
+          {#if vk}
+            Je vergelijkt met het <strong>basispad</strong> van {v.naam}: de regels van {v.jaar} plus wat al vastlag
+            of verwacht wordt, net als op de verkiezingenpagina.
+          {:else}
+            Je vergelijkt met <strong>{params.jaar}</strong>. Daardoor zit ook het verschil tussen {params.jaar}
+            en het basispad in de uitkomst, zoals een andere zorgpremie en andere tarieven.
+          {/if}
+        </p>
+        <div class="knoppenrij">
+          {#if vk}
+            <button type="button" onclick={() => (vergelijkMet = null)}>Vergelijk met {params.jaar}</button>
+          {:else}
+            <button type="button" onclick={() => (vergelijkMet = v.id)}>Vergelijk met het basispad</button>
+          {/if}
+          <a class="knop-link" href={pad(`verkiezingen/${v.id}`)}>Naar de pagina {v.naam}</a>
+        </div>
+        {#if nietInstelbaar.length}
+          <details>
+            <summary>Wat je niet met een knop kunt instellen ({nietInstelbaar.length})</summary>
+            <p class="notitie">
+              Deze maatregelen zitten in het scenario, maar niet in de knoppen links. Ze blijven gelden als je
+              iets anders aanpast.
+            </p>
+            <ul>
+              {#each nietInstelbaar as m (m.omschrijving)}<li>{m.omschrijving}</li>{/each}
+            </ul>
+          </details>
+        {/if}
+      </div>
+    {/if}
     {#if toestand.fout}
       <p class="waarschuwing">Deze instellingen kloppen niet: {toestand.fout.replace(/^scenario: /, "")}</p>
     {/if}
     {#if laadFout}
       <p class="waarschuwing">De populatie kon niet geladen worden: {laadFout}</p>
     {:else if !uitkomst}
-      <p class="notitie">Bezig met laden van de modelhuishoudens…</p>
+      <p class="notitie">{basisNu ? "Bezig met rekenen…" : "Bezig met laden van de modelhuishoudens…"}</p>
     {:else}
       <div class="samenvatting">
         <span
@@ -537,6 +680,7 @@
               <button type="button" onclick={() => kiesPreset(pr)} title={pr.omschrijving}>{pr.naam}</button>
             {/each}
           </div>
+          {@render partijKeuze(false)}
         </div>
       {:else}
         <div class="kerngetallen">
@@ -574,113 +718,15 @@
           </div>
         </div>
 
-        <JouwEffect {params} scenario={toestand.p} situatie={{ invoer, eigen }} />
+        <JouwEffect
+          params={ref}
+          scenario={toestand.p}
+          situatie={{ invoer, eigen }}
+          nuNaam={vk ? "Basispad" : "Nu"}
+        />
 
         <div class="kaart">
-          <div class="indeling" role="group" aria-label="Groepen">
-            <span class="notitie">Bekijk per</span>
-            <button
-              type="button"
-              aria-pressed={indelingId === "inkomen"}
-              onclick={() => (indelingId = "inkomen")}>Inkomen</button
-            >
-            {#each INDELINGEN as ind (ind.id)}
-              <button type="button" aria-pressed={indelingId === ind.id} onclick={() => (indelingId = ind.id)}
-                >{ind.label}</button
-              >
-            {/each}
-          </div>
-          <div class="figuren-naast">
-            <Figuur
-              titel="Wie gaat erop vooruit of achteruit?"
-              uitleg={indeling
-                ? `Gemiddelde verandering van het besteedbaar inkomen per groep. ${indeling.uitleg}`
-                : "Gemiddelde verandering van het besteedbaar inkomen per groep. De groepen zijn tien even grote delen van de bevolking, van laag naar hoog inkomen (gecorrigeerd voor de grootte van het huishouden)."}
-            >
-              {#snippet legenda()}
-                <span><i class="legenda-blok" style="background: var(--gain)"></i>erop vooruit</span>
-                <span><i class="legenda-blok" style="background: var(--loss)"></i>erop achteruit</span>
-              {/snippet}
-              {#snippet grafiek()}
-                <StavenDivergent
-                  rijen={groepRijen.map((r) => ({
-                    label: r.label,
-                    sub: r.sub,
-                    waarde: r.e.relatief,
-                    tekst: `${procentVerschil(r.e.relatief)} · ${euroVerschil(r.e.gemiddeld)}`,
-                    tip: [
-                      r.sub ? `${r.label} (${r.sub})` : r.label,
-                      `${euroVerschil(r.e.gemiddeld)} per huishouden per jaar, ${euroVerschil(r.e.gemiddeld / 12)} per maand`,
-                      `${procentVerschil(r.e.relatief)} van het besteedbaar inkomen`,
-                      `${getal(r.e.aandelen[0]! + r.e.aandelen[1]!)}% van deze mensen gaat erop achteruit, ${getal(r.e.aandelen[3]! + r.e.aandelen[4]!)}% vooruit`,
-                    ],
-                  }))}
-                  asLabel={(v) => procentVerschil(v, Math.abs(v) < 1 && v !== 0 ? 1 : 0)}
-                  drempel={0.05}
-                  labelBreedte={indeling ? 240 : 120}
-                  subAltijd={!!indeling}
-                  beschrijving={`Verandering van het besteedbaar inkomen per groep: ${indeling?.label.toLowerCase() ?? "inkomen"}`}
-                />
-              {/snippet}
-              {#snippet tabel()}
-                <table class="data">
-                  <thead><tr><th>Groep</th><th>Per huishouden</th><th>In %</th></tr></thead>
-                  <tbody>
-                    {#each groepRijen as r (r.label)}
-                      <tr
-                        ><td
-                          >{r.label}{#if r.sub}&nbsp;<span class="notitie">{r.sub}</span>{/if}</td
-                        ><td class="num">{euroVerschil(r.e.gemiddeld)}</td><td class="num"
-                          >{procentVerschil(r.e.relatief)}</td
-                        ></tr
-                      >
-                    {/each}
-                  </tbody>
-                </table>
-              {/snippet}
-            </Figuur>
-            <Figuur
-              titel="Hoeveel mensen winnen en verliezen?"
-              uitleg="Aandeel personen per groep naar de grootte van hun verandering."
-            >
-              {#snippet legenda()}
-                {#each KLASSEN as k (k.naam)}<span
-                    ><i class="legenda-blok" style="background: {k.kleur}"></i>{k.naam}</span
-                  >{/each}
-              {/snippet}
-              {#snippet grafiek()}
-                <Gestapeld
-                  rijen={[
-                    ...groepRijen.map((r) => ({ label: r.kort, aandelen: r.e.aandelen })),
-                    { label: "Iedereen", aandelen: uitkomst.winnaars, vet: true },
-                  ]}
-                  labelBreedte={indeling ? 124 : 76}
-                  beschrijving={`Aandeel winnaars en verliezers per groep: ${indeling?.label.toLowerCase() ?? "inkomen"}`}
-                />
-              {/snippet}
-              {#snippet tabel()}
-                <table class="data">
-                  <thead
-                    ><tr
-                      ><th>Groep</th>{#each KLASSEN as k (k.naam)}<th>{k.naam}</th>{/each}</tr
-                    ></thead
-                  >
-                  <tbody>
-                    {#each groepRijen as r (r.label)}
-                      <tr
-                        ><td>{r.label}</td>{#each r.e.aandelen as a, j (j)}<td class="num">{getal(a)}%</td
-                          >{/each}</tr
-                      >
-                    {/each}
-                    <tr
-                      ><td>Iedereen</td>{#each uitkomst.winnaars as a, j (j)}<td class="num">{getal(a)}%</td
-                        >{/each}</tr
-                    >
-                  </tbody>
-                </table>
-              {/snippet}
-            </Figuur>
-          </div>
+          <Groepen {params} kolommen={[{ naam: "Scenario", uitkomst }]} />
         </div>
       {/if}
 
@@ -695,11 +741,16 @@
           </label>
         </div>
         <div class="figuren-naast">
-          <Figuur titel="Wat houdt dit huishouden over?" uitleg="Besteedbaar inkomen bij elk bruto inkomen.">
+          <Figuur
+            titel="Wat houdt dit huishouden over?"
+            uitleg={curve.premie
+              ? "Besteedbaar inkomen bij elk bruto inkomen. Een andere zorgpremie telt mee."
+              : "Besteedbaar inkomen bij elk bruto inkomen."}
+          >
             {#snippet legenda()}
               <span
                 ><i class="legenda-lijn" style="border-color: var(--zero); border-top-style: dashed"
-                ></i>Huidig {params.jaar}</span
+                ></i>{refNaam}</span
               >
               <span><i class="legenda-lijn" style="border-color: var(--accent)"></i>Scenario</span>
             {/snippet}
@@ -707,7 +758,7 @@
               <Lijnen
                 x={curve.x}
                 reeksen={[
-                  { naam: `Huidig ${params.jaar}`, waarden: curve.nu.besteedbaar, soort: "huidig" },
+                  { naam: refNaam, waarden: curve.nu.besteedbaar, soort: "huidig" },
                   { naam: "Scenario", waarden: curve.sc.besteedbaar, soort: "scenario" },
                 ]}
                 beschrijving="Besteedbaar inkomen bij elk bruto inkomen, huidig en scenario"
@@ -718,7 +769,7 @@
             {#snippet legenda()}
               <span
                 ><i class="legenda-lijn" style="border-color: var(--zero); border-top-style: dashed"
-                ></i>Huidig {params.jaar}</span
+                ></i>{refNaam}</span
               >
               <span><i class="legenda-lijn" style="border-color: var(--accent)"></i>Scenario</span>
             {/snippet}
@@ -726,7 +777,7 @@
               <Lijnen
                 x={curve.x}
                 reeksen={[
-                  { naam: `Huidig ${params.jaar}`, waarden: curve.nu.marginaleDruk, soort: "huidig" },
+                  { naam: refNaam, waarden: curve.nu.marginaleDruk, soort: "huidig" },
                   { naam: "Scenario", waarden: curve.sc.marginaleDruk, soort: "scenario" },
                 ]}
                 yEenheid="procent"
@@ -745,6 +796,8 @@
         ontvangen={uitkomst.belasting.ontvangen}
         huishoudens={uitkomst.belasting.huishoudens}
         nu={leeg ? null : basis!.belasting}
+        nuNaam={vk ? "het basispad" : "nu"}
+        scenarioNaam={actievePartij ? `het programma van ${actievePartij.partij.naam}` : "dit scenario"}
       />
 
       {#if !leeg}
@@ -771,6 +824,9 @@
                     `${x.label}: ${x.sub}`,
                     `Belasting ${euro(x.a.belasting)} → ${euro(x.b.belasting)}`,
                     `Toeslagen ${euro(x.a.toeslagen)} → ${euro(x.b.toeslagen)}`,
+                    ...(x.a.zorgpremie !== x.b.zorgpremie
+                      ? [`Zorgpremie ${euro(x.a.zorgpremie)} → ${euro(x.b.zorgpremie)} (telt mee)`]
+                      : []),
                     `Besteedbaar ${euroVerschil(x.d)} per jaar (${euroVerschil(x.d / 12)} per maand)`,
                   ],
                 }))}
@@ -785,9 +841,9 @@
               <table class="data">
                 <thead
                   ><tr
-                    ><th>Huishouden</th><th>Bruto</th><th>Nu</th><th>Scenario</th><th>Per jaar</th><th
-                      >Per maand</th
-                    ></tr
+                    ><th>Huishouden</th><th>Bruto</th><th>{vk ? "Basispad" : "Nu"}</th><th>Scenario</th><th
+                      >Per jaar</th
+                    ><th>Per maand</th></tr
                   ></thead
                 >
                 <tbody>
@@ -803,6 +859,12 @@
                   {/each}
                 </tbody>
               </table>
+              {#if huishoudens.some((x) => x.a.zorgpremie !== x.b.zorgpremie)}
+                <p class="notitie">
+                  De zorgpremie verandert. Die zit niet in de kolommen met het besteedbaar inkomen, maar telt
+                  wel mee in het verschil per jaar en per maand.
+                </p>
+              {/if}
             {/snippet}
           </Figuur>
         </div>
@@ -810,35 +872,22 @@
         <div class="kaart">
           <h2>Wat betekent het voor de overheid?</h2>
           <p class="notitie">
-            Effect per jaar in miljarden euro; plus = meer inkomsten of minder uitgaven. Toeslagen zijn
-            geschaald naar de raming van Dienst Toeslagen.
+            Effect per jaar in miljarden euro{vk ? ", tegen het basispad" : ""}; plus = meer inkomsten of
+            minder uitgaven. Toeslagen zijn geschaald naar de raming van Dienst Toeslagen.
+            {#if programma}
+              Bij een partijprogramma: alleen de maatregelen die we per huishouden doorrekenen. De dekking
+              (bedrijven, uitgaven, zorg) zit er niet in. Het CPB is leidend.
+            {/if}
+            {#if toestand.p.zorg.nominalePremiePerVolwassene !== ref.zorg.nominalePremiePerVolwassene}
+              Een andere zorgpremie is geen post van de overheid. Een lagere premie betalen partijen meestal
+              uit een hogere inkomensafhankelijke bijdrage; die zit niet in het model, ook niet voor AOW'ers
+              en zelfstandigen die hem zelf betalen.
+            {/if}
           </p>
-          <div class="tabel-wrap">
-            <table class="data posten">
-              <thead><tr><th>Post</th><th>Effect</th></tr></thead>
-              <tbody>
-                {#each POSTEN as post (post.id)}
-                  {@const v = uitkomst.posten[post.id]}
-                  <tr>
-                    <td
-                      >{post.label}{#if postInfo[post.id]}<Info
-                          tekst={postInfo[post.id]!}
-                          label="Uitleg bij {post.label}"
-                        />{/if}</td
-                    >
-                    <td class="num" class:vooruit={v > 0.05} class:achteruit={v < -0.05}
-                      >{Math.abs(v) < 0.05 ? "–" : miljard(v)}</td
-                    >
-                  </tr>
-                {/each}
-                <tr
-                  ><td><strong>Totaal</strong></td><td class="num"
-                    ><strong>{miljard(uitkomst.saldoMld)}</strong></td
-                  ></tr
-                >
-              </tbody>
-            </table>
-          </div>
+          <Posten
+            kolommen={[{ naam: "Scenario", posten: uitkomst.posten, saldoMld: uitkomst.saldoMld }]}
+            {postInfo}
+          />
           <p class="notitie">
             Statische doorrekening op {getal(basis!.aantal)} modelhuishoudens die samen Nederland in {params.jaar}
             nabootsen.
@@ -956,10 +1005,6 @@
   .knop-uitleg {
     margin: -4px 0 4px;
   }
-  /* Lange namen van posten mogen afbreken, zodat het effect op een telefoon in beeld blijft. */
-  .posten td:first-child {
-    white-space: normal;
-  }
   .schakelaar-rij {
     display: flex;
     align-items: baseline;
@@ -987,6 +1032,36 @@
     font-size: 13px;
     min-height: 32px;
     padding: 4px 6px;
+  }
+  .partijkeuze {
+    margin-top: 4px;
+  }
+  .partijkeuze > summary {
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .partijkeuze .notitie {
+    margin: 6px 0 0;
+  }
+  .vergelijking {
+    border-left: 4px solid var(--accent);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .vergelijking p,
+  .vergelijking ul {
+    margin: 0;
+  }
+  .vergelijking summary {
+    cursor: pointer;
+    font-size: 14px;
+  }
+  .knop-link {
+    font-size: 13px;
+    align-self: center;
   }
   .gevorderd {
     padding: 12px 0;
@@ -1034,17 +1109,6 @@
     line-height: 1.35;
     margin: 0;
     max-width: 70ch;
-  }
-  .indeling {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
-    margin-bottom: 14px;
-  }
-  .indeling button {
-    font-size: 13px;
-    padding: 5px 10px;
   }
   .kop-met-keuze {
     display: flex;

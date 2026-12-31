@@ -1413,7 +1413,56 @@ Besluit van de eigenaar (31 december 2026): bij alle zeven open vragen uit D-115
 
 **Controle (D-116).** Een onafhankelijke AI-agent heeft de wijziging nagerekend. Hij vond de ontsporende factor (punt 2), het bedrag van CDA_102 (+0,4, niet +0,5), teksten die niet meer klopten (CDA, SGP, Volt, ChristenUnie, changelog, D-115) en een ontbrekende test voor de berekening per post. Alles is aangepast. Een tweede controle vond nog kleinere punten: het tarief van de grondslag in het basispad (nu 35,36), een afrondingsfout bij de ChristenUnie, de uitleg bij "premies" en enkele teksten. Ook die zijn aangepast. De punten over de ouderenkortingen (punt 2), de verhoudingen voor AOW'ers (punt 5 en 7) en het aftrektarief bij andere partijen (punt 6) staan hierboven als eigen keuze of open punt.
 
-### D-119 Franse versie: opzet, grenzen en controle
+### D-119 Een andere zorgpremie door beleid telt mee in de bevolkingscijfers
+
+Voorbereiding op het vergelijken van partijen met de blokken van het Scenariolab (plan van de eigenaar, 31 december 2026: fase 51 rekenkern, fase 52 verkiezingenpagina, fase 53 scenariolab).
+
+- **Probleem.** De nominale zorgpremie hoort niet bij `besteedbaar` (D-093). Voor één huishouden telt een verandering van de premie door beleid wel mee (`effectVoorHuishouden`, D-115), maar in `simuleer` niet. Bij de ChristenUnie, GroenLinks-PvdA, NSC en Volt zagen de effecten per inkomensgroep, de winnaars en de Gini er daardoor uit alsof alleen de zorgtoeslag verdween. Zij verlagen de premie met € 15,5, € 24,4, € 24,4 en € 28,4 miljard (alle volwassenen samen, in het model).
+- **Rekenregel.** Nieuw: `verschilBesteedbaar(a, b)` = verschil in `besteedbaar` min verschil in `zorgpremie`. `simuleer` gebruikt dat voor de decielen, de brede groepen en de winnaars, en de Gini rekent met het besteedbaar inkomen van de basis plus dat verschil. De armoede telde de premie al mee (`metrics/armoede.ts`). Het saldo verandert niet: de premie is geen post van de overheid. De partijen betalen een lagere premie meestal uit een hogere inkomensafhankelijke bijdrage. Die betaalt vooral de werkgever, maar AOW'ers en zelfstandigen betalen hem zelf. Die stijging zit niet in het model (bij de ChristenUnie, GroenLinks-PvdA en NSC staat dat bij de maatregel; bij Volt staat het er niet bij). De winst voor AOW'ers en zelfstandigen is daardoor te groot, en daarmee ook een deel van de verschuiving naar "vooruit" hieronder.
+- **Golden** blijft gelijk: in de presets en het Scenariolab verandert de premie niet. `MODEL_VERSIE` 0.12.0.
+- **Partijen (tegen het basispad)**, aandeel personen achteruit / vooruit, eerst zonder en dan met de premie:
+  - ChristenUnie: 15% / 66% → 4% / 92%; Gini 0,2163 → 0,2115; laagste inkomensgroep +4,9% → +10,4%.
+  - GroenLinks-PvdA: 33% / 55% → 11% / 82%; Gini 0,2031 → 0,1961; laagste groep +4,1% → +12,7%, hoogste −5,4% → −2,8%.
+  - NSC: 83% / 10% → 16% / 51%; Gini 0,2268 → 0,2186; laagste groep −6,7% → +1,9%.
+  - Volt: 67% / 20% → 25% / 58%; Gini 0,2120 → 0,2037; laagste groep +3,0% → +13,0%.
+  - De andere zes partijen veranderen de premie niet en blijven gelijk.
+- **Op de site** waren deze cijfers nog niet te zien: bij de verkiezingen van 2025 staat de koopkracht van het CPB. Ze komen in beeld in fase 52.
+
+### D-120 Verkiezingen: alle partijen op een rij en twee naast elkaar
+
+Fase 52 van het plan van 31 december 2026 (zie D-119). De eigenaar koos: een overzicht van alle partijen en daaronder twee partijen naast elkaar, allebei tegen het basispad, met een kolom voor het verschil; het basispad is ook te kiezen; het saldo tonen met uitleg.
+
+- **Alle partijen op een rij.** Per partij: voor jou per jaar, de koopkracht van het CPB (als die er is), het saldo voor de overheid, het aandeel personen achteruit en vooruit, de armoede en de Gini. Het basispad staat bovenaan als ijkpunt.
+- **Twee naast elkaar** (vervangt de oude tabel "Twee partijen naast elkaar"). Bovenaan de tabel van eerst (voor jou, de koopkracht van het CPB), nu ook met de cijfers van Box1lab eronder, ook als er CPB-cijfers zijn. Daarna de blokken van het Scenariolab: per groep (zes indelingen, D-094), winnaars en verliezers, de voorbeeldhuishoudens, netto inkomen en marginale druk (drie lijnen: basispad en de twee keuzes), wie de belasting betaalt (keuze tussen de twee) en de posten van de overheid. Grafieken naast elkaar hebben dezelfde schaal; de tabellen hebben een kolom "Verschil" (keuze 2 min keuze 1).
+- **Standaard** de eerste twee partijen in de lijst met doorgerekende maatregelen (BBB heeft er geen en valt dus over).
+- **Bevolkingscijfers tijdens de build** (`site/src/lib/verkiezingen.ts`): per partij en voor het basispad alles wat het Scenariolab van een doorrekening laat zien (`samenvatUitkomst`, nu in `site/src/lib/samenvatting.ts`, ook gebruikt door de rekenwerker). Geen rekenwerk in de browser voor de bevolking; de voorbeeldhuishoudens en de lijnen rekenen wel in de browser.
+- **Voorbeeldhuishoudens en lijnen** tellen een andere zorgpremie mee, net als `effectVoorHuishouden` (D-115) en de bevolkingscijfers (D-119). De rij "Jij" staat er alleen als je je eigen situatie hebt ingevuld.
+- **Saldo met uitleg.** Bij de posten: alleen de maatregelen die we per huishouden doorrekenen; de dekking (bedrijven, uitgaven, zorg) en wat onder "Niet meegenomen" staat zitten er niet in; een lagere zorgpremie betalen partijen meestal uit een hogere inkomensafhankelijke bijdrage, die niet in het model zit, ook niet voor AOW'ers en zelfstandigen die hem zelf betalen; het CPB is leidend. Na de controle (D-116): deze zin was eerst te stellig ("betaalt de werkgever"), en de derde lijn heeft nu punten in plaats van streepjes, zodat hij ook zonder kleur te onderscheiden is van het basispad.
+- **Gedeelde blokken.** `components/blokken/Groepen.svelte` en `Posten.svelte` met één kolom (Scenariolab) of twee (verkiezingen); het Scenariolab gebruikt ze nu ook, zonder verschil op het scherm. `StavenDivergent` kreeg `maxWaarde` (zelfde schaal), `Lijnen` een derde soort lijn (`tweede`, oranje gestreept) en `WieBetaalt` de teksten `nuNaam` en `scenarioNaam` en een plek voor een keuze boven de grafiek.
+- **Telefoon.** Een verborgen hulptekst in een tabelkop ontsnapte aan het schuifvak en maakte de pagina 31 px te breed. De tabellen in de nieuwe blokken hebben daarom `position: relative`; de hulptekst is weg, want de uitleg onder elke tabel zegt wat het verschil is.
+- **Browsertest.** `verkiezingen/tweede-kamer-2025` staat nu in de lijst met pagina's (ook de controle op horizontaal scrollen), met een controle op het overzicht en de blokken.
+
+### D-121 Scenariolab: partijprogramma's als voorstel, tegen het basispad
+
+Fase 53 van het plan van 31 december 2026 (zie D-119 en D-120). De eigenaar koos: de partijen ingeklapt onder "Begin bij een voorstel"; standaard tegen het basispad, met een knop voor het huidige jaar; een balk zegt waartegen je kijkt.
+
+- **Welke verkiezingen.** `labVerkiezingen` in `site/src/lib/verkiezingen.ts`: verkiezingen met gepubliceerde partijen, geen akkoord en geen voorbeeld. Nu alleen de Tweede Kamerverkiezing van 2025. Het basispad volgt dezelfde regel als op de verkiezingenpagina.
+- **Vertrekpunt.** Het lab rekent tegen het huidige jaar (`params`) of tegen het basispad van een verkiezing. De rekenwerker houdt per sleutel een eigen basis (`kiesBasis`; "nu" of het id van de verkiezing), op dezelfde nagebootste bevolking, met de toeslagen geschaald zoals op de verkiezingenpagina. Simuleren en budgetneutraal maken rekenen tegen het gekozen vertrekpunt. Het lab laat met de basispad-basis dezelfde cijfers zien als de verkiezingenpagina (D66: −€ 24,5 miljard, 5% achteruit, 91% vooruit; tegen 2026: −€ 26,7 miljard en 89% vooruit).
+- **Kiezen.** Een partij kiezen zet het scenario op basispad plus programma en het vertrekpunt op het basispad. Een gewoon voorstel kiezen of "Terug naar huidig" zet het vertrekpunt terug op het huidige jaar. "Vergelijk met 2026" en "Vergelijk met het basispad" veranderen alleen het vertrekpunt, niet het scenario.
+- **De balk** boven de uitkomsten zegt welk programma je bekijkt (of een aangepast programma), waartegen je vergelijkt, en welke maatregelen je niet met een knop kunt instellen (een parameter die geen knop is en niet in de schijventabel staat, bijvoorbeeld splitsing of de huishoudtoelage). Die blijven gelden als je iets anders aanpast.
+- **Deellink.** De scenariocode kreeg een optioneel veld `b` met het id van de verkiezing; de wijzigingen staan dan op haar basispad (`codeerScenario(w, b)`, `basisVanScenario`). Oude links zonder `b` werken zoals eerst. Een link met een onbekende verkiezing geeft een melding en het huidige stelsel.
+- **Zorgpremie.** De voorbeeldhuishoudens, de lijnen en "Wat betekent dit voor jou?" tellen een andere zorgpremie mee in het verschil (D-119); "Te besteden" blijft zonder premie (D-093), met een regel voor de premie eronder als die verandert. In de gewone voorstellen verandert de premie niet, dus daar verandert niets.
+- **Verkiezingenpagina.** Bij elke partij een link "Open … in het Scenariolab" met de code van het programma.
+- **Browsertest.** D66 kiezen geeft "tegen het basispad" en een link met `b`; "Vergelijk met 2026" werkt.
+- **Controle (D-116).** Een onafhankelijke AI-agent heeft de drie fasen nagelopen en de cijfers van D-119 en D-121 nagerekend; geen blokkerende fouten. Aangepast na zijn punten:
+  - De voorbeeldhuishoudens, "Jij" en de lijnen in het lab maken het huishouden nu met de parameters van het vertrekpunt, net als de verkiezingenpagina. Eerst scheelde dat bij huishoudens in de bijstand tot € 17 per jaar (ChristenUnie, paar met kinderen in de bijstand: € 4.597 in het lab, € 4.613 op de pagina).
+  - In de tabel van de voorbeeldhuishoudens en bij de lijnen staat een zin als de zorgpremie verandert; de kolommen met het besteedbaar inkomen zijn zonder premie, het verschil met premie.
+  - De zin over de zorgpremie bij de overheid staat er alleen als de premie verandert, en zegt nu ook dat AOW'ers en zelfstandigen de inkomensafhankelijke bijdrage zelf betalen.
+  - De balk noemt het jaar van het basispad uit de verkiezing, en bij "vergelijk met 2026" het verschil tussen 2026 en het basispad (de premie van € 2.250 is een schatting, geen vastgesteld beleid).
+  - Een partij zonder doorgerekende maatregelen (BBB) is in het lab niet te kiezen en krijgt geen link naar het lab; anders leek het basispad het programma van BBB.
+  - Bij het wisselen van vertrekpunt staat er "Bezig met rekenen…".
+
+### D-122 Franse versie: opzet, grenzen en controle
 
 Besluit van de eigenaar (december 2026): eerst Frankrijk, daarna Polen. Geen menselijke meelezer: Claude maakt, aparte AI-agents controleren. De Franse site is er in het Frans en Engels, met de keuze rechtsboven. Naam en domein volgen later. Uitwerking:
 
@@ -1444,4 +1493,4 @@ Verder: boven een drempel zegt de site nu dat je een grens passeert, en bij het 
 - De ARS wordt in 2027 per decreet "recentré". De regels zijn onbekend; we houden de huidige bedragen en zeggen dat op de site.
 - Kandidaten (concept): de 6,2% van Lisnard komt van een site van supporters en telt daarom niet mee in het totaal; bij Le Pen, Lisnard, Mélenchon, Philippe en Retailleau zijn ontbrekende maatregelen toegevoegd.
 
-Niet gecontroleerd bij een officiële bron: zie `PROGRESS.md`, fase 51.
+Niet gecontroleerd bij een officiële bron: zie `PROGRESS.md`, fase 54.

@@ -26,6 +26,7 @@ const PAGINAS = [
   "uitleg/inkomensgroepen",
   "uitleg/marginale-druk",
   "verkiezingen/voorbeeld",
+  "verkiezingen/tweede-kamer-2025",
   "verkiezingen/belastingplan-2027",
   "box3-2029",
   "methodiek",
@@ -254,6 +255,26 @@ try {
     /Bijstand, eenoudergezin/.test(lab) && !/P10 ·/.test(lab) && !/Vergelijk met een voorstel/.test(lab),
     "lab: voorbeeldhuishoudens met een naam, geen P10; geen vergelijk-blok (D-094)",
   );
+  // Partijprogramma's in het lab: tegen het basispad, met een knop voor het huidige jaar (fase 53, D-121).
+  const keuze = pg.locator(".paneel-inhoud details.partijkeuze").first();
+  await keuze.locator("summary").click();
+  await keuze.getByRole("button", { name: "D66", exact: true }).click();
+  await pg.waitForTimeout(2000);
+  const metPad = (await pg.locator(".kernzin").textContent()) ?? "";
+  const linkMetPad = await pg.evaluate(() =>
+    atob(location.hash.slice(1).replace(/-/g, "+").replace(/_/g, "/")).includes('"b":"tweede-kamer-2025"'),
+  );
+  await pg.getByRole("button", { name: /^Vergelijk met \d{4}$/ }).click();
+  await pg.waitForTimeout(2000);
+  const metJaar = (await pg.locator(".kernzin").textContent()) ?? "";
+  controleer(
+    /programma van D66, tegen het basispad/.test(metPad) &&
+      linkMetPad &&
+      /programma van D66 gaat/.test(metJaar) &&
+      (await pg.getByRole("button", { name: "Vergelijk met het basispad" }).isVisible()),
+    "lab: partijprogramma tegen het basispad, met een knop voor het huidige jaar (fase 53)",
+  );
+  await pg.getByRole("button", { name: "Terug naar huidig" }).click();
   await pg.goto(`${BASIS}/uitleg/armoedeval`, { waitUntil: "networkidle" });
   const mini = pg.locator(".mini input[type=range]").first();
   await mini.scrollIntoViewIfNeeded();
@@ -268,6 +289,22 @@ try {
   controleer(
     partijen === 2 && !tekst.includes("Partij C"),
     `verkiezingen: ${partijen} gepubliceerde partijen, geen concept zichtbaar`,
+  );
+  // Verkiezingen 2025: alle partijen op een rij en twee naast elkaar, met de blokken van het lab (fase 52).
+  await pg.goto(`${BASIS}/verkiezingen/tweede-kamer-2025`, { waitUntil: "networkidle" });
+  const aantal = await pg.locator("details.partij").count();
+  const opEenRij = await pg.locator("table.op-een-rij tbody tr").count();
+  await pg.locator(".vergelijk-keuze select").first().selectOption("basispad");
+  const naast = (await pg.textContent("body")) ?? "";
+  controleer(
+    aantal >= 2 &&
+      opEenRij === aantal + 1 &&
+      /Twee partijen naast elkaar/.test(naast) &&
+      /Wie gaat erop vooruit of achteruit\?/.test(naast) &&
+      /Netto inkomen en marginale druk/.test(naast) &&
+      /Wat betekent het voor de overheid\?/.test(naast) &&
+      !/Jij · /.test(naast),
+    "verkiezingen 2025: alle partijen op een rij en twee naast elkaar (fase 52)",
   );
   await pg.goto(`${BASIS}/verkiezingen/belastingplan-2027`, { waitUntil: "networkidle" });
   controleer(

@@ -312,14 +312,22 @@ Voorstellen 11 en 12 van 2 november 2026 (D-073).
 - [x] Open vragen uit de controle van PR #76 (D-115, "Open vragen"): alle zeven besloten en uitgewerkt (D-118)
 - [x] Vier-ogen-principe: controle door een onafhankelijke AI-agent (D-116)
 
-## Fase 51: Franse versie — klaar voor de eigenaar
+## Fasen 51–53: partijen vergelijken zoals in het Scenariolab
+
+Plan van de eigenaar (31 december 2026), alle aanbevolen keuzes: zowel de verkiezingenpagina als het Scenariolab; een overzicht van alle partijen plus twee partijen naast elkaar; in het lab standaard tegen het basispad, met een knop voor 2026; het saldo tonen met uitleg.
+
+- [x] Fase 51: een andere zorgpremie door beleid telt mee in de bevolkingscijfers (D-119)
+- [x] Fase 52: verkiezingenpagina met een overzicht van alle partijen en de blokken van het Scenariolab voor twee partijen naast elkaar (D-120)
+- [x] Fase 53: partijen in het Scenariolab onder "Begin bij een voorstel", tegen het basispad of 2026 (D-121)
+
+## Fase 54: Franse versie — klaar voor de eigenaar
 
 - [x] `packages/kern`: gedeelde code zonder landregels; de Nederlandse cijfers zijn niet veranderd
 - [x] `packages/engine-fr`: regels van 2027 (vasteland, werknemers en gepensioneerden), vergeleken met OpenFisca
 - [x] `site-fr`: Ma situation, Simulateur PER, Labo, Présidentielle 2027, Méthode en À propos, met FR/EN rechtsboven
 - [x] Verkiezingsmodule met verzonnen kandidaten; zeven echte kandidaten als concept, niet op de site
-- [x] Controle door aparte AI-agents: rekenwerk, en taal en neutraliteit (D-119)
-- [x] Controle van de bronnen door een aparte AI-agent (D-119)
+- [x] Controle door aparte AI-agents: rekenwerk, en taal en neutraliteit (D-122)
+- [x] Controle van de bronnen door een aparte AI-agent (D-122)
 - [ ] Naam en domein; daarna `enLigne` aanzetten in `site-fr/src/lib/site.ts`
 - [ ] Definitief decreet met de verkiezingsdata (nu 11 en 25 april, aangekondigd)
 - [ ] Kandidaten bijwerken en publiceren na de officiële lijst (rond 9 maart), elk met drie controles en akkoord van de eigenaar

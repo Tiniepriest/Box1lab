@@ -104,7 +104,7 @@ describe("PER", () => {
       tauxSortie: 0.11,
       tauxGains: 0.314,
     });
-    // Bedragen uit de onafhankelijke narekening (D-119).
+    // Bedragen uit de onafhankelijke narekening (D-122).
     expect(r.anneesDeduites).toBe(10);
     expect(Math.abs(r.capitalNet - 127044)).toBeLessThan(2);
     expect(Math.abs(r.sansPer - 112974)).toBeLessThan(2);

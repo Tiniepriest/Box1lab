@@ -7,6 +7,38 @@
 # soort: nieuw | cijfers | model | correctie
 
 - datum: 2026-12-31
+  soort: nieuw
+  titel: "Scenariolab: begin bij een partijprogramma"
+  tekst: >-
+    In het Scenariolab kun je onder "Begin bij een voorstel" nu ook het programma van een partij uit de verkiezingen
+    van 2025 kiezen. Het lab vergelijkt dan met het basispad, net als de verkiezingenpagina; met één knop zie je het
+    verschil met 2026. Je kunt het programma daarna zelf aanpassen en de link delen. Een melding zegt welke
+    maatregelen je niet met een knop kunt instellen. Bij elke partij op de verkiezingenpagina staat een link naar het
+    lab.
+
+- datum: 2026-12-31
+  soort: nieuw
+  titel: "Verkiezingen 2025: partijen vergelijken zoals in het Scenariolab"
+  tekst: >-
+    Op de pagina over de verkiezingen van 2025 staan nu alle partijen op een rij: wat het programma de overheid
+    kost of oplevert, hoeveel mensen erop vooruit of achteruit gaan, de armoede en de ongelijkheid. Daaronder zet je
+    twee partijen naast elkaar, of een partij naast het basispad, met dezelfde grafieken als in het Scenariolab: per
+    inkomensgroep en per soort huishouden, voor de voorbeeldhuishoudens, het netto inkomen bij elk bruto inkomen,
+    wie de belasting betaalt en wat het betekent voor de overheid. Het saldo voor de overheid telt alleen de
+    maatregelen die we doorrekenen, zonder de dekking. De koopkracht van het CPB blijft leidend.
+
+- datum: 2026-12-31
+  soort: model
+  modelversie: 0.12.0
+  titel: "Een andere zorgpremie telt mee voor heel Nederland"
+  tekst: >-
+    Verlaagt of verhoogt een plan de vaste zorgpremie, dan telde dat al mee voor jouw huishouden, maar nog niet in de
+    cijfers voor heel Nederland: wie erop vooruit of achteruit gaat, per inkomensgroep en de ongelijkheid (Gini). Nu
+    wel. Dat is nodig om de partijen van de verkiezingen van 2025 met elkaar te vergelijken: de ChristenUnie,
+    GroenLinks-PvdA, NSC en Volt verlagen de premie. Bij de kant-en-klare voorstellen verandert niets, want daar
+    blijft de premie gelijk.
+
+- datum: 2026-12-31
   soort: model
   modelversie: 0.11.0
   titel: "Verkiezingen 2025: zeven punten aangepast"

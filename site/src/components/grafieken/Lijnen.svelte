@@ -4,7 +4,8 @@
 
   /*
    * Lijngrafiek over bruto inkomen. Eén of twee reeksen: "huidig" (grijs gestippeld) en eventueel "scenario"
-   * (accentkleur). Met een verticale hulplijn en tooltip die de waarden bij dat inkomen toont.
+   * (accentkleur), en eventueel een "tweede" scenario om mee te vergelijken (oranje, met punten), zodat de lijnen
+   * ook zonder kleur te onderscheiden zijn. Met een verticale hulplijn en tooltip die de waarden bij dat inkomen toont.
    */
   let {
     x,
@@ -19,7 +20,7 @@
     xTitel = "bruto inkomen per jaar",
   }: {
     x: number[];
-    reeksen: { naam: string; waarden: number[]; soort: "huidig" | "scenario" }[];
+    reeksen: { naam: string; waarden: number[]; soort: "huidig" | "scenario" | "tweede" }[];
     /** Eenvoudige keuze voor de as, ook bruikbaar vanuit een Astro-eiland (functies kunnen daar niet mee). */
     yEenheid?: "euro" | "procent";
     yLabel?: (v: number) => string;
@@ -74,13 +75,14 @@
 
   let actief = $state<number | null>(null);
   let tip = $state<{ x: number; y: number; regels: TipRegel[] } | null>(null);
-  const KLEUR = { huidig: "var(--zero)", scenario: "var(--accent)" } as const;
+  const KLEUR = { huidig: "var(--zero)", scenario: "var(--accent)", tweede: "var(--box3)" } as const;
 
   /** Verschil tussen scenario en huidig, in euro of in procentpunt. */
   function verschil(i: number): string | null {
     const h = reeksen.find((r) => r.soort === "huidig")?.waarden[i];
     const s = reeksen.find((r) => r.soort === "scenario")?.waarden[i];
-    if (h === undefined || s === undefined) return null;
+    // Met drie lijnen staan de waarden zelf in de tooltip; één verschil zegt dan te weinig.
+    if (h === undefined || s === undefined || reeksen.some((r) => r.soort === "tweede")) return null;
     const d = s - h;
     const teken = d > 0.005 ? "+" : d < -0.005 ? "−" : "";
     return yEenheid === "procent"
@@ -107,7 +109,12 @@
         ...reeksen.map((r) => ({
           tekst: `${r.naam}: ${yLabel(r.waarden[i]!)}`,
           kleur: KLEUR[r.soort],
-          lijn: r.soort === "huidig" ? ("gestippeld" as const) : ("doorgetrokken" as const),
+          lijn:
+            r.soort === "scenario"
+              ? ("doorgetrokken" as const)
+              : r.soort === "tweede"
+                ? ("punten" as const)
+                : ("gestippeld" as const),
         })),
         ...(reeksen.length > 1 && verschil(i) ? [`Verschil: ${verschil(i)}`] : []),
       ],
@@ -183,6 +190,12 @@
   .scenario {
     stroke: var(--accent);
   }
+  .tweede {
+    stroke: var(--box3);
+    stroke-width: 3;
+    stroke-dasharray: 0.5 5;
+    stroke-linecap: round;
+  }
   .punt {
     stroke: var(--panel);
     stroke-width: 2;
@@ -193,6 +206,9 @@
   }
   .punt.scenario {
     fill: var(--accent);
+  }
+  .punt.tweede {
+    fill: var(--box3);
   }
   .hulplijn {
     stroke: var(--muted);

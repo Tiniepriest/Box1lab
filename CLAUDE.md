@@ -22,7 +22,7 @@ Lees eerst `docs/PROGRESS.md` (waar staan we) en `docs/DECISIONS.md` (wat is al 
 | `npm run schermafdrukken:fr`      | Hetzelfde als `schermafdrukken`, voor de Franse versie                                          |
 | `npm run ci`                      | Alles wat CI doet, in volgorde                                                                  |
 
-Node 24 (`.nvmrc`). npm-workspaces: `packages/kern` (gedeeld, zonder landregels), `packages/engine` en `site` (Nederland), `packages/engine-fr` en `site-fr` (Frankrijk, D-119).
+Node 24 (`.nvmrc`). npm-workspaces: `packages/kern` (gedeeld, zonder landregels), `packages/engine` en `site` (Nederland), `packages/engine-fr` en `site-fr` (Frankrijk, D-122).
 
 ## Onderhoudbaarheid (eis van de eigenaar)
 

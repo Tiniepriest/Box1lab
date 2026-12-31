@@ -1,5 +1,5 @@
 /*
- * Naam en adres van de Franse site, op één plek. De naam is een werktitel: de eigenaar kiest hem later (D-119).
+ * Naam en adres van de Franse site, op één plek. De naam is een werktitel: de eigenaar kiest hem later (D-122).
  */
 export const SITE = {
   nom: "Box1lab France",

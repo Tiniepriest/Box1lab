@@ -102,7 +102,7 @@ for (const jaar of jaren) {
 controleer("data/vergelijking/gini-landen.yaml", () => laadGiniLanden());
 controleer("data/changelog.yaml", () => laadChangelog());
 
-// De Franse versie (D-119). De knoppen (labo.yaml) en per.yaml controleert de sitebuild van site-fr.
+// De Franse versie (D-122). De knoppen (labo.yaml) en per.yaml controleert de sitebuild van site-fr.
 const jarenFr = readdirSync(join(DATA_FR, "parameters"))
   .map((f) => Number(f.match(/^(\d{4})\.yaml$/)?.[1]))
   .filter((j) => j > 0);

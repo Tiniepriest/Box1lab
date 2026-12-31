@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { Snippet } from "svelte";
   import { euro, euroVerschil, getal, miljard, mooieStap, procent } from "../../lib/format.ts";
   import Figuur from "../grafieken/Figuur.svelte";
   import Tooltip, { type TipRegel } from "../grafieken/Tooltip.svelte";
@@ -17,12 +18,21 @@
     ontvangen,
     huishoudens,
     nu = null,
+    nuNaam = "nu",
+    scenarioNaam = "dit scenario",
+    boven,
   }: {
     box1: number[];
     box3: number[];
     ontvangen: number[];
     huishoudens: number[];
     nu?: { box1: number[]; box3: number[]; ontvangen: number[] } | null;
+    /** Hoe `nu` heet in de teksten, bijvoorbeeld "het basispad" bij de verkiezingen. */
+    nuNaam?: string;
+    /** Hoe het scenario heet in de teksten, bijvoorbeeld "het plan van D66". */
+    scenarioNaam?: string;
+    /** Optioneel boven de grafiek, in dezelfde kaart: bijvoorbeeld een keuze tussen twee partijen. */
+    boven?: Snippet;
   } = $props();
 
   let met1 = $state(true);
@@ -191,12 +201,13 @@
           `${procent(groepAandeel(i))} van alle belasting in ${welke}`,
           `gemiddeld ${euro(perHuishouden(i))} per huishouden per jaar`,
         ];
-    if (nuAandeel) regels.push(`nu: ${procent(nuAandeel[i]!)}`);
+    if (nuAandeel) regels.push(`${nuNaam}: ${procent(nuAandeel[i]!)}`);
     tip = { x: e.clientX - box.left, y: e.clientY - box.top, regels };
   }
 </script>
 
 <div class="kaart">
+  {#if boven}{@render boven()}{/if}
   <Figuur
     titel={metOntvangen
       ? "Hoeveel meer betaalt of minder krijgt elke inkomensgroep?"
@@ -204,10 +215,10 @@
         ? "Hoeveel meer of minder belasting betaalt elke inkomensgroep?"
         : "Welk deel van de belasting betaalt elke inkomensgroep?"}
     uitleg={metOntvangen
-      ? `Verschil met nu in ${welkeLagen}, per huishouden per jaar. Omhoog is meer belasting betalen of minder ontvangen, omlaag minder betalen of meer ontvangen. De groepen zijn tien even grote delen van de bevolking, van laag naar hoog inkomen.`
+      ? `Verschil met ${nuNaam} in ${welkeLagen}, per huishouden per jaar. Omhoog is meer belasting betalen of minder ontvangen, omlaag minder betalen of meer ontvangen. De groepen zijn tien even grote delen van de bevolking, van laag naar hoog inkomen.`
       : toonVerschil
-        ? `Verschil met nu in de belasting in ${welke}, per huishouden per jaar. Omhoog is meer belasting, omlaag minder. De groepen zijn tien even grote delen van de bevolking, van laag naar hoog inkomen.`
-        : `Als deel van alle belasting in ${welke}${nu ? ", in dit scenario" : ""}. Box 1 is inkomen uit werk, uitkering en pensioen; box 3 is sparen en beleggen. De groepen zijn tien even grote delen van de bevolking, van laag naar hoog inkomen.`}
+        ? `Verschil met ${nuNaam} in de belasting in ${welke}, per huishouden per jaar. Omhoog is meer belasting, omlaag minder. De groepen zijn tien even grote delen van de bevolking, van laag naar hoog inkomen.`
+        : `Als deel van alle belasting in ${welke}${nu ? `, in ${scenarioNaam}` : ""}. Box 1 is inkomen uit werk, uitkering en pensioen; box 3 is sparen en beleggen. De groepen zijn tien even grote delen van de bevolking, van laag naar hoog inkomen.`}
   >
     {#snippet legenda()}
       <!-- Het laatste vinkje kan niet uit: dan valt er niets te zien. -->
@@ -231,9 +242,10 @@
           ></i>Uitkeringen en toeslagen</label
         >
       {/if}
-      {#if nuAandeel}<span><i class="legenda-nu"></i>nu</span>{/if}
+      {#if nuAandeel}<span><i class="legenda-nu"></i>{nuNaam}</span>{/if}
       {#if nu}
-        <label class="vinkje verschil"><input type="checkbox" bind:checked={verschil} />Verschil met nu</label
+        <label class="vinkje verschil"
+          ><input type="checkbox" bind:checked={verschil} />Verschil met {nuNaam}</label
         >
       {/if}
     {/snippet}
@@ -243,7 +255,7 @@
           viewBox="0 0 {B} {H}"
           role="img"
           aria-label={toonVerschil
-            ? `Verschil met nu in ${welkeLagen} per huishouden, per inkomensgroep`
+            ? `Verschil met ${nuNaam} in ${welkeLagen} per huishouden, per inkomensgroep`
             : `Aandeel van de belasting in ${welke} per inkomensgroep`}
         >
           {#each schaal.ticks as t (t)}
@@ -301,7 +313,7 @@
       </div>
       {#if toonVerschil}
         <p class="notitie">
-          {#if geenVerschil}<strong>In dit scenario verandert er niets in {welkeLagen}.</strong>{/if}
+          {#if geenVerschil}<strong>In {scenarioNaam} verandert er niets in {welkeLagen}.</strong>{/if}
           {#if metOntvangen}
             Uitkeringen en toeslagen: AOW, bijstand, WW en WIA (bruto; de belasting erover staat bij box 1),
             toeslagen, kinderbijslag en basisinkomen.

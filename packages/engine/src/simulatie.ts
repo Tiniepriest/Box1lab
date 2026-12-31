@@ -233,6 +233,15 @@ function totaalOverig(posten: Record<string, number>): number {
   return Object.values(posten).reduce((s, x) => s + x, 0);
 }
 
+/**
+ * Verandering van wat een huishouden te besteden heeft, van uitkomst `a` naar uitkomst `b`. De nominale zorgpremie
+ * hoort niet bij `besteedbaar` (D-093), maar verandert die premie door beleid, dan telt dat hier mee, net als bij
+ * `effectVoorHuishouden` (D-115, D-119). Zonder ander premiebedrag is dit gewoon het verschil in `besteedbaar`.
+ */
+export function verschilBesteedbaar(a: Resultaat, b: Resultaat): number {
+  return b.besteedbaar - a.besteedbaar - (b.zorgpremie - a.zorgpremie);
+}
+
 /** Rekent een scenario door op de populatie en vergelijkt het met de basis. */
 export function simuleer(basis: Basis, scenario: Parameters): Uitkomst {
   const { populatie, schaal } = basis;
@@ -270,7 +279,7 @@ export function simuleer(basis: Basis, scenario: Parameters): Uitkomst {
     const a = basis.resultaten[i]!;
     const w = populatie[i]!.gewicht;
     const pw = basis.persoonsgewichten[i]!;
-    const delta = r.besteedbaar - a.besteedbaar;
+    const delta = verschilBesteedbaar(a, r);
     const klasse = winnaarsKlasse((delta / Math.max(1, a.besteedbaar)) * 100, grenzen);
     dec.tel(basis.decielen[i]!, delta, a.besteedbaar, w, pw, klasse);
     basis.groepen.forEach((ind, j) => groepen[j]!.tel(ind[i]!, delta, a.besteedbaar, w, pw, klasse));
@@ -292,8 +301,12 @@ export function simuleer(basis: Basis, scenario: Parameters): Uitkomst {
       basis.params,
       basis.eigenRisico,
     ),
+    // Een andere zorgpremie door beleid telt ook hier mee (D-119).
     gini: gini(
-      resultaten.map((r) => r.besteedbaar / r.equivalentie),
+      resultaten.map(
+        (r, i) =>
+          (basis.resultaten[i]!.besteedbaar + verschilBesteedbaar(basis.resultaten[i]!, r)) / r.equivalentie,
+      ),
       basis.persoonsgewichten,
     ),
     decielen: dec.effecten(alleW),
