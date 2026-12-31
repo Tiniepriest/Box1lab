@@ -19,8 +19,8 @@ mesures:
       url: "https://dlives.fr/agenda/meeting-david-lisnard-lyon-13-decembre-2026"
     certitude: moyenne
     explication:
-      fr: "Le candidat citait 6,6 % en novembre et 6,2 % le 13 décembre. Nous prenons le chiffre le plus récent."
-      en: "The candidate mentioned 6.6% in November and 6.2% on 13 December. We use the most recent figure."
+      fr: "Chiffre annoncé le 13 décembre 2026 ; il remplace celui de novembre (6,6 %)."
+      en: "Figure announced on 13 December 2026; it replaces the one from November (6.6%)."
   - id: csg-deductible
     libelle:
       fr: "CSG et CRDS entièrement déductibles de l'impôt sur le revenu"
@@ -51,7 +51,7 @@ mesures:
       url: "https://www.unenouvelleenergie.fr/changer-de-logiciel-fiscal/"
     certitude: haute
 non_calcule:
-  - fr: "Allègement de la tranche à 30 %, sans taux ni seuil publiés"
-    en: "Relief for the 30% band, with no rate or threshold published"
-  - fr: "Suppression de niches fiscales, sans liste"
-    en: "Removal of tax breaks, with no list"
+  - fr: "Allègement de la tranche à 30 % : taux et seuil non publiés"
+    en: "Relief for the 30% band: rate and threshold not published"
+  - fr: "Suppression de niches fiscales : liste non publiée"
+    en: "Removal of tax breaks: list not published"

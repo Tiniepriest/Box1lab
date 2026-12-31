@@ -106,7 +106,9 @@
         </table>
         {#if r.prestations.primeActivite > 0}<p class="notitie">{t.demande}</p>{/if}
       {/if}
-      <p class="notitie">{t.attention}{deuxPoints(langue)}{ontbreekt.join(", ")}.</p>
+      <p class="notitie">
+        {t.attention}{deuxPoints(langue)}{ontbreekt.join(langue === "fr" ? "\u00a0; " : "; ")}.
+      </p>
     </section>
 
     {#if inkomen && r.brut > 0}
@@ -114,7 +116,9 @@
         <div class="kerngetal">
           <div class="l">{t.marginal}</div>
           <div class="w">{euro((1 - marginal) * 100, langue)}</div>
-          <div class="t">{t.marginal_texte.replace("{garde}", euro((1 - marginal) * 100, langue))}</div>
+          <div class="t">
+            {marginal > 1 ? t.marginal_seuil : t.marginal_texte}
+          </div>
         </div>
         <div class="kerngetal">
           <div class="l">{t.tranche}</div>
@@ -123,7 +127,7 @@
         </div>
         <div class="kerngetal">
           <div class="l">{t.moyen}</div>
-          <div class="w">{euro((r.impot.impot / r.netAvantImpot) * 100, langue, 1)}</div>
+          <div class="w">{euro((r.impot.impot / r.netAvantImpot) * 100, langue, 2)}</div>
           <div class="t">
             {t.moyen_texte}
             {#if r.impot.decote > 0 && r.impot.impot > 0}

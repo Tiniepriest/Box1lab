@@ -33,18 +33,20 @@ const changement = z.strictObject({
   valeur: z.unknown(),
 });
 
+const sourceSchema = z.strictObject({
+  type: z.enum(["programme", "site", "amendement", "discours", "media"]),
+  titre: z.string().min(1),
+  date: datumSchema,
+  url: z.url(),
+  page: z.number().int().positive().optional(),
+});
+
 const mesureSchema = z.strictObject({
   id: z.string().regex(/^[a-z0-9-]+$/),
   libelle: tekst,
   categorie: z.enum(["ir", "csg", "cotisations", "famille", "prime_activite", "retraite"]),
   changements: z.array(changement).min(1),
-  source: z.strictObject({
-    type: z.enum(["programme", "site", "amendement", "discours", "media"]),
-    titre: z.string().min(1),
-    date: datumSchema,
-    url: z.url(),
-    page: z.number().int().positive().optional(),
-  }),
+  source: sourceSchema,
   certitude: z.enum(["haute", "moyenne", "basse"]),
   explication: tekst.optional(),
   /** Wanneer het plan zou ingaan, in woorden. */
@@ -70,7 +72,8 @@ export const candidatSchema = z.strictObject({
     .strictObject({ source: controle.optional(), calcul: controle.optional(), langue: controle.optional() })
     .default({}),
   mesures: z.array(mesureSchema),
-  non_calcule: z.array(tekst).default([]),
+  /** Maatregelen zonder bruikbaar getal. De bron is verplicht bij publicatie. */
+  non_calcule: z.array(tekst.extend({ source: sourceSchema.optional() })).default([]),
 });
 
 export type Election = z.infer<typeof electionSchema>;
@@ -124,6 +127,8 @@ export function valideerCandidat(
     for (const k of ["source", "calcul", "langue"] as const)
       if (c.controles[k]?.resultat !== "accord")
         fouten.push(`${bestand}: publiceren kan pas na een geslaagde controle '${k}'`);
+    if (c.non_calcule.some((n) => !n.source))
+      fouten.push(`${bestand}: publiceren kan pas als elke regel onder non_calcule een bron heeft`);
     if (!c.accord_proprietaire) fouten.push(`${bestand}: publiceren kan pas na akkoord van de eigenaar`);
   }
   if (!fouten.length) {

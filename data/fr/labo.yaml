@@ -6,21 +6,21 @@ boutons:
     min: 0
     max: 0.2
     pas: 0.005
-    libelle: { fr: "Taux de la 1re tranche", en: "Rate of the first tax band" }
+    libelle: { fr: "Taux de la tranche à 11 %", en: "Rate of the 11% band" }
   - id: t30
     parametre: impot.bareme.2.taux
     type: taux
     min: 0.15
     max: 0.45
     pas: 0.005
-    libelle: { fr: "Taux de la 2e tranche", en: "Rate of the second tax band" }
+    libelle: { fr: "Taux de la tranche à 30 %", en: "Rate of the 30% band" }
   - id: s0
     parametre: impot.bareme.1.seuil
     type: montant
     min: 8000
     max: 20000
     pas: 100
-    libelle: { fr: "Début de l'impôt, par part", en: "Income where tax starts, per share" }
+    libelle: { fr: "Seuil de la tranche à 11 %, par part", en: "Start of the 11% band, per share" }
   - id: csg
     parametre: csg.activite.deductible
     type: taux
@@ -57,8 +57,8 @@ boutons:
     pas: 0.02
     libelle:
       {
-        fr: "Allocations familiales pour 2 enfants (part du montant de base)",
-        en: "Child benefit for 2 children (share of the base amount)",
+        fr: "Allocations familiales pour 2 enfants (en % de la base mensuelle)",
+        en: "Child benefit for 2 children (% of the monthly base)",
       }
   - id: pa
     parametre: prime_activite.montant_de_base
@@ -66,21 +66,25 @@ boutons:
     min: 400
     max: 900
     pas: 10
-    libelle: { fr: "Montant de base de la prime d'activité", en: "Base amount of the in-work benefit" }
+    libelle: { fr: "Montant forfaitaire de la prime d'activité", en: "Base amount of the in-work benefit" }
 exemples:
   - {
       id: smic,
-      libelle: { fr: "Seul, au SMIC", en: "Single, minimum wage" },
+      libelle: { fr: "Personne seule, au SMIC", en: "Single, on the minimum wage" },
       foyer: { adultes: [{ age: 28, situation: salarie, brut: 22768 }] },
     }
   - {
       id: seul,
-      libelle: { fr: "Seul, 3 000 € brut par mois", en: "Single, €3,000 gross a month" },
+      libelle: { fr: "Personne seule, 3 000 € brut par mois", en: "Single, €3,000 gross a month" },
       foyer: { adultes: [{ age: 39, situation: salarie, brut: 36000 }] },
     }
   - {
       id: cadre,
-      libelle: { fr: "Seul, cadre, 5 000 € brut par mois", en: "Single, executive, €5,000 gross a month" },
+      libelle:
+        {
+          fr: "Personne seule, cadre, 5 000 € brut par mois",
+          en: "Single, managerial, €5,000 gross a month",
+        },
       foyer: { adultes: [{ age: 45, situation: salarie, brut: 60000, cadre: true }] },
     }
   - {

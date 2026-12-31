@@ -109,6 +109,28 @@ abattements:
     # Per huishouden. Het oude maximum blijft gelden voor wie geen belasting betaalde (art. 7, II).
     maximum: 1000
     maximum_non_imposables: 4537
+    # Wie krijgt dat oude maximum: huishoudens zonder te betalen belasting over het inkomen van 2025. Deze regels
+    # dienen alleen voor die toets. De uitzondering geldt één jaar: verwijder dit blok in het bestand van 2028.
+    test_non_imposables:
+      bareme:
+        - { seuil: 0, taux: 0 }
+        - { seuil: 11600, taux: 0.11 }
+        - { seuil: 29579, taux: 0.30 }
+        - { seuil: 84577, taux: 0.41 }
+        - { seuil: 181917, taux: 0.45 }
+      parts: { enfant_1: 0.5, enfant_2: 0.5, enfant_3_et_plus: 1, parent_isole: 0.5 }
+      plafonnement: { actif: true, demi_part: 1807, parent_isole_premier_enfant: 4262 }
+      decote: { celibataire: 897, couple: 1483, taux: 0.4525 }
+      seuil_recouvrement: 61
+      plus_de_65_ans:
+        - { revenu_jusqu_a: 17670, montant: 2822 }
+        - { revenu_jusqu_a: 28430, montant: 1411 }
+      bron:
+        {
+          statut: secondaire,
+          texte: "Barème de l'impôt sur les revenus de 2025 : OpenFisca-France 177.1.9",
+          url: "https://github.com/openfisca/openfisca-france/tree/177.1.9/openfisca_france/parameters/impot_revenu",
+        }
   plus_de_65_ans:
     age: 65
     paliers:

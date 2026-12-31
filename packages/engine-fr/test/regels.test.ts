@@ -19,9 +19,9 @@ const salarie = (brut: number, extra = {}) => ({ age: 39, situation: "salarie", 
 describe("inkomstenbelasting", () => {
   // Gepubliceerde voorbeelden: strategie-fiscale.fr/impots/bareme-impot-2027
   it("alleenstaand, € 30.000 belastbaar", () =>
-    expect(calculerImpot(30000, false, 0, p).impot).toBeCloseTo(1984, 0));
+    expect(calculerImpot(30000, false, 0, p.impot).impot).toBeCloseTo(1984, 0));
   it("paar met twee kinderen, € 90.000: plafond actief", () => {
-    const i = calculerImpot(90000, true, 2, p);
+    const i = calculerImpot(90000, true, 2, p.impot);
     expect(i.plafonne).toBe(true);
     expect(i.impot).toBeCloseTo(9210.5, 0);
   });
@@ -32,7 +32,9 @@ describe("inkomstenbelasting", () => {
   });
   it("zonder plafond daalt de belasting verder", () => {
     const zonder = appliquer(p, [{ parameter: "impot.plafonnement.actif", zet: false }]);
-    expect(calculerImpot(90000, true, 2, zonder).impot).toBeLessThan(calculerImpot(90000, true, 2, p).impot);
+    expect(calculerImpot(90000, true, 2, zonder.impot).impot).toBeLessThan(
+      calculerImpot(90000, true, 2, p.impot).impot,
+    );
   });
 });
 
@@ -66,7 +68,8 @@ describe("eigenschappen", () => {
     }
   });
   it("in de décote-zone is de druk op belastbaar inkomen 16%, niet 11%", () => {
-    const meer = calculerImpot(25100, false, 0, p).impot - calculerImpot(25000, false, 0, p).impot;
+    const meer =
+      calculerImpot(25100, false, 0, p.impot).impot - calculerImpot(25000, false, 0, p.impot).impot;
     expect(meer / 100).toBeCloseTo(0.11 * 1.4525, 6);
   });
   it("marginale druk ligt tussen 0 en 100% voor een gewoon loon", () => {
@@ -92,6 +95,25 @@ describe("PER", () => {
     const r = simulerPer(foyer({ adultes: [salarie(60000)] }), p, { versement: 20000, ...h });
     expect(r.deduit).toBeCloseTo(r.plafond, 6);
     expect(r.deduit).toBeLessThan(20000);
+  });
+  it("stopt de aftrek op de leeftijdsgrens, ook in de prognose", () => {
+    const r = simulerPer(foyer({ adultes: [{ ...salarie(60000), age: 60 }] }), p, {
+      versement: 4000,
+      annees: 25,
+      rendement: 0.03,
+      tauxSortie: 0.11,
+      tauxGains: 0.314,
+    });
+    // Bedragen uit de onafhankelijke narekening (D-119).
+    expect(r.anneesDeduites).toBe(10);
+    expect(Math.abs(r.capitalNet - 127044)).toBeLessThan(2);
+    expect(Math.abs(r.sansPer - 112974)).toBeLessThan(2);
+  });
+  it("houdt rekening met de PER van de partner", () => {
+    const f = foyer({ adultes: [salarie(60000), { ...salarie(24000), per: 9000 }] });
+    const r = simulerPer(f, p, { versement: 3000, ...h });
+    expect(Math.abs(r.economie - 98)).toBeLessThan(3);
+    expect(Math.abs(r.deduit - 612)).toBeLessThan(3);
   });
   it("vanaf 70 jaar geen aftrek", () => {
     const r = simulerPer(foyer({ adultes: [{ ...salarie(60000), age: 70 }] }), p, { versement: 2000, ...h });
@@ -147,5 +169,20 @@ describe("plannen van kandidaten", () => {
     };
     expect(() => valideerCandidat(basis, p)).toThrow(/officiële lijst/);
     expect(() => valideerCandidat({ ...basis, statut_candidat: "officiel" }, p)).toThrow(/controle 'source'/);
+  });
+});
+
+describe("overgangsregel voor de aftrek op pensioen (wet 2026-1330, art. 7, II)", () => {
+  const retraite = (brut: number, age = 70) => ({ situation: "retraite", brut, age });
+  it("toetst op de belasting over het inkomen van vorig jaar", () => {
+    const impot = (x: unknown) => calculer(foyer(x), p).impot.impot;
+    // Net boven de grens van vorig jaar: geen uitzondering, dus wel belasting. Bedragen uit de onafhankelijke narekening.
+    expect(Math.abs(impot({ adultes: [retraite(22290)] }) - 213)).toBeLessThan(6);
+    expect(Math.abs(impot({ adultes: [retraite(19260), retraite(19260)] }) - 435)).toBeLessThan(10);
+    expect(impot({ adultes: [retraite(21000)] })).toBe(0);
+  });
+  it("hangt niet af van de schijven in een scenario", () => {
+    const q = appliquer(p, [{ parameter: "impot.bareme.1.seuil", zet: 14000 }]);
+    expect(calculer(foyer({ adultes: [retraite(24000)] }), q).impot.impot).toBeGreaterThan(100);
   });
 });

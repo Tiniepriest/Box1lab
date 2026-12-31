@@ -7,7 +7,7 @@ statut: concept
 mesures:
   - id: csg-3000
     libelle:
-      fr: "Supprimer la CSG sur les 3 000 premiers euros bruts mensuels de chaque salaire"
+      fr: "Suppression de la CSG sur les 3 000 premiers euros bruts mensuels de chaque salaire"
       en: "Remove the CSG levy on the first €3,000 of gross monthly pay"
     categorie: csg
     changements:
@@ -21,8 +21,7 @@ mesures:
     explication:
       fr: "La CRDS n'est pas citée et reste donc due. La CSG déductible disparaît sur cette part : le salaire imposable augmente, et l'impôt avec."
       en: "The plan does not mention the CRDS, so it still applies. The tax-deductible CSG goes on this part of pay, so taxable pay rises, and income tax with it."
-    entree_en_vigueur:
-      { fr: "Dès l'été 2027, selon le candidat", en: "From summer 2027, according to the candidate" }
+    entree_en_vigueur: { fr: "Entrée en vigueur annoncée : été 2027", en: "Announced start: summer 2027" }
 non_calcule:
-  - fr: "Gel d'un an des prestations sociales, cité comme financement"
-    en: "One-year freeze of social benefits, listed as part of the funding"
+  - fr: "Gel d'un an des prestations sociales"
+    en: "One-year freeze of social benefits"

@@ -88,6 +88,7 @@ def stelsel(maximum_pensioen):
 
 
 OUD = stelsel(P["abattements"]["pensions"]["maximum_non_imposables"])
+BASIS = openfisca_france.FranceTaxBenefitSystem()
 NIEUW = stelsel(P["abattements"]["pensions"]["maximum"])
 
 
@@ -145,8 +146,9 @@ def bereken(f, stelsel_, rfr=None):
         return float((sim.calculate_add(naam, "2027") if maand else sim.calculate(naam, "2027")).sum())
 
     impot = tel("ip_net")
+    impot_2025 = float(sim.calculate("ip_net", "2025").sum())
     crds = 1 - P["csg"]["crds"]
-    return tel("rfr"), {
+    return tel("rfr"), impot_2025, {
         "net": round(tel("salaire_net") + tel("retraite_nette"), 2),
         "impot": round(0 if impot < P["impot"]["seuil_recouvrement"] else impot, 2),
         "parts": float(sim.calculate("nbptr", "2027")[0]),
@@ -160,20 +162,21 @@ def bereken(f, stelsel_, rfr=None):
 
 def reken(f):
     if not any(a["situation"] == "retraite" for a in f["adultes"]):
-        return bereken(f, NIEUW)[1]
+        return bereken(f, NIEUW)[2]
 
     def stabiel(stelsel_):
         rfr = 0.0
         for _ in range(4):
-            nieuw, uit = bereken(f, stelsel_, rfr)
+            nieuw, impot_2025, uit = bereken(f, stelsel_, rfr)
             if abs(nieuw - rfr) < 1:
                 break
             rfr = nieuw
-        return uit
+        return impot_2025, uit
 
-    # Wie met de oude aftrek geen belasting betaalt, houdt die (wet 2026-1330, artikel 7, II).
-    oud = stabiel(OUD)
-    return oud if oud["impot"] == 0 else stabiel(NIEUW)
+    # Wie over het inkomen van 2025 geen belasting betaalde, houdt de oude aftrek (wet 2026-1330, artikel 7, II).
+    # De toets gebruikt de regels van 2025 zelf, dus het stelsel zonder onze wijzigingen.
+    impot_2025 = stabiel(BASIS)[0]
+    return stabiel(OUD)[1] if impot_2025 < P["impot"]["seuil_recouvrement"] else stabiel(NIEUW)[1]
 
 
 def willekeurig(r):
@@ -213,6 +216,9 @@ VAST = {
     "paar 36.000 + 30.000, 2 kinderen": foyer([volw(36000), volw(30000)], (5, 9)),
     "paar cadre 60.000 + 0, 3 kinderen": foyer([volw(60000, cadre=True), volw(0, "sans")], (4, 8, 12)),
     "alleenstaande ouder 28.000, 1 kind": foyer([volw(28000)], (7,), asf=True),
+    "gepensioneerde 21.000 (oude aftrek)": foyer([volw(21000, "retraite", 70)]),
+    "gepensioneerde 22.290 (nieuwe aftrek)": foyer([volw(22290, "retraite", 70)]),
+    "gepensioneerd paar 2 x 19.260 (nieuwe aftrek)": foyer([volw(19260, "retraite", 70), volw(19260, "retraite", 70)]),
 }
 
 if __name__ == "__main__":

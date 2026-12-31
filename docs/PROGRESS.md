@@ -312,6 +312,23 @@ Voorstellen 11 en 12 van 2 november 2026 (D-073).
 - [x] Open vragen uit de controle van PR #76 (D-115, "Open vragen"): alle zeven besloten en uitgewerkt (D-118)
 - [x] Vier-ogen-principe: controle door een onafhankelijke AI-agent (D-116)
 
+## Fase 51: Franse versie — bezig
+
+- [x] `packages/kern`: gedeelde code zonder landregels; de Nederlandse cijfers zijn niet veranderd
+- [x] `packages/engine-fr`: regels van 2027 (vasteland, werknemers en gepensioneerden), vergeleken met OpenFisca
+- [x] `site-fr`: Ma situation, Simulateur PER, Labo, Présidentielle 2027, Méthode en À propos, met FR/EN rechtsboven
+- [x] Verkiezingsmodule met verzonnen kandidaten; zeven echte kandidaten als concept, niet op de site
+- [x] Controle door aparte AI-agents: rekenwerk, en taal en neutraliteit (D-119)
+- [ ] Controle van de bronnen door een aparte AI-agent: loopt nog
+- [ ] Naam en domein; daarna `enLigne` aanzetten in `site-fr/src/lib/site.ts`
+- [ ] Definitief decreet met de verkiezingsdata (nu 11 en 25 april, aangekondigd)
+- [ ] Kandidaten bijwerken en publiceren na de officiële lijst (rond 9 maart), elk met drie controles en akkoord van de eigenaar
+- [ ] Januari: bedragen met statut `secondaire` of `calcule` in `data/fr/parameters/2027.yaml` vervangen door de officiële bron
+- [ ] Bestand voor 2028: `abattements.pensions.test_non_imposables` weghalen; de uitzondering geldt één jaar
+- [ ] April: gezinsbijslagen per 1 april 2027
+- [ ] Bij elke kandidaat een bron onder `non_calcule` (verplicht bij publicatie), en bij Le Pen het nieuwste document (contre-budget 2027)
+- [ ] Later: ambtenaren, zelfstandigen, APL, populatiemodel, juridische controle van reclame
+
 ## Open vragen voor de eigenaar
 
 - Uit de expertreview (D-089): standaard niet onthouden op het apparaat (nu aan, D-077)? Meer voorbeelden van de andere kant bij de voorstellen, of de keuze van de voorstellen uitleggen? Een manier om fouten te melden zonder GitHub-account (e-mail of formulier)? ("Weet ik niet" bij de pensioenpremie is opgelost: D-104.)

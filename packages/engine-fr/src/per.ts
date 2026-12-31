@@ -29,21 +29,19 @@ export interface ResultatPer {
   tauxEffectif: number;
   capitalBrut: number;
   versementsTotal: number;
+  /** Jaren waarin de inleg nog aftrekbaar is (tot de leeftijdsgrens). */
+  anneesDeduites: number;
   impotSortie: number;
   capitalNet: number;
   /** Dezelfde inspanning zonder PER: het netto bedrag gespaard met hetzelfde rendement en dezelfde heffing op winst. */
   sansPer: number;
 }
 
-/** Waarde na `n` jaar van een inleg aan het eind van elk jaar. */
-function valeurFuture(versement: number, r: number, n: number): number {
-  return r === 0 ? versement * n : versement * ((Math.pow(1 + r, n) - 1) / r);
-}
-
 export function simulerPer(f: Foyer, p: Parametres, h: HypothesesPer): ResultatPer {
+  // Een inleg van de partner blijft staan; we meten alleen wat de inleg van de eerste volwassene toevoegt.
   const metPer = (per: number): Foyer => ({
     ...f,
-    adultes: f.adultes.map((a, i) => ({ ...a, per: i === 0 ? per : 0 })),
+    adultes: f.adultes.map((a, i) => (i === 0 ? { ...a, per } : a)),
   });
   const zonder = calculer(metPer(0), p);
   const met = calculer(metPer(h.versement), p);
@@ -53,24 +51,32 @@ export function simulerPer(f: Foyer, p: Parametres, h: HypothesesPer): ResultatP
     return imp - Math.min(imp, Math.max(a.minimum, Math.min(a.maximum, a.taux * imp)));
   });
   const economie = zonder.impot.impot - met.impot.impot;
-  const effortReel = h.versement - economie;
+  const deduit = met.perDeduit - zonder.perDeduit;
   const n = h.annees;
-  const capitalBrut = valeurFuture(h.versement, h.rendement, n);
   const versementsTotal = h.versement * n;
+  // Vanaf de leeftijdsgrens is de inleg niet meer aftrekbaar: dan geen belastingvoordeel, en ook geen belasting later.
+  const anneesDeduites = Math.min(n, Math.max(0, p.per.age_limite - f.adultes[0]!.age));
+  let capitalBrut = 0;
+  let brutSans = 0;
+  for (let jaar = 0; jaar < n; jaar++) {
+    capitalBrut = capitalBrut * (1 + h.rendement) + h.versement;
+    brutSans = brutSans * (1 + h.rendement) + h.versement - (jaar < anneesDeduites ? economie : 0);
+  }
+  const effortTotal = versementsTotal - economie * anneesDeduites;
   // Alleen afgetrokken inleg wordt bij opname belast; de winst apart.
-  const impotSortie = met.perDeduit * n * h.tauxSortie + (capitalBrut - versementsTotal) * h.tauxGains;
-  const brutSans = valeurFuture(effortReel, h.rendement, n);
+  const impotSortie = deduit * anneesDeduites * h.tauxSortie + (capitalBrut - versementsTotal) * h.tauxGains;
   return {
     plafond: plafondsPer(f, naAftrek, p).reduce((s, x) => s + x, 0),
-    deduit: met.perDeduit,
+    deduit,
     economie,
     effetPrestations: met.totalPrestations - zonder.totalPrestations,
-    effortReel,
+    effortReel: h.versement - economie,
     tauxEffectif: h.versement > 0 ? economie / h.versement : 0,
     capitalBrut,
     versementsTotal,
+    anneesDeduites,
     impotSortie,
     capitalNet: capitalBrut - impotSortie,
-    sansPer: brutSans - (brutSans - effortReel * n) * h.tauxGains,
+    sansPer: brutSans - (brutSans - effortTotal) * h.tauxGains,
   };
 }

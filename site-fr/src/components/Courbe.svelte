@@ -9,7 +9,7 @@
 
   const B = 640;
   const H = 300;
-  const L = 62;
+  const L = 88;
   const O = 34;
   const max = $derived(points.at(-1)!.brut / 12);
   const x = (v: number) => L + (v / max) * (B - L - 12);

@@ -46,6 +46,7 @@
         {t.couple}
       </button>
     </div>
+    {#if foyer.adultes.length === 1}<p class="notitie">{t.union_libre}</p>{/if}
   </fieldset>
 
   {#each foyer.adultes as a, i (i)}

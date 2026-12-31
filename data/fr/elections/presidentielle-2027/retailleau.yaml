@@ -7,8 +7,8 @@ statut: concept
 mesures:
   - id: revenu-familial
     libelle:
-      fr: "Un revenu familial de 240 € par mois et par enfant mineur (480 € pour le troisième), à la place des aides actuelles et du quotient familial"
-      en: "A family income of €240 a month per child under 18 (€480 for the third), replacing current benefits and the family tax advantage"
+      fr: "Un revenu familial de 240 € par mois et par enfant mineur (480 € pour le troisième), à la place notamment des allocations familiales, du complément familial et des parts fiscales pour enfants"
+      en: "A family income of €240 a month per child under 18 (€480 for the third), replacing, among others, child benefit, the large-family supplement and the tax shares for children"
     categorie: famille
     changements:
       - { parametre: revenu_familial.montant_mensuel, type: valeur, valeur: 240 }
@@ -28,8 +28,8 @@ mesures:
       page: 10
     certitude: moyenne
     explication:
-      fr: "Le document ne dit pas si la demi-part des parents isolés disparaît : nous la gardons. Nous supposons que le revenu familial ne compte pas comme ressource pour la prime d'activité."
-      en: "The document does not say whether single parents lose their extra half-share, so we keep it. We assume the family income does not count as income for the prime d'activité."
+      fr: "Le document ne dit pas si la demi-part des parents isolés disparaît : nous la gardons, avec le plafond ordinaire. Nous supposons que le revenu familial ne compte pas comme ressource pour la prime d'activité."
+      en: "The document does not say whether single parents lose their extra half-share, so we keep it, with the ordinary cap. We assume the family income does not count as income for the prime d'activité."
 non_calcule:
   - fr: "Condition de cinq ans d'activité professionnelle"
     en: "Requirement of five years of work"

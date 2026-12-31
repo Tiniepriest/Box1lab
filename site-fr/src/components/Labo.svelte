@@ -121,7 +121,7 @@
       </p>
       <table class="data">
         <thead>
-          <tr><th></th><th>{t.labo.avant}</th><th>{t.labo.apres}</th><th>{t.labo.effet}</th></tr>
+          <tr><th></th><th>{t.labo.avant}</th><th>{t.labo.apres}</th><th>{t.labo.colonne}</th></tr>
         </thead>
         <tbody>
           {#each rijen as [naam, a, b] (naam)}

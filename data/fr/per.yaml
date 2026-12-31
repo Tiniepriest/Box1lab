@@ -5,9 +5,10 @@ rendement: 0.03
 taux_sortie: 0.11
 # Flat tax op de winst bij opname: 12,8% inkomstenbelasting + 18,6% sociale heffingen.
 taux_gains: 0.314
+# De 18,6% staat bij de bron. De 12,8% (CGI, art. 200 A) is nog niet naast een officiële tekst gelegd.
 bron:
   {
     statut: secondaire,
-    texte: "PFU 31,4 % (12,8 % + 18,6 % de prélèvements sociaux)",
-    url: "https://lafacture2027.fr/programme-fiscal-bruno-retailleau-2027",
+    texte: "Prélèvements sociaux de 18,6 % sur les gains du PER depuis le 1er janvier 2026 ; impôt de 12,8 %",
+    url: "https://www.service-public.gouv.fr/particuliers/actualites/A18841",
   }

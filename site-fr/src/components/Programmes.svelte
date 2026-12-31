@@ -48,7 +48,12 @@
       {#if c.non_calcule.length}
         <h3>{t.election.non_calcule}</h3>
         <ul>
-          {#each c.non_calcule as n (n.fr)}<li>{n[langue]}</li>{/each}
+          {#each c.non_calcule as n (n.fr)}
+            <li>
+              {n[langue]}{#if n.source}
+                (<a href={n.source.url}>{t.election.source}</a>, {date(n.source.date, langue)}){/if}
+            </li>
+          {/each}
         </ul>
       {/if}
     </article>

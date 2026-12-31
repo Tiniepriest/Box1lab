@@ -187,6 +187,98 @@
       }
     },
     {
+      "naam": "gepensioneerde 21.000 (oude aftrek)",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 70,
+            "situation": "retraite",
+            "brut": 21000,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 20097.0,
+        "impot": 0,
+        "parts": 1.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "gepensioneerde 22.290 (nieuwe aftrek)",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 70,
+            "situation": "retraite",
+            "brut": 22290,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 20640.54,
+        "impot": 212.0,
+        "parts": 1.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
+      "naam": "gepensioneerd paar 2 x 19.260 (nieuwe aftrek)",
+      "foyer": {
+        "adultes": [
+          {
+            "age": 70,
+            "situation": "retraite",
+            "brut": 19260,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          },
+          {
+            "age": 70,
+            "situation": "retraite",
+            "brut": 19260,
+            "cadre": false,
+            "complementaire": 0,
+            "per": 0
+          }
+        ],
+        "enfants": [],
+        "logementSansCharge": false,
+        "soutienFamilial": false
+      },
+      "verwacht": {
+        "net": 35669.52,
+        "impot": 435.0,
+        "parts": 2.0,
+        "allocationsFamiliales": 0.0,
+        "complementFamilial": 0.0,
+        "rentreeScolaire": 0.0,
+        "soutienFamilial": 0.0,
+        "primeActivite": 0.0
+      }
+    },
+    {
       "naam": "willekeurig 1",
       "foyer": {
         "adultes": [

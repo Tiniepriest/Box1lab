@@ -18,9 +18,11 @@ Lees eerst `docs/PROGRESS.md` (waar staan we) en `docs/DECISIONS.md` (wat is al 
 | `npm run golden`                  | Schrijft de kerncijfers naar het golden-bestand (na een bewuste wijziging)                      |
 | `npm run vergelijk`               | Vergelijkt de engine met de prototype-baseline                                                  |
 | `npm run schermafdrukken`         | Bouw eerst; controleert de site in Chrome en maakt schermafdrukken                              |
+| `npm run dev:fr`                  | Lokale ontwikkelserver van de Franse versie (`site-fr`)                                         |
+| `npm run schermafdrukken:fr`      | Hetzelfde als `schermafdrukken`, voor de Franse versie                                          |
 | `npm run ci`                      | Alles wat CI doet, in volgorde                                                                  |
 
-Node 24 (`.nvmrc`). npm-workspaces: `packages/engine` en `site`.
+Node 24 (`.nvmrc`). npm-workspaces: `packages/kern` (gedeeld, zonder landregels), `packages/engine` en `site` (Nederland), `packages/engine-fr` en `site-fr` (Frankrijk, D-119).
 
 ## Onderhoudbaarheid (eis van de eigenaar)
 
@@ -35,7 +37,7 @@ Nieuwe tarieven en nieuwe regelingen moeten makkelijk toe te voegen zijn.
 
 ## Conventies
 
-- Code en identifiers mogen Engels of Nederlands zijn; domeintermen in het Nederlands (`zorgtoeslag`, `heffingskorting`, `drempelinkomen`). UI-tekst altijd Nederlands, B1-niveau.
+- Code en identifiers mogen Engels of Nederlands zijn; domeintermen in het Nederlands (`zorgtoeslag`, `heffingskorting`, `drempelinkomen`). UI-tekst altijd Nederlands, B1-niveau. Uitzondering: `site-fr` is Frans en Engels; elke tekst staat in beide talen in `site-fr/src/i18n/`.
 - De engine is puur: geen DOM, geen UI, geen I/O. De UI bevat nooit eigen rekenregels.
 - `prototype/` en `HANDOFF.md` niet aanpassen.
 - Verzin nooit bedragen of bronnen. Geen officiële bron gevonden: `TODO: bron nodig` en noemen in `PROGRESS.md`.

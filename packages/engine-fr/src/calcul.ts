@@ -8,7 +8,7 @@ import {
   type Retenues,
   type TauxRetraite,
 } from "./regels/cotisations.ts";
-import { calculerImpot, nombreDeParts, type Impot } from "./regels/impot.ts";
+import { calculerImpot, nombreDeParts, type Impot, type ReglesImpot } from "./regels/impot.ts";
 import {
   allocationsFamiliales,
   complementFamilial,
@@ -65,12 +65,16 @@ function fiscal(f: Foyer, retenues: readonly Retenues[], p: Parametres) {
       maximum,
       pensions.reduce((s, x) => s + Math.min(x, Math.max(a.pensions.minimum, a.pensions.taux * x)), 0),
     );
-  const bereken = (maximum: number) => {
+  const bereken = (
+    maximum: number,
+    regles: ReglesImpot = p.impot,
+    paliers: Parametres["abattements"]["plus_de_65_ans"]["paliers"] = a.plus_de_65_ans.paliers,
+  ) => {
     const categoriel = [...salaires, ...pensions].reduce((s, x) => s + x, 0) - aftrekPensioen(maximum);
     const per = deductionPer(f, salaires, p);
     const na = Math.max(0, categoriel - per);
     const ouderen = f.adultes.filter((x) => x.age >= a.plus_de_65_ans.age).length;
-    const stap = a.plus_de_65_ans.paliers.find((t) => na <= t.revenu_jusqu_a);
+    const stap = paliers.find((t) => na <= t.revenu_jusqu_a);
     const imposable = Math.max(0, na - ouderen * (stap?.montant ?? 0));
     return {
       categoriel,
@@ -78,19 +82,23 @@ function fiscal(f: Foyer, retenues: readonly Retenues[], p: Parametres) {
       imposable,
       // De PER-inleg telt gewoon mee in het revenu fiscal de référence.
       rfr: imposable + Math.min(per, categoriel),
-      impot: calculerImpot(imposable, couple, f.enfants.length, p),
+      impot: calculerImpot(imposable, couple, f.enfants.length, regles),
     };
   };
   const nieuw = bereken(a.pensions.maximum);
   if (!pensions.some((x) => x > 0)) return nieuw;
-  // Wie met de oude aftrek geen belasting betaalt, houdt die oude aftrek (loi 2026-1330, art. 7, II).
-  const oud = bereken(Math.max(a.pensions.maximum, a.pensions.maximum_non_imposables));
-  return oud.impot.impot === 0 ? oud : nieuw;
+  // Wie over het inkomen van vorig jaar geen belasting betaalde, houdt de oude aftrek (loi 2026-1330, art. 7, II).
+  // We nemen aan dat het inkomen gelijk bleef. De toets volgt de regels van vorig jaar, ook in een scenario.
+  const oudMaximum = Math.max(a.pensions.maximum, a.pensions.maximum_non_imposables);
+  const vorigJaar = a.pensions.test_non_imposables;
+  return bereken(oudMaximum, vorigJaar, vorigJaar.plus_de_65_ans).impot.impot === 0
+    ? bereken(oudMaximum)
+    : nieuw;
 }
 
 export function calculer(f: Foyer, p: Parametres): Resultat {
   const couple = estCouple(f);
-  const parts = nombreDeParts(couple, f.enfants.length, p);
+  const parts = nombreDeParts(couple, f.enfants.length, p.impot);
   const metTarief = (t: TauxRetraite) =>
     f.adultes.map((x) =>
       x.situation === "salarie"
@@ -132,7 +140,7 @@ export function calculer(f: Foyer, p: Parametres): Resultat {
         som((r) => r.net) -
         f.adultes.reduce((s, x, i) => s + (x.situation === "salarie" ? retenues[i]!.net : 0), 0),
       prestations: Math.min(af.base, af.total) + (cfam.total > 0 ? cfam.base : 0),
-      enfantsSoutienFamilial: krijgtAsf ? f.enfants.length : 0,
+      enfantsSoutienFamilial: krijgtAsf && p.prime_activite.enfants_comptes ? f.enfants.length : 0,
       logementSansCharge: f.logementSansCharge,
     },
     p,

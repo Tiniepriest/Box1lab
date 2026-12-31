@@ -1412,3 +1412,27 @@ Besluit van de eigenaar (31 december 2026): bij alle zeven open vragen uit D-115
 - **Alle partijen:** AOW-huishoudens hoogstens € 34 per AOW'er (punt 5).
 
 **Controle (D-116).** Een onafhankelijke AI-agent heeft de wijziging nagerekend. Hij vond de ontsporende factor (punt 2), het bedrag van CDA_102 (+0,4, niet +0,5), teksten die niet meer klopten (CDA, SGP, Volt, ChristenUnie, changelog, D-115) en een ontbrekende test voor de berekening per post. Alles is aangepast. Een tweede controle vond nog kleinere punten: het tarief van de grondslag in het basispad (nu 35,36), een afrondingsfout bij de ChristenUnie, de uitleg bij "premies" en enkele teksten. Ook die zijn aangepast. De punten over de ouderenkortingen (punt 2), de verhoudingen voor AOW'ers (punt 5 en 7) en het aftrektarief bij andere partijen (punt 6) staan hierboven als eigen keuze of open punt.
+
+### D-119 Franse versie: opzet, grenzen en controle
+
+Besluit van de eigenaar (december 2026): eerst Frankrijk, daarna Polen. Geen menselijke meelezer: Claude maakt, aparte AI-agents controleren. De Franse site is er in het Frans en Engels, met de keuze rechtsboven. Naam en domein volgen later. Uitwerking:
+
+- **Aparte engine, gedeelde kern.** Het Franse stelsel lijkt te weinig op het Nederlandse voor één engine: één aanslag per huishouden, parts, décote, geen boxen. Daarom `packages/engine-fr` en `site-fr`. Wat geen landregels bevat (wijzigingen op parameters, datums, YAML, foutmeldingen) staat in `packages/kern`. De Nederlandse golden tests zijn niet veranderd.
+- **Adres en zichtbaarheid.** `https://tiniepriest.github.io/Box1lab/france/`, in dezelfde deploy als de Nederlandse site. Werktitel "Box1lab France". Tot de lancering `noindex` en geen link vanaf de Nederlandse site (`enLigne` in `site-fr/src/lib/site.ts`). Daarom ook geen regel in `data/changelog.yaml`: Nederlandse bezoekers merken niets.
+- **Beginpunt van elke vergelijking: de regels van 2027 zoals ze in de wet staan** (loi 2026-1330 en 2026-1331 van 30 december 2026). De schijven van 2027 gelden wettelijk voor het inkomen van 2026; we passen ze toe op het huidige inkomen. Toeslagen kijken naar eerder inkomen; we nemen aan dat het gelijk bleef.
+- **Bereik:** vasteland, werknemers in de privésector en gepensioneerden, alleen of getrouwd/pacs. Niet: ambtenaren, zelfstandigen, APL, RSA, PAJE. De site noemt wat ontbreekt.
+- **OpenFisca is alleen een controlemiddel.** De licentie (AGPL) past niet bij overnemen. `scripts/fr/openfisca_cas.py` rekent 209 huishoudens uit met onze bedragen; dat controleert dus de formules, niet de bedragen. Verschil: hoogstens € 1 per jaar, en € 12 bij de prime d'activité, omdat OpenFisca daar naar maanden van 2026 kijkt.
+- **Status per bedrag:** `officiel`, `calcule` of `secondaire` bij elke bron, zichtbaar op de pagina Méthode.
+- **Kandidaten:** zie `docs/fr/METHODE-ELECTIONS.md`. Zeven echte kandidaten staan als concept in de repo en niet op de site.
+- **Geen reclame of betaalde links.** Dat vraagt eerst een juridische controle (PER is een financieel product) en een besluit van de eigenaar.
+
+**Controle rekenwerk (31 december 2026).** Een onafhankelijke agent schreef de berekening zelf na. 80 gekozen en 20.000 willekeurige huishoudens klopten binnen € 1. Hij vond vier fouten, alle hersteld en met tests:
+
+1. Oude aftrek op pensioen (loi 2026-1330, art. 7, II): de toets "betaalt geen belasting" gebruikte de schijven van 2027 in plaats van die over het inkomen van 2025, en bewoog mee met een scenario. Nu staan de regels van dat jaar in `abattements.pensions.test_non_imposables`.
+2. De PER-prognose rekende na de leeftijdsgrens van 70 jaar door met belastingvoordeel.
+3. De PER-berekening vergat een inleg van de partner (nog niet zichtbaar op de site).
+4. "Un versement ne vous rapporte rien" was te stellig: bij gepensioneerden kan de inleg later de CSG verlagen. De tekst gaat nu alleen over de belasting.
+
+Verder: boven een drempel zegt de site nu dat je een grens passeert, en bij het plan van Retailleau telt de ASF niet meer als inkomen voor een prime zonder kinderen. Voor publicatie van dat plan nog te besluiten: het plafond voor alleenstaande ouders, en kinderen van 18 en 19 jaar.
+
+**Controle taal en neutraliteit (31 december 2026).** Ruim dertig teksten verbeterd in het Frans en Engels. Inhoudelijk: het rekenen met parts was verkeerd uitgelegd, "union libre" kreeg een fout advies, en de site zegt nu dat OpenFisca de formules controleert en niet de bedragen. Regels onder `non_calcule` hebben nu een bron nodig voor publicatie.

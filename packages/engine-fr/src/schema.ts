@@ -19,6 +19,28 @@ const plafondFamille = z.strictObject({
   deux_revenus_ou_isole: montant,
 });
 
+/** De regels van de belastingberekening zelf; ook gebruikt voor de toets op het inkomen van vorig jaar. */
+const regelsImpot = {
+  bareme: z
+    .array(z.strictObject({ seuil: montant, taux }))
+    .min(1)
+    .refine((b) => b.every((t, i) => i === 0 || t.seuil > b[i - 1]!.seuil), "De schijven lopen op."),
+  parts: z.strictObject({
+    enfant_1: montant,
+    enfant_2: montant,
+    enfant_3_et_plus: montant,
+    parent_isole: montant,
+  }),
+  plafonnement: z.strictObject({
+    actif: z.boolean(),
+    demi_part: montant,
+    parent_isole_premier_enfant: montant,
+  }),
+  decote: z.strictObject({ celibataire: montant, couple: montant, taux }),
+  seuil_recouvrement: montant,
+};
+const paliersAge = z.array(z.strictObject({ revenu_jusqu_a: montant, montant }));
+
 export const parametresSchema = z.strictObject({
   annee: z.number().int(),
   annee_impot: z.number().int(),
@@ -56,26 +78,7 @@ export const parametresSchema = z.strictObject({
     crds: taux,
     bron,
   }),
-  impot: z.strictObject({
-    bareme: z
-      .array(z.strictObject({ seuil: montant, taux }))
-      .min(1)
-      .refine((b) => b.every((t, i) => i === 0 || t.seuil > b[i - 1]!.seuil), "De schijven lopen op."),
-    parts: z.strictObject({
-      enfant_1: montant,
-      enfant_2: montant,
-      enfant_3_et_plus: montant,
-      parent_isole: montant,
-    }),
-    plafonnement: z.strictObject({
-      actif: z.boolean(),
-      demi_part: montant,
-      parent_isole_premier_enfant: montant,
-    }),
-    decote: z.strictObject({ celibataire: montant, couple: montant, taux }),
-    seuil_recouvrement: montant,
-    bron,
-  }),
+  impot: z.strictObject({ ...regelsImpot, bron }),
   abattements: z.strictObject({
     salaires: z.strictObject({ taux, minimum: montant, maximum: montant }),
     pensions: z.strictObject({
@@ -83,10 +86,12 @@ export const parametresSchema = z.strictObject({
       minimum: montant,
       maximum: montant,
       maximum_non_imposables: montant,
+      /** Regels over het inkomen van vorig jaar: bepaalt wie `maximum_non_imposables` krijgt. */
+      test_non_imposables: z.strictObject({ ...regelsImpot, plus_de_65_ans: paliersAge, bron }),
     }),
     plus_de_65_ans: z.strictObject({
       age: z.number().int(),
-      paliers: z.array(z.strictObject({ revenu_jusqu_a: montant, montant })),
+      paliers: paliersAge,
     }),
     bron,
   }),

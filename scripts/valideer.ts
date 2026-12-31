@@ -4,7 +4,7 @@
  *
  * Gebruik: npm run valideer
  */
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import {
   DATA_MAP,
@@ -23,6 +23,7 @@ import {
   laadPensioenregelingen,
 } from "@box1lab/engine/node";
 import { staffelSprongen, type Parameters } from "@box1lab/engine";
+import { DATA_FR, laadElection, laadElections, laadParametres } from "@box1lab/engine-fr/node";
 
 let fouten = 0;
 const todo: string[] = [];
@@ -100,6 +101,15 @@ for (const jaar of jaren) {
 }
 controleer("data/vergelijking/gini-landen.yaml", () => laadGiniLanden());
 controleer("data/changelog.yaml", () => laadChangelog());
+
+// De Franse versie (D-119). De knoppen (labo.yaml) en per.yaml controleert de sitebuild van site-fr.
+const jarenFr = readdirSync(join(DATA_FR, "parameters"))
+  .map((f) => Number(f.match(/^(\d{4})\.yaml$/)?.[1]))
+  .filter((j) => j > 0);
+for (const jaar of jarenFr) controleer(`data/fr/parameters/${jaar}.yaml`, () => laadParametres(jaar));
+for (const e of laadElections()) {
+  controleer(`data/fr/elections/${e}/ (alle kandidaten, ook concepten)`, () => laadElection(e));
+}
 
 if (todo.length) {
   console.log(`\nWaarschuwing: ${todo.length} waarde(n) met 'TODO: bron nodig':`);

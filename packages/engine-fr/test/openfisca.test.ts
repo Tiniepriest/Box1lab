@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { calculer, foyerSchema } from "../src/index.ts";
 import { DATA_FR, laadParametres } from "../src/node/index.ts";
 
-/* Vergelijking met OpenFisca-France: zes vaste en 200 willekeurige huishoudens (scripts/fr/README.md). */
+/* Vergelijking met OpenFisca-France: negen vaste en 200 willekeurige huishoudens (scripts/fr/README.md). */
 
 const p = laadParametres(2027);
 const data = JSON.parse(readFileSync(join(DATA_FR, "testgevallen/openfisca-2027.json"), "utf8")) as {
@@ -17,7 +17,7 @@ const data = JSON.parse(readFileSync(join(DATA_FR, "testgevallen/openfisca-2027.
 const marge = (post: string) => (post === "primeActivite" ? 12 : 1);
 
 describe("zelfde uitkomst als OpenFisca", () => {
-  it("heeft 206 gevallen", () => expect(data.gevallen).toHaveLength(206));
+  it("heeft 209 gevallen", () => expect(data.gevallen).toHaveLength(209));
   for (const g of data.gevallen) {
     it(g.naam, () => {
       const r = calculer(foyerSchema.parse(g.foyer), p);

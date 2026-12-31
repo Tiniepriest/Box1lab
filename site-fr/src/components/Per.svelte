@@ -130,6 +130,9 @@
           <strong class="num">{euro(r.sansPer, langue)}</strong>
         </div>
       </div>
+      {#if !oud && r.anneesDeduites < annees}
+        <p class="waarschuwing">{t.apres70.replace("{annees}", String(r.anneesDeduites))}</p>
+      {/if}
       <p class="notitie">{t.comparaison}</p>
     </section>
 
@@ -144,6 +147,9 @@
 </div>
 
 <style>
+  table.data td:first-child {
+    white-space: normal;
+  }
   .uitkomst {
     display: grid;
     gap: 16px;

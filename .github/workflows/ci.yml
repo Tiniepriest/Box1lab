@@ -36,6 +36,7 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm run schermafdrukken -- schermafdrukken
+      - run: npm run schermafdrukken:fr -- schermafdrukken/france
       - uses: actions/upload-artifact@v7
         if: always()
         with:
