@@ -37,6 +37,7 @@ describe("parameterbestand", () => {
     for (const jaar of parameterJaren()) {
       const pj = laadParameters(jaar);
       expect(pj.heffingskortingen.aowGrondslag.aowVerlaging).toBe(pj.box1.aowVerlagingEersteSchijf);
+      expect(pj.heffingskortingen.aowGrondslag.tarief).toBe(pj.box1.schijven[0]!.tarief);
     }
   });
 

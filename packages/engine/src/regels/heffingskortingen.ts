@@ -1,5 +1,4 @@
 import type { Parameters, Staffel } from "../parameters/schema.ts";
-import { schijvenVoor } from "./box1.ts";
 
 /**
  * Waarde van een staffel bij een inkomen: het laatste stuk met `vanaf <= inkomen` bepaalt
@@ -66,18 +65,17 @@ export interface Kortingen {
 
 /**
  * Factor voor de kortingen van een AOW'er. De kortingen met de AOW-leeftijd zijn lager omdat AOW'ers geen AOW-premie
- * betalen: ze horen bij een eerste schijf zonder die premie (`aowGrondslag.aowVerlaging`). Betalen AOW'ers in een
- * scenario een deel van de AOW-premie wel (een kleinere `box1.aowVerlagingEersteSchijf`), dan groeien hun kortingen
- * mee met het tarief dat over blijft: (tarief − verlaging) / (tarief − grondslag). Zonder zo'n wijziging is de factor 1
- * (D-118).
+ * betalen: ze horen bij het tarief van de eerste schijf zonder die premie (`aowGrondslag`: tarief min AOW-verlaging,
+ * van het jaar zelf). Betalen AOW'ers in een scenario een deel van de AOW-premie wel (een kleinere
+ * `box1.aowVerlagingEersteSchijf`), dan groeien hun kortingen mee: (tarief − verlaging) / (tarief − grondslag). Het
+ * tarief is dat van het jaar, niet dat van het scenario, zodat andere schijven de factor niet veranderen. Zonder zo'n
+ * wijziging is de factor 1 (D-118).
  */
-export function aowKortingFactor(p: Parameters, rol?: Rol): number {
-  const tarief = schijvenVoor(p, rol)[0]!.tarief;
-  const noemer = tarief - p.heffingskortingen.aowGrondslag.aowVerlaging;
-  const teller = tarief - p.box1.aowVerlagingEersteSchijf;
-  if (teller === noemer) return 1;
-  if (noemer <= 0) return 1;
-  return Math.max(0, teller / noemer);
+export function aowKortingFactor(p: Parameters): number {
+  const { tarief, aowVerlaging } = p.heffingskortingen.aowGrondslag;
+  const v = p.box1.aowVerlagingEersteSchijf;
+  if (v === aowVerlaging || tarief <= aowVerlaging) return 1;
+  return Math.max(0, (tarief - v) / (tarief - aowVerlaging));
 }
 
 /**
@@ -94,7 +92,7 @@ export function heffingskortingen(
   k: PersoonKenmerken,
 ): Kortingen {
   const h = p.heffingskortingen;
-  const f = k.aow ? aowKortingFactor(p, rolVan(k)) : 1;
+  const f = k.aow ? aowKortingFactor(p) : 1;
   const n = (niveau: number) => (niveau / 100) * f;
   const algemeen =
     staffelWaarde(k.aow ? h.algemeen.staffelAow : h.algemeen.staffel, inkomen) * n(h.algemeen.niveau);

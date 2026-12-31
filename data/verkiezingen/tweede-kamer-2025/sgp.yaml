@@ -89,7 +89,7 @@ maatregelen:
     toelichting: "De korting gaat af van de belasting die je samen betaalt en wordt niet uitbetaald. Boven € 115.000 blijft het restant staan, voor een paar € 2.602. Met bijstand krijg je de korting niet. Is één van de partners gepensioneerd, dan rekenen we met het gemiddelde van beide bedragen."
   # CPB-code: SGP_185
   - id: algemene-heffingskorting
-    omschrijving: "Algemene heffingskorting afgeschaft, zonder dat de AOW en de bijstand daardoor lager worden"
+    omschrijving: "Algemene heffingskorting afgeschaft; de AOW en de bijstand houden hun bruto bedrag"
     categorie: belasting
     wijzigingen:
       - { parameter: heffingskortingen.algemeen.niveau, wijziging: { type: zet, waarde: 0 } }
@@ -128,6 +128,7 @@ maatregelen:
       - { parameter: heffingskortingen.ouderen.staffel.1.bedrag, wijziging: { type: plus, waarde: 61.5 } }
     bron: { document: CPB, pagina: 256 }
     zekerheid: hoog
+    toelichting: "Omdat AOW'ers bij de SGP ook AOW-premie gaan betalen, rekenen we in het hele programma met ruim een vijfde meer: tot € 2.605 (zie de maatregel AOW-premie)."
   # CPB-code: SGP_189
   - id: aow-premie
     omschrijving: "AOW'ers gaan stapsgewijs AOW-premie betalen: 1 procentpunt per jaar, 4 procentpunt in 2030"
@@ -177,7 +178,7 @@ maatregelen:
       - { parameter: toeslagen.huurtoeslag.huurgrens, wijziging: { type: factor, waarde: 0.917 } }
     bron: { document: CPB, pagina: 249 }
     zekerheid: middel
-    toelichting: "De kwaliteitskortingsgrens, de aftoppingsgrenzen en de huurgrens stijgen vier jaar niet mee met de prijzen. Ons vergelijkingspunt rekent met bedragen van nu; daarom verlagen we de grenzen met vier jaar inflatie van 2,2%."
+    toelichting: "De kwaliteitskortingsgrens, de aftoppingsgrenzen en de huurgrens stijgen vier jaar niet mee met de prijzen. Ons vergelijkingspunt rekent met bedragen van nu; daarom verlagen we de grenzen met vier jaar inflatie van 2,2% (het basispad van het CPB, tabel 11.2.1 op p. 143)."
 niet_gemodelleerd:
   - "Eigen risico van € 170 naar € 385 in 2030"
   - "WW hoogstens één jaar, met een hogere uitkering in de eerste maanden"

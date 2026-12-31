@@ -148,7 +148,7 @@ maatregelen:
       - { parameter: overigeAftrekposten.posten.meewerkaftrek, wijziging: { type: zet, waarde: 0 } }
     bron: { document: CPB, pagina: 288 }
     zekerheid: middel
-    toelichting: "Het CPB noemt alleen deze aftrekposten; de lijfrentepremieaftrek en de aftrek van een arbeidsongeschiktheidsverzekering blijven bij ons bestaan. De drie posten die we hier schrappen, zijn samen ongeveer € 0,9 miljard waard; het CPB noemt € 0,9 miljard lastenverzwaring voor gezinnen. De zelfstandigenaftrek en de mkb-winstvrijstelling rekenen we per huishouden."
+    toelichting: "Het CPB noemt onder meer de zelfstandigenaftrek, de mkb-winstvrijstelling en de persoonsgebonden aftrek. Wij schrappen ook de startersaftrek en de meewerkaftrek, die bij de zelfstandigenaftrek horen. De lijfrentepremieaftrek en de aftrek van een arbeidsongeschiktheidsverzekering blijven bij ons bestaan. De persoonsgebonden aftrek, de startersaftrek en de meewerkaftrek zijn samen € 0,93 miljard waard; het CPB noemt € 0,9 miljard lastenverzwaring voor gezinnen. De zelfstandigenaftrek en de mkb-winstvrijstelling rekenen we per huishouden."
   # CPB-code: Volt_118_b en 119 op p. 289, Volt_120 op p. 290
   - id: eigen-woning
     omschrijving: "Hypotheekrenteaftrek, eigenwoningforfait en de aftrek bij een kleine hypotheek (Wet Hillen) afgeschaft"

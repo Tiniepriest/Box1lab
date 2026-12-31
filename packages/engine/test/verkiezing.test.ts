@@ -234,7 +234,7 @@ describe("Tweede Kamerverkiezing 2025 (D-115)", () => {
     { timeout: 20000 },
     () => {
       // Voor de bevolking met de volle arbeidskorting pas vanaf € 43.500: dan kost die evenveel als bij het CPB.
-      // CPB: CDA_101 −10,2, 102 +0,5, 103 +7,6, 105 −3,4 en 108 +1,3 is samen −4,2 miljard (D-118).
+      // CPB: CDA_101 −10,2, 102 +0,4, 103 +7,6, 105 −3,4 en 108 +1,3 is samen −4,3 miljard (D-118).
       const basis = maakBasis(params, laadPopulatie(2026).huishoudens, laadKalibratie(2026));
       const maatregelen = partij("cda").maatregelen.filter((m) =>
         /kortingen|bevriezen|vier-schijven/.test(m.id),
@@ -373,24 +373,47 @@ describe("Tweede Kamerverkiezing 2025: SGP, Volt en JA21 (toetsgevallen uit het 
     expect(ja21.box1.splitsing).toBe("partnersMetKinderen");
   });
 
-  it("SGP: met AOW-premie krijgen AOW'ers ook hogere kortingen, in dezelfde verhouding (D-118)", () => {
-    const t1 = sgp.box1.schijven[0]!.tarief;
-    const factor = (t1 - 13.9) / (t1 - 17.9);
-    expect(aowKortingFactor(sgp)).toBeCloseTo(factor, 12);
+  it("met AOW-premie krijgen AOW'ers ook hogere kortingen, in dezelfde verhouding (D-118)", () => {
+    // 2026: eerste schijf 35,75%, AOW'ers 17,85%. Met 4 punt AOW-premie (verlaging 13,9): 21,85 / 17,85.
+    const factor = 21.85 / 17.85;
     expect(aowKortingFactor(params)).toBe(1);
-    const zonderPremie = pasToe(sgp, [{ parameter: "box1.aowVerlagingEersteSchijf", zet: 17.9 }]);
-    const k = { ...persoon(true), alleenstaand: true };
-    const met = heffingskortingen(20000, 10000, sgp, k);
-    const zonder = heffingskortingen(20000, 10000, zonderPremie, k);
-    expect(zonder.ouderen).toBeGreaterThan(0);
-    expect(zonder.arbeid).toBeGreaterThan(0);
-    for (const soort of ["ouderen", "alleenstaandeOuderen", "arbeid", "totaal"] as const)
+    expect(aowKortingFactor(sgp)).toBeCloseTo(factor, 12);
+    const premie = pasToe(params, [{ parameter: "box1.aowVerlagingEersteSchijf", zet: 13.9 }]);
+    const k = { ...persoon(true), alleenstaand: true, combinatiekorting: true };
+    const met = heffingskortingen(20000, 10000, premie, k);
+    const zonder = heffingskortingen(20000, 10000, params, k);
+    for (const soort of ["algemeen", "arbeid", "ouderen", "alleenstaandeOuderen", "combinatie"] as const) {
+      expect(zonder[soort]).toBeGreaterThan(0);
       expect(met[soort]).toBeCloseTo(zonder[soort] * factor, 6);
+    }
     // Wie de AOW-leeftijd niet heeft, merkt er niets van.
-    expect(heffingskortingen(20000, 20000, sgp, persoon()).totaal).toBeCloseTo(
-      heffingskortingen(20000, 20000, zonderPremie, persoon()).totaal,
+    expect(heffingskortingen(20000, 20000, premie, persoon()).totaal).toBeCloseTo(
+      heffingskortingen(20000, 20000, params, persoon()).totaal,
       9,
     );
+  });
+
+  it("de factor voor AOW'ers hangt niet af van de schijven van het scenario (D-118)", () => {
+    const zonderVerlaging = (schijf: number) =>
+      aowKortingFactor(
+        pasToe(params, [
+          { parameter: "box1.schijven.0.tarief", zet: schijf },
+          { parameter: "box1.aowVerlagingEersteSchijf", zet: 0 },
+        ]),
+      );
+    // Geen AOW-premie meer apart: de kortingen van AOW'ers worden zo groot als die van anderen (35,75 / 17,85).
+    for (const schijf of [0, 17.95, 20, 35.36])
+      expect(zonderVerlaging(schijf)).toBeCloseTo(35.75 / 17.85, 12);
+    // Een grotere verlaging geeft lagere kortingen, nooit onder 0.
+    expect(
+      aowKortingFactor(pasToe(params, [{ parameter: "box1.aowVerlagingEersteSchijf", zet: 30 }])),
+    ).toBeCloseTo(5.75 / 17.85, 12);
+    expect(aowKortingFactor(pasToe(params, [{ parameter: "box1.aowVerlagingEersteSchijf", zet: 40 }]))).toBe(
+      0,
+    );
+    // Volt en JA21 schaffen de premies af: dezelfde factor, ook met hun schijven van 0%.
+    expect(aowKortingFactor(volt)).toBeCloseTo(35.75 / 17.85, 12);
+    expect(aowKortingFactor(ja21)).toBeCloseTo(35.75 / 17.85, 12);
   });
 
   it("SGP: AOW en bijstand houden hun bruto bedrag als de algemene heffingskorting verdwijnt (D-118)", () => {
@@ -412,6 +435,21 @@ describe("Tweede Kamerverkiezing 2025: SGP, Volt en JA21 (toetsgevallen uit het 
     ]);
     expect(o.posten.lijfrentePremieaftrek).toBe(params.overigeAftrekposten.posten.lijfrentePremieaftrek);
   });
+
+  it(
+    "overige aftrekposten per post: Volt, alles afgeschaft en niets veranderd (D-118)",
+    { timeout: 20000 },
+    () => {
+      const basis = maakBasis(params, laadPopulatie(2026).huishoudens, laadKalibratie(2026));
+      const post = (q: typeof params) => simuleer(basis, q).posten.overigeAftrek;
+      const v = partijen.find((x) => x.id === "volt")!;
+      const aftrek = pasToe(params, alsWijzigingen(v.maatregelen.find((m) => m.id === "aftrekposten")!));
+      expect(post(aftrek)).toBeCloseTo(0.804 + 0.117 + 0.007, 9);
+      const alles = pasToe(params, [{ parameter: "overigeAftrekposten.niveau", zet: 0 }]);
+      expect(post(alles)).toBeCloseTo(0.804 + 1.378 + 0.626 + 0.117 + 0.007, 9);
+      expect(post(params)).toBe(0);
+    },
+  );
 
   it("het basispad: de AOW-heffingskorting in dezelfde verhouding als de gewone (D-118)", () => {
     const t1 = params.box1.schijven[0]!.tarief;

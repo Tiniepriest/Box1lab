@@ -39,11 +39,13 @@ box1:
 # De korting is nooit lager dan 0 en nooit hoger dan "maximum" (als dat er staat).
 # "staffelAow" geldt voor wie het hele jaar de AOW-leeftijd heeft.
 heffingskortingen:
-  # De kortingen voor AOW'ers hieronder (staffelAow, ouderenkorting, alleenstaande-ouderenkorting) horen bij deze
-  # AOW-verlaging van de eerste schijf. Altijd gelijk aan box1.aowVerlagingEersteSchijf. Een scenario dat die
-  # verlaging verandert, laat de kortingen van AOW'ers meeschalen (D-118).
+  # De kortingen voor AOW'ers hieronder (staffelAow, ouderenkorting, alleenstaande-ouderenkorting) horen bij dit
+  # tarief van de eerste schijf en deze AOW-verlaging. Altijd gelijk aan box1.schijven[0].tarief en
+  # box1.aowVerlagingEersteSchijf. Een scenario dat de verlaging verandert, laat de kortingen van AOW'ers meeschalen
+  # (D-118).
   aowGrondslag:
-    bron: "Zelfde waarde als box1.aowVerlagingEersteSchijf (zie de bron van box1): AOW-premie 17,90%. Rekenregel: docs/DECISIONS.md, D-118"
+    bron: "Zelfde waarden als box1.schijven[0].tarief en box1.aowVerlagingEersteSchijf (zie de bron van box1). Rekenregel: docs/DECISIONS.md, D-118"
+    tarief: 35.75
     aowVerlaging: 17.9
   algemeen:
     bron: "Belastingdienst, Tabel algemene heffingskorting 2026 (https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/algemene_heffingskorting/tabel-algemene-heffingskorting-2026)"

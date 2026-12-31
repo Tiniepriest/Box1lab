@@ -75,7 +75,7 @@ maatregelen:
         }
     bron: { document: CPB, pagina: 268 }
     zekerheid: middel
-    toelichting: "Voor werkende AOW'ers rekenen we met half zoveel korting, net als in de huidige wet."
+    toelichting: "Voor werkende AOW'ers rekenen we met half zoveel korting, net als in de huidige wet. Omdat AOW'ers bij de ChristenUnie ook AOW-premie gaan betalen, wordt dat in het hele programma ongeveer twee derde (zie de maatregel AOW-premie)."
   # CPB-code: CU_177; 187 op p. 269, 188 op p. 270
   - id: tarieven
     omschrijving: "Schijven: 33,3% tot € 45.000, 41,6% tot € 90.000 en 49,9% daarboven"
@@ -117,6 +117,7 @@ maatregelen:
         }
     bron: { document: CPB, pagina: 269 }
     zekerheid: hoog
+    toelichting: "Omdat AOW'ers bij de ChristenUnie ook AOW-premie gaan betalen, rekenen we in het hele programma met een derde meer: tot € 3.831 (zie de maatregel AOW-premie)."
   # CPB-code: CU_193
   - id: aow-premie
     omschrijving: "AOW'ers gaan stapsgewijs AOW-premie betalen: 6 procentpunt in 2030"

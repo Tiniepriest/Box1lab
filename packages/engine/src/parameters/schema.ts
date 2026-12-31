@@ -100,12 +100,12 @@ export const parametersSchema = z.strictObject({
 
   heffingskortingen: z.strictObject({
     /**
-     * De kortingen voor AOW'ers (`staffelAow`, de ouderenkortingen) horen bij deze AOW-verlaging van de eerste schijf:
-     * ze zijn lager omdat AOW'ers geen AOW-premie betalen. Zet een scenario `box1.aowVerlagingEersteSchijf` anders,
-     * dan schalen die kortingen mee met wat er van de eerste schijf overblijft (D-118). Gelijk aan
-     * `box1.aowVerlagingEersteSchijf` in elk jaarbestand.
+     * De kortingen voor AOW'ers (`staffelAow`, de ouderenkortingen) horen bij dit tarief van de eerste schijf en deze
+     * AOW-verlaging: ze zijn lager omdat AOW'ers geen AOW-premie betalen. Zet een scenario
+     * `box1.aowVerlagingEersteSchijf` anders, dan schalen die kortingen mee (D-118). In elk jaarbestand gelijk aan
+     * `box1.schijven[0].tarief` en `box1.aowVerlagingEersteSchijf`.
      */
-    aowGrondslag: z.strictObject({ bron, aowVerlaging: pct }),
+    aowGrondslag: z.strictObject({ bron, tarief: pct, aowVerlaging: pct }),
     algemeen: z.strictObject({ bron, niveau, staffel, staffelAow: staffel }),
     arbeid: z.strictObject({ bron, niveau, staffel, staffelAow: staffel }),
     ouderen: z.strictObject({ bron, niveau, staffel }),

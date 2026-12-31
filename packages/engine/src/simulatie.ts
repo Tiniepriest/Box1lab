@@ -240,7 +240,7 @@ export function simuleer(basis: Basis, scenario: Parameters): Uitkomst {
   const resultaten = populatie.map((h) => berekenHuishouden(h, scenario, basis.params));
   const t = totalen(resultaten, populatie);
   // Overige aftrekposten: wat het scenario van de posten overlaat (per post, en dan de niveau-knop), vergeleken met de
-  // basis (D-118).
+  // basis (D-118). Basis en scenario horen bij hetzelfde jaar; anders telt het verschil in de posten tussen de jaren mee.
   const overig = scenario.overigeAftrekposten;
   const overigBasis = basis.params.overigeAftrekposten;
 
