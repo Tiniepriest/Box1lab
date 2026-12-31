@@ -1,4 +1,4 @@
-# JA21: Tweede Kamerverkiezing 2025, volgens het CPB. Concept: nog niet door een tweede persoon gecontroleerd.
+# JA21: Tweede Kamerverkiezing 2025, volgens het CPB. Gecontroleerd door een onafhankelijke AI-agent (D-116).
 id: ja21
 naam: "JA21"
 programma:
@@ -7,7 +7,9 @@ programma:
   geraadpleegd: 2026-12-31
 bronnen:
   CPB: https://www.cpb.nl/system/files/cpbmedia/H13_Bijlagen%20per%20partij.pdf
-status: concept
+status: gepubliceerd
+gecontroleerd_door: "een onafhankelijke AI-agent"
+noot: "Onze uitkomst wijkt af van die van het CPB. Volgens het CPB gaan gepensioneerden er behoorlijk op achteruit, omdat de netto AOW lager wordt en de huishoudtoelage voor hen snel afbouwt. Bij ons wordt de netto AOW 1% lager en gaat iets meer dan de helft van de huishoudens met een AOW'er erop vooruit, vooral door de huishoudtoelage. Ook de kosten voor de overheid zijn bij ons anders. Hoe het CPB dit precies uitrekent, staat niet in de doorrekening. Wij volgen de bedragen en grenzen die het CPB noemt. Voor heel Nederland tonen we de cijfers van het CPB."
 cpb:
   koopkracht: 1.1
   perGroep: [2.7, 1.6, 0.4, 0.5, 1.3]
@@ -61,8 +63,8 @@ maatregelen:
         }
       - { parameter: huishoudtoelage.wozPercentage, wijziging: { type: zet, waarde: 5 } }
     bron: { document: CPB, pagina: 296 }
-    zekerheid: middel
-    toelichting: "Elk bedrag is vol tot een ondergrens en loopt daarna in een rechte lijn af naar nul. Het inkomen daarvoor is wat het huishouden netto verdient (bruto min pensioenpremie, belasting en Zvw-bijdrage, zonder de toelage zelf), plus het inkomen uit box 3, plus 5% van de WOZ-waarde als je een koophuis hebt. Kinderen van 19 jaar en ouder die thuis wonen, krijgen bij ons geen toelage; het CPB zegt alleen dat er een toelage is per lid van het huishouden."
+    zekerheid: laag
+    toelichting: "Elk bedrag is vol tot een ondergrens en loopt daarna in een rechte lijn af naar nul. Het inkomen daarvoor is wat het huishouden netto verdient (bruto min pensioenpremie, belasting en Zvw-bijdrage, zonder de toelage zelf), plus het inkomen uit box 3, plus 5% van de WOZ-waarde als je een koophuis hebt. Kinderen van 19 jaar en ouder die thuis wonen, krijgen bij ons geen toelage; het CPB zegt alleen dat er een toelage is per lid van het huishouden. Let op: het CPB schrijft dat gepensioneerden er bij JA21 behoorlijk op achteruitgaan, onder meer omdat de toelage voor hen snel afbouwt. Met de bedragen en grenzen die het CPB noemt, krijgen veel AOW'ers bij ons juist een flinke toelage. Hoe het CPB dat rekent, staat er niet bij; wij volgen de regels zoals het CPB ze beschrijft. Voor AOW'ers is deze uitkomst daarom onzeker."
   # CPB-code: JA21_101
   - id: premies-volksverzekeringen
     omschrijving: "Premies volksverzekeringen afgeschaft: de schijven zijn de hele belasting, ook voor AOW'ers"
@@ -93,6 +95,7 @@ maatregelen:
         }
     bron: { document: CPB, pagina: 303 }
     zekerheid: hoog
+    toelichting: "Voor heel Nederland komt het CPB bij de schijven, het afschaffen van de premies, de splitsing en de kortingen samen uit op € 11 miljard minder belasting; wij op ongeveer € 7 miljard meer. De rekenregels per persoon kloppen; het verschil komt uit de bevolking waarmee gerekend wordt, en is met de openbare stukken niet verder te verklaren. Voor heel Nederland tonen we daarom de cijfers van het CPB."
   # CPB-code: JA21_101
   - id: splitsing
     omschrijving: "Partners met kinderen mogen hun belastbaar inkomen optellen en ieder belasting betalen over de helft"
@@ -126,6 +129,7 @@ maatregelen:
       - { parameter: toeslagen.kindgebondenBudget.niveau, wijziging: { type: zet, waarde: 0 } }
     bron: { document: CPB, pagina: 297 }
     zekerheid: hoog
+    toelichting: "Bij andere partijen rekenen we wijzigingen in de kinderopvangtoeslag niet door, omdat de toeslag in 2030 heel anders is dan in 2026. Helemaal afschaffen rekenen we wel door, met de regels van 2026. In 2030 is de toeslag hoger, dus het verlies kan groter zijn dan wij laten zien."
   # CPB-code: JA21_151
   - id: aow
     omschrijving: "Netto AOW 1% lager dan zonder nieuw beleid"
@@ -165,13 +169,13 @@ maatregelen:
     zekerheid: hoog
   # CPB-code: JA21_109
   - id: box3
-    omschrijving: "Tarief in box 3 naar 32%, zonder heffingsvrij vermogen"
+    omschrijving: "Tarief in box 3 naar 32%"
     categorie: belasting
     wijzigingen:
       - { parameter: box3.tarief, wijziging: { type: zet, waarde: 32 } }
-      - { parameter: box3.heffingsvrijVermogen, wijziging: { type: zet, waarde: 0 } }
     bron: { document: CPB, pagina: 305 }
-    zekerheid: hoog
+    zekerheid: middel
+    toelichting: "JA21 schaft ook het heffingsvrij inkomen af. Dat is de vrijstelling in het nieuwe box 3-stelsel dat in 2030 geldt, niet het heffingsvrij vermogen dat wij gebruiken (de regels van 2026). Die vrijstelling laten we daarom staan. Het CPB rekent voor beide samen op € 0,7 miljard minder belasting, wij voor het lagere tarief op € 1,1 miljard."
   # CPB-code: JA21_134
   - id: eigenwoningforfait
     omschrijving: "Eigenwoningforfait 0% tot een WOZ-waarde van € 500.000 en 1% over het deel daarboven, apart belast tegen 47,5%"
@@ -190,6 +194,9 @@ maatregelen:
     zekerheid: middel
     toelichting: "Het forfait telt niet meer mee in box 1. De hypotheekrente blijft aftrekbaar, tegen hoogstens 37,44%. De extra aftrek bij een kleine hypotheek (Wet Hillen) rekenen we niet meer mee: die verlaagt het forfait in box 1, en daar zit het forfait niet meer."
 niet_gemodelleerd:
+  - "Overlijdensuitkering bij de AOW afgeschaft"
+  - "Verplichte pensioenopbouw alleen tot € 60.000 loon"
+  - "Eigen bijdrage van gemiddeld € 5 per uur voor wijkverpleging"
   - "Eigen risico van € 170 naar € 440 in 2030"
   - "Tijdelijke korting voor nieuwe huurcontracten, hoogstens € 1.200"
   - "WIA, WAO, Wajong en Ziektewet 5% lager (het model kent WW en WIA als één soort uitkering)"

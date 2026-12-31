@@ -1,4 +1,4 @@
-# NSC: Tweede Kamerverkiezing 2025, volgens het CPB. Concept: nog niet door een tweede persoon gecontroleerd.
+# NSC: Tweede Kamerverkiezing 2025, volgens het CPB. Gecontroleerd door een onafhankelijke AI-agent (D-116).
 id: nsc
 naam: "NSC"
 programma:
@@ -7,7 +7,8 @@ programma:
   geraadpleegd: 2026-12-26
 bronnen:
   CPB: https://www.cpb.nl/system/files/cpbmedia/H13_Bijlagen%20per%20partij.pdf
-status: concept
+status: gepubliceerd
+gecontroleerd_door: "een onafhankelijke AI-agent"
 cpb:
   koopkracht: 1.2
   perGroep: [1.4, 1.4, 1.4, 1.2, 0.9]
@@ -185,7 +186,7 @@ maatregelen:
     zekerheid: hoog
 niet_gemodelleerd:
   - "Eigen risico van € 170 naar € 385 in 2030"
-  - "Kinderopvang (we rekenen dit voor geen enkele partij door: het startpunt van 2030 wijkt te veel af van de regels van 2026)"
+  - "Kinderopvang (wijzigingen in de toeslag rekenen we niet door: in 2030 is de toeslag heel anders dan in 2026)"
   - "Algemene korting ook uitbetaald als je te weinig belasting betaalt, vanaf 20% van het minimumloon (€ 0,4 miljard)"
   - "WW tot twee jaar"
   - "Pensioen: minder opbouw met belastingvoordeel boven € 105.000"

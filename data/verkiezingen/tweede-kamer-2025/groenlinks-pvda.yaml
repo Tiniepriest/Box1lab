@@ -1,4 +1,4 @@
-# GroenLinks-PvdA: Tweede Kamerverkiezing 2025, volgens het CPB. Concept: nog niet door een tweede persoon gecontroleerd.
+# GroenLinks-PvdA: Tweede Kamerverkiezing 2025, volgens het CPB. Gecontroleerd door een onafhankelijke AI-agent (D-116).
 id: groenlinks-pvda
 naam: "GroenLinks-PvdA"
 programma:
@@ -7,7 +7,8 @@ programma:
   geraadpleegd: 2026-12-26
 bronnen:
   CPB: https://www.cpb.nl/system/files/cpbmedia/H13_Bijlagen%20per%20partij.pdf
-status: concept
+status: gepubliceerd
+gecontroleerd_door: "een onafhankelijke AI-agent"
 cpb:
   koopkracht: 2.3
   perGroep: [3.5, 3.0, 2.0, 1.8, 0.5]
@@ -138,7 +139,7 @@ maatregelen:
     toelichting: "Voor werkende AOW'ers rekenen we met half zoveel korting, net als in de huidige wet."
   # CPB-code: GL-PvdA_220_d, e, f en 221
   - id: ouderen
-    omschrijving: "Eén voordeel van € 3.322 voor AOW'ers in plaats van de algemene korting en de ouderenkorting"
+    omschrijving: "Eén voordeel van € 3.322 voor AOW'ers in plaats van de algemene korting en de ouderenkorting; de alleenstaande-ouderenkorting € 663 hoger"
     categorie: belasting
     wijzigingen:
       - {
@@ -186,7 +187,7 @@ maatregelen:
     zekerheid: middel
     toelichting: "Het CPB noemt geen percentage voor 2030. We rekenen met vier van de tien jaarstappen."
 niet_gemodelleerd:
-  - "Kinderopvang (we rekenen dit voor geen enkele partij door: het startpunt van 2030 wijkt te veel af van de regels van 2026)"
+  - "Kinderopvang (wijzigingen in de toeslag rekenen we niet door: in 2030 is de toeslag heel anders dan in 2026)"
   - "Eigen risico: geen verandering ten opzichte van het startpunt (€ 170 in 2030)"
   - "Bijstand: de dubbele belastingkorting verdwijnt sneller (€ 0,4 miljard)"
   - "Box 3 opgeteld bij je andere inkomen, en 1% belasting op vermogen boven € 1 miljoen"

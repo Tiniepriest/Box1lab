@@ -1,4 +1,4 @@
-# ChristenUnie: Tweede Kamerverkiezing 2025, volgens het CPB. Concept: nog niet door een tweede persoon gecontroleerd.
+# ChristenUnie: Tweede Kamerverkiezing 2025, volgens het CPB. Gecontroleerd door een onafhankelijke AI-agent (D-116).
 id: christenunie
 naam: "ChristenUnie"
 programma:
@@ -7,7 +7,8 @@ programma:
   geraadpleegd: 2026-12-26
 bronnen:
   CPB: https://www.cpb.nl/system/files/cpbmedia/H13_Bijlagen%20per%20partij.pdf
-status: concept
+status: gepubliceerd
+gecontroleerd_door: "een onafhankelijke AI-agent"
 cpb:
   koopkracht: 1.6
   perGroep: [1.4, 1.7, 1.7, 1.6, 1.4]
@@ -160,7 +161,7 @@ maatregelen:
     toelichting: "Vier stappen van 6,67% per jaar. Wij verlagen het hoogste aftrektarief met hetzelfde deel. Ook de extra aftrek bij een kleine hypotheek vervalt."
   # CPB-code: CU_199
   - id: eigenwoningforfait
-    omschrijving: "Eigenwoningforfait 0% tot een WOZ-waarde van € 500.000 en 0,5% daarboven"
+    omschrijving: "Eigenwoningforfait 0% tot een WOZ-waarde van € 500.000 en 0,5% daarboven; boven de huidige grens van € 1.350.000 blijft het 2,35%"
     categorie: wonen
     wijzigingen:
       - {
@@ -168,7 +169,6 @@ maatregelen:
           wijziging:
             { type: zet, waarde: [{ "vanaf": 0, "percentage": 0 }, { "vanaf": 500000, "percentage": 0.5 }] },
         }
-      - { parameter: eigenWoning.forfait.villataks.vanaf, wijziging: { type: zet, waarde: 1300000 } }
     bron: { document: CPB, pagina: 271 }
     zekerheid: hoog
   # CPB-code: CU_203
@@ -200,7 +200,7 @@ maatregelen:
     zekerheid: hoog
 niet_gemodelleerd:
   - "Eigen risico van € 170 naar € 385 in 2030"
-  - "Kinderopvang (we rekenen dit voor geen enkele partij door: het startpunt van 2030 wijkt te veel af van de regels van 2026)"
+  - "Kinderopvang (wijzigingen in de toeslag rekenen we niet door: in 2030 is de toeslag heel anders dan in 2026)"
   - "Huursubsidie in plaats van huurtoeslag, met hogere bedragen (€ 0,9 miljard; geen bedragen genoemd)"
   - "De netto AOW daalt volgens het CPB; het bedrag staat er niet bij"
   - "Ozb voor bewoners (€ 4 miljard voor gezinnen; geen bedrag per huis)"

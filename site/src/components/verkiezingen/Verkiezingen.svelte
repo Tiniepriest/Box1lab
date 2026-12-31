@@ -214,8 +214,10 @@
               >{euroVerschil(e.totaal)} per jaar</span
             >
             {#if e.partij.status !== "gepubliceerd"}<span class="status">{e.partij.status}</span>{/if}
+            {#if e.partij.noot}<span class="status">let op</span>{/if}
           </summary>
 
+          {#if e.partij.noot}<p class="noot" role="note"><strong>Let op.</strong> {e.partij.noot}</p>{/if}
           <h3>Maatregelen en wat ze voor jou betekenen</h3>
           <div class="tabel-wrap">
             <table class="data maatregelen">
@@ -444,6 +446,7 @@
                 ? `Hier staan alle ${verkiezing.cpb.aantalPartijen} partijen die hun programma door het CPB lieten doorrekenen.`
                 : `Hier staan ${partijen.length} van de ${verkiezing.cpb.aantalPartijen} partijen die hun programma door het CPB lieten doorrekenen.`}
               {verkiezing.cpb.nietMeegedaan ?? ""}
+              {partijen.length < verkiezing.cpb.aantalPartijen ? (verkiezing.cpb.nietGepubliceerd ?? "") : ""}
             </li>
           {/if}
         {/if}

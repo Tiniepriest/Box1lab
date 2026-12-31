@@ -146,8 +146,11 @@ describe("Tweede Kamerverkiezing 2025 (D-115)", () => {
       maatregelen: partij(id).maatregelen.filter((m) => m.id === maatregel),
     }).totaal;
 
-  it("staat op concept en verschijnt dus niet op de gewone site", () => {
-    expect(laadVerkiezing("tweede-kamer-2025").partijen).toEqual([]);
+  it("alle tien gepubliceerd na controle door een AI-agent; JA21 met een noot (D-116, D-117)", () => {
+    const zichtbaar = laadVerkiezing("tweede-kamer-2025").partijen;
+    expect(zichtbaar).toHaveLength(10);
+    expect(zichtbaar.every((x) => x.gecontroleerd_door === "een onafhankelijke AI-agent")).toBe(true);
+    expect(zichtbaar.find((x) => x.id === "ja21")!.noot).toContain("CPB");
     expect(partijen.map((x) => x.naam)).toEqual([
       "BBB",
       "CDA",
@@ -160,7 +163,6 @@ describe("Tweede Kamerverkiezing 2025 (D-115)", () => {
       "Volt",
       "VVD",
     ]);
-    expect(partijen.every((x) => x.status === "concept")).toBe(true);
   });
 
   it("het basispad heeft de tarieven die het CPB noemt", () => {

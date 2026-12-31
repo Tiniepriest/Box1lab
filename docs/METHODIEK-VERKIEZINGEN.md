@@ -2,7 +2,7 @@
 
 Hoe we verkiezingsprogramma's vertalen naar het model. Deze regels gelden voor **elke partij op dezelfde manier**. Wijk je ervan af, leg dat dan vast in `docs/DECISIONS.md` en pas het toe op alle partijen.
 
-> Echte partijen komen er pas in na akkoord van de eigenaar (HANDOFF §10). De Tweede Kamerverkiezing 2025 is een test met echte partijen, alleen als concept (D-115).
+> Echte partijen komen er pas in na akkoord van de eigenaar (HANDOFF §10). De Tweede Kamerverkiezing 2025 is de eerste met echte partijen (D-115); sinds 31 december 2026 gepubliceerd (D-117).
 
 ## Bestanden
 

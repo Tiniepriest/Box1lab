@@ -1,4 +1,4 @@
-# SGP: Tweede Kamerverkiezing 2025, volgens het CPB. Concept: nog niet door een tweede persoon gecontroleerd.
+# SGP: Tweede Kamerverkiezing 2025, volgens het CPB. Gecontroleerd door een onafhankelijke AI-agent (D-116).
 id: sgp
 naam: "SGP"
 programma:
@@ -7,7 +7,8 @@ programma:
   geraadpleegd: 2026-12-31
 bronnen:
   CPB: https://www.cpb.nl/system/files/cpbmedia/H13_Bijlagen%20per%20partij.pdf
-status: concept
+status: gepubliceerd
+gecontroleerd_door: "een onafhankelijke AI-agent"
 cpb:
   koopkracht: 0.6
   perGroep: [0.8, 0.6, 0.7, 0.5, 0.6]
@@ -64,6 +65,7 @@ maatregelen:
       - { parameter: toeslagen.kinderopvangtoeslag.niveau, wijziging: { type: zet, waarde: 0 } }
     bron: { document: CPB, pagina: 248 }
     zekerheid: hoog
+    toelichting: "Bij andere partijen rekenen we wijzigingen in de kinderopvangtoeslag niet door, omdat de toeslag in 2030 heel anders is dan in 2026. Helemaal afschaffen rekenen we wel door, met de regels van 2026. In 2030 is de toeslag hoger, dus het verlies kan groter zijn dan wij laten zien."
   # CPB-code: SGP_180
   - id: draagkrachtkorting
     omschrijving: "Nieuwe draagkrachtkorting per huishouden: € 6.200 voor een paar en € 4.340 alleen, aflopend met 5,51% tussen € 49.700 en € 115.000; voor gepensioneerden € 2.500 en € 1.750, aflopend met 2,75%"

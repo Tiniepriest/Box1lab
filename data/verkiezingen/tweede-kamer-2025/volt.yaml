@@ -1,4 +1,4 @@
-# Volt: Tweede Kamerverkiezing 2025, volgens het CPB. Concept: nog niet door een tweede persoon gecontroleerd.
+# Volt: Tweede Kamerverkiezing 2025, volgens het CPB. Gecontroleerd door een onafhankelijke AI-agent (D-116).
 id: volt
 naam: "Volt"
 programma:
@@ -7,7 +7,8 @@ programma:
   geraadpleegd: 2026-12-31
 bronnen:
   CPB: https://www.cpb.nl/system/files/cpbmedia/H13_Bijlagen%20per%20partij.pdf
-status: concept
+status: gepubliceerd
+gecontroleerd_door: "een onafhankelijke AI-agent"
 cpb:
   koopkracht: 1.6
   perGroep: [1.9, 1.9, 1.6, 1.5, 1.3]
@@ -157,7 +158,7 @@ maatregelen:
     zekerheid: hoog
 niet_gemodelleerd:
   - "Eigen risico van € 170 naar € 440 in 2030"
-  - "Kinderopvang (we rekenen dit voor geen enkele partij door: het startpunt van 2030 wijkt te veel af van de regels van 2026)"
+  - "Kinderopvang (wijzigingen in de toeslag rekenen we niet door: in 2030 is de toeslag heel anders dan in 2026)"
   - "Eigen woning naar box 3 (geen percentage genoemd)"
   - "Belasting op vermogen boven € 1 miljoen, ook over de eigen woning"
   - "Minimumloon 11,6% hoger"

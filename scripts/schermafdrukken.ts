@@ -125,8 +125,11 @@ try {
   await pg.goto(`${BASIS}/voorstellen/vlaktaks-35`, { waitUntil: "networkidle" });
   const tabs = await tabblad.allTextContents();
   controleer(
-    tabs.length === 4 && /Belastingplan 2027/.test(tabs[1] ?? "") && /Box 3 in 2029/.test(tabs[3] ?? ""),
-    `menu: vier tabbladen (${tabs.map((t) => t.replace(/\s+/g, " ").trim()).join(" | ")})`,
+    tabs.length === 5 &&
+      /Belastingplan 2027/.test(tabs[1] ?? "") &&
+      /Verkiezingen 2025/.test(tabs[2] ?? "") &&
+      /Box 3 in 2029/.test(tabs[4] ?? ""),
+    `menu: vijf tabbladen (${tabs.map((t) => t.replace(/\s+/g, " ").trim()).join(" | ")})`,
   );
   controleer(
     (await tabblad.filter({ hasText: "Scenariolab" }).getAttribute("aria-current")) === "true" &&
