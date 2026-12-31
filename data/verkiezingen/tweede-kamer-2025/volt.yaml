@@ -28,6 +28,17 @@ maatregelen:
     bron: { document: CPB, pagina: 279 }
     zekerheid: middel
     toelichting: "Studenten met een uitwonende beurs krijgen de toelage niet. De site vraagt niet of je student bent; daar rekenen we dus niet mee."
+  # CPB-code: Volt_103
+  - id: premies
+    omschrijving: "Premies volksverzekeringen, inkomensafhankelijke bijdrage Zvw en premies werknemersverzekeringen afgeschaft"
+    categorie: belasting
+    wijzigingen:
+      - { parameter: box1.aowVerlagingEersteSchijf, wijziging: { type: zet, waarde: 0 } }
+      - { parameter: box1.premieVolksverzekeringen, wijziging: { type: zet, waarde: 0 } }
+      - { parameter: zorg.zvwBijdrage, wijziging: { type: zet, waarde: 0 } }
+    bron: { document: CPB, pagina: 287 }
+    zekerheid: middel
+    toelichting: "De nieuwe schijven zijn al de hele belasting; AOW'ers betalen hetzelfde tarief. Werkgevers betalen geen premies meer. Het CPB verwacht daardoor dat de lonen 5,5% per jaar stijgen in plaats van 3,3%. Wij rekenen met het loon dat je invult."
   # CPB-code: Volt_126
   - id: zeven-schijven
     omschrijving: "Zeven schijven met een belastingvrije voet tot € 11.738, met eigen tarieven voor een alleenstaande, de meestverdiener en de minstverdiener"
@@ -91,17 +102,6 @@ maatregelen:
       - { parameter: heffingskortingen.alleenstaandeOuderen.niveau, wijziging: { type: zet, waarde: 0 } }
     bron: { document: CPB, pagina: 287 }
     zekerheid: hoog
-  # CPB-code: Volt_103
-  - id: premies
-    omschrijving: "Premies volksverzekeringen, inkomensafhankelijke bijdrage Zvw en premies werknemersverzekeringen afgeschaft"
-    categorie: belasting
-    wijzigingen:
-      - { parameter: box1.aowVerlagingEersteSchijf, wijziging: { type: zet, waarde: 0 } }
-      - { parameter: box1.premieVolksverzekeringen, wijziging: { type: zet, waarde: 0 } }
-      - { parameter: zorg.zvwBijdrage, wijziging: { type: zet, waarde: 0 } }
-    bron: { document: CPB, pagina: 287 }
-    zekerheid: middel
-    toelichting: "De nieuwe schijven zijn al de hele belasting; AOW'ers betalen hetzelfde tarief. Werkgevers betalen geen premies meer. Het CPB verwacht daardoor dat de lonen 5,5% per jaar stijgen in plaats van 3,3%. Wij rekenen met het loon dat je invult."
   # CPB-code: Volt_101
   - id: zorgpremie
     omschrijving: "Vaste zorgpremie naar gemiddeld € 330 per jaar"
@@ -122,7 +122,7 @@ maatregelen:
       - { parameter: toeslagen.kindgebondenBudget.niveau, wijziging: { type: zet, waarde: 0 } }
     bron: { document: CPB, pagina: 279 }
     zekerheid: hoog
-  # CPB-code: Volt_207_a tot en met d, Volt_211
+  # CPB-code: Volt_207_c en d en Volt_211 op p. 279, Volt_207_a en b op p. 280
   - id: uitkeringen
     omschrijving: "AOW en bijstand 2% lager; WW, WIA, Ziektewet en andere uitkeringen 6,5% lager"
     categorie: uitkeringen

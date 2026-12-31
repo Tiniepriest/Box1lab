@@ -64,6 +64,15 @@ maatregelen:
     zekerheid: middel
     toelichting: "Elk bedrag is vol tot een ondergrens en loopt daarna in een rechte lijn af naar nul. Het inkomen daarvoor is wat het huishouden netto verdient (bruto min pensioenpremie, belasting en Zvw-bijdrage, zonder de toelage zelf), plus het inkomen uit box 3, plus 5% van de WOZ-waarde als je een koophuis hebt. Kinderen van 19 jaar en ouder die thuis wonen, krijgen bij ons geen toelage; het CPB zegt alleen dat er een toelage is per lid van het huishouden."
   # CPB-code: JA21_101
+  - id: premies-volksverzekeringen
+    omschrijving: "Premies volksverzekeringen afgeschaft: de schijven zijn de hele belasting, ook voor AOW'ers"
+    categorie: belasting
+    wijzigingen:
+      - { parameter: box1.aowVerlagingEersteSchijf, wijziging: { type: zet, waarde: 0 } }
+      - { parameter: box1.premieVolksverzekeringen, wijziging: { type: zet, waarde: 0 } }
+    bron: { document: CPB, pagina: 303 }
+    zekerheid: hoog
+  # CPB-code: JA21_101
   - id: drie-schijven
     omschrijving: "0% tot € 20.000, 39% tot € 50.000, 44,5% tot € 100.000 en 47,5% daarboven"
     categorie: belasting
@@ -93,15 +102,6 @@ maatregelen:
     bron: { document: CPB, pagina: 303 }
     zekerheid: hoog
     toelichting: "We splitsen alleen als dat minder belasting geeft, en alleen met een kind jonger dan 18 jaar."
-  # CPB-code: JA21_101
-  - id: premies-volksverzekeringen
-    omschrijving: "Premies volksverzekeringen afgeschaft: de schijven zijn de hele belasting, ook voor AOW'ers"
-    categorie: belasting
-    wijzigingen:
-      - { parameter: box1.aowVerlagingEersteSchijf, wijziging: { type: zet, waarde: 0 } }
-      - { parameter: box1.premieVolksverzekeringen, wijziging: { type: zet, waarde: 0 } }
-    bron: { document: CPB, pagina: 303 }
-    zekerheid: hoog
   # CPB-code: JA21_103 tot en met 107
   - id: heffingskortingen
     omschrijving: "Algemene heffingskorting, arbeidskorting, ouderenkorting, alleenstaande-ouderenkorting en combinatiekorting afgeschaft"
@@ -136,15 +136,15 @@ maatregelen:
     bron: { document: CPB, pagina: 297 }
     zekerheid: hoog
     toelichting: "De AOW gaat eerst zoveel omhoog of omlaag dat je er netto hetzelfde aan overhoudt als nu, en wordt dan 1% lager."
-  # Geen CPB-code: het CPB noemt bij JA21 geen wijziging van de bijstand.
+  # Geen CPB-code: in tabel 13.10.1 (p. 301) staat bij sociale zekerheid geen maatregel voor de bijstand.
   - id: bijstand
     omschrijving: "Bijstand blijft netto even hoog"
     categorie: uitkeringen
     wijzigingen:
       - { parameter: uitkeringen.nettoKoppeling.bijstand, wijziging: { type: zet, waarde: true } }
-    bron: { document: CPB, pagina: 297 }
+    bron: { document: CPB, pagina: 301 }
     zekerheid: middel
-    toelichting: "Het CPB noemt bij JA21 geen wijziging van de bijstand. Wij gaan ervan uit dat de bijstand netto gelijk blijft, zoals nu: de bruto bijstand gaat mee met de nieuwe belasting."
+    toelichting: "In de tabel met uitgaven van het CPB staat bij JA21 geen maatregel voor de bijstand. Wij gaan ervan uit dat de bijstand netto gelijk blijft, zoals nu: de bruto bijstand gaat mee met de nieuwe belasting."
   # CPB-code: JA21_122 en 123 op p. 304, JA21_124 op p. 305
   - id: ondernemers
     omschrijving: "Mkb-winstvrijstelling, zelfstandigenaftrek en startersaftrek afgeschaft"

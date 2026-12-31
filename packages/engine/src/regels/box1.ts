@@ -43,7 +43,10 @@ function maakStukken(p: Parameters, aow: boolean, rol: Rol): TariefStuk[] {
     const top = s.tot ?? Infinity;
     const onder = Math.max(vorige, vrijstelling);
     if (top > onder) {
-      stukken.push({ onder, boven: top, tarief: s.tarief - (i === 0 && aow ? aowVerlagingEersteSchijf : 0) });
+      // Nooit onder 0: een schijf van 0% wordt voor AOW'ers geen negatief tarief, ook niet als een scenario de
+      // schijven verandert maar de AOW-verlaging (nog) niet.
+      const tarief = s.tarief - (i === 0 && aow ? aowVerlagingEersteSchijf : 0);
+      stukken.push({ onder, boven: top, tarief: Math.max(0, tarief) });
     }
     vorige = top;
   });
@@ -118,9 +121,9 @@ export function belastingBox1(
  * volksverzekeringen is (2026: 8,10 / 35,75; voor AOW'ers 8,10 / 17,85). Alleen dat deel kan ook van de belasting in
  * box 3 af; het premiedeel alleen van de premies.
  */
-export function belastingdeelKortingen(p: Parameters, aow: boolean): number {
+export function belastingdeelKortingen(p: Parameters, aow: boolean, rol?: Rol): number {
   const verlaging = aow ? p.box1.aowVerlagingEersteSchijf : 0;
-  const tarief = p.box1.schijven[0]!.tarief - verlaging;
+  const tarief = schijvenVoor(p, rol)[0]!.tarief - verlaging;
   const premie = p.box1.premieVolksverzekeringen - verlaging;
   if (tarief <= 0) return 0;
   return Math.min(1, Math.max(0, (tarief - premie) / tarief));

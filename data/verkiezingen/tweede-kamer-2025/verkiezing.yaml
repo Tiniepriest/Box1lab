@@ -46,3 +46,5 @@ cpb:
   url: https://www.cpb.nl/publicatie/keuzes-kaart-2027-2030
   groepen: ["Laagste 20%", "20-40%", "40-60%", "60-80%", "Hoogste 20%"]
   basispad: { koopkracht: 0.6, perGroep: [0.6, 0.6, 0.6, 0.7, 0.8], armoede: 2.6 }
+  aantalPartijen: 10
+  nietMeegedaan: "De PVV deed dat niet."

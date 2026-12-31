@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   alsWijzigingen,
   berekenHuishouden,
+  box3,
   draagkrachtkorting,
   effectVoorHuishouden,
   eigenWoningSaldo,
@@ -276,12 +277,19 @@ describe("Tweede Kamerverkiezing 2025: SGP, Volt en JA21 (toetsgevallen uit het 
         const r = berekenHuishouden(maakHuishouden(v.invoer, pj), pj);
         expect([r.kinderbijdrage, r.draagkrachtkorting, r.huishoudtoelage]).toEqual([0, 0, 0]);
       }
+      expect(pj.box1.splitsing).toBe("uit");
+      expect(pj.box1.schijvenPerRol).toBeNull();
+      expect(pj.eigenWoning.forfait.losTarief).toBeNull();
     }
-    const paar = huishouden([90000, 0], [3]);
-    expect(berekenHuishouden(paar, params).belasting).toBeCloseTo(
-      berekenHuishouden(paar, pasToe(params, [{ parameter: "box1.splitsing", zet: "uit" }])).belasting,
-      9,
-    );
+  });
+
+  it("een tarief in box 1 is nooit negatief, ook niet als de premies voor AOW'ers nog gelden", () => {
+    // Alleen de schijven van JA21 (0% tot € 20.000), terwijl de AOW-verlaging van 17,9 punt nog geldt.
+    const ja = partijen.find((x) => x.id === "ja21")!;
+    const schijven = pasToe(params, alsWijzigingen(ja.maatregelen.find((m) => m.id === "drie-schijven")!));
+    expect(heffingVoorKortingen(20000, schijven, true)).toBe(0);
+    // De verlaging geldt alleen in de eerste schijf: daarboven 39%.
+    expect(heffingVoorKortingen(30000, schijven, true)).toBeCloseTo(3900, 6);
   });
 
   it("SGP: kinderbijdrage, met afbouw per kind, vermogenstoets en het dubbele voor een alleenstaande ouder", () => {
@@ -311,6 +319,13 @@ describe("Tweede Kamerverkiezing 2025: SGP, Volt en JA21 (toetsgevallen uit het 
     const r = berekenHuishouden(huishouden([12000]), sgp, params);
     expect(r.draagkrachtkorting).toBeLessThan(4340);
     expect(r.belasting).toBeCloseTo(0, 6);
+  });
+
+  it("SGP: het voordeel van de eigen woning telt alleen voor de korting die je kunt gebruiken", () => {
+    // € 12.000: de draagkrachtkorting is groter dan de belasting, met en zonder hypotheek. Dan levert de woning niets op.
+    const r = berekenHuishouden({ ...huishouden([12000]), woz: 300000, hypotheekrente: 6000 }, sgp, params);
+    expect(r.belasting).toBeCloseTo(0, 6);
+    expect(r.eigenWoning).toBeCloseTo(0, 6);
   });
 
   it("SGP: splitsing, € 90.000 en € 0: heffing vóór kortingen € 31.821,57 in plaats van € 33.511,10", () => {
@@ -392,11 +407,14 @@ describe("Tweede Kamerverkiezing 2025: SGP, Volt en JA21 (toetsgevallen uit het 
   });
 
   it("JA21: het inkomen voor de toelage is netto, plus box 3 en 5% van de WOZ-waarde", () => {
-    const h = { ...huishouden([30000]), woz: 300000, hypotheekrente: 0 };
+    const h = { ...huishouden([30000]), woz: 300000, hypotheekrente: 0, vermogen: 150000 };
     const r = berekenHuishouden(h, ja21, params);
+    const voordeel = box3({ bank: 150000, overig: 0, schulden: 0 }, false, ja21).voordeel;
+    expect(voordeel).toBeGreaterThan(0);
     const netto = r.bruto - r.pensioenpremie - (r.belasting + r.huishoudtoelage) - r.zvw;
+    expect(r.huishoudtoelage).toBeGreaterThan(0);
     expect(r.huishoudtoelage).toBeCloseTo(
-      huishoudtoelage(netto + 0.05 * 300000, [false], [], false, ja21),
+      huishoudtoelage(netto + voordeel + 0.05 * 300000, [false], [], false, ja21),
       6,
     );
   });

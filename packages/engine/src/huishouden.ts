@@ -394,7 +394,7 @@ export function berekenHuishouden(h: Huishouden, p: Parameters, basis?: Paramete
           : met;
       belasting += met.belasting;
       zonderWoning += zonder.belasting;
-      const korting = belastingdeelKortingen(p, b.k.aow) * met.onbenut;
+      const korting = belastingdeelKortingen(p, b.k.aow, b.k.rol) * met.onbenut;
       box3Belasting += Math.max(0, (v * p.box3.tarief) / 100 - korting);
       ruimte.push(p.box3.tarief > 0 ? (korting * 100) / p.box3.tarief : 0);
     });
@@ -500,10 +500,10 @@ export function berekenHuishouden(h: Huishouden, p: Parameters, basis?: Paramete
   // de verzilverbare korting. De draagkrachtkorting wordt niet uitbetaald: hoogstens de box 1-belasting van de ouders.
   const kbd = kinderbijdrage(toetsingsinkomen, h.kinderen, h.partners, h.vermogen, p);
   const aowDeel = box1.length ? box1.filter((b) => b.k.aow).length / box1.length : 0;
-  const dk = Math.min(
-    Math.max(0, belastingOuders),
-    draagkrachtkorting(toetsingsinkomen, h.partners, aowDeel, h.leden.some(heeftBijstand), p),
-  );
+  const dkRecht = draagkrachtkorting(toetsingsinkomen, h.partners, aowDeel, h.leden.some(heeftBijstand), p);
+  const dk = Math.min(Math.max(0, belastingOuders), dkRecht);
+  // Zonder eigen woning kan er minder van de korting af; anders lijkt het voordeel van de woning groter dan het is.
+  const dkZonderWoning = Math.min(Math.max(0, zonderVermogen.zonderWoning), dkRecht);
   const toelage = huishoudtoelage(
     toelageInkomen(nettoOuders, b3.voordeel, h.woz, p),
     box1.map((b) => b.k.aow),
@@ -520,7 +520,7 @@ export function berekenHuishouden(h: Huishouden, p: Parameters, basis?: Paramete
     kinderbijdrage: kbd,
     draagkrachtkorting: dk,
     huishoudtoelage: toelage,
-    eigenWoning: zonderVermogen.zonderWoning - zonderVermogen.belasting - losseHeffing,
+    eigenWoning: zonderVermogen.zonderWoning - dkZonderWoning - (belastingOuders - dk),
     box3: box3Belasting,
     zvw,
     pensioenpremie,

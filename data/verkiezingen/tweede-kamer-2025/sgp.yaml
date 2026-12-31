@@ -102,7 +102,7 @@ maatregelen:
       - { parameter: box1.splitsing, wijziging: { type: zet, waarde: partners } }
     bron: { document: CPB, pagina: 256 }
     zekerheid: middel
-    toelichting: "De arbeidskorting en de andere persoonlijke kortingen blijven op je eigen inkomen gebaseerd. We splitsen alleen als dat minder belasting geeft, net als bij JA21. Dat maakt alleen verschil als één van de partners de AOW-leeftijd heeft."
+    toelichting: "De arbeidskorting en de andere persoonlijke kortingen blijven op je eigen inkomen gebaseerd. We splitsen alleen als dat minder belasting geeft, net als bij JA21. Splitsen kan ook nadeel geven: wie een deel van het inkomen aan de partner overdraagt, houdt minder belasting over om de eigen arbeidskorting af te trekken. Dan splitsen we niet."
   # CPB-code: SGP_182 en 183
   - id: tarieven
     omschrijving: "Eerste schijf 35,08% en tweede schijf 37,12%"

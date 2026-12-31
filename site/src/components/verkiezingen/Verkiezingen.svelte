@@ -437,10 +437,15 @@
             berekenen, zoals een hoger eigen risico. Onze bedragen kunnen daardoor te gunstig zijn, bij de ene partij
             meer dan bij de andere.
           </li>
-          <li>
-            <strong>Niet alle partijen.</strong> Hier staan alle tien partijen die hun programma door het CPB lieten
-            doorrekenen. De PVV deed dat niet.
-          </li>
+          {#if verkiezing.cpb.aantalPartijen}
+            <li>
+              <strong>Niet alle partijen.</strong>
+              {partijen.length >= verkiezing.cpb.aantalPartijen
+                ? `Hier staan alle ${verkiezing.cpb.aantalPartijen} partijen die hun programma door het CPB lieten doorrekenen.`
+                : `Hier staan ${partijen.length} van de ${verkiezing.cpb.aantalPartijen} partijen die hun programma door het CPB lieten doorrekenen.`}
+              {verkiezing.cpb.nietMeegedaan ?? ""}
+            </li>
+          {/if}
         {/if}
       {/if}
       <li><strong>Basispad.</strong> {verkiezing.basispad.toelichting}</li>

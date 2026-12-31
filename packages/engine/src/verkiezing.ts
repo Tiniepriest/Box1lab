@@ -45,6 +45,10 @@ export const verkiezingSchema = z.strictObject({
       url: z.url(),
       groepen: z.array(z.string()).length(5),
       basispad: z.lazy(() => cpbCijfers),
+      /** Hoeveel partijen het CPB doorrekende; de site zegt dan of ze er allemaal staan. */
+      aantalPartijen: z.number().int().positive().optional(),
+      /** Wie niet meedeed, in een zin voor de site. */
+      nietMeegedaan: z.string().min(1).optional(),
     })
     .optional(),
   /** Fictieve testpartijen: de site toont dan een duidelijke waarschuwing. */
