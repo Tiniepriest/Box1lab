@@ -193,7 +193,7 @@
         {#if geldig.success}
           {@const h = huishoudenUitInvoer(geldig.data, params)}
           <tr
-            ><td>{eigen ? "Voor jouw huishouden, per jaar" : "Voor het voorbeeld links, per jaar"}</td><td
+            ><td>{eigen ? "Voor jouw huishouden, per jaar" : "Voor het voorbeeldhuishouden, per jaar"}</td><td
               class="num">{euroVerschil(effect(h, A))}</td
             ><td class="num">{euroVerschil(effect(h, B))}</td></tr
           >
@@ -352,9 +352,9 @@
       <span
         ><i
           class="legenda-lijn"
-          style="border-color: {l.soort === 'scenario'
-            ? 'var(--accent)'
-            : 'var(--box3)'}; border-top-style: {l.soort === 'scenario' ? 'solid' : 'dashed'}"
+          style:border-color={l.soort === "scenario" ? "var(--accent)" : "var(--box3)"}
+          style:border-top-style={l.soort === "scenario" ? "solid" : "dotted"}
+          style:border-top-width={l.soort === "scenario" ? null : "3px"}
         ></i>{l.k.naam}</span
       >
     {/each}
@@ -425,9 +425,10 @@
     kolommen={twee.map((k) => ({ naam: k.naam, posten: k.m.uitkomst.posten, saldoMld: k.m.saldoMld }))}
   />
   <p class="notitie">
-    Verschil: {B.naam} min {A.naam}. Een lagere zorgpremie is geen post van de overheid: die betaalt de
-    werkgever via een hogere inkomensafhankelijke bijdrage, en die zit niet in het model. Statische
-    doorrekening op {getal(basispad.aantal)} modelhuishoudens die samen Nederland nabootsen.
+    Verschil: {B.naam} min {A.naam}. Een lagere zorgpremie is geen post van de overheid. Partijen betalen die
+    meestal uit een hogere inkomensafhankelijke bijdrage; die zit niet in het model, ook niet voor AOW'ers en
+    zelfstandigen die hem zelf betalen. Statische doorrekening op {getal(basispad.aantal)} modelhuishoudens die
+    samen Nederland nabootsen.
     <a href={pad("methodiek")}>Hoe werkt het model en wat zit er niet in?</a>
   </p>
 </section>

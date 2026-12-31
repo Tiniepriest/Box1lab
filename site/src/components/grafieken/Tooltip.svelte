@@ -1,6 +1,7 @@
 <script lang="ts" module>
   /** Een regel in de tooltip, eventueel met een staaltje in de kleur van de reeks (blok, of lijn bij `lijn`). */
-  export type TipRegel = string | { tekst: string; kleur?: string; lijn?: "doorgetrokken" | "gestippeld" };
+  export type TipRegel =
+    string | { tekst: string; kleur?: string; lijn?: "doorgetrokken" | "gestippeld" | "punten" };
 </script>
 
 <script lang="ts">
@@ -67,6 +68,7 @@
           class="staal"
           class:lijn={!!regel.lijn}
           class:gestippeld={regel.lijn === "gestippeld"}
+          class:punten={regel.lijn === "punten"}
           style:--kleur={regel.kleur}
         ></i>{/if}{regel.tekst}
     </div>
@@ -111,5 +113,9 @@
   }
   .staal.gestippeld {
     border-top-style: dashed;
+  }
+  .staal.punten {
+    border-top-style: dotted;
+    border-top-width: 3px;
   }
 </style>
