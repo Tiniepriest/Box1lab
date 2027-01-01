@@ -15,6 +15,7 @@ export const en: typeof fr = {
     sombre: "Dark mode",
   },
   pied: {
+    pays: "Country",
     regles: "2027 rules · mainland France",
     pas_officiel: "Independent estimate. Not an official calculation, tax advice or voting advice.",
     signaler: "Report an error",

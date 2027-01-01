@@ -1,4 +1,5 @@
 ---
+import { LANDEN } from "@box1lab/kern";
 import "@fontsource/inter/400.css";
 import "@fontsource/inter/500.css";
 import "@fontsource/inter/600.css";
@@ -235,6 +236,19 @@ const bijmenu = [
             Meld een fout
           </a>
         </p>
+        <nav class="landen" aria-label="Land">
+          <span aria-hidden="true">Land</span>
+          {LANDEN.map((l) => (
+            <a
+              href={pad(l.map)}
+              hreflang={l.taal}
+              lang={l.taal}
+              aria-current={l.code === "nl" ? "true" : undefined}
+            >
+              {l.naam}
+            </a>
+          ))}
+        </nav>
       </div>
     </footer>
     <script>
@@ -451,5 +465,23 @@ const bijmenu = [
   .site-footer .wrap {
     padding-block: 18px;
     max-width: 1320px;
+  }
+
+  /* Landkeuze (D-123). */
+  .landen {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 14px;
+    margin-top: 6px;
+  }
+  .landen a {
+    display: inline-block;
+    padding: 8px 0;
+  }
+  .landen a[aria-current] {
+    color: inherit;
+    font-weight: 600;
+    text-decoration: none;
   }
 </style>

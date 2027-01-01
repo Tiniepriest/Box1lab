@@ -13,6 +13,7 @@ export const fr = {
     sombre: "Affichage sombre",
   },
   pied: {
+    pays: "Pays",
     regles: "Règles de 2027 · métropole",
     pas_officiel: "Estimation indépendante. Ni calcul officiel, ni conseil fiscal, ni consigne de vote.",
     signaler: "Signaler une erreur",

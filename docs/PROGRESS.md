@@ -328,7 +328,8 @@ Plan van de eigenaar (31 december 2026), alle aanbevolen keuzes: zowel de verkie
 - [x] Verkiezingsmodule met verzonnen kandidaten; zeven echte kandidaten als concept, niet op de site
 - [x] Controle door aparte AI-agents: rekenwerk, en taal en neutraliteit (D-122)
 - [x] Controle van de bronnen door een aparte AI-agent (D-122)
-- [ ] Naam en domein; daarna `enLigne` aanzetten in `site-fr/src/lib/site.ts`
+- [x] Landkeuze onderaan beide sites; de Franse versie is bereikbaar (D-123)
+- [ ] Naam en domein (voorlopig "Box1lab France"); daarna `enLigne` aanzetten in `site-fr/src/lib/site.ts`
 - [ ] Definitief decreet met de verkiezingsdata (nu 11 en 25 april, aangekondigd)
 - [ ] Kandidaten bijwerken en publiceren na de officiële lijst (rond 9 maart), elk met drie controles en akkoord van de eigenaar
 - [ ] Januari: bedragen met statut `secondaire` of `calcule` in `data/fr/parameters/2027.yaml` vervangen door de officiële bron

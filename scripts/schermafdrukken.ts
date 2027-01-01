@@ -104,6 +104,15 @@ try {
     `privacy: geen verzoeken naar andere sites${extern.size ? ` (${[...extern].slice(0, 3).join(", ")})` : ""}`,
   );
   {
+    const land = pg.locator(".landen a", { hasText: "France" });
+    await pg.goto(`${BASIS}/`);
+    await land.click();
+    controleer(
+      /\/Box1lab\/france\/$/.test(pg.url()) && (await pg.locator("html").getAttribute("lang")) === "fr",
+      "landkeuze: onderaan naar de Franse versie",
+    );
+  }
+  {
     // Licht of donker: de knop wisselt, en de keuze blijft na herladen (in een eigen context, zodat de
     // andere controles de kleur van het apparaat houden).
     const tc = await browser.newContext({ viewport: { width: 390, height: 844 }, colorScheme: "light" });

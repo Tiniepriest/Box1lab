@@ -117,6 +117,10 @@ try {
     !/Attal|Glucksmann|Le Pen|Lisnard|Mélenchon|Retailleau/.test(html),
     "conceptprogramma's van echte kandidaten staan niet op de site",
   );
+  controleer(
+    /href="\/Box1lab\/"[^>]*>\s*Nederland/.test(html),
+    "onderaan staat een link naar de Nederlandse versie",
+  );
   controleer(/noindex/.test(html), "zoekmachines slaan de site over tot de lancering");
 } finally {
   await browser.close();

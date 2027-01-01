@@ -1,4 +1,5 @@
 ---
+import { LANDEN } from "@box1lab/kern";
 import "@fontsource/inter/400.css";
 import "@fontsource/inter/500.css";
 import "@fontsource/inter/600.css";
@@ -133,6 +134,19 @@ const nomLangue = { fr: "Français", en: "English" };
           {t.pied.pas_officiel} <a href={chemin(langue, "methode")}>{t.nav.methode}</a> ·{" "}
           <a href={SITE.depot}>{t.pied.code}</a> · <a href={`${SITE.depot}/issues/new`}>{t.pied.signaler}</a>
         </p>
+        <nav class="landen" aria-label={t.pied.pays}>
+          <span aria-hidden="true">{t.pied.pays}</span>
+          {LANDEN.map((l) => (
+            <a
+              href={`${SITE.base.replace(/france$/, "")}${l.map}`}
+              hreflang={l.taal}
+              lang={l.taal}
+              aria-current={l.code === "fr" ? "true" : undefined}
+            >
+              {l.naam}
+            </a>
+          ))}
+        </nav>
       </div>
     </footer>
     <script>
@@ -317,5 +331,23 @@ const nomLangue = { fr: "Français", en: "English" };
   }
   .site-footer .wrap {
     padding-block: 18px;
+  }
+
+  /* Landkeuze (D-123). */
+  .landen {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 14px;
+    margin-top: 6px;
+  }
+  .landen a {
+    display: inline-block;
+    padding: 8px 0;
+  }
+  .landen a[aria-current] {
+    color: inherit;
+    font-weight: 600;
+    text-decoration: none;
   }
 </style>

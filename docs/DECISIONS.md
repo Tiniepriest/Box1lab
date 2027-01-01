@@ -1494,3 +1494,11 @@ Verder: boven een drempel zegt de site nu dat je een grens passeert, en bij het 
 - Kandidaten (concept): de 6,2% van Lisnard komt van een site van supporters en telt daarom niet mee in het totaal; bij Le Pen, Lisnard, Mélenchon, Philippe en Retailleau zijn ontbrekende maatregelen toegevoegd.
 
 Niet gecontroleerd bij een officiële bron: zie `PROGRESS.md`, fase 54.
+
+### D-123 Landkeuze onderaan elke pagina
+
+Besluit van de eigenaar (1 januari 2027): bezoekers kunnen wisselen tussen de Nederlandse en de Franse versie, en de Franse versie is meteen bereikbaar. Dit vervangt uit D-122 "geen link vanaf de Nederlandse site". Uitwerking:
+
+- **Eén merk, per land een eigen deel** met eigen menu, regels en verkiezingen. Geen aparte websites.
+- **De landkeuze staat onderaan**, voluit geschreven ("Nederland", "France"). Rechtsboven blijft alleen de taal: "FR" naast "FR/EN" zou verwarren. De lijst staat in `packages/kern/src/landen.ts`.
+- **De naam blijft voorlopig "Box1lab France".** Zolang naam en domein open zijn, blijft `noindex` staan (`enLigne`).

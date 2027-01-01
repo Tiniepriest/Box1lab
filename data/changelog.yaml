@@ -6,6 +6,14 @@
 #
 # soort: nieuw | cijfers | model | correctie
 
+- datum: 2027-01-01
+  soort: nieuw
+  titel: "Nieuw: een versie voor Frankrijk"
+  tekst: >-
+    Onderaan elke pagina kies je nu een land. De eerste versie voor Frankrijk staat klaar, in het Frans en Engels:
+    van brutoloon naar wat je overhoudt, een rekenhulp voor pensioensparen en een eigen lab. De Nederlandse cijfers
+    zijn niet veranderd.
+
 - datum: 2026-12-31
   soort: nieuw
   titel: "Scenariolab: begin bij een partijprogramma"
