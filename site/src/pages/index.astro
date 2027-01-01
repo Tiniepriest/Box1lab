@@ -46,7 +46,9 @@ const piek = Math.max(...curve.marginaleDruk);
         <p>
           {actueel.soort === "akkoord"
             ? actueel.aangenomen
-              ? "Wat doet het plan dat de Tweede Kamer aannam met jou, en waar komt het verschil vandaan?"
+              ? actueel.basispad.jaar === params.jaar
+                ? `Wat veranderde er op 1 januari ${params.jaar} voor jou, en waar komt het verschil vandaan?`
+                : "Wat doet het plan dat de Tweede Kamer aannam met jou, en waar komt het verschil vandaan?"
               : "Wat doet het plan van het kabinet met jou, en wat veranderen de routes naar een meerderheid daaraan?"
             : "Wat betekenen de plannen van partijen voor jouw portemonnee?"}
         </p>

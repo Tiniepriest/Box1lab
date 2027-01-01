@@ -11,15 +11,24 @@ import {
   partijWijzigingen,
   simuleer,
   type Basis,
+  type Kalibratie,
   type BelastingPerDeciel,
   type Parameters,
   type Partij,
   type Verkiezing,
   type Wijziging,
 } from "@box1lab/engine";
-import { laadParameters, laadPopulatie, laadVerkiezing, laadVerkiezingen } from "@box1lab/engine/node";
+import {
+  kalibratieJaren,
+  laadKalibratie,
+  laadParameters,
+  laadPopulatie,
+  laadVerkiezing,
+  laadVerkiezingen,
+} from "@box1lab/engine/node";
 import { basis } from "./basis.ts";
-import { JAAR, giniLanden, kalibratie, params } from "./data.ts";
+import { JAAR, giniLanden, kalibratie, params, vorigJaar } from "./data.ts";
+import { pad } from "./pad.ts";
 import { samenvatUitkomst, type UitkomstSamenvatting } from "./samenvatting.ts";
 
 export const PREVIEW = import.meta.env.PUBLIC_VERKIEZINGEN_PREVIEW === "1";
@@ -50,13 +59,34 @@ export interface VerkiezingData {
 }
 
 /**
- * Basispad in een ander jaar dan de site (bijvoorbeeld het Belastingplan van volgend jaar): de regels van dat jaar
- * op de huidige nagebootste bevolking, zolang er voor dat jaar geen eigen kalibratie is (D-063).
+ * Het jaar van de nagebootste bevolking en de kalibratie voor een basispad: die van het eigen jaar als die er is
+ * (de verkiezing van 2025 rekent ook na de jaarovergang met die van 2026, D-125), anders die van de site (het
+ * Belastingplan van volgend jaar, D-063).
  */
+export function bevolkingsjaar(jaar: number): number {
+  return kalibratieJaren().includes(jaar) ? jaar : JAAR;
+}
+
+const bevolkingen = new Map<number, { huishoudens: Basis["populatie"]; kalibratie: Kalibratie }>();
+function bevolking(jaar: number) {
+  const j = bevolkingsjaar(jaar);
+  let b = bevolkingen.get(j);
+  if (!b) {
+    b = {
+      huishoudens: laadPopulatie(j).huishoudens,
+      kalibratie: j === JAAR ? kalibratie : laadKalibratie(j),
+    };
+    bevolkingen.set(j, b);
+  }
+  return b;
+}
+
+/** Basispad in een ander jaar dan de site: de regels van dat jaar, op de bevolking van `bevolkingsjaar`. */
 function basisVoor(jaar: number): { p: Parameters; b: Basis } {
   if (jaar === JAAR) return { p: params, b: basis };
   const p = laadParameters(jaar);
-  return { p, b: maakBasis(p, laadPopulatie(JAAR).huishoudens, kalibratie) };
+  const { huishoudens, kalibratie: k } = bevolking(jaar);
+  return { p, b: maakBasis(p, huishoudens, k) };
 }
 
 export function verkiezingData(id: string): VerkiezingData {
@@ -65,7 +95,8 @@ export function verkiezingData(id: string): VerkiezingData {
   // Beleid dat al vastlag voor de kabinetsperiode: een eigen basis (D-115).
   const eigen = verkiezing.basispad.wijzigingen.length > 0;
   const basisParams = eigen ? basispad : jaarParams;
-  const b = eigen ? maakBasis(basispad, laadPopulatie(JAAR).huishoudens, kalibratie) : jaarBasis;
+  const bev = bevolking(verkiezing.basispad.jaar);
+  const b = eigen ? maakBasis(basispad, bev.huishoudens, bev.kalibratie) : jaarBasis;
   const cijfers = (scenario: Parameters): Macro => {
     const u = simuleer(b, scenario);
     const plek = giniWereldPlek(giniLanden, u.gini, b.gini);
@@ -93,6 +124,22 @@ export function verkiezingData(id: string): VerkiezingData {
   return { verkiezing, params: basisParams, partijen, macro, basispad: zonder };
 }
 
+/**
+ * Het aangenomen plan van dit jaar, nu het geldt (D-125): de pagina laat zien wat er veranderde ten opzichte van
+ * vorig jaar, tot het plan voor volgend jaar er is. Geeft de regels van vorig jaar, of null.
+ */
+export function terugblik(v: Verkiezing): Parameters | null {
+  return v.soort === "akkoord" && v.aangenomen && v.basispad.jaar === JAAR ? vorigJaar : null;
+}
+
+/** De titel van de pagina van een verkiezing of plan, ook voor de deelafbeelding. */
+export function verkiezingTitel(v: Verkiezing): string {
+  if (terugblik(v)) return `Wat veranderde er in ${JAAR} voor jou?`;
+  return v.soort === "akkoord"
+    ? `${v.menu ?? v.naam}: wat betekent het voor jou?`
+    : `${v.naam}: wat betekenen de plannen voor jou?`;
+}
+
 /** Alleen verkiezingen met iets om te laten zien: een test met enkel concepten staat niet op de gewone site (D-115). */
 export const verkiezingIds = laadVerkiezingen().filter((id) => {
   const { verkiezing, partijen } = laadVerkiezing(id, PREVIEW);
@@ -107,6 +154,11 @@ export interface LabVerkiezing {
   jaar: number;
   /** Parameters van het basispad: daartegen rekent het lab als je een partij kiest. */
   params: Parameters;
+  /**
+   * Een andere nagebootste bevolking dan die van de site (het basispad is van een ouder jaar, D-125): het lab laadt
+   * die pas als je een partij uit deze verkiezing kiest. Null: de bevolking van de site.
+   */
+  bevolking: { url: string; kalibratie: Kalibratie } | null;
   partijen: {
     id: string;
     naam: string;
@@ -132,6 +184,13 @@ export const labVerkiezingen: LabVerkiezing[] = verkiezingIds.flatMap((id) => {
       naam: verkiezing.menu ?? verkiezing.naam,
       jaar,
       params: p,
+      bevolking:
+        bevolkingsjaar(jaar) === JAAR
+          ? null
+          : {
+              url: pad(`data/populatie-${bevolkingsjaar(jaar)}.json`),
+              kalibratie: bevolking(jaar).kalibratie,
+            },
       partijen: partijen.map((x) => ({
         id: x.id,
         naam: x.naam,

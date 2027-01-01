@@ -2,7 +2,7 @@ import type { APIRoute, GetStaticPaths } from "astro";
 import { laadVerkiezing } from "@box1lab/engine/node";
 import { params } from "../../lib/data.ts";
 import { maakAfbeelding } from "../../lib/deelafbeelding.ts";
-import { verkiezingIds } from "../../lib/verkiezingen.ts";
+import { terugblik, verkiezingIds, verkiezingTitel } from "../../lib/verkiezingen.ts";
 import { kerncijfers, kernzin } from "../../lib/voorstellen.ts";
 
 /* Deelafbeeldingen per voorstel, per (echte) verkiezing of Belastingplan, en één algemene, gemaakt tijdens de build. */
@@ -27,9 +27,10 @@ export const GET: APIRoute = async ({ params: p }) => {
       })
     : v
       ? await maakAfbeelding({
-          titel: `${v.menu ?? v.naam}: wat betekent het voor jou?`,
-          zin:
-            v.soort === "akkoord"
+          titel: verkiezingTitel(v),
+          zin: terugblik(v)
+            ? `Reken uit wat er op 1 januari ${v.basispad.jaar} veranderde in jouw portemonnee.`
+            : v.soort === "akkoord"
               ? v.aangenomen
                 ? "Reken uit wat het aangenomen plan met jouw portemonnee doet."
                 : "Reken uit wat het plan van het kabinet en de routes naar een meerderheid met jouw portemonnee doen."

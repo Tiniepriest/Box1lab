@@ -1,5 +1,5 @@
 # Voorbeeldhuishoudens, getoond in het scenariolab ("Wat betekent het voor deze huishoudens?"). Ingedeeld naar
-# soort huishouden, niet naar inkomenspercentiel (D-094). Modaal: € 48.000, zie de bron bij "loon" in de parameters.
+# soort huishouden, niet naar inkomenspercentiel (D-094). Modaal: € 50.000 (2027), zie de bron bij "loon" in de parameters.
 # Bedragen per jaar, huur per maand. "soort2: null" betekent geen partner.
 # Soorten inkomen: werk, uitkering, aow, geen. Werkenden zijn werknemers met de standaard pensioenpremie.
 # Bij bijstand volgt het bedrag uit de bijstandsnorm; inkomen1/inkomen2 tellen dan niet.
@@ -135,7 +135,7 @@ huishoudens:
     omschrijving: "Modaal (CPB), huur € 1.100 p/m"
     invoer:
       {
-        inkomen1: 48000,
+        inkomen1: 50000,
         soort1: werk,
         soort2: null,
         inkomen2: 0,
@@ -150,7 +150,7 @@ huishoudens:
     omschrijving: "Partner zonder inkomen, 2 kinderen, huur € 950 p/m"
     invoer:
       {
-        inkomen1: 48000,
+        inkomen1: 50000,
         soort1: werk,
         soort2: geen,
         inkomen2: 0,
@@ -165,7 +165,7 @@ huishoudens:
     omschrijving: "2 kinderen, koophuis"
     invoer:
       {
-        inkomen1: 48000,
+        inkomen1: 50000,
         soort1: werk,
         soort2: werk,
         inkomen2: 22000,

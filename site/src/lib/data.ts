@@ -17,7 +17,7 @@ import {
   parameterJaren,
 } from "@box1lab/engine/node";
 
-export const JAAR = 2026;
+export const JAAR = 2027;
 export const params = laadParameters(JAAR);
 export const presets = laadPresets(params);
 export const voorbeelden = laadVoorbeelden();
@@ -36,6 +36,8 @@ export const andereVerkiezingen = laadVerkiezingen()
   .map((id) => laadVerkiezing(id, import.meta.env.PUBLIC_VERKIEZINGEN_PREVIEW === "1"))
   .filter(({ verkiezing: v, partijen }) => !v.fictief && v.id !== actueel?.id && partijen.length > 0)
   .map(({ verkiezing }) => verkiezing);
+/** Parameters van vorig jaar, als die er zijn: voor "Wat veranderde er?" op de pagina van het plan van dit jaar. */
+export const vorigJaar = parameterJaren().includes(JAAR - 1) ? laadParameters(JAAR - 1) : null;
 /** Parameters van volgend jaar, als die er al zijn (vaak eerst voorlopig): voor "Wat verandert er?". */
 export const volgendJaar = parameterJaren().includes(JAAR + 1) ? laadParameters(JAAR + 1) : null;
 /** Het nieuwste jaar met regels voor box 3 op werkelijk rendement: een eigen tabblad (fase 41). */
