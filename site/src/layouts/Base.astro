@@ -4,6 +4,7 @@ import "@fontsource/inter/500.css";
 import "@fontsource/inter/600.css";
 import "@fontsource/inter/700.css";
 import "../styles/global.css";
+import "../styles/kader.css";
 import {
   MODEL_VERSIE,
   actueel,
@@ -14,7 +15,7 @@ import {
   pad,
 } from "../lib/data.ts";
 import { SLEUTEL } from "../lib/opslag.ts";
-import { REPO, meldFoutUrl } from "../lib/project.ts";
+import { OPENTAXLAB, REPO, meldFoutUrl } from "../lib/project.ts";
 
 interface Props {
   title: string;
@@ -235,6 +236,15 @@ const bijmenu = [
             Meld een fout
           </a>
         </p>
+        <nav class="landen" aria-label="Land">
+          <span aria-hidden="true">Land</span>
+          <a href={pad("")} aria-current="true">
+            Nederland
+          </a>
+          <a href={OPENTAXLAB} hreflang="fr" lang="fr">
+            France
+          </a>
+        </nav>
       </div>
     </footer>
     <script>
@@ -242,214 +252,3 @@ const bijmenu = [
     </script>
   </body>
 </html>
-
-<style>
-  .wrap {
-    max-width: 1080px;
-    margin: 0 auto;
-    padding-inline: 16px;
-  }
-  .wrap.breed {
-    max-width: 1320px;
-  }
-  .skip {
-    position: absolute;
-    left: -9999px;
-  }
-  .skip:focus {
-    left: 16px;
-    top: 8px;
-    background: var(--panel);
-    padding: 8px 12px;
-    z-index: 10;
-  }
-  /* De lichtblauwe kopbalk met het menu (D-111). */
-  .site-header {
-    background: var(--lint);
-    padding-bottom: 8px;
-  }
-  .kop {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px 20px;
-    padding-block: 10px 4px;
-    max-width: 1320px;
-  }
-  .logo {
-    margin-right: auto;
-    font-family: var(--f-display);
-    font-weight: 700;
-    font-size: 26px;
-    letter-spacing: -0.01em;
-    color: var(--lint-tekst);
-    text-decoration: none;
-  }
-  .bij ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .bij-lijst {
-    display: flex;
-    gap: 4px 16px;
-  }
-  .bij a {
-    color: var(--lint-zacht);
-    text-decoration: none;
-    font-size: 14px;
-    padding: 6px 0;
-    display: inline-block;
-  }
-  .bij a:hover,
-  .bij a[aria-current] {
-    color: var(--lint-tekst);
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
-  .bij-uitklap {
-    display: none;
-    position: relative;
-  }
-  .thema {
-    display: grid;
-    place-items: center;
-    width: 36px;
-    height: 36px;
-    padding: 0;
-    border: 1px solid color-mix(in srgb, var(--lint-tekst) 35%, transparent);
-    border-radius: var(--radius);
-    background: none;
-    color: var(--lint-tekst);
-    cursor: pointer;
-  }
-  .thema:hover {
-    border-color: var(--lint-tekst);
-  }
-  /* Het icoon toont waar je naartoe gaat: een maan in licht, een zon in donker. */
-  .thema .zon,
-  .thema[aria-pressed="true"] .maan {
-    display: none;
-  }
-  .thema[aria-pressed="true"] .zon {
-    display: block;
-  }
-  .bij-uitklap summary {
-    list-style: none;
-    cursor: pointer;
-    font-size: 14px;
-    color: var(--lint-tekst);
-    border: 1px solid color-mix(in srgb, var(--lint-tekst) 35%, transparent);
-    border-radius: var(--radius);
-    padding: 4px 10px;
-  }
-  .bij-uitklap summary::-webkit-details-marker {
-    display: none;
-  }
-  .bij-uitklap ul {
-    position: absolute;
-    right: 0;
-    top: calc(100% + 4px);
-    z-index: 20;
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 4px 14px;
-    min-width: 160px;
-    box-shadow: 0 6px 18px rgb(0 0 0 / 12%);
-  }
-  .bij-uitklap li a {
-    display: block;
-    padding: 8px 0;
-    font-size: 15px;
-    color: var(--fg);
-  }
-  .tabbladen {
-    max-width: 1320px;
-  }
-  .tabbladen ul {
-    list-style: none;
-    display: flex;
-    gap: 4px;
-    margin: 0;
-    padding: 0;
-  }
-  .tabbladen a {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    height: 100%;
-    padding: 8px 16px;
-    border-radius: var(--radius);
-    color: var(--lint-tekst);
-    font-weight: 500;
-    font-size: 16px;
-    text-decoration: none;
-  }
-  .tabbladen a:hover {
-    background: color-mix(in srgb, var(--lint-tekst) 10%, transparent);
-  }
-  /* Het actieve tabblad is een gevuld blokje. */
-  .tabbladen a[aria-current] {
-    background: var(--accent);
-    color: var(--panel);
-  }
-  .vink {
-    display: none;
-    font-size: 12px;
-    line-height: 1;
-    color: var(--panel);
-    background: var(--accent);
-    border-radius: 999px;
-    padding: 3px 5px;
-  }
-  :global(html[data-situatie="ja"]) .vink {
-    display: inline-block;
-  }
-  .tabbladen a[aria-current] .vink {
-    color: var(--accent);
-    background: var(--panel);
-  }
-  @media (max-width: 640px) {
-    .bij-lijst {
-      display: none;
-    }
-    .bij-uitklap {
-      display: block;
-    }
-    .tabbladen ul {
-      display: grid;
-      grid-auto-columns: minmax(0, 1fr);
-      grid-auto-flow: column;
-      gap: 2px;
-    }
-    /* Meer dan vier tabbladen passen niet naast elkaar: drie per rij (D-115). */
-    .tabbladen.veel ul {
-      grid-auto-flow: row;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-    .tabbladen a {
-      font-size: 14px;
-      line-height: 1.25;
-      text-align: center;
-      padding: 8px 4px;
-    }
-  }
-  main {
-    padding-block: 28px 56px;
-    min-height: 60vh;
-  }
-  .site-footer {
-    border-top: 1px solid var(--line);
-    color: var(--muted);
-    font-size: 13px;
-  }
-  .site-footer p {
-    margin: 6px 0;
-  }
-  .site-footer .wrap {
-    padding-block: 18px;
-    max-width: 1320px;
-  }
-</style>
