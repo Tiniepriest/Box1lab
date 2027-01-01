@@ -1508,3 +1508,13 @@ Fase 57 van de jaarovergang (zie D-122), met de keuzes van de eigenaar van 1 jan
 - **Golden**: nieuw `engine-2027.json`; de test controleert 2026 en 2027. Huidig 2027: armoede 3,98%, Gini 0,217.
 - **Gini per land**: `npm run gini:landen -- 2015` (ongeveer tien jaar). Er vallen twee landen af met alleen een cijfer uit 2014 (Timor-Leste, Soedan); Nederland blijft 25,7 (2021).
 - Geen wijziging in de rekenregels, dus `MODEL_VERSIE` blijft 0.12.0.
+
+### D-126 Landkeuze en één gedeelde stijl met OpenTaxLab
+
+Besluit van de eigenaar (1 januari 2027): de Franse versie heet OpenTaxLab en staat in een eigen repo (`Tiniepriest/opentaxlab`) met een eigen adres. Onderaan elke pagina kiest de bezoeker een land. De stijl van beide sites komt uit één versie. Uitwerking:
+
+- **Bron van de stijl:** `site/src/styles/` in deze repo: `tokens.css` (kleuren, lettertype, randen), `global.css` (bouwstenen) en `kader.css` (kopbalk, tabbladen, voet; stond in `Base.astro`).
+- **Verspreiding:** de build maakt daar `/stijl.css` van (`site/src/pages/stijl.css.ts`). OpenTaxLab laadt dat bestand in de browser. Beide sites staan op tiniepriest.github.io, dus er gaat geen verzoek naar een andere site. Een wijziging geldt na de deploy van Box1lab voor allebei, zonder iets te doen in de andere repo. Bezoekers kunnen door de cache zo'n tien minuten de oude stijl zien.
+- **Afgevallen:** een kopie (loopt uiteen), een gedeeld pakket (vraagt elke keer een update) en een geplande build (GitHub zet die uit na 60 dagen zonder activiteit).
+- **Let op:** een klasse hernoemen of weghalen raakt ook OpenTaxLab. De browsercontrole bewaakt het adres en de belangrijkste klassen. Een nieuw lettertype moet ook in OpenTaxLab worden toegevoegd; het lettertypebestand zelf wordt niet gedeeld.
+- **Geen zichtbaar verschil op Box1lab:** de schermafdrukken van voor en na de verplaatsing zijn vergeleken.

@@ -36,6 +36,7 @@ Nieuwe tarieven en nieuwe regelingen moeten makkelijk toe te voegen zijn.
 ## Conventies
 
 - Code en identifiers mogen Engels of Nederlands zijn; domeintermen in het Nederlands (`zorgtoeslag`, `heffingskorting`, `drempelinkomen`). UI-tekst altijd Nederlands, B1-niveau.
+- De stijl in `site/src/styles/` geldt ook voor OpenTaxLab, via `/stijl.css` (D-126). Gedeelde opmaak hoort daar, niet in een component; controleer na een wijziging ook die site.
 - De engine is puur: geen DOM, geen UI, geen I/O. De UI bevat nooit eigen rekenregels.
 - `prototype/` en `HANDOFF.md` niet aanpassen.
 - Verzin nooit bedragen of bronnen. Geen officiële bron gevonden: `TODO: bron nodig` en noemen in `PROGRESS.md`.

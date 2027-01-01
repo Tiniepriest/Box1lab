@@ -110,6 +110,24 @@ try {
     "landkeuze: onderaan staat de link naar OpenTaxLab",
   );
   {
+    // OpenTaxLab laadt dit bestand (D-126): adres en klassen mogen niet zomaar verdwijnen.
+    const r = await pg.request.get(`${BASIS}/stijl.css`);
+    const css = await r.text();
+    const weg = [
+      ".site-header",
+      ".tabbladen",
+      ".bij",
+      ".thema",
+      ".site-footer",
+      ".landen",
+      ".kaart",
+      ".kerngetal",
+    ]
+      .concat([".notitie", ".waarschuwing", ".visueel-verborgen", "table.data", "--accent", "--lint"])
+      .filter((x) => !css.includes(x));
+    controleer(r.ok() && weg.length === 0, `gedeelde stijl: stijl.css is compleet ${weg.join(", ")}`);
+  }
+  {
     // Licht of donker: de knop wisselt, en de keuze blijft na herladen (in een eigen context, zodat de
     // andere controles de kleur van het apparaat houden).
     const tc = await browser.newContext({ viewport: { width: 390, height: 844 }, colorScheme: "light" });
