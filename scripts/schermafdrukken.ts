@@ -133,7 +133,7 @@ try {
   const tabs = await tabblad.allTextContents();
   controleer(
     tabs.length === 5 &&
-      /Belastingplan 2027/.test(tabs[1] ?? "") &&
+      /Wat veranderde er in 2027/.test(tabs[1] ?? "") &&
       /Verkiezingen 2025/.test(tabs[2] ?? "") &&
       /Box 3 in 2029/.test(tabs[4] ?? ""),
     `menu: vijf tabbladen (${tabs.map((t) => t.replace(/\s+/g, " ").trim()).join(" | ")})`,
@@ -262,6 +262,11 @@ try {
     "lab: voorbeeldhuishoudens met een naam, geen P10; geen vergelijk-blok (D-094)",
   );
   // Partijprogramma's in het lab: tegen het basispad, met een knop voor het huidige jaar (fase 53, D-121).
+  const geladen: string[] = [];
+  const luister = (v: { url(): string }) => {
+    if (v.url().includes("populatie")) geladen.push(v.url());
+  };
+  pg.on("request", luister);
   const keuze = pg.locator(".paneel-inhoud details.partijkeuze").first();
   await keuze.locator("summary").click();
   await keuze.getByRole("button", { name: "D66", exact: true }).click();
@@ -279,6 +284,11 @@ try {
       /programma van D66 gaat/.test(metJaar) &&
       (await pg.getByRole("button", { name: "Vergelijk met het basispad" }).isVisible()),
     "lab: partijprogramma tegen het basispad, met een knop voor het huidige jaar (fase 53)",
+  );
+  pg.off("request", luister);
+  controleer(
+    geladen.length === 1 && /populatie-2026\.json$/.test(geladen[0]!),
+    `lab: een partij uit 2025 laadt de bevolking van 2026 erbij (D-125; ${geladen.map((u) => u.split("/").pop()).join(", ")})`,
   );
   await pg.getByRole("button", { name: "Terug naar huidig" }).click();
   await pg.goto(`${BASIS}/uitleg/armoedeval`, { waitUntil: "networkidle" });
@@ -314,9 +324,9 @@ try {
   );
   await pg.goto(`${BASIS}/verkiezingen/belastingplan-2027`, { waitUntil: "networkidle" });
   controleer(
-    (await pg.locator("h1").textContent()) === "Belastingplan 2027: wat betekent het voor jou?" &&
+    (await pg.locator("h1").textContent()) === "Wat veranderde er in 2027 voor jou?" &&
       (await pg.getByRole("button", { name: "Deel deze pagina" }).isVisible()),
-    "belastingplan 2027: titel zoals mensen zoeken, met deelknop",
+    "wat veranderde er in 2027: titel zoals mensen zoeken, met deelknop (D-125)",
   );
   const deelplaatje = (await pg.locator('meta[property="og:image"]').getAttribute("content")) ?? "";
   const plaatje = await fetch(deelplaatje.replace(/^https:\/\/[^/]+\/Box1lab/, BASIS));
@@ -331,7 +341,9 @@ try {
   const paginaTekst = (await pg.textContent("body")) ?? "";
   controleer(
     routes === 0 &&
-      /Aangenomen door de Tweede Kamer en op 15 december 2026 door de Eerste Kamer/.test(paginaTekst) &&
+      /Sinds 1 januari 2027 gelden de regels van het Belastingplan 2027, dat de Tweede Kamer aannam en op 15 december 2026 de Eerste Kamer/.test(
+        paginaTekst,
+      ) &&
       !/Stap 2|Niet onafhankelijk gecontroleerd|Er zijn nog geen routes/.test(paginaTekst),
     `belastingplan 2027: aangenomen plan, ${routes} routes, geen stap 2`,
   );
@@ -346,7 +358,7 @@ try {
   );
   const regelTabel = (await pg.locator(".regelwijzigingen").textContent()) ?? "";
   controleer(
-    /Wat verandert er in de regels van 2026 naar 2027\?/.test(regelTabel) &&
+    /Wat veranderde er in de regels van 2026 naar 2027\?/.test(regelTabel) &&
       /Tarief eerste schijf/.test(regelTabel) &&
       /Heffingsvrij vermogen per persoon/.test(regelTabel) &&
       (await pg.locator(".box3later").count()) === 0,
@@ -389,10 +401,10 @@ try {
   await pg.waitForTimeout(500);
   const plan = (await pg.locator(".jaar").textContent()) ?? "";
   controleer(
-    /Wat doet het plan met jou\?/.test(plan) &&
+    /Wat veranderde er voor jou\?/.test(plan) &&
       /Voorlopig/.test(plan) &&
       /Waar komt het verschil vandaan/.test(plan),
-    "belastingplan 2027: wat het plan met jou doet (voorlopig), per onderdeel",
+    "wat veranderde er in 2027: 2026 naast 2027 voor jou (voorlopig), per onderdeel",
   );
   const kolom = pg.locator("section.situatie");
   const routeBedragen = async () => [(await pg.locator(".jaar").textContent()) ?? ""];
@@ -439,23 +451,22 @@ try {
   await pg.getByRole("button", { name: "Per maand" }).click();
   controleer(
     /modaal inkomen/.test((await pg.locator(".voorbeeld").textContent()) ?? "") &&
-      (await pg.locator("#bedrag-0").inputValue()) === "3704",
+      (await pg.locator("#bedrag-0").inputValue()) === "3858",
     "calculator: het voorbeeld is een modaal inkomen, en dat staat erbij",
   );
   const strook = ((await pg.locator(".loonstrook").textContent()) ?? "").replace(/\s+/g, " ");
   controleer(
-    /Elke maand op je rekening ?Loon ?bruto € 3\.704 ?€ [\d.]+/.test(strook) &&
+    /Elke maand op je rekening ?Loon ?bruto € 3\.858 ?€ [\d.]+/.test(strook) &&
       /Eén keer per jaar ?Vakantiegeld ?bruto € [\d.]+ ?€ [\d.]+/.test(strook),
     "calculator: netto maandloon elke maand, vakantiegeld één keer per jaar",
   );
   controleer(bevolking.length === 0, "calculator: plek in de inkomensverdeling zonder de bevolking te laden");
   const volgende = ((await pg.locator(".volgende").textContent()) ?? "").replace(/\s+/g, " ");
   controleer(
-    /In 2027 houd je volgens het aangenomen plan/.test(volgende) &&
-      /Waar komt het verschil vandaan\?/.test(volgende) &&
-      /voorlopig/.test(volgende) &&
+    /Wat veranderde er in 2027/.test(volgende) &&
+      /Wat veranderde er voor jou ten opzichte van 2026/.test(volgende) &&
       /Scenariolab/.test(volgende),
-    "calculator: volgende stap naar Belastingplan 2027 (met de kern) en het Scenariolab",
+    "calculator: volgende stap naar Wat veranderde er in 2027 en het Scenariolab",
   );
   controleer(
     (await pg.locator(".jaar").count()) === 0,
@@ -612,7 +623,7 @@ try {
     "formulier: wissen haalt de situatie weg, ook van het apparaat",
   );
   controleer(
-    (await pg.locator("#bedrag-0").inputValue()) === "3704" && (await pg.locator(".voorbeeld").isVisible()),
+    (await pg.locator("#bedrag-0").inputValue()) === "3858" && (await pg.locator(".voorbeeld").isVisible()),
     "formulier: na wissen staat het voorbeeld er weer",
   );
   await ctx.close();

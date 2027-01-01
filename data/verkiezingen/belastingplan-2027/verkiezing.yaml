@@ -4,8 +4,9 @@
 # 2026 ongewijzigd aan (D-107).
 id: belastingplan-2027
 naam: "Belastingplan 2027"
-# Naam van het tabblad in het menu.
-menu: "Belastingplan 2027"
+# Naam van het tabblad in het menu. Sinds 1 januari 2027 geldt het plan: de pagina vergelijkt 2026 met 2027, tot
+# het Belastingplan 2028 er is (D-125).
+menu: "Wat veranderde er in 2027"
 soort: akkoord
 # Laatste stemming: de Eerste Kamer (de Tweede Kamer stemde op 12 november 2026).
 datum: 2026-12-15

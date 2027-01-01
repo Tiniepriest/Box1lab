@@ -5,7 +5,8 @@
    * De belangrijkste regels van dit jaar en volgend jaar naast elkaar (fase 41): wat verandert er, los van jouw
    * situatie? Wat het voor jou betekent, staat in de vergelijking erboven.
    */
-  let { wijzigingen }: { wijzigingen: RegelWijzigingen } = $props();
+  // `terug`: het nieuwe jaar is al begonnen (D-125), dus "veranderde".
+  let { wijzigingen, terug = false }: { wijzigingen: RegelWijzigingen; terug?: boolean } = $props();
   const { jaarNu, jaarStraks, groepen } = $derived(wijzigingen);
   const geraamd = $derived(groepen.some((g) => g.rijen.some((r) => r.geraamd)));
   // Pijl: welk jaar hoger is. Kleur: gunstig (groen) of ongunstig (rood) voor je inkomen, zoals overal (D-110).
@@ -15,7 +16,9 @@
 </script>
 
 <section class="kaart regelwijzigingen" aria-labelledby="titel-regels">
-  <h2 id="titel-regels">Wat verandert er in de regels van {jaarNu} naar {jaarStraks}?</h2>
+  <h2 id="titel-regels">
+    Wat {terug ? "veranderde" : "verandert"} er in de regels van {jaarNu} naar {jaarStraks}?
+  </h2>
   <p class="notitie">Voor iedereen hetzelfde. Wat het voor jou betekent, staat hierboven.</p>
   <p class="legenda notitie">
     <span><span class="pijl">▲</span> hoger in {jaarStraks}</span>

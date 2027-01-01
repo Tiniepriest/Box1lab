@@ -8,7 +8,7 @@ import { writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { berekenGolden } from "../packages/engine/test/golden/bereken.ts";
 
-const jaar = Number(process.argv[2] ?? 2026);
+const jaar = Number(process.argv[2] ?? 2027);
 const golden = berekenGolden(jaar);
 const pad = fileURLToPath(new URL(`../packages/engine/test/golden/engine-${jaar}.json`, import.meta.url));
 writeFileSync(pad, JSON.stringify(golden, null, 1) + "\n");

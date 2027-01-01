@@ -56,10 +56,28 @@ function vraag<T>(bericht: Record<string, unknown>): Promise<T> {
 /** De basis "nu" is het huidige jaar; een andere sleutel is het basispad van een verkiezing (fase 53, D-121). */
 export const NU = "nu";
 
-/** Bouwt (één keer per sleutel) een basis om tegen te rekenen, en geeft de samenvatting. */
-export async function kiesBasis(sleutel: string, params: Parameters): Promise<BasisSamenvatting> {
+/** Een andere nagebootste bevolking dan die van de site, met haar kalibratie (D-125). */
+export interface Bevolking {
+  url: string;
+  kalibratie: Kalibratie;
+}
+
+/**
+ * Bouwt (één keer per sleutel) een basis om tegen te rekenen, en geeft de samenvatting. Met `bevolking` op die
+ * bevolking (de rekenwerker laadt die dan eerst), anders op die van de site.
+ */
+export async function kiesBasis(
+  sleutel: string,
+  params: Parameters,
+  bevolking: Bevolking | null = null,
+): Promise<BasisSamenvatting> {
   await klaar;
-  return vraag<BasisSamenvatting>({ soort: "basis", sleutel, params: kopie(params) });
+  return vraag<BasisSamenvatting>({
+    soort: "basis",
+    sleutel,
+    params: kopie(params),
+    ...(bevolking ? { url: bevolking.url, kalibratie: kopie(bevolking.kalibratie) } : {}),
+  });
 }
 
 let laatsteSimulatie = 0;
