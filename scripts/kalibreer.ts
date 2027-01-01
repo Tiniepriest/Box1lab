@@ -4,9 +4,10 @@
  * Invoer:  data/parameters/<jaar>.yaml, data/kalibratie/<jaar>.yaml, data/populatie/spec-<jaar>.yaml
  * Uitvoer: data/populatie/<jaar>.json en docs/kalibratie-<jaar>.md (rapport: model tegen doel per marge)
  *
- * Gebruik: npm run kalibreer [-- jaar]
- *         npm run kalibreer -- --controle   (CI: controleert of data/populatie/<jaar>.json actueel is)
+ * Gebruik: npm run kalibreer [-- jaar]          (zonder jaar: het nieuwste jaar met kalibratiedoelen)
+ *         npm run kalibreer -- --controle       (CI: controleert voor elk jaar of data/populatie/<jaar>.json actueel is)
  */
+import { spawnSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -19,7 +20,7 @@ import {
   type PopulatieHuishouden,
   type Resultaat,
 } from "@box1lab/engine";
-import { DATA_MAP, laadKalibratie, laadParameters } from "@box1lab/engine/node";
+import { DATA_MAP, kalibratieJaren, laadKalibratie, laadParameters } from "@box1lab/engine/node";
 import { TYPES, genereerPopulatie } from "./populatie/genereer.ts";
 import { herweeg, type Afwijking, type Restrictie } from "./populatie/herweeg.ts";
 import { kenPensioenpremieToe, leeftijdsgroep, pensioenCijfers, tienGroepen } from "./populatie/pensioen.ts";
@@ -28,7 +29,24 @@ import { kenVermogenToe } from "./populatie/vermogen.ts";
 
 const argumenten = process.argv.slice(2);
 const controleModus = argumenten.includes("--controle");
-const jaar = Number(argumenten.find((a) => /^\d{4}$/.test(a)) ?? 2026);
+const gegevenJaar = argumenten.find((a) => /^\d{4}$/.test(a));
+// De controle zonder jaar (CI) loopt alle jaren met kalibratiedoelen langs: een verkiezing kan de bevolking van
+// een eerder jaar gebruiken (D-122).
+if (controleModus && !gegevenJaar) {
+  for (const j of kalibratieJaren()) {
+    const r = spawnSync(
+      process.execPath,
+      [...process.execArgv, fileURLToPath(import.meta.url), "--controle", String(j)],
+      {
+        stdio: "inherit",
+      },
+    );
+    if (r.status !== 0) process.exit(r.status ?? 1);
+  }
+  process.exit(0);
+}
+// Zonder jaar: het nieuwste jaar met kalibratiedoelen.
+const jaar = Number(gegevenJaar ?? kalibratieJaren().at(-1));
 const params = laadParameters(jaar);
 const kal = laadKalibratie(jaar);
 const specPad = `populatie/spec-${jaar}.yaml`;
@@ -61,14 +79,21 @@ const cbsLeeftijd = (van: number, tot: number) =>
     .reduce((s, g) => s + TYPES.reduce((t, ty) => t + g[ty], 0), 0);
 const woningTotaal = kal.woningen.koop + kal.woningen.corporatie + kal.woningen.particulier;
 const t = kal.toeslagen;
-const grenzen = kal.inkomen.besteedbaarPercentielen.map((g) => g * kal.indexatie.factor);
+/** Groei van de inkomens van een CBS-jaar naar het modeljaar (D-122). */
+const indexatie = (vanafJaar: number): number => {
+  const f = kal.indexatie.factoren.find((x) => x.vanafJaar === vanafJaar);
+  if (!f)
+    throw new Error(`data/kalibratie/${jaar}.yaml: indexatie.factoren mist een factor vanaf ${vanafJaar}.`);
+  return f.factor;
+};
+const grenzen = kal.inkomen.besteedbaarPercentielen.map((g) => g * indexatie(kal.inkomen.jaar));
 
 // CBS telt in het besteedbaar inkomen ook het voordeel van wonen in een eigen woning (huurwaarde) mee, minus de
 // betaalde hypotheekrente, en trekt de premie voor de basisverzekering af. Het model trekt die premie niet af (D-093).
 // Om de decielgrenzen te kunnen vergelijken, rekent de kalibratie met het CBS-begrip.
 // De huurwaarde is evenredig aan de WOZ-waarde; het totaal komt van CBS (geïndexeerd naar ${jaar}).
 const ib = kal.inkomensbestanddelen;
-const huurwaardeDoel = ib.inkomenEigenWoningMln * 1e6 * kal.indexatie.factor;
+const huurwaardeDoel = ib.inkomenEigenWoningMln * 1e6 * indexatie(ib.jaar);
 const huurwaardeFactor = huurwaardeDoel / pop.reduce((s, x, i) => s + start[i]! * x.woz, 0);
 const huurwaarde = pop.map((x) => huurwaardeFactor * x.woz);
 const besteedbaarCbs = (r: Resultaat, i: number) =>
@@ -80,10 +105,10 @@ const top = kal.topinkomens;
 if (top.jaar !== kal.inkomen.jaar) throw new Error("topinkomens en inkomen moeten hetzelfde CBS-jaar hebben");
 const cbsPersoonsinkomens = (x: PopulatieHuishouden): number[] =>
   x.leden.map((l) => {
-    const loon = l.inkomen / kal.indexatie.factor;
+    const loon = l.inkomen / indexatie(top.jaar);
     if (l.soort !== "werk" || l.ondernemer) return loon;
     const w = top.werkgeverslasten;
-    const premie = typeof l.pensioenpremie === "number" ? l.pensioenpremie / kal.indexatie.factor : 0;
+    const premie = typeof l.pensioenpremie === "number" ? l.pensioenpremie / indexatie(top.jaar) : 0;
     return (
       loon +
       (w.socialePremies / 100) * Math.min(loon, w.maximumPremieInkomen) +
@@ -175,7 +200,7 @@ const maakRestricties = (): Restrictie[] => [
   {
     naam: "winst van zelfstandig ondernemers",
     waarden: pop.map((x) => x.leden.reduce((s, l) => s + (l.ondernemer ? l.inkomen : 0), 0)),
-    doel: ib.inkomenZelfstandigOndernemerMln * 1e6 * kal.indexatie.factor,
+    doel: ib.inkomenZelfstandigOndernemerMln * 1e6 * indexatie(ib.jaar),
   },
   // Het vermogen in box 3 (D-073): na het toekennen schuiven de gewichten nog, en de grote vermogens tellen zwaar.
   ...(pop.some((x) => x.box3)
@@ -346,12 +371,12 @@ const rij = (a: Afwijking, v: Afwijking) => {
 const bt = basis.totalen;
 const controle = kal.controle.loonEnInkomensheffingMld - kal.controle.box3Mld;
 const cbsBelasting =
-  ((ib.belastingOpInkomenMln + ib.premiesVolksverzekeringenMln) / 1e3) * kal.indexatie.factor;
+  ((ib.belastingOpInkomenMln + ib.premiesVolksverzekeringenMln) / 1e3) * indexatie(ib.jaar);
 const gewogenSom = (f: (x: PopulatieHuishouden, i: number) => number) =>
   herwogen.reduce((s, x, i) => s + x.gewicht * f(x, i), 0) / 1e9;
 const modelPensioenpremie = gewogenSom((_, i) => basis.resultaten[i]!.pensioenpremie);
 const modelWinst = gewogenSom((x) => x.leden.reduce((s, l) => s + (l.ondernemer ? l.inkomen : 0), 0));
-const cbsPensioenpremie = (ib.pensioenpremieWerknemerMln / 1e3) * kal.indexatie.factor;
+const cbsPensioenpremie = (ib.pensioenpremieWerknemerMln / 1e3) * indexatie(ib.jaar);
 const groepNa = tienGroepen(
   basis.resultaten.map((r, i) => besteedbaarCbs(r, i) / r.equivalentie),
   herwogen.map((x) => x.gewicht),
@@ -378,7 +403,7 @@ const pensioenLeeftijd = pp.perLeeftijd
     return `${naam}: model ${nl(m.aandeel, 0)}%, CBS ${nl((c.huishoudensMetPremie / c.huishoudensMetLoon) * 100, 0)}%`;
   })
   .join("; ");
-const cbsWinst = (ib.inkomenZelfstandigOndernemerMln / 1e3) * kal.indexatie.factor;
+const cbsWinst = (ib.inkomenZelfstandigOndernemerMln / 1e3) * indexatie(ib.jaar);
 const topRijen = top.klassen.map((k) => {
   let n = 0;
   let som = 0;
@@ -442,7 +467,7 @@ De effecten van scenario's worden per post omgerekend naar de begrote totalen. N
 
 ## Decielgrenzen besteedbaar huishoudinkomen
 
-CBS ${kal.inkomen.jaar}, geïndexeerd naar ${jaar} met factor ${nl(kal.indexatie.factor, 4)} (eis: binnen 5%).
+CBS ${kal.inkomen.jaar}, geïndexeerd naar ${jaar} met factor ${nl(indexatie(kal.inkomen.jaar), 4)} (eis: binnen 5%).
 
 | Percentiel | CBS (geïndexeerd) | Model | Verschil |
 |---|---|---|---|
@@ -489,7 +514,7 @@ Vermogen in box 3 op 1 januari ${vk.jaar} volgens CBS, toegekend naar 10%-groep 
 |---|---|---|
 ${vermogenRijen.join("\n")}
 
-- Belasting box 3 in het model: € ${nl(bt.box3, 1)} mld, betaald door ${nl(box3Betalers)} huishoudens. Ter vergelijking: de raming voor ${jaar} is € ${nl(kal.controle.box3Mld, 1)} mld (zie de bron bij de controle). Het model kent de tegenbewijsregeling niet en heeft geen box 3-vermogen van mensen buiten particuliere huishoudens.
+- Belasting box 3 in het model: € ${nl(bt.box3, 1)} mld, betaald door ${nl(box3Betalers)} huishoudens. Ter vergelijking: de raming is € ${nl(kal.controle.box3Mld, 1)} mld (zie de bron bij de controle, ook voor het jaar). Het model kent de tegenbewijsregeling niet en heeft geen box 3-vermogen van mensen buiten particuliere huishoudens.
 
 ## Uitkomsten huidig beleid
 

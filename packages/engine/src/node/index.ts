@@ -50,6 +50,15 @@ export function parameterJaren(): number[] {
     .sort((a, b) => a - b);
 }
 
+/** De jaren waarvoor kalibratiedoelen bestaan (en dus een nagebootste bevolking), oplopend. */
+export function kalibratieJaren(): number[] {
+  return readdirSync(join(DATA_MAP, "kalibratie"))
+    .map((f) => /^(\d{4})\.yaml$/.exec(f)?.[1])
+    .filter((j): j is string => !!j)
+    .map(Number)
+    .sort((a, b) => a - b);
+}
+
 export function laadParameters(jaar: number): Parameters {
   return valideerParameters(lees(`parameters/${jaar}.yaml`), `data/parameters/${jaar}.yaml`);
 }
