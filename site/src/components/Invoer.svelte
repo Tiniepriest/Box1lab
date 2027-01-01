@@ -488,6 +488,12 @@
                             werkgever meer mee, dan betaal jij minder.
                           </p>
                         {/if}
+                        {#if regeling.bron.includes("Raming:")}
+                          <p class="notitie">
+                            Nog niet alle bedragen van deze regeling voor {params.jaar} zijn bekend. We rekenen
+                            voorlopig met een raming.
+                          </p>
+                        {/if}
                       {/if}
                     {/if}
                   {/if}
