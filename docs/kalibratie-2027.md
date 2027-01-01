@@ -6,7 +6,7 @@ Gegenereerd door `npm run kalibreer` op 2027-01-01 (model 0.12.0). Niet met de h
 
 - 4.430 synthetische huishoudens, samen 8.426.290 echte huishoudens (17,37 mln personen).
 - Herweging **geconvergeerd** na 5 iteraties. Grootste afwijking na herweging: +0,0%.
-- Gewichtsfactoren (nieuw ÷ start): mediaan 0,91, 5% laagste onder 0,32, 5% hoogste boven 2,20 (grenzen 0.2–5).
+- Gewichtsfactoren (nieuw ÷ start): mediaan 0,91, 5% laagste onder 0,32, 5% hoogste boven 2,21 (grenzen 0.2–5).
 
 ## Marges: doel, vóór en na herweging
 
@@ -22,30 +22,30 @@ Gegenereerd door `npm run kalibreer` op 2027-01-01 (model 0.12.0). Niet met de h
 | huishoudens: eenouder3                                | 62.240       | 62.663 (+0,7%)        | 62.240 (+0,0%)       |
 | huishoudens: referentiepersoon jonger dan 35          | 1.658.887    | 1.658.317 (−0,0%)     | 1.658.887 (+0,0%)    |
 | huishoudens: referentiepersoon 35–54                  | 2.666.866    | 2.681.060 (+0,5%)     | 2.666.866 (+0,0%)    |
-| huishoudens: referentiepersoon 55–64                  | 1.547.414    | 1.548.443 (+0,1%)     | 1.547.414 (−0,0%)    |
-| woning: koop                                          | 4.908.985    | 5.161.998 (+5,2%)     | 4.908.984 (−0,0%)    |
+| huishoudens: referentiepersoon 55–64                  | 1.547.414    | 1.548.443 (+0,1%)     | 1.547.414 (+0,0%)    |
+| woning: koop                                          | 4.908.985    | 5.161.998 (+5,2%)     | 4.908.985 (−0,0%)    |
 | woning: corporatie                                    | 2.402.543    | 2.384.630 (−0,7%)     | 2.402.543 (+0,0%)    |
-| ontvangers zorgtoeslag                                | 4.800.000    | 5.293.866 (+10,3%)    | 4.800.000 (−0,0%)    |
-| ontvangers huurtoeslag                                | 1.700.000    | 1.756.152 (+3,3%)     | 1.700.000 (+0,0%)    |
-| ontvangers kindgebonden budget                        | 1.100.000    | 1.031.231 (−6,3%)     | 1.100.000 (+0,0%)    |
+| ontvangers zorgtoeslag                                | 4.800.000    | 5.300.159 (+10,4%)    | 4.800.000 (+0,0%)    |
+| ontvangers huurtoeslag                                | 1.700.000    | 1.756.164 (+3,3%)     | 1.700.000 (+0,0%)    |
+| ontvangers kindgebonden budget                        | 1.100.000    | 1.033.303 (−6,1%)     | 1.100.000 (+0,0%)    |
 | ontvangers kinderopvangtoeslag                        | 730.000      | 802.093 (+9,9%)       | 730.000 (+0,0%)      |
 | uitgaven zorgtoeslag                                  | € 6,93 mld   | € 8,33 mld (+20,2%)   | € 6,93 mld (+0,0%)   |
-| uitgaven huurtoeslag                                  | € 5,85 mld   | € 6,81 mld (+16,5%)   | € 5,85 mld (+0,0%)   |
-| uitgaven kindgebonden budget                          | € 4,82 mld   | € 4,97 mld (+3,1%)    | € 4,82 mld (+0,0%)   |
+| uitgaven huurtoeslag                                  | € 5,85 mld   | € 6,81 mld (+16,4%)   | € 5,85 mld (+0,0%)   |
+| uitgaven kindgebonden budget                          | € 4,82 mld   | € 4,98 mld (+3,3%)    | € 4,82 mld (+0,0%)   |
 | uitgaven kinderopvangtoeslag                          | € 6,10 mld   | € 9,11 mld (+49,3%)   | € 6,10 mld (+0,0%)   |
 | betaalde hypotheekrente                               | € 23,33 mld  | € 26,51 mld (+13,6%)  | € 23,33 mld (+0,0%)  |
 | huurwaarde eigen woning                               | € 43,64 mld  | € 43,64 mld (−0,0%)   | € 43,64 mld (+0,0%)  |
 | huishoudens met zelfstandig ondernemer                | 1.189.600    | 965.962 (−18,8%)      | 1.189.600 (+0,0%)    |
 | winst van zelfstandig ondernemers                     | € 67,69 mld  | € 58,06 mld (−14,2%)  | € 67,69 mld (+0,0%)  |
-| vermogen: banktegoeden                                | € 478,20 mld | € 425,24 mld (−11,1%) | € 478,20 mld (+0,0%) |
-| vermogen: overige bezittingen                         | € 507,70 mld | € 418,05 mld (−17,7%) | € 507,70 mld (+0,0%) |
+| vermogen: banktegoeden                                | € 478,20 mld | € 425,25 mld (−11,1%) | € 478,20 mld (+0,0%) |
+| vermogen: overige bezittingen                         | € 507,70 mld | € 417,88 mld (−17,7%) | € 507,70 mld (+0,0%) |
 | besteedbaar inkomen onder P10 (€ 23.601)              | 842.629      | 647.289 (−23,2%)      | 842.629 (+0,0%)      |
-| besteedbaar inkomen onder P20 (€ 31.179)              | 1.685.258    | 1.691.286 (+0,4%)     | 1.685.258 (−0,0%)    |
-| besteedbaar inkomen onder P30 (€ 37.891)              | 2.527.887    | 2.933.552 (+16,0%)    | 2.527.887 (+0,0%)    |
-| besteedbaar inkomen onder P40 (€ 45.036)              | 3.370.516    | 3.973.127 (+17,9%)    | 3.370.516 (−0,0%)    |
-| besteedbaar inkomen onder P50 (€ 53.589)              | 4.213.145    | 4.815.345 (+14,3%)    | 4.213.145 (+0,0%)    |
-| besteedbaar inkomen onder P60 (€ 64.631)              | 5.055.774    | 5.667.577 (+12,1%)    | 5.055.774 (+0,0%)    |
-| besteedbaar inkomen onder P70 (€ 77.298)              | 5.898.403    | 6.433.504 (+9,1%)     | 5.898.403 (+0,0%)    |
+| besteedbaar inkomen onder P20 (€ 31.179)              | 1.685.258    | 1.695.499 (+0,6%)     | 1.685.258 (−0,0%)    |
+| besteedbaar inkomen onder P30 (€ 37.891)              | 2.527.887    | 2.935.654 (+16,1%)    | 2.527.887 (+0,0%)    |
+| besteedbaar inkomen onder P40 (€ 45.036)              | 3.370.516    | 3.973.127 (+17,9%)    | 3.370.516 (+0,0%)    |
+| besteedbaar inkomen onder P50 (€ 53.589)              | 4.213.145    | 4.815.270 (+14,3%)    | 4.213.145 (+0,0%)    |
+| besteedbaar inkomen onder P60 (€ 64.631)              | 5.055.774    | 5.665.466 (+12,1%)    | 5.055.774 (−0,0%)    |
+| besteedbaar inkomen onder P70 (€ 77.298)              | 5.898.403    | 6.433.397 (+9,1%)     | 5.898.403 (+0,0%)    |
 | besteedbaar inkomen onder P80 (€ 92.238)              | 6.741.032    | 7.140.042 (+5,9%)     | 6.741.032 (+0,0%)    |
 | besteedbaar inkomen onder P90 (€ 115.946)             | 7.583.661    | 7.837.569 (+3,3%)     | 7.583.662 (+0,0%)    |
 | personen met inkomen € 100.000–200.000 (CBS 2025)     | 1.392.200    | 1.159.931 (−16,7%)    | 1.392.200 (+0,0%)    |
@@ -70,15 +70,15 @@ CBS 2025, geïndexeerd naar 2027 met factor 1,0826 (eis: binnen 5%).
 
 | Percentiel | CBS (geïndexeerd) | Model     | Verschil |
 | ---------- | ----------------- | --------- | -------- |
-| P10        | € 23.601          | € 23.543  | −0,2%    |
-| P20        | € 31.179          | € 31.172  | −0,0%    |
+| P10        | € 23.601          | € 23.552  | −0,2%    |
+| P20        | € 31.179          | € 31.175  | −0,0%    |
 | P30        | € 37.891          | € 37.850  | −0,1%    |
-| P40        | € 45.036          | € 44.956  | −0,2%    |
-| P50        | € 53.589          | € 53.579  | −0,0%    |
+| P40        | € 45.036          | € 44.963  | −0,2%    |
+| P50        | € 53.589          | € 53.581  | −0,0%    |
 | P60        | € 64.631          | € 64.621  | −0,0%    |
-| P70        | € 77.298          | € 77.276  | −0,0%    |
-| P80        | € 92.238          | € 92.112  | −0,1%    |
-| P90        | € 115.946         | € 115.738 | −0,2%    |
+| P70        | € 77.298          | € 77.263  | −0,0%    |
+| P80        | € 92.238          | € 92.137  | −0,1%    |
+| P90        | € 115.946         | € 115.742 | −0,2%    |
 
 ## Controle: belastingopbrengst
 
@@ -91,7 +91,7 @@ Deze vergelijking gaat over box 1; box 3 staat hieronder apart. Box 2 zit niet i
 
 ## Controle: pensioenpremie en winst
 
-- Werknemersdeel pensioenpremie: model € 22,6 mld; CBS 2024 € 19,2 mld, geïndexeerd € 21,8 mld (+3,2%).
+- Werknemersdeel pensioenpremie: model € 22,6 mld; CBS 2024 € 19,2 mld, geïndexeerd € 21,8 mld (+3,3%).
 - Werknemershuishoudens met pensioenpremie, naar leeftijd hoofdkostwinner: jonger dan 25: model 46%, CBS 41%; 25 tot 65 jaar: model 89%, CBS 89%; 65 jaar of ouder: model 48%, CBS 45%.
 - Winst van zelfstandig ondernemers: model € 67,7 mld; CBS 2024 € 59,4 mld, geïndexeerd € 67,7 mld (+0,0%).
 
@@ -105,9 +105,9 @@ Het aandeel werknemershuishoudens dat pensioenpremie betaalt, klopt met CBS per 
 | 2     | 51%             | 60%   | 2,65%              | 2,69% |
 | 3     | 79%             | 74%   | 3,53%              | 3,47% |
 | 4     | 87%             | 91%   | 4,18%              | 4,18% |
-| 5     | 89%             | 90%   | 4,57%              | 4,54% |
-| 6     | 91%             | 93%   | 4,83%              | 4,80% |
-| 7     | 92%             | 93%   | 5,08%              | 5,16% |
+| 5     | 89%             | 89%   | 4,57%              | 4,54% |
+| 6     | 91%             | 93%   | 4,83%              | 4,81% |
+| 7     | 92%             | 93%   | 5,08%              | 5,15% |
 | 8     | 94%             | 94%   | 5,33%              | 5,30% |
 | 9     | 94%             | 96%   | 5,62%              | 5,61% |
 | 10    | 93%             | 96%   | 5,27%              | 5,25% |
@@ -118,7 +118,7 @@ Personen naar persoonlijk bruto inkomen in 2025, zoals CBS het telt: bij werknem
 
 | Klasse            | CBS personen | Model             | CBS gemiddeld | Model gemiddeld   |
 | ----------------- | ------------ | ----------------- | ------------- | ----------------- |
-| € 100.000–200.000 | 1.392.200    | 1.392.200 (+0,0%) | € 129.100     | € 126.653 (−1,9%) |
+| € 100.000–200.000 | 1.392.200    | 1.392.200 (+0,0%) | € 129.100     | € 126.657 (−1,9%) |
 | € 200.000 of meer | 172.500      | 172.500 (+0,0%)   | € 313.000     | € 313.000 (−0,0%) |
 
 Hoogste inkomen in de populatie: € 1.575.469 (2027).
@@ -131,9 +131,9 @@ Vermogen in box 3 op 1 januari 2025 volgens CBS, toegekend naar 10%-groep gestan
 | ------------------------------------------------------ | ----------- | ------------------- |
 | Banktegoeden                                           | € 478,2 mld | € 478,2 mld (+0,0%) |
 | Overige bezittingen (effecten, onroerend goed, overig) | € 507,7 mld | € 507,7 mld (+0,0%) |
-| Schulden (studieschuld en overig)                      | € 194,9 mld | € 200,7 mld (+3,0%) |
+| Schulden (studieschuld en overig)                      | € 194,9 mld | € 200,5 mld (+2,9%) |
 
-- Belasting box 3 in het model: € 10,1 mld, betaald door 2.059.106 huishoudens. Ter vergelijking: de raming is € 10,5 mld (zie de bron bij de controle, ook voor het jaar). Het model kent de tegenbewijsregeling niet en heeft geen box 3-vermogen van mensen buiten particuliere huishoudens.
+- Belasting box 3 in het model: € 10,0 mld, betaald door 2.056.806 huishoudens. Ter vergelijking: de raming is € 10,5 mld (zie de bron bij de controle, ook voor het jaar). Het model kent de tegenbewijsregeling niet en heeft geen box 3-vermogen van mensen buiten particuliere huishoudens.
 
 ## Uitkomsten huidig beleid
 
@@ -141,7 +141,7 @@ Begrip van het model, zonder de nominale zorgpremie (D-093); niet hetzelfde als 
 
 - Onder de armoedegrens van CBS, Nibud en SCP (D-098): 4,0% van de personen; kinderen 2,6%. Ter vergelijking: 2,6% en 2,3% (zie de bron bij `armoede` in de kalibratiedoelen).
 - Gini (gestandaardiseerd besteedbaar inkomen): 0,217.
-- Mediaan gestandaardiseerd besteedbaar inkomen: € 40.903.
+- Mediaan gestandaardiseerd besteedbaar inkomen: € 40.908.
 
 ## Bronnen
 

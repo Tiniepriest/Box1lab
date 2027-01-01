@@ -206,14 +206,21 @@ describe("parameters 2027 (voorlopig)", () => {
     expect(zorgtoeslag(z.maxToetsingsinkomen.partners, true, 0, p27)).toBeCloseTo(24, 0);
   });
   it("ramingen staan als raming in de bron", () => {
-    for (const bron of [
-      p27.toeslagen.huurtoeslag.bron,
-      p27.toeslagen.kindgebondenBudget.bron,
-      p27.bijstand.bron,
-      p27.kinderbijslag.bron,
-    ]) {
+    for (const bron of [p27.toeslagen.huurtoeslag.bron, p27.kinderbijslag.bron, p27.lijfrente.bron]) {
       expect(bron).toMatch(/Raming:/);
     }
+  });
+  it("officieel sinds 1 januari 2027: kindgebonden budget, vermogensgrens bijstand, kinderbijslag per 1 januari (D-123)", () => {
+    for (const bron of [p27.toeslagen.kindgebondenBudget.bron, p27.bijstand.bron]) {
+      expect(bron).not.toMatch(/Raming:|TODO/);
+    }
+    const k = p27.toeslagen.kindgebondenBudget;
+    expect([k.perKind, k.verhogingKind12tot16, k.verhogingKind16en17, k.alleenstaandeOuderkop]).toEqual([
+      2716, 743, 990, 3505,
+    ]);
+    expect(p27.bijstand.vermogensgrens).toEqual({ alleenstaand: 8265, gezin: 16530 });
+    expect(p27.kinderbijslag.perKwartaal.map((r) => r.eersteHalfjaar)).toEqual([304.88, 370.21, 435.54]);
+    expect(p27.lijfrente.franchise).toBe(19892);
   });
   it("officieel sinds december 2026: zorgtoeslag, AOW, kinderopvangtoeslag (D-107)", () => {
     for (const bron of [

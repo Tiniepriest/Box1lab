@@ -12,7 +12,7 @@ datum: 2026-12-15
 aangenomen: true
 basispad:
   jaar: 2027
-  toelichting: "Het Belastingplan 2027 zoals de Tweede Kamer het op 12 november 2026 aannam en de Eerste Kamer op 15 december 2026. De belastingen, de toeslagen, de zorgpremie, de AOW en de bijstand zijn de officiële bedragen. De kinderbijslag en het kindgebonden budget zijn nog geraamd met de gewone jaarlijkse verhoging, tot SVB en Dienst Toeslagen de bedragen publiceren."
+  toelichting: "Het Belastingplan 2027 zoals de Tweede Kamer het op 12 november 2026 aannam en de Eerste Kamer op 15 december 2026. De belastingen, de toeslagen, de zorgpremie, de AOW en de bijstand zijn de officiële bedragen. Ook de kinderbijslag en het kindgebonden budget zijn de officiële bedragen. Alleen de kinderbijslag in het tweede halfjaar en een paar kleine bedragen zijn nog geraamd."
 # Op sociale media ging rond 13 november 2026 rond dat iedereen met wat vermogen veel meer box 3 gaat betalen.
 # Bronnen: Belastingplan 2027, artikel III (nieuwe tarieven per 1 januari 2029) en het amendement Klaver en Dassen
 # (37 022, nr. 80); heffingsvrij vermogen en tarief 2027 in data/parameters/2027.yaml (D-083, D-084).

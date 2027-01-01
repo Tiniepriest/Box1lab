@@ -12,7 +12,7 @@
 jaar: 2027
 # Voorlopig: zie de toelichting. Zet op "definitief" als alle bedragen officieel zijn en geen TODO meer hebben.
 status: voorlopig
-toelichting: "Het Belastingplan 2027 zoals het is aangenomen: door de Tweede Kamer op 12 november 2026, met de vier nota's van wijziging en de amendementen van ChristenUnie en 50PLUS (nr. 42) en van PRO en Volt (nr. 80), en ongewijzigd door de Eerste Kamer op 15 december 2026. De heffingskortingen, de eigen woning, box 3, de zorgtoeslag, de zorgpremie, de huurtoeslag, de kinderopvangtoeslag, de AOW en de bijstand zijn de officiële bedragen (bijgewerkt op 18 december 2026). De kinderbijslag en de bedragen van het kindgebonden budget zijn nog geraamd met de gewone jaarlijkse verhoging, tot SVB en Dienst Toeslagen ze publiceren. Wat nog helemaal niet bekend is, staat op het niveau van 2026."
+toelichting: "Het Belastingplan 2027 zoals het is aangenomen: door de Tweede Kamer op 12 november 2026, met de vier nota's van wijziging en de amendementen van ChristenUnie en 50PLUS (nr. 42) en van PRO en Volt (nr. 80), en ongewijzigd door de Eerste Kamer op 15 december 2026. De heffingskortingen, de eigen woning, box 3, de zorgtoeslag, de zorgpremie, de huurtoeslag, de kinderopvangtoeslag, de AOW en de bijstand zijn de officiële bedragen (bijgewerkt op 18 december 2026). De kinderbijslag per 1 januari, het kindgebonden budget en de vermogensgrens van de bijstand zijn officieel sinds 1 januari 2027. Nog geraamd: de kinderbijslag in het tweede halfjaar, de vrijstelling voor het inkomen van kinderen in de huurtoeslag, de AOW-franchise voor de pensioenrekening en de rendementen in box 3 (die komen pas begin 2028)."
 
 box1:
   bron: "Tarieftabel: vierde nota van wijziging (37 022, nr. 51; https://www.tweedekamer.nl/downloads/document?id=2026D56605), met het amendement Grinwis c.s. (37 022, nr. 42; https://www.tweedekamer.nl/downloads/document?id=2026D56417) (eerste en tweede schijf −0,14 procentpunt) en het amendement Klaver en Dassen (37 022, nr. 80; https://www.tweedekamer.nl/downloads/document?id=2026D57504) (eerste schijf −0,25 procentpunt). Het tarief van de eerste schijf is 8,19% inkomstenbelasting plus 27,65% premies volksverzekeringen, waarvan 17,90% AOW-premie (memorie van toelichting, tabel 1 en 2; Kamerstukken II 2026/27, 37 022, nr. 3; https://www.rijksfinancien.nl/sites/default/files/bestanden/belastingplan-2027/wetsvoorstel-belastingplan-2027/Wetsvoorstel-Belastingplan-2027.pdf). Aangenomen door de Tweede Kamer op 12 november 2026 (Handelingen II 2026/27, nr. 24; https://www.tweedekamer.nl/kamerstukken/plenaire_verslagen/detail/2026-2027/24) en door de Eerste Kamer op 15 december 2026 (https://www.eerstekamer.nl/wetsvoorstel/37022_belastingplan_2027)."
@@ -165,12 +165,11 @@ toeslagen:
     # (Wet op de huurtoeslag, artikel 13 lid 1 onder b). Een handicap is een uitzondering; die zit niet in het model.
     jongeren: { totLeeftijd: 21, huurgrens: 517.14 }
   kindgebondenBudget:
-    bron: "Raming: de bedragen van 2026 × de tabelcorrectiefactor 2027 van 1,026 (Belastingplan 2027, memorie van toelichting, paragraaf 4: zonder de vrijheidsbijdrage 2,6%; de beperking tot 48% geldt alleen voor de inkomstenbelasting; https://www.rijksfinancien.nl/sites/default/files/bestanden/belastingplan-2027/wetsvoorstel-belastingplan-2027/Wetsvoorstel-Belastingplan-2027.pdf), zoals de Wet op het kindgebonden budget voorschrijft (artikel 3, eerste lid), en daarna € 66 extra per kind (artikel 3, zevende en achtste lid). Afbouwpercentage: artikel 3, vijfde lid, tekst per 1 januari 2027 (https://wetten.overheid.nl/BWBR0022751/2027-01-01). Drempelinkomen: 108% van 12 × het referentiemaandloon van € 2.385,00 per 1 januari 2027 (Regeling indexatie wettelijk minimumloon per 1 januari 2027, 29 oktober 2026; https://www.tweedekamer.nl/kamerstukken/detail?id=2026D54072&did=2026D54072), gelijk aan het afbouwpunt in het Belastingplan 2027. Voor partners komt daar € 9.405 × 1,026 = € 9.650 bij (artikel 2, achtste lid). Vermogensgrens € 119.122 zonder en € 158.748 met toeslagpartner: Belastingdienst, Wat verandert er in 2027 voor uw toeslagen? (https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen-2027/topics/veranderingen-toeslagen-2027), geraadpleegd 18 december 2026. De officiële bedragen per kind en de drempels volgen in de Staatscourant; op 18 december 2026 nog niet gepubliceerd. Het wetsvoorstel voor een snellere afbouw bij hogere inkomens (Kamerstukken 36 923) is aangehouden en zit hier niet in."
+    bron: "Bedragen per 1 januari 2027: € 2.716 per kind, verhoging € 743 voor een kind van 12 tot 16 en € 990 voor een kind van 16 of 17, alleenstaande ouder € 3.505, voor partners € 9.650 boven het drempelinkomen en vermogensgrens € 119.122 zonder en € 158.748 met toeslagpartner: Mededeling van de Minister van Sociale Zaken en Werkgelegenheid en de Minister van Werk en Participatie van 1 december 2026, Staatscourant 2026, 43045 (https://zoek.officielebekendmakingen.nl/stcrt-2026-43045.html), onderdeel X. Dat is € 2.580 × de tabelcorrectiefactor 1,026 plus de verhoging van € 68 uit artikel 3, zevende lid; de mededeling van 2026 (Staatscourant 2025, 43553) gaf ook het bedrag na die verhoging. De doorlopende wettekst op wetten.overheid.nl per 1 januari 2027 noemt € 2.784, dus nog eens € 68 erbij; wij volgen de mededeling (D-123). Afbouwpercentage 8,05%: artikel 3, vijfde lid (https://wetten.overheid.nl/BWBR0022751/2027-01-01). Drempelinkomen: 108% van 12 × het referentiemaandloon van € 2.385,00 per 1 januari 2027 (Regeling indexatie wettelijk minimumloon per 1 januari 2027, 29 oktober 2026; https://www.tweedekamer.nl/kamerstukken/detail?id=2026D54072&did=2026D54072), gelijk aan het afbouwpunt in het Belastingplan 2027. Het wetsvoorstel voor een snellere afbouw bij hogere inkomens (Kamerstukken 36 923) is aangehouden en zit hier niet in."
     niveau: 100
-    # 2.580 × 1,026 + 66
-    perKind: 2713
+    perKind: 2716
     verhogingKind12tot16: 743
-    verhogingKind16en17: 989
+    verhogingKind16en17: 990
     alleenstaandeOuderkop: 3505
     ouderkopPerKind: false
     drempelinkomen: { alleenstaand: 30910, partners: 40560 }
@@ -339,7 +338,7 @@ werknemersaftrek:
   maxTarief: 100
 
 bijstand:
-  bron: "Normen per 1 januari 2027, inclusief vakantietoeslag: Rijksoverheid, Hoe hoog is mijn bijstandsuitkering? (https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/bijstand/hoe-hoog-is-mijn-bijstandsuitkering), geraadpleegd 18 december 2026, met de Normenbrief 1 januari 2027 (https://open.overheid.nl/details/8233d083-0a88-4ab8-b3b8-c298df031c57). De verhoging per 1 juli 2027 is nog niet bekend; voor het tweede halfjaar staan hier dezelfde normen. Vermogensgrens: Raming: de grenzen van 2026 (€ 8.000 en € 16.000; Gemeente Den Haag, https://www.denhaag.nl/nl/werk-bijstand-en-uitkering/hoogte-vermogen-bij-aanvragen-bijstandsuitkering/); op 18 december 2026 nog geen officiële grenzen voor 2027 gevonden."
+  bron: "Normen per 1 januari 2027, inclusief vakantietoeslag: Rijksoverheid, Hoe hoog is mijn bijstandsuitkering? (https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/bijstand/hoe-hoog-is-mijn-bijstandsuitkering), geraadpleegd 18 december 2026, met de Normenbrief 1 januari 2027 (https://open.overheid.nl/details/8233d083-0a88-4ab8-b3b8-c298df031c57). De verhoging per 1 juli 2027 is nog niet bekend; voor het tweede halfjaar staan hier dezelfde normen. Vermogensgrens per 1 januari 2027 (Participatiewet, artikel 34, derde lid): € 8.265 voor een alleenstaande, € 16.530 voor een alleenstaande ouder of gehuwden, Normenbrief 1 januari 2027 (https://open.overheid.nl/details/8233d083-0a88-4ab8-b3b8-c298df031c57), geraadpleegd 1 januari 2027."
   # Netto bijstandsnorm per maand inclusief vakantiegeld, 21 jaar tot de AOW-leeftijd. Per jaar = 6 × eerste
   # halfjaar + 6 × tweede halfjaar. De norm voor gehuwden geldt voor het paar samen.
   alleenstaand: { eersteHalfjaar: 1448.05, tweedeHalfjaar: 1448.05 }
@@ -347,7 +346,7 @@ bijstand:
   # Onder deze leeftijd gelden lagere jongerennormen; die zitten niet in het model.
   minimumLeeftijd: 21
   # Vermogensgrens: bezittingen min schulden. Gezin = gehuwden, samenwonenden en alleenstaande ouders.
-  vermogensgrens: { alleenstaand: 8000, gezin: 16000 }
+  vermogensgrens: { alleenstaand: 8265, gezin: 16530 }
 
 ondernemers:
   bron: "Belastingplan 2027, memorie van toelichting, tabel 1 en 2 (Kamerstukken II 2026/27, 37 022, nr. 3; https://www.rijksfinancien.nl/sites/default/files/bestanden/belastingplan-2027/wetsvoorstel-belastingplan-2027/Wetsvoorstel-Belastingplan-2027.pdf), met de tweede nota van wijziging van 20 oktober 2026 (37 022, nr. 22; https://www.tweedekamer.nl/downloads/document?id=2026D50329). Aangenomen door de Eerste Kamer op 15 december 2026. Bevestigd door Belastingdienst, Fiscale informatie 2027, hoofdstuk 8 Ondernemersaftrek (https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/ondernemersaftrek_en_investeringsaftrek), geraadpleegd 18 december 2026: zelfstandigenaftrek € 900, startersaftrek € 10, urencriterium 1.225 uur, mkb-winstvrijstelling 12,7%. Startersaftrek 2027: € 10 (memorie van toelichting, paragraaf 5.5); in 2028 afgeschaft. Tariefsaanpassing (aftrekMaxTarief): Wet IB 2001, artikel 2.10 lid 2 en 3; het tarief volgt de tweede schijf, net als bij de eigen woning (38,02%)."
@@ -374,15 +373,15 @@ zorg:
   volwassenVanaf: 18
 
 kinderbijslag:
-  bron: "Raming: de bedragen van 2026 × de tabelcorrectiefactor 2027 van 1,026 (Belastingplan 2027, memorie van toelichting, paragraaf 4: zonder de vrijheidsbijdrage 2,6%; de beperking tot 48% geldt alleen voor de inkomstenbelasting; https://www.rijksfinancien.nl/sites/default/files/bestanden/belastingplan-2027/wetsvoorstel-belastingplan-2027/Wetsvoorstel-Belastingplan-2027.pdf). De kinderbijslag stijgt elk half jaar met de consumentenprijsindex (Algemene Kinderbijslagwet; https://wetten.overheid.nl/BWBR0002221); de tabelcorrectiefactor is op dezelfde prijsindex gebaseerd. Op 18 december 2026 staan op de site van de SVB nog alleen de bedragen van 2026 (https://www.svb.nl/nl/kinderbijslag/bedragen-betaaldagen/bedragen-kinderbijslag)."
+  bron: "Bedragen per kind per kwartaal per 1 januari 2027 (eerste halfjaar): € 304,88 (jonger dan 6), € 370,21 (6 tot 12) en € 435,54 (12 tot 18): Mededeling van de Minister van Sociale Zaken en Werkgelegenheid, Staatscourant 2026, 45674 (https://zoek.officielebekendmakingen.nl/stcrt-2026-45674.html), onderdeel Algemene Kinderbijslagwet, artikel 12, eerste lid. Raming: het tweede halfjaar is het tweede halfjaar van 2026 × de tabelcorrectiefactor 2027 van 1,026 (Belastingplan 2027, memorie van toelichting, paragraaf 4; https://www.rijksfinancien.nl/sites/default/files/bestanden/belastingplan-2027/wetsvoorstel-belastingplan-2027/Wetsvoorstel-Belastingplan-2027.pdf). De kinderbijslag stijgt per 1 juli met de consumentenprijsindex (Algemene Kinderbijslagwet, artikel 13; https://wetten.overheid.nl/BWBR0002221); de SVB maakt dat bedrag in juni bekend."
   niveau: 100
   # Geen grens in de huidige wet.
   maxKinderen: 99
   # Bedrag per kind per kwartaal, per leeftijdsgroep. Per jaar = 2 × eerste halfjaar + 2 × tweede halfjaar.
   perKwartaal:
-    - { totLeeftijd: 6, eersteHalfjaar: 302.74, tweedeHalfjaar: 306.16 }
-    - { totLeeftijd: 12, eersteHalfjaar: 367.62, tweedeHalfjaar: 371.77 }
-    - { totLeeftijd: 18, eersteHalfjaar: 432.49, tweedeHalfjaar: 437.37 }
+    - { totLeeftijd: 6, eersteHalfjaar: 304.88, tweedeHalfjaar: 306.16 }
+    - { totLeeftijd: 12, eersteHalfjaar: 370.21, tweedeHalfjaar: 371.77 }
+    - { totLeeftijd: 18, eersteHalfjaar: 435.54, tweedeHalfjaar: 437.37 }
 
 loon:
   bron: "Vakantiegeld: Wet minimumloon en minimumvakantiebijslag, artikel 15: vakantiebijslag minimaal 8% (https://wetten.overheid.nl/BWBR0002638). Modaal: CPB, Macro Economische Verkenning 2027, kerngegevens (bruto modaal inkomen 2027: € 50.000, raming; https://www.cpb.nl/raming/raming-september-2026-mev-2027)."
@@ -403,13 +402,13 @@ pensioenpremie:
   aftoppingsgrens: 137800
 
 lijfrente:
-  bron: "TODO: bron nodig. De AOW-franchise voor 2027 is nog niet gepubliceerd; tijdelijk die van 2026. Aftoppingsgrens: het Belastingplan 2027 bevriest de aftoppingsgrens voor pensioen en lijfrente van 2027 tot en met 2032 op € 137.800. Regels: Wet IB 2001, artikel 3.127 (https://wetten.overheid.nl/BWBR0011353)."
+  bron: "Raming: de in te bouwen AOW-franchise (artikel 3.127, derde lid) is gelijk genomen aan de voorlopige AOW-franchise van artikel 18a, derde lid, Wet LB 1964 per 1 januari 2027: € 19.892 (Belastingdienst, Centraal Aanspreekpunt Pensioenen, V&A 26-008, 11 december 2026; https://centraalaanspreekpuntpensioenen.belastingdienst.nl/publicaties/va-26-008-v261211/). In 2026 waren de twee gelijk (€ 19.172). Het Overzicht cijfers levensverzekeringen 2027 van de Belastingdienst was op 1 januari 2027 nog niet verschenen. Aftoppingsgrens: het Belastingplan 2027 bevriest de aftoppingsgrens voor pensioen en lijfrente van 2027 tot en met 2032 op € 137.800. Regels: Wet IB 2001, artikel 3.127 (https://wetten.overheid.nl/BWBR0011353)."
   # Jaarruimte voor wie geen pensioen opbouwt via het werk (factor A = 0): percentage van de premiegrondslag, het
   # arbeidsinkomen tot de aftoppingsgrens min de franchise. Wie wel pensioen opbouwt, heeft minder ruimte; dat
   # rekent de site niet uit (de factor A staat op het pensioenoverzicht).
   percentage: 30
   aftoppingsgrens: 137800
-  franchise: 19172
+  franchise: 19892
 
 gedrag:
   bron: "Modelkeuze. 0 = geen gedragseffect (statische doorrekening)."
