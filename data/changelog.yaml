@@ -7,6 +7,13 @@
 # soort: nieuw | cijfers | model | correctie
 
 - datum: 2027-01-01
+  soort: nieuw
+  titel: "Nieuw: een versie voor Frankrijk"
+  tekst: >-
+    Onderaan elke pagina kies je nu een land. De versie voor Frankrijk heet OpenTaxLab en staat op een eigen adres, in
+    het Frans en Engels. De Nederlandse cijfers zijn niet veranderd.
+
+- datum: 2027-01-01
   soort: cijfers
   titel: "Officiële bedragen 2027 voor kinderbijslag, kindgebonden budget en bijstand"
   tekst: >-

@@ -14,7 +14,7 @@ import {
   pad,
 } from "../lib/data.ts";
 import { SLEUTEL } from "../lib/opslag.ts";
-import { REPO, meldFoutUrl } from "../lib/project.ts";
+import { OPENTAXLAB, REPO, meldFoutUrl } from "../lib/project.ts";
 
 interface Props {
   title: string;
@@ -235,6 +235,15 @@ const bijmenu = [
             Meld een fout
           </a>
         </p>
+        <nav class="landen" aria-label="Land">
+          <span aria-hidden="true">Land</span>
+          <a href={pad("")} aria-current="true">
+            Nederland
+          </a>
+          <a href={OPENTAXLAB} hreflang="fr" lang="fr">
+            France
+          </a>
+        </nav>
       </div>
     </footer>
     <script>
@@ -451,5 +460,23 @@ const bijmenu = [
   .site-footer .wrap {
     padding-block: 18px;
     max-width: 1320px;
+  }
+
+  /* Landkeuze: de Franse versie heeft een eigen repo en adres (OpenTaxLab). */
+  .landen {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 14px;
+    margin-top: 6px;
+  }
+  .landen a {
+    display: inline-block;
+    padding: 8px 0;
+  }
+  .landen a[aria-current] {
+    color: inherit;
+    font-weight: 600;
+    text-decoration: none;
   }
 </style>

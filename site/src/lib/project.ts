@@ -1,6 +1,9 @@
 /** Links naar de repository. Werkt op server en in de browser. */
 export const REPO = "https://github.com/Tiniepriest/Box1lab";
 
+/** De Franse versie: eigen repo (Tiniepriest/opentaxlab) en eigen adres. */
+export const OPENTAXLAB = "https://tiniepriest.github.io/opentaxlab/";
+
 /**
  * Link naar het formulier "Fout melden" (.github/ISSUE_TEMPLATE/fout.yml), met pagina en versie al ingevuld.
  * In de browser vult `meldfout.ts` de actuele pagina (met scenario) in op het moment van klikken.
