@@ -330,7 +330,8 @@ Plan van de eigenaar (31 december 2026), alle aanbevolen keuzes: zowel de verkie
 - [x] Controle van de bronnen door een aparte AI-agent (D-122)
 - [x] Landkeuze onderaan beide sites; de Franse versie is bereikbaar (D-123)
 - [x] Naam: OpenTaxLab (D-124)
-- [ ] Domein vastleggen en het merkenregister nakijken (eigenaar); daarna `enLigne` aanzetten in `site-fr/src/lib/site.ts`
+- [x] Adres: GitHub Pages, geen eigen domein; vindbaar voor zoekmachines (D-125)
+- [ ] Merkenregister nakijken op OpenTaxLab (eigenaar)
 - [ ] Definitief decreet met de verkiezingsdata (nu 11 en 25 april, aangekondigd)
 - [ ] Kandidaten bijwerken en publiceren na de officiële lijst (rond 9 maart), elk met drie controles en akkoord van de eigenaar
 - [ ] Januari: bedragen met statut `secondaire` of `calcule` in `data/fr/parameters/2027.yaml` vervangen door de officiële bron

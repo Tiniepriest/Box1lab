@@ -1509,3 +1509,7 @@ Besluit van de eigenaar (1 januari 2027). Dit vervangt de werktitel "Box1lab Fra
 
 - **Waarom:** "box 1" zegt een Fransman niets, en de naam werkt ook voor volgende landen. OpenTax, NetPayLab en TakeHomeLab vielen af: al in gebruik of het .com-adres is bezet.
 - **Nog open:** opentaxlab.com leek op 1 januari 2027 vrij, maar is nog niet vastgelegd. Het merkenregister is niet nagekeken; er bestaat een Amerikaans programma OpenTax. Tot het domein er is blijven het adres `/Box1lab/france/` en `noindex`.
+
+### D-125 OpenTaxLab blijft op GitHub Pages en is vindbaar
+
+Besluit van de eigenaar (1 januari 2027): geen eigen domein, net als bij de Nederlandse site (D-051). Het adres blijft `https://tiniepriest.github.io/Box1lab/france/`. `enLigne` staat daarom aan en de Franse site heeft een eigen sitemap. Dit vervangt `noindex` uit D-122, D-123 en D-124. De pagina met verzonnen kandidaten houdt `noindex` en staat niet in de sitemap.

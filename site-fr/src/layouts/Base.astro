@@ -14,8 +14,10 @@ interface Props {
   page: string;
   titre: string;
   description: string;
+  /** Pagina met verzonnen kandidaten: niet in zoekmachines. */
+  fictif?: boolean;
 }
-const { langue, page, titre, description } = Astro.props;
+const { langue, page, titre, description, fictif = false } = Astro.props;
 const t = textes(langue);
 const url = (l: Langue) => new URL(chemin(l, page), Astro.site).href;
 const onglets = [
@@ -42,12 +44,13 @@ const nomLangue = { fr: "Français", en: "English" };
     <meta name="description" content={description} />
     <meta name="theme-color" content="#d7e7f6" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#1a3050" media="(prefers-color-scheme: dark)" />
-    {!SITE.enLigne && <meta name="robots" content="noindex" />}
+    {(!SITE.enLigne || fictif) && <meta name="robots" content="noindex" />}
     <link
       rel="icon"
       type="image/svg+xml"
       href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/favicon.svg`}
     />
+    <link rel="sitemap" href={`${SITE.base}/sitemap-index.xml`} />
     <link rel="canonical" href={url(langue)} />
     {LANGUES.map((l) => (
       <link rel="alternate" hreflang={l} href={url(l)} />

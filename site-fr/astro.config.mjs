@@ -1,4 +1,5 @@
 import { defineConfig } from "astro/config";
+import sitemap from "@astrojs/sitemap";
 import svelte from "@astrojs/svelte";
 import { SITE } from "./src/lib/site.ts";
 
@@ -9,6 +10,10 @@ export default defineConfig({
   base: SITE.base,
   outDir: "../site/dist/france",
   trailingSlash: "ignore",
-  integrations: [svelte()],
+  integrations: [
+    svelte(),
+    // De pagina met verzonnen kandidaten staat niet in de sitemap (en heeft noindex).
+    sitemap({ filter: (pagina) => !pagina.includes("/presidentielle/exemple") }),
+  ],
   build: { inlineStylesheets: "always" },
 });

@@ -10,6 +10,7 @@
     "check": "astro check"
   },
   "dependencies": {
+    "@astrojs/sitemap": "3.7.4",
     "@astrojs/svelte": "^9.1.1",
     "@box1lab/engine-fr": "^0.0.0",
     "@box1lab/kern": "^0.0.0",

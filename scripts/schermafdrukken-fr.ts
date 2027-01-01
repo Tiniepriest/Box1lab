@@ -5,7 +5,7 @@
  * Gebruik: npm run build && npm run schermafdrukken:fr [-- uitvoermap]
  */
 import { spawn } from "node:child_process";
-import { mkdirSync } from "node:fs";
+import { mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { chromium } from "playwright-core";
 
@@ -121,7 +121,13 @@ try {
     /href="\/Box1lab\/"[^>]*>\s*Nederland/.test(html),
     "onderaan staat een link naar de Nederlandse versie",
   );
-  controleer(/noindex/.test(html), "zoekmachines slaan de site over tot de lancering");
+  const dist = "site/dist/france";
+  controleer(
+    !/noindex/.test(readFileSync(`${dist}/index.html`, "utf8")) &&
+      /noindex/.test(readFileSync(`${dist}/presidentielle/exemple/index.html`, "utf8")) &&
+      !/exemple/.test(readFileSync(`${dist}/sitemap-0.xml`, "utf8")),
+    "zoekmachines: de site is vindbaar, de pagina met verzonnen kandidaten niet",
+  );
 } finally {
   await browser.close();
   try {

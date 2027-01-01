@@ -9,7 +9,13 @@ const { langue } = Astro.props;
 const t = textes(langue).election;
 ---
 
-<Base {langue} page="presidentielle/exemple" titre={exemple.election.nom[langue]} description={t.fictif}>
+<Base
+  {langue}
+  page="presidentielle/exemple"
+  titre={exemple.election.nom[langue]}
+  description={t.fictif}
+  fictif
+>
   <h1>{exemple.election.nom[langue]}</h1>
   <p class="waarschuwing">{t.fictif}</p>
   <Programmes client:load {params} candidats={exemple.candidats} {langue} />
