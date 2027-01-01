@@ -6,6 +6,15 @@
 #
 # soort: nieuw | cijfers | model | correctie
 
+- datum: 2027-01-01
+  soort: cijfers
+  titel: "Officiële bedragen 2027 voor kinderbijslag, kindgebonden budget en bijstand"
+  tekst: >-
+    De kinderbijslag per 1 januari 2027, het kindgebonden budget en de vermogensgrens van de bijstand zijn nu de
+    officiële bedragen in plaats van een raming. Het kindgebonden budget is € 2.716 per kind, € 3 meer dan geraamd. De
+    kinderbijslag in het tweede halfjaar, de vrijstelling voor het inkomen van kinderen in de huurtoeslag en de
+    AOW-franchise voor de pensioenrekening zijn nog geraamd.
+
 - datum: 2026-12-31
   soort: nieuw
   titel: "Scenariolab: begin bij een partijprogramma"

@@ -1475,3 +1475,14 @@ Fase 54, het eerste deel van de jaarovergang (plan van de eigenaar, 1 januari 20
 - **De uitkomst** (rapport 2027): alle marges kloppen na herweging; belasting box 1 € 154,2 mld (99% van de Miljoenennota zonder box 3; in 2026 104%), armoede 4,0% (2026: 4,1%), Gini 0,217 (2026: 0,222).
 - **CI.** `npm run kalibreer -- --controle` zonder jaar controleert nu elk jaar met kalibratiedoelen, want de site gebruikt straks twee bevolkingen. `npm run kalibreer` zonder jaar maakt het nieuwste jaar.
 - **Golden tests** ongewijzigd: de site en de engine rekenen nog met 2026.
+
+### D-123 Jaarovergang naar 2027: de laatste officiële bedragen
+
+Fase 55 van de jaarovergang (zie D-122). Op 1 januari 2027 opgezocht bij de officiële bronnen; nieuwssites met bedragen voor 2027 alleen gebruikt om de officiële publicatie te vinden.
+
+- **Kinderbijslag per 1 januari 2027**: € 304,88, € 370,21 en € 435,54 per kind per kwartaal (Staatscourant 2026, 45674). Het tweede halfjaar blijft een raming (tweede halfjaar 2026 × 1,026): de kinderbijslag stijgt per 1 juli met de prijsindex en de SVB maakt dat in juni bekend.
+- **Kindgebonden budget**: € 2.716 per kind, € 743 en € 990 voor kinderen van 12 tot 16 en van 16 of 17, € 3.505 voor een alleenstaande ouder, € 9.650 voor partners (Staatscourant 2026, 43045). Dat is € 2.580 × 1,026 plus de € 68 uit artikel 3, zevende lid; de raming rekende met € 66 en kwam op € 2.713. De doorlopende wettekst op wetten.overheid.nl per 1 januari 2027 noemt € 2.784, nog eens € 68 meer. Voor 2026 gaven mededeling en wettekst allebei € 2.580, het bedrag na de verhoging; daarom volgen we de mededeling en houden we de wettekst voor een fout bij het bijwerken.
+- **Vermogensgrens bijstand**: € 8.265 voor een alleenstaande en € 16.530 voor een alleenstaande ouder of gehuwden (Normenbrief 1 januari 2027).
+- **AOW-franchise pensioenrekening**: de Belastingdienst heeft het Overzicht cijfers levensverzekeringen 2027 nog niet gepubliceerd. Het bedrag in artikel 3.127, derde lid, was in 2026 gelijk aan de AOW-franchise van artikel 18a, derde lid, Wet LB (€ 19.172); daarom de voorlopige franchise van 2027 uit V&A 26-008 van de Belastingdienst, € 19.892, als raming. Daarmee is de laatste `TODO: bron nodig` weg.
+- **Nog geraamd**: de vrijstelling voor het inkomen van kinderen in de huurtoeslag (nog niet gepubliceerd; de wet op wetten.overheid.nl is nog die van 2026) en de rendementen op banktegoeden en schulden in box 3 (pas begin 2028). `status` blijft `voorlopig`.
+- De bevolking van 2027 is opnieuw gemaakt, want de kalibratie rekent met de parameters van 2027. Golden tests ongewijzigd (die rekenen met 2026).

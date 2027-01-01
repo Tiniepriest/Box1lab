@@ -325,7 +325,7 @@ Plan van de eigenaar (31 december 2026), alle aanbevolen keuzes: zowel de verkie
 Plan van de eigenaar (1 januari 2027), alle aanbevolen keuzes: de site gaat nu al naar 2027 en de ramingen worden later vervangen; de verkiezing van 2025 houdt de bevolking en de kalibratie van 2026, ook in het Scenariolab; het tabblad Belastingplan 2027 wordt "Wat veranderde er in 2027".
 
 - [x] Fase 54: bevolking en kalibratie voor 2027, indexatie per bronjaar (D-122)
-- [ ] Fase 55: de laatste bedragen van 2027 (kinderbijslag, kindgebonden budget, vermogensgrens bijstand, AOW-franchise lijfrente)
+- [x] Fase 55: de laatste bedragen van 2027: kinderbijslag per 1 januari, kindgebonden budget, vermogensgrens bijstand; AOW-franchise lijfrente als raming (D-123)
 - [ ] Fase 56: pensioenregelingen 2027
 - [ ] Fase 57: de site naar 2027 (tabblad "Wat veranderde er in 2027", verkiezing 2025 op haar eigen jaar, bevolking 2026 in het lab, Gini per land, changelog)
 
@@ -338,4 +338,4 @@ Plan van de eigenaar (1 januari 2027), alle aanbevolen keuzes: de site gaat nu a
 
 ## TODO: bron nodig
 
-`npm run valideer` toont de actuele lijst, en ook de ramingen die nog vervangen moeten worden. Op dit moment alleen in `data/parameters/2027.yaml` (voorlopig, D-061 en D-065).
+`npm run valideer` toont de actuele lijst, en ook de ramingen die nog vervangen moeten worden. Geen `TODO: bron nodig` meer; de ramingen staan vooral in `data/parameters/2027.yaml` (D-123).
