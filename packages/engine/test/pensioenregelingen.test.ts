@@ -249,3 +249,39 @@ describe("pensioenregelingen (D-104)", () => {
     });
   });
 });
+
+describe("pensioenregelingen 2027 (D-124)", () => {
+  const r27 = laadPensioenregelingen(2027)!;
+  const in27 = (id: string) => r27.regelingen.find((r) => r.id === id)!;
+
+  it("dezelfde regelingen als in 2026, met dezelfde zoekwoorden", () => {
+    expect(r27.jaar).toBe(2027);
+    expect(r27.regelingen.map((r) => [r.id, r.zoekwoorden])).toEqual(
+      r26.regelingen.map((r) => [r.id, r.zoekwoorden]),
+    );
+  });
+
+  it("wat nog gelijk is aan 2026, staat als raming", () => {
+    for (const r of r27.regelingen) {
+      if (r.werkgeverBepaalt) continue;
+      const oud = r26.regelingen.find((o) => o.id === r.id)!;
+      if (JSON.stringify(r.delen) === JSON.stringify(oud.delen)) expect(r.bron, r.id).toContain("Raming:");
+    }
+  });
+
+  it("ABP 2027: spaarpremie en opslagen boven € 19.900, nabestaandenrisico over het hele loon", () => {
+    expect(premieVolgensRegeling(50000, { deeltijd: 1 }, in27("abp"))).toBeCloseTo(
+      (50000 - 19900) * (0.0732 + 0.0038) + 50000 * 0.0025,
+      6,
+    );
+  });
+
+  it("PFZW 2027: WIA-excedent boven € 82.543; ziekenhuizen niet als raming, ggz wel", () => {
+    expect(premieVolgensRegeling(160000, { deeltijd: 1 }, in27("pfzw-ziekenhuizen"))).toBeCloseTo(
+      (137800 - 17932) * 0.1295 + (160000 - 82543) * 0.01585,
+      6,
+    );
+    expect(in27("pfzw-ziekenhuizen").bron).not.toContain("Raming:");
+    expect(in27("pfzw-ggz").bron).toContain("Raming:");
+  });
+});

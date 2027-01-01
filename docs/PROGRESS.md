@@ -326,7 +326,7 @@ Plan van de eigenaar (1 januari 2027), alle aanbevolen keuzes: de site gaat nu a
 
 - [x] Fase 54: bevolking en kalibratie voor 2027, indexatie per bronjaar (D-122)
 - [x] Fase 55: de laatste bedragen van 2027: kinderbijslag per 1 januari, kindgebonden budget, vermogensgrens bijstand; AOW-franchise lijfrente als raming (D-123)
-- [ ] Fase 56: pensioenregelingen 2027
+- [x] Fase 56: pensioenregelingen 2027: ABP, PFZW, BPL, Detailhandel, StiPP, Schoonmaak, Schilders en PGB met de bedragen van 2027; Vervoer, bpfBOUW, PMT, PME, Horeca & Catering, Architecten, UWV en vier PFZW-verdelingen nog als raming (D-124)
 - [ ] Fase 57: de site naar 2027 (tabblad "Wat veranderde er in 2027", verkiezing 2025 op haar eigen jaar, bevolking 2026 in het lab, Gini per land, changelog)
 
 ## Open vragen voor de eigenaar
