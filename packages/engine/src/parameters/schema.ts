@@ -531,7 +531,14 @@ export const kalibratieSchema = z.strictObject({
       )
       .min(1),
   }),
-  indexatie: z.strictObject({ bron, factor: z.number().positive() }),
+  /**
+   * Groei van de inkomens van een CBS-jaar naar het modeljaar. CBS-tabellen hebben niet allemaal hetzelfde nieuwste
+   * jaar; daarom één factor per jaar waaruit een bron komt (D-122).
+   */
+  indexatie: z.strictObject({
+    bron,
+    factoren: z.array(z.strictObject({ vanafJaar: z.number().int(), factor: z.number().positive() })).min(1),
+  }),
   /** Vermogen van huishoudens in box 3 per 10%-groep gestandaardiseerd inkomen en leeftijd hoofdkostwinner (D-073). */
   vermogen: z.strictObject({
     bron,

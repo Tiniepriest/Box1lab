@@ -320,6 +320,15 @@ Plan van de eigenaar (31 december 2026), alle aanbevolen keuzes: zowel de verkie
 - [x] Fase 52: verkiezingenpagina met een overzicht van alle partijen en de blokken van het Scenariolab voor twee partijen naast elkaar (D-120)
 - [x] Fase 53: partijen in het Scenariolab onder "Begin bij een voorstel", tegen het basispad of 2026 (D-121)
 
+## Fasen 54–57: jaarovergang naar 2027 — bezig
+
+Plan van de eigenaar (1 januari 2027), alle aanbevolen keuzes: de site gaat nu al naar 2027 en de ramingen worden later vervangen; de verkiezing van 2025 houdt de bevolking en de kalibratie van 2026, ook in het Scenariolab; het tabblad Belastingplan 2027 wordt "Wat veranderde er in 2027".
+
+- [x] Fase 54: bevolking en kalibratie voor 2027, indexatie per bronjaar (D-122)
+- [ ] Fase 55: de laatste bedragen van 2027 (kinderbijslag, kindgebonden budget, vermogensgrens bijstand, AOW-franchise lijfrente)
+- [ ] Fase 56: pensioenregelingen 2027
+- [ ] Fase 57: de site naar 2027 (tabblad "Wat veranderde er in 2027", verkiezing 2025 op haar eigen jaar, bevolking 2026 in het lab, Gini per land, changelog)
+
 ## Open vragen voor de eigenaar
 
 - Uit de expertreview (D-089): standaard niet onthouden op het apparaat (nu aan, D-077)? Meer voorbeelden van de andere kant bij de voorstellen, of de keuze van de voorstellen uitleggen? Een manier om fouten te melden zonder GitHub-account (e-mail of formulier)? ("Weet ik niet" bij de pensioenpremie is opgelost: D-104.)

@@ -53,17 +53,21 @@ Weet je een bedrag niet zeker? Laat de oude waarde staan en zet in de `bron`: `T
 
 Kopieer `data/kalibratie/<jaar>.yaml` en `data/populatie/spec-<jaar>.yaml` naar het nieuwe jaar en werk de doelen bij. Elke sectie noemt haar bron:
 
-| Doel                                               | Waar te vinden                                                    |
-| -------------------------------------------------- | ----------------------------------------------------------------- |
-| Huishoudens per samenstelling en leeftijd          | CBS StatLine 71486ned (1 januari van het jaar)                    |
-| Koop, corporatie, particuliere huur                | CBS StatLine 82900NED                                             |
-| Decielgrenzen besteedbaar inkomen                  | CBS StatLine 83934NED (nieuwste jaar)                             |
-| Huurwaarde eigen woning, hypotheekrente, belasting | CBS StatLine 84493NED (nieuwste jaar)                             |
-| Pensioenpremie werknemers, winst zelfstandigen     | CBS StatLine 84493NED, posten 11.4.1.1 en 2.1                     |
-| Indexatie naar het modeljaar                       | CPB, kerngegevenstabel van de nieuwste MEV (cao-loon marktsector) |
-| Ontvangers en uitgaven per toeslag                 | Dienst Toeslagen, Aantallen en bedragen (overtoeslagen.nl)        |
-| Controle belastingopbrengst                        | Miljoenennota, bijlage belasting- en premieontvangsten            |
-| Armoede ter vergelijking (`armoede`)               | CPB, kerngegevenstabel van de nieuwste MEV (personen, kinderen)   |
+| Doel                                                     | Waar te vinden                                                    |
+| -------------------------------------------------------- | ----------------------------------------------------------------- |
+| Huishoudens per samenstelling en leeftijd                | CBS StatLine 71486ned (1 januari van het jaar)                    |
+| Koop, corporatie, particuliere huur                      | CBS StatLine 82900NED                                             |
+| Decielgrenzen besteedbaar inkomen                        | CBS StatLine 83934NED (nieuwste jaar)                             |
+| Huurwaarde eigen woning, hypotheekrente, belasting       | CBS StatLine 84493NED (nieuwste jaar)                             |
+| Pensioenpremie werknemers, winst zelfstandigen           | CBS StatLine 84493NED, posten 11.4.1.1 en 2.1                     |
+| Indexatie naar het modeljaar                             | CPB, kerngegevenstabel van de nieuwste MEV (cao-loon marktsector) |
+| Werkgeverslasten bij de topinkomens                      | CPB, bijlage Belasting- en premietarieven van de nieuwste MEV     |
+| Ontvangers en uitgaven per toeslag                       | Dienst Toeslagen, Aantallen en bedragen (overtoeslagen.nl)        |
+| Groei van de toeslagen (als DT nog geen schatting heeft) | Begrotingen VWS, VRO en SZW van het nieuwe jaar                   |
+| Controle belastingopbrengst                              | Miljoenennota, bijlage belasting- en premieontvangsten            |
+| Armoede ter vergelijking (`armoede`)                     | CPB, kerngegevenstabel van de nieuwste MEV (personen, kinderen)   |
+
+Niet elke CBS-tabel heeft elk jaar een nieuw jaar. Neem per sectie het nieuwste jaar en zet dat in `jaar`. Geef in `indexatie.factoren` een factor voor elk jaar waaruit een bron komt (`vanafJaar`), tot het nieuwe modeljaar (D-122). De werkgeverslasten bij `topinkomens` horen bij het jaar van de topinkomens. Heeft Dienst Toeslagen nog geen schatting voor het nieuwe jaar, neem dan de schatting van dit jaar maal de groei in de begrotingen, en begin de bron met `Raming:`. Kopieer ook `data/populatie/spec-<jaar>.yaml` en zet het `zaad` op het nieuwe jaar. Laat de bestanden van het oude jaar staan: een verkiezing met een basispad in dat jaar rekent ermee.
 
 ### 3. Controleren
 
@@ -82,7 +86,7 @@ Dat betekent: in de sectie `toeslagen` → `zorgtoeslag` staat een sleutel `drem
 ### 4. Kalibreren en testen
 
 ```
-npm run kalibreer    # maakt de populatie en het kalibratierapport
+npm run kalibreer    # maakt de populatie en het kalibratierapport (het nieuwste jaar; een ander jaar: -- 2026)
 npm test
 npm run golden       # legt de nieuwe kerncijfers vast
 ```

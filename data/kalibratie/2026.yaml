@@ -281,7 +281,8 @@ pensioenpremie:
 indexatie:
   bron: "CPB, Kerngegevenstabel MEV 2027 (september 2026): cao-loon marktsector 5,3% in 2025 en 4,3% in 2026 (https://www.cpb.nl/system/files/cpbmedia/CPB-kerngegevens-MEV-2027.pdf)"
   # Groei van de inkomens van 2024 naar 2026: 1,053 × 1,043.
-  factor: 1.0983
+  factoren:
+    - { vanafJaar: 2024, factor: 1.0983 }
 
 # De top van de inkomensverdeling (D-068): personen in particuliere huishoudens naar persoonlijk bruto inkomen
 # (inkomen uit werk en onderneming, uitkeringen en pensioen), 2024. De kalibratie stemt het aantal personen in deze
