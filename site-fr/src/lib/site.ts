@@ -1,8 +1,8 @@
 /*
- * Naam en adres van de Franse site, op één plek. De naam is een werktitel: de eigenaar kiest hem later (D-122).
+ * Naam en adres van de Franse site, op één plek. De eigenaar koos de naam op 1 januari 2027 (D-124); het domein volgt nog.
  */
 export const SITE = {
-  nom: "Box1lab France",
+  nom: "OpenTaxLab",
   origine: "https://tiniepriest.github.io",
   base: "/Box1lab/france",
   /** Pas op true bij de echte lancering. Tot dan vragen we zoekmachines om de site over te slaan. */

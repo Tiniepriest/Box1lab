@@ -266,7 +266,6 @@ export const fr = {
       "Ce site montre ce que les règles fiscales et sociales changent pour un foyer. C'est la version française de Box1lab, un projet néerlandais.",
       "Aucun parti, candidat, banque ou assureur ne finance ce site.",
       "Le calcul se fait dans votre navigateur. Nous n'utilisons ni cookies, ni mesure d'audience, ni scripts externes.",
-      "Le nom du site est provisoire.",
     ],
     erreur: "Vous avez trouvé une erreur ? Dites-le-nous sur GitHub, sans y mettre vos données personnelles.",
   },

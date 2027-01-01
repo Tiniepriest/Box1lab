@@ -266,7 +266,6 @@ export const en: typeof fr = {
       "This site shows what tax and benefit rules change for a household. It is the French version of Box1lab, a Dutch project.",
       "No party, candidate, bank or insurer funds this site.",
       "Calculations run in your browser. We use no cookies, no analytics and no external scripts.",
-      "The name of the site is provisional.",
     ],
     erreur: "Found an error? Tell us on GitHub, without including your personal details.",
   },

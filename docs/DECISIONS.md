@@ -1502,3 +1502,10 @@ Besluit van de eigenaar (1 januari 2027): bezoekers kunnen wisselen tussen de Ne
 - **Eén merk, per land een eigen deel** met eigen menu, regels en verkiezingen. Geen aparte websites.
 - **De landkeuze staat onderaan**, voluit geschreven ("Nederland", "France"). Rechtsboven blijft alleen de taal: "FR" naast "FR/EN" zou verwarren. De lijst staat in `packages/kern/src/landen.ts`.
 - **De naam blijft voorlopig "Box1lab France".** Zolang naam en domein open zijn, blijft `noindex` staan (`enLigne`).
+
+### D-124 De Franse versie heet OpenTaxLab
+
+Besluit van de eigenaar (1 januari 2027). Dit vervangt de werktitel "Box1lab France" uit D-122 en D-123. De naam staat op één plek: `SITE.nom` in `site-fr/src/lib/site.ts`. De Nederlandse site blijft Box1lab heten.
+
+- **Waarom:** "box 1" zegt een Fransman niets, en de naam werkt ook voor volgende landen. OpenTax, NetPayLab en TakeHomeLab vielen af: al in gebruik of het .com-adres is bezet.
+- **Nog open:** opentaxlab.com leek op 1 januari 2027 vrij, maar is nog niet vastgelegd. Het merkenregister is niet nagekeken; er bestaat een Amerikaans programma OpenTax. Tot het domein er is blijven het adres `/Box1lab/france/` en `noindex`.
