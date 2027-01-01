@@ -1,16 +1,21 @@
 import { describe, expect, it } from "vitest";
 import { berekenGolden } from "./golden/bereken.ts";
-import opgeslagen from "./golden/engine-2026.json";
+import golden2026 from "./golden/engine-2026.json";
+import golden2027 from "./golden/engine-2027.json";
 
 /*
- * Golden tests (HANDOFF §5.3): de engine moet dezelfde kerncijfers geven als in golden/engine-2026.json.
- * Faalt deze test na een bewuste wijziging? Draai `npm run golden` en verklaar het verschil in de pull request
- * en in docs/DECISIONS.md.
+ * Golden tests (HANDOFF §5.3): de engine moet dezelfde kerncijfers geven als in golden/engine-<jaar>.json, voor
+ * het jaar van de site en het jaar ervoor (daar rekent de verkiezing van 2025 mee, D-125).
+ * Faalt deze test na een bewuste wijziging? Draai `npm run golden` (en `npm run golden -- 2026`) en verklaar het
+ * verschil in de pull request en in docs/DECISIONS.md.
  */
 
-const nu = berekenGolden(2026);
+describe.each([
+  [2026, golden2026],
+  [2027, golden2027],
+] as const)("golden %i", (jaar, opgeslagen) => {
+  const nu = berekenGolden(jaar);
 
-describe("golden 2026", () => {
   it("kalibratie", () => {
     expect(nu.kalibratie).toEqual(opgeslagen.kalibratie);
   });

@@ -373,11 +373,13 @@
                 {/if}
                 {actueel.soort === "akkoord"
                   ? actueel.aangenomen
-                    ? "Waar komt het verschil vandaan?"
+                    ? actueel.jaar === params.jaar
+                      ? `Wat veranderde er voor ${samen ? "jullie" : "jou"} ten opzichte van ${params.jaar - 1}, en waar komt dat vandaan?`
+                      : "Waar komt het verschil vandaan?"
                     : "Wat veranderen de routes naar een meerderheid daaraan?"
                   : "Wat doen de plannen van de partijen met jou?"}
               </span>
-              <span class="actie">Bekijk {actueel.naam} →</span>
+              <span class="actie">Bekijk →</span>
             </a>
           {/if}
           <a class="kaart stap" href={pad("lab")}>

@@ -118,7 +118,7 @@
   $effect(() => {
     const v = vk;
     if (!v || basisPaden[v.id]) return;
-    kiesBasis(v.id, v.params).then(
+    kiesBasis(v.id, v.params, v.bevolking).then(
       (b) => (basisPaden = { ...basisPaden, [v.id]: b }),
       (e: Error) => (laadFout = e.message),
     );

@@ -3,7 +3,7 @@ import Lab from "../components/lab/Lab.svelte";
 import LabMenu from "../components/LabMenu.astro";
 import MeldFout from "../components/MeldFout.astro";
 import Base from "../layouts/Base.astro";
-import { giniLanden, kalibratie, labKnoppen, pad, params, presets, voorbeelden } from "../lib/data.ts";
+import { JAAR, giniLanden, kalibratie, labKnoppen, pad, params, presets, voorbeelden } from "../lib/data.ts";
 import { pensioenHulp } from "../lib/basis.ts";
 import { labVerkiezingen } from "../lib/verkiezingen.ts";
 ---
@@ -23,7 +23,7 @@ import { labVerkiezingen } from "../lib/verkiezingen.ts";
     client:load
     {params}
     {kalibratie}
-    populatieUrl={pad("data/populatie-2026.json")}
+    populatieUrl={pad(`data/populatie-${JAAR}.json`)}
     {presets}
     knoppen={labKnoppen}
     {voorbeelden}

@@ -1,0 +1,1143 @@
+{
+ "jaar": 2027,
+ "toelichting": "Gegenereerd door `npm run golden`. Niet met de hand bewerken.",
+ "kalibratie": {
+  "modelMld": {
+   "ibNaHra": 154.1985,
+   "hypotheekrente": 23.331,
+   "zorgtoeslag": 6.93,
+   "huurtoeslag": 5.85,
+   "kindgebondenBudget": 4.82,
+   "kinderopvangtoeslag": 6.1
+  },
+  "schaal": {
+   "ib": 1,
+   "zorgtoeslag": 1,
+   "huurtoeslag": 1,
+   "kgb": 1,
+   "kot": 1
+  },
+  "eigenRisico": 248.14,
+  "armoede": 3.9813,
+  "armoedeKinderen": 2.5929,
+  "gini": 0.21736
+ },
+ "scenarios": [
+  {
+   "id": "huidig",
+   "saldoMld": 0,
+   "posten": {
+    "box1": 0,
+    "eigenWoning": 0,
+    "box3": 0,
+    "overigeAftrek": 0,
+    "zorgtoeslag": 0,
+    "huurtoeslag": 0,
+    "kgb": 0,
+    "kot": 0,
+    "kinderbijslag": 0,
+    "zvw": 0,
+    "uitkeringen": 0,
+    "basisinkomen": 0
+   },
+   "armoede": 3.9813,
+   "armoedeKinderen": 2.5929,
+   "gini": 0.21736,
+   "decielenRelatief": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "winnaars": [
+    0,
+    0,
+    100,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "vlaktaks-35",
+   "saldoMld": -1.4632,
+   "posten": {
+    "box1": -34.9969,
+    "eigenWoning": 6.2297,
+    "box3": -0.4327,
+    "overigeAftrek": 2.892,
+    "zorgtoeslag": 6.93,
+    "huurtoeslag": 5.85,
+    "kgb": 4.82,
+    "kot": 6.1,
+    "kinderbijslag": 0,
+    "zvw": 0,
+    "uitkeringen": 1.1448,
+    "basisinkomen": 0
+   },
+   "armoede": 8.1035,
+   "armoedeKinderen": 10.086,
+   "gini": 0.26844,
+   "decielenRelatief": [
+    -14.344,
+    -9.721,
+    -8.926,
+    -6.061,
+    -3.865,
+    -2.135,
+    0.175,
+    2.262,
+    6.029,
+    14.618
+   ],
+   "winnaars": [
+    31.963,
+    16.808,
+    10.98,
+    17.657,
+    22.592
+   ]
+  },
+  {
+   "id": "drie-schijven-35-40-45",
+   "saldoMld": 31.5418,
+   "posten": {
+    "box1": 0.1427,
+    "eigenWoning": 6.2297,
+    "box3": -0.4327,
+    "overigeAftrek": 2.892,
+    "zorgtoeslag": 6.93,
+    "huurtoeslag": 5.85,
+    "kgb": 4.82,
+    "kot": 6.1,
+    "kinderbijslag": 0,
+    "zvw": 0.1048,
+    "uitkeringen": -1.0946,
+    "basisinkomen": 0
+   },
+   "armoede": 9.8493,
+   "armoedeKinderen": 13.6477,
+   "gini": 0.26405,
+   "decielenRelatief": [
+    -17.33,
+    -14.335,
+    -14.223,
+    -11.473,
+    -9.268,
+    -7.739,
+    -5.646,
+    -3.749,
+    -0.35,
+    6.022
+   ],
+   "winnaars": [
+    58.746,
+    17.773,
+    6.831,
+    8.012,
+    8.637
+   ]
+  },
+  {
+   "id": "zonder-huurtoeslag",
+   "saldoMld": 5.85,
+   "posten": {
+    "box1": 0,
+    "eigenWoning": 0,
+    "box3": 0,
+    "overigeAftrek": 0,
+    "zorgtoeslag": 0,
+    "huurtoeslag": 5.85,
+    "kgb": 0,
+    "kot": 0,
+    "kinderbijslag": 0,
+    "zvw": 0,
+    "uitkeringen": 0,
+    "basisinkomen": 0
+   },
+   "armoede": 6.0111,
+   "armoedeKinderen": 4.6594,
+   "gini": 0.22518,
+   "decielenRelatief": [
+    -7.313,
+    -3.41,
+    -3.387,
+    -1.94,
+    -0.624,
+    -0.167,
+    -0.023,
+    0,
+    0,
+    0
+   ],
+   "winnaars": [
+    9.256,
+    4.57,
+    86.174,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "zonder-hra",
+   "saldoMld": 7.871,
+   "posten": {
+    "box1": 0,
+    "eigenWoning": 7.4177,
+    "box3": -0.0276,
+    "overigeAftrek": 0,
+    "zorgtoeslag": 0.1403,
+    "huurtoeslag": 0,
+    "kgb": 0.25,
+    "kot": 0.0906,
+    "kinderbijslag": 0,
+    "zvw": 0,
+    "uitkeringen": 0,
+    "basisinkomen": 0
+   },
+   "armoede": 4.1738,
+   "armoedeKinderen": 2.887,
+   "gini": 0.21598,
+   "decielenRelatief": [
+    -1.078,
+    -0.789,
+    -0.809,
+    -0.912,
+    -1.323,
+    -1.413,
+    -1.497,
+    -1.863,
+    -1.766,
+    -1.86
+   ],
+   "winnaars": [
+    8.942,
+    28.906,
+    62.152,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "hypotheekrenteaftrek-30",
+   "saldoMld": 1.777,
+   "posten": {
+    "box1": 0,
+    "eigenWoning": 1.7769,
+    "box3": 0.0001,
+    "overigeAftrek": 0,
+    "zorgtoeslag": 0,
+    "huurtoeslag": 0,
+    "kgb": 0,
+    "kot": 0,
+    "kinderbijslag": 0,
+    "zvw": 0,
+    "uitkeringen": 0,
+    "basisinkomen": 0
+   },
+   "armoede": 4.0522,
+   "armoedeKinderen": 2.7277,
+   "gini": 0.2167,
+   "decielenRelatief": [
+    -0.195,
+    -0.125,
+    -0.131,
+    -0.158,
+    -0.257,
+    -0.289,
+    -0.323,
+    -0.403,
+    -0.425,
+    -0.526
+   ],
+   "winnaars": [
+    0.035,
+    8.309,
+    91.656,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "zonder-hra-en-forfait",
+   "saldoMld": 6.6387,
+   "posten": {
+    "box1": 0,
+    "eigenWoning": 6.2297,
+    "box3": -0.0243,
+    "overigeAftrek": 0,
+    "zorgtoeslag": 0.1159,
+    "huurtoeslag": 0,
+    "kgb": 0.2331,
+    "kot": 0.0842,
+    "kinderbijslag": 0,
+    "zvw": 0,
+    "uitkeringen": 0,
+    "basisinkomen": 0
+   },
+   "armoede": 4.1572,
+   "armoedeKinderen": 2.887,
+   "gini": 0.2164,
+   "decielenRelatief": [
+    -0.912,
+    -0.663,
+    -0.688,
+    -0.797,
+    -1.148,
+    -1.209,
+    -1.291,
+    -1.639,
+    -1.525,
+    -1.45
+   ],
+   "winnaars": [
+    7.787,
+    26.756,
+    65.175,
+    0.249,
+    0.034
+   ]
+  },
+  {
+   "id": "toeslagen-afschaffen",
+   "saldoMld": 23.7,
+   "posten": {
+    "box1": 0,
+    "eigenWoning": 0,
+    "box3": 0,
+    "overigeAftrek": 0,
+    "zorgtoeslag": 6.93,
+    "huurtoeslag": 5.85,
+    "kgb": 4.82,
+    "kot": 6.1,
+    "kinderbijslag": 0,
+    "zvw": 0,
+    "uitkeringen": 0,
+    "basisinkomen": 0
+   },
+   "armoede": 8.6391,
+   "armoedeKinderen": 10.6777,
+   "gini": 0.24491,
+   "decielenRelatief": [
+    -18.486,
+    -10.814,
+    -9.046,
+    -5.915,
+    -4.553,
+    -3.833,
+    -3,
+    -2.111,
+    -1.192,
+    -0.487
+   ],
+   "winnaars": [
+    34.377,
+    26.867,
+    38.756,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "hogere-algemene-heffingskorting",
+   "saldoMld": -4.6762,
+   "posten": {
+    "box1": -4.915,
+    "eigenWoning": -0.0278,
+    "box3": 0.0566,
+    "overigeAftrek": 0,
+    "zorgtoeslag": 0,
+    "huurtoeslag": -0.0004,
+    "kgb": 0,
+    "kot": 0,
+    "kinderbijslag": 0,
+    "zvw": 0,
+    "uitkeringen": 0.2104,
+    "basisinkomen": 0
+   },
+   "armoede": 3.873,
+   "armoedeKinderen": 2.5929,
+   "gini": 0.21626,
+   "decielenRelatief": [
+    1.072,
+    0.978,
+    1.067,
+    1.133,
+    1.042,
+    1.062,
+    0.992,
+    0.978,
+    0.752,
+    0.332
+   ],
+   "winnaars": [
+    0,
+    0.025,
+    55.357,
+    44.476,
+    0.141
+   ]
+  }
+ ],
+ "voorbeelden": [
+  {
+   "id": "bijstand-alleenstaand",
+   "scenarios": {
+    "huidig": {
+     "belasting": 4775.21,
+     "toeslagen": 7129.39,
+     "besteedbaar": 24505.98
+    },
+    "vlaktaks-35": {
+     "belasting": 0,
+     "toeslagen": 0,
+     "besteedbaar": 17376.6
+    },
+    "drie-schijven-35-40-45": {
+     "belasting": 0,
+     "toeslagen": 0,
+     "besteedbaar": 17376.6
+    },
+    "zonder-huurtoeslag": {
+     "belasting": 4775.21,
+     "toeslagen": 1689.44,
+     "besteedbaar": 19066.04
+    },
+    "zonder-hra": {
+     "belasting": 4775.21,
+     "toeslagen": 7129.39,
+     "besteedbaar": 24505.98
+    },
+    "hypotheekrenteaftrek-30": {
+     "belasting": 4775.21,
+     "toeslagen": 7129.39,
+     "besteedbaar": 24505.98
+    },
+    "zonder-hra-en-forfait": {
+     "belasting": 4775.21,
+     "toeslagen": 7129.39,
+     "besteedbaar": 24505.98
+    },
+    "toeslagen-afschaffen": {
+     "belasting": 4775.21,
+     "toeslagen": 0,
+     "besteedbaar": 17376.6
+    },
+    "hogere-algemene-heffingskorting": {
+     "belasting": 3995.91,
+     "toeslagen": 7129.39,
+     "besteedbaar": 24505.98
+    }
+   }
+  },
+  {
+   "id": "bijstand-eenouder",
+   "scenarios": {
+    "huidig": {
+     "belasting": 4775.21,
+     "toeslagen": 16487.29,
+     "besteedbaar": 36569.92
+    },
+    "vlaktaks-35": {
+     "belasting": 0,
+     "toeslagen": 0,
+     "besteedbaar": 20082.64
+    },
+    "drie-schijven-35-40-45": {
+     "belasting": 0,
+     "toeslagen": 0,
+     "besteedbaar": 20082.64
+    },
+    "zonder-huurtoeslag": {
+     "belasting": 4775.21,
+     "toeslagen": 10626.44,
+     "besteedbaar": 30709.08
+    },
+    "zonder-hra": {
+     "belasting": 4775.21,
+     "toeslagen": 16487.29,
+     "besteedbaar": 36569.92
+    },
+    "hypotheekrenteaftrek-30": {
+     "belasting": 4775.21,
+     "toeslagen": 16487.29,
+     "besteedbaar": 36569.92
+    },
+    "zonder-hra-en-forfait": {
+     "belasting": 4775.21,
+     "toeslagen": 16487.29,
+     "besteedbaar": 36569.92
+    },
+    "toeslagen-afschaffen": {
+     "belasting": 4775.21,
+     "toeslagen": 0,
+     "besteedbaar": 20082.64
+    },
+    "hogere-algemene-heffingskorting": {
+     "belasting": 3995.91,
+     "toeslagen": 16487.29,
+     "besteedbaar": 36569.92
+    }
+   }
+  },
+  {
+   "id": "bijstand-gezin",
+   "scenarios": {
+    "huidig": {
+     "belasting": 4003.68,
+     "toeslagen": 15013.55,
+     "besteedbaar": 42543.15
+    },
+    "vlaktaks-35": {
+     "belasting": 0,
+     "toeslagen": 0,
+     "besteedbaar": 27529.6
+    },
+    "drie-schijven-35-40-45": {
+     "belasting": 0,
+     "toeslagen": 0,
+     "besteedbaar": 27529.6
+    },
+    "zonder-huurtoeslag": {
+     "belasting": 4003.68,
+     "toeslagen": 8672.71,
+     "besteedbaar": 36202.31
+    },
+    "zonder-hra": {
+     "belasting": 4003.68,
+     "toeslagen": 15013.55,
+     "besteedbaar": 42543.15
+    },
+    "hypotheekrenteaftrek-30": {
+     "belasting": 4003.68,
+     "toeslagen": 15013.55,
+     "besteedbaar": 42543.15
+    },
+    "zonder-hra-en-forfait": {
+     "belasting": 4003.68,
+     "toeslagen": 15013.55,
+     "besteedbaar": 42543.15
+    },
+    "toeslagen-afschaffen": {
+     "belasting": 4003.68,
+     "toeslagen": 0,
+     "besteedbaar": 27529.6
+    },
+    "hogere-algemene-heffingskorting": {
+     "belasting": 2445.08,
+     "toeslagen": 15013.55,
+     "besteedbaar": 42543.15
+    }
+   }
+  },
+  {
+   "id": "ww",
+   "scenarios": {
+    "huidig": {
+     "belasting": 5437.6,
+     "toeslagen": 7609.39,
+     "besteedbaar": 26171.79
+    },
+    "vlaktaks-35": {
+     "belasting": 0,
+     "toeslagen": 0,
+     "besteedbaar": 24000
+    },
+    "drie-schijven-35-40-45": {
+     "belasting": 2100,
+     "toeslagen": 0,
+     "besteedbaar": 21900
+    },
+    "zonder-huurtoeslag": {
+     "belasting": 5437.6,
+     "toeslagen": 1689.44,
+     "besteedbaar": 20251.84
+    },
+    "zonder-hra": {
+     "belasting": 5437.6,
+     "toeslagen": 7609.39,
+     "besteedbaar": 26171.79
+    },
+    "hypotheekrenteaftrek-30": {
+     "belasting": 5437.6,
+     "toeslagen": 7609.39,
+     "besteedbaar": 26171.79
+    },
+    "zonder-hra-en-forfait": {
+     "belasting": 5437.6,
+     "toeslagen": 7609.39,
+     "besteedbaar": 26171.79
+    },
+    "toeslagen-afschaffen": {
+     "belasting": 5437.6,
+     "toeslagen": 0,
+     "besteedbaar": 18562.4
+    },
+    "hogere-algemene-heffingskorting": {
+     "belasting": 4937.6,
+     "toeslagen": 7609.39,
+     "besteedbaar": 26671.79
+    }
+   }
+  },
+  {
+   "id": "aow-alleenstaand",
+   "scenarios": {
+    "huidig": {
+     "belasting": 251,
+     "toeslagen": 6149.53,
+     "besteedbaar": 29643.53
+    },
+    "vlaktaks-35": {
+     "belasting": 350,
+     "toeslagen": 0,
+     "besteedbaar": 23395
+    },
+    "drie-schijven-35-40-45": {
+     "belasting": 3150.17,
+     "toeslagen": 0,
+     "besteedbaar": 22494.9
+    },
+    "zonder-huurtoeslag": {
+     "belasting": 251,
+     "toeslagen": 1689.44,
+     "besteedbaar": 25183.44
+    },
+    "zonder-hra": {
+     "belasting": 251,
+     "toeslagen": 6149.53,
+     "besteedbaar": 29643.53
+    },
+    "hypotheekrenteaftrek-30": {
+     "belasting": 251,
+     "toeslagen": 6149.53,
+     "besteedbaar": 29643.53
+    },
+    "zonder-hra-en-forfait": {
+     "belasting": 251,
+     "toeslagen": 6149.53,
+     "besteedbaar": 29643.53
+    },
+    "toeslagen-afschaffen": {
+     "belasting": 251,
+     "toeslagen": 0,
+     "besteedbaar": 23494
+    },
+    "hogere-algemene-heffingskorting": {
+     "belasting": 1,
+     "toeslagen": 6149.53,
+     "besteedbaar": 29893.53
+    }
+   }
+  },
+  {
+   "id": "aow-stel",
+   "scenarios": {
+    "huidig": {
+     "belasting": 2449.55,
+     "toeslagen": 0,
+     "besteedbaar": 48702.32
+    },
+    "vlaktaks-35": {
+     "belasting": 2800,
+     "toeslagen": 0,
+     "besteedbaar": 48351.86
+    },
+    "drie-schijven-35-40-45": {
+     "belasting": 6300,
+     "toeslagen": 0,
+     "besteedbaar": 44851.86
+    },
+    "zonder-huurtoeslag": {
+     "belasting": 2449.55,
+     "toeslagen": 0,
+     "besteedbaar": 48702.32
+    },
+    "zonder-hra": {
+     "belasting": 2449.55,
+     "toeslagen": 0,
+     "besteedbaar": 48702.32
+    },
+    "hypotheekrenteaftrek-30": {
+     "belasting": 2449.55,
+     "toeslagen": 0,
+     "besteedbaar": 48702.32
+    },
+    "zonder-hra-en-forfait": {
+     "belasting": 2352.2,
+     "toeslagen": 0,
+     "besteedbaar": 48799.67
+    },
+    "toeslagen-afschaffen": {
+     "belasting": 2449.55,
+     "toeslagen": 0,
+     "besteedbaar": 48702.32
+    },
+    "hogere-algemene-heffingskorting": {
+     "belasting": 1949.55,
+     "toeslagen": 0,
+     "besteedbaar": 49202.32
+    }
+   }
+  },
+  {
+   "id": "laag-loon",
+   "scenarios": {
+    "huidig": {
+     "belasting": 1214.32,
+     "toeslagen": 6517.19,
+     "besteedbaar": 32609.15
+    },
+    "vlaktaks-35": {
+     "belasting": 1157.2,
+     "toeslagen": 0,
+     "besteedbaar": 26149.08
+    },
+    "drie-schijven-35-40-45": {
+     "belasting": 3257.2,
+     "toeslagen": 0,
+     "besteedbaar": 24049.08
+    },
+    "zonder-huurtoeslag": {
+     "belasting": 1214.32,
+     "toeslagen": 1689.44,
+     "besteedbaar": 27781.4
+    },
+    "zonder-hra": {
+     "belasting": 1214.32,
+     "toeslagen": 6517.19,
+     "besteedbaar": 32609.15
+    },
+    "hypotheekrenteaftrek-30": {
+     "belasting": 1214.32,
+     "toeslagen": 6517.19,
+     "besteedbaar": 32609.15
+    },
+    "zonder-hra-en-forfait": {
+     "belasting": 1214.32,
+     "toeslagen": 6517.19,
+     "besteedbaar": 32609.15
+    },
+    "toeslagen-afschaffen": {
+     "belasting": 1214.32,
+     "toeslagen": 0,
+     "besteedbaar": 26091.96
+    },
+    "hogere-algemene-heffingskorting": {
+     "belasting": 714.32,
+     "toeslagen": 6517.19,
+     "besteedbaar": 33109.15
+    }
+   }
+  },
+  {
+   "id": "eenouder-werkend",
+   "scenarios": {
+    "huidig": {
+     "belasting": 0,
+     "toeslagen": 13835.03,
+     "besteedbaar": 46307.27
+    },
+    "vlaktaks-35": {
+     "belasting": 2445.9,
+     "toeslagen": 0,
+     "besteedbaar": 30026.34
+    },
+    "drie-schijven-35-40-45": {
+     "belasting": 4545.9,
+     "toeslagen": 0,
+     "besteedbaar": 27926.34
+    },
+    "zonder-huurtoeslag": {
+     "belasting": 0,
+     "toeslagen": 7893.36,
+     "besteedbaar": 40365.61
+    },
+    "zonder-hra": {
+     "belasting": 0,
+     "toeslagen": 13835.03,
+     "besteedbaar": 46307.27
+    },
+    "hypotheekrenteaftrek-30": {
+     "belasting": 0,
+     "toeslagen": 13835.03,
+     "besteedbaar": 46307.27
+    },
+    "zonder-hra-en-forfait": {
+     "belasting": 0,
+     "toeslagen": 13835.03,
+     "besteedbaar": 46307.27
+    },
+    "toeslagen-afschaffen": {
+     "belasting": 0,
+     "toeslagen": 0,
+     "besteedbaar": 32472.24
+    },
+    "hogere-algemene-heffingskorting": {
+     "belasting": 0,
+     "toeslagen": 13835.03,
+     "besteedbaar": 46307.27
+    }
+   }
+  },
+  {
+   "id": "modaal-alleenstaand",
+   "scenarios": {
+    "huidig": {
+     "belasting": 9328.43,
+     "toeslagen": 126.59,
+     "besteedbaar": 38355.44
+    },
+    "vlaktaks-35": {
+     "belasting": 8245.05,
+     "toeslagen": 0,
+     "besteedbaar": 39312.23
+    },
+    "drie-schijven-35-40-45": {
+     "belasting": 10345.05,
+     "toeslagen": 0,
+     "besteedbaar": 37212.23
+    },
+    "zonder-huurtoeslag": {
+     "belasting": 9328.43,
+     "toeslagen": 0,
+     "besteedbaar": 38228.85
+    },
+    "zonder-hra": {
+     "belasting": 9328.43,
+     "toeslagen": 126.59,
+     "besteedbaar": 38355.44
+    },
+    "hypotheekrenteaftrek-30": {
+     "belasting": 9328.43,
+     "toeslagen": 126.59,
+     "besteedbaar": 38355.44
+    },
+    "zonder-hra-en-forfait": {
+     "belasting": 9328.43,
+     "toeslagen": 126.59,
+     "besteedbaar": 38355.44
+    },
+    "toeslagen-afschaffen": {
+     "belasting": 9328.43,
+     "toeslagen": 0,
+     "besteedbaar": 38228.85
+    },
+    "hogere-algemene-heffingskorting": {
+     "belasting": 8828.43,
+     "toeslagen": 126.59,
+     "besteedbaar": 38855.44
+    }
+   }
+  },
+  {
+   "id": "alleenverdiener",
+   "scenarios": {
+    "huidig": {
+     "belasting": 9328.43,
+     "toeslagen": 9081.5,
+     "besteedbaar": 50016.4
+    },
+    "vlaktaks-35": {
+     "belasting": 8245.05,
+     "toeslagen": 0,
+     "besteedbaar": 42018.27
+    },
+    "drie-schijven-35-40-45": {
+     "belasting": 10345.05,
+     "toeslagen": 0,
+     "besteedbaar": 39918.27
+    },
+    "zonder-huurtoeslag": {
+     "belasting": 9328.43,
+     "toeslagen": 5818.76,
+     "besteedbaar": 46753.65
+    },
+    "zonder-hra": {
+     "belasting": 9328.43,
+     "toeslagen": 9081.5,
+     "besteedbaar": 50016.4
+    },
+    "hypotheekrenteaftrek-30": {
+     "belasting": 9328.43,
+     "toeslagen": 9081.5,
+     "besteedbaar": 50016.4
+    },
+    "zonder-hra-en-forfait": {
+     "belasting": 9328.43,
+     "toeslagen": 9081.5,
+     "besteedbaar": 50016.4
+    },
+    "toeslagen-afschaffen": {
+     "belasting": 9328.43,
+     "toeslagen": 0,
+     "besteedbaar": 40934.89
+    },
+    "hogere-algemene-heffingskorting": {
+     "belasting": 8828.43,
+     "toeslagen": 9081.5,
+     "besteedbaar": 50516.4
+    }
+   }
+  },
+  {
+   "id": "gezin-koop",
+   "scenarios": {
+    "huidig": {
+     "belasting": 5957.07,
+     "toeslagen": 3726.96,
+     "besteedbaar": 69816.5
+    },
+    "vlaktaks-35": {
+     "belasting": 8245.05,
+     "toeslagen": 0,
+     "besteedbaar": 63801.56
+    },
+    "drie-schijven-35-40-45": {
+     "belasting": 11669.2,
+     "toeslagen": 0,
+     "besteedbaar": 60377.41
+    },
+    "zonder-huurtoeslag": {
+     "belasting": 5957.07,
+     "toeslagen": 3726.96,
+     "besteedbaar": 69816.5
+    },
+    "zonder-hra": {
+     "belasting": 9532.96,
+     "toeslagen": 3078.05,
+     "besteedbaar": 65591.7
+    },
+    "hypotheekrenteaftrek-30": {
+     "belasting": 6678.87,
+     "toeslagen": 3726.96,
+     "besteedbaar": 69094.7
+    },
+    "zonder-hra-en-forfait": {
+     "belasting": 9328.43,
+     "toeslagen": 3115.16,
+     "besteedbaar": 65833.34
+    },
+    "toeslagen-afschaffen": {
+     "belasting": 5957.07,
+     "toeslagen": 0,
+     "besteedbaar": 66089.53
+    },
+    "hogere-algemene-heffingskorting": {
+     "belasting": 5457.07,
+     "toeslagen": 3726.96,
+     "besteedbaar": 70316.5
+    }
+   }
+  },
+  {
+   "id": "kinderopvang",
+   "scenarios": {
+    "huidig": {
+     "belasting": 8029.07,
+     "toeslagen": 19316.36,
+     "besteedbaar": 90436.02
+    },
+    "vlaktaks-35": {
+     "belasting": 10046.6,
+     "toeslagen": 0,
+     "besteedbaar": 69102.13
+    },
+    "drie-schijven-35-40-45": {
+     "belasting": 14246.6,
+     "toeslagen": 0,
+     "besteedbaar": 64902.13
+    },
+    "zonder-huurtoeslag": {
+     "belasting": 8029.07,
+     "toeslagen": 19316.36,
+     "besteedbaar": 90436.02
+    },
+    "zonder-hra": {
+     "belasting": 8029.07,
+     "toeslagen": 19316.36,
+     "besteedbaar": 90436.02
+    },
+    "hypotheekrenteaftrek-30": {
+     "belasting": 8029.07,
+     "toeslagen": 19316.36,
+     "besteedbaar": 90436.02
+    },
+    "zonder-hra-en-forfait": {
+     "belasting": 8029.07,
+     "toeslagen": 19316.36,
+     "besteedbaar": 90436.02
+    },
+    "toeslagen-afschaffen": {
+     "belasting": 8029.07,
+     "toeslagen": 0,
+     "besteedbaar": 71119.66
+    },
+    "hogere-algemene-heffingskorting": {
+     "belasting": 7029.07,
+     "toeslagen": 19316.36,
+     "besteedbaar": 91436.02
+    }
+   }
+  },
+  {
+   "id": "gezin-tweeverdieners",
+   "scenarios": {
+    "huidig": {
+     "belasting": 12893.21,
+     "toeslagen": 1717.28,
+     "besteedbaar": 88485.68
+    },
+    "vlaktaks-35": {
+     "belasting": 17134.45,
+     "toeslagen": 0,
+     "besteedbaar": 82527.16
+    },
+    "drie-schijven-35-40-45": {
+     "belasting": 21764.61,
+     "toeslagen": 0,
+     "besteedbaar": 77896.99
+    },
+    "zonder-huurtoeslag": {
+     "belasting": 12893.21,
+     "toeslagen": 1717.28,
+     "besteedbaar": 88485.68
+    },
+    "zonder-hra": {
+     "belasting": 17695.77,
+     "toeslagen": 845.76,
+     "besteedbaar": 82811.6
+    },
+    "hypotheekrenteaftrek-30": {
+     "belasting": 13855.61,
+     "toeslagen": 1717.28,
+     "besteedbaar": 87523.28
+    },
+    "zonder-hra-en-forfait": {
+     "belasting": 17440.11,
+     "toeslagen": 892.16,
+     "besteedbaar": 83113.65
+    },
+    "toeslagen-afschaffen": {
+     "belasting": 12893.21,
+     "toeslagen": 0,
+     "besteedbaar": 86768.39
+    },
+    "hogere-algemene-heffingskorting": {
+     "belasting": 11893.21,
+     "toeslagen": 1717.28,
+     "besteedbaar": 89485.68
+    }
+   }
+  },
+  {
+   "id": "tweeverdieners-hoog",
+   "scenarios": {
+    "huidig": {
+     "belasting": 47948.97,
+     "toeslagen": 0,
+     "besteedbaar": 111600.6
+    },
+    "vlaktaks-35": {
+     "belasting": 39042.35,
+     "toeslagen": 0,
+     "besteedbaar": 120507.22
+    },
+    "drie-schijven-35-40-45": {
+     "belasting": 46219.83,
+     "toeslagen": 0,
+     "besteedbaar": 113329.74
+    },
+    "zonder-huurtoeslag": {
+     "belasting": 47948.97,
+     "toeslagen": 0,
+     "besteedbaar": 111600.6
+    },
+    "zonder-hra": {
+     "belasting": 52896.71,
+     "toeslagen": 0,
+     "besteedbaar": 106652.85
+    },
+    "hypotheekrenteaftrek-30": {
+     "belasting": 49151.97,
+     "toeslagen": 0,
+     "besteedbaar": 110397.6
+    },
+    "zonder-hra-en-forfait": {
+     "belasting": 52525.85,
+     "toeslagen": 0,
+     "besteedbaar": 107023.72
+    },
+    "toeslagen-afschaffen": {
+     "belasting": 47948.97,
+     "toeslagen": 0,
+     "besteedbaar": 111600.6
+    },
+    "hogere-algemene-heffingskorting": {
+     "belasting": 47448.97,
+     "toeslagen": 0,
+     "besteedbaar": 112100.6
+    }
+   }
+  },
+  {
+   "id": "topinkomen",
+   "scenarios": {
+    "huidig": {
+     "belasting": 162253.57,
+     "toeslagen": 0,
+     "besteedbaar": 224130.76
+    },
+    "vlaktaks-35": {
+     "belasting": 119047.06,
+     "toeslagen": 0,
+     "besteedbaar": 267337.27
+    },
+    "drie-schijven-35-40-45": {
+     "belasting": 147304.78,
+     "toeslagen": 0,
+     "besteedbaar": 239079.55
+    },
+    "zonder-huurtoeslag": {
+     "belasting": 162253.57,
+     "toeslagen": 0,
+     "besteedbaar": 224130.76
+    },
+    "zonder-hra": {
+     "belasting": 168463.25,
+     "toeslagen": 0,
+     "besteedbaar": 217921.08
+    },
+    "hypotheekrenteaftrek-30": {
+     "belasting": 163857.57,
+     "toeslagen": 0,
+     "besteedbaar": 222526.76
+    },
+    "zonder-hra-en-forfait": {
+     "belasting": 167778.57,
+     "toeslagen": 0,
+     "besteedbaar": 218605.76
+    },
+    "toeslagen-afschaffen": {
+     "belasting": 162253.57,
+     "toeslagen": 0,
+     "besteedbaar": 224130.76
+    },
+    "hogere-algemene-heffingskorting": {
+     "belasting": 161753.57,
+     "toeslagen": 0,
+     "besteedbaar": 224630.76
+    }
+   }
+  }
+ ],
+ "oplosser": {
+  "vlaktaksVrijstelling": 23622,
+  "vlaktaksTariefFactor": 1.0117
+ }
+}

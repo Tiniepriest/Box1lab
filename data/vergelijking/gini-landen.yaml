@@ -1,11 +1,11 @@
 # Gini-index per land van de Wereldbank, om de Gini van het model op een wereldranglijst te zetten (D-097).
-# Gegenereerd door: npm run gini:landen -- 2014   (niet met de hand bewerken)
+# Gegenereerd door: npm run gini:landen -- 2015   (niet met de hand bewerken)
 #
 # Schaal 0-100, zoals de Wereldbank publiceert (de Gini van het model is 0-1). Laag is gelijk.
 # Per land het nieuwste cijfer vanaf vanafJaar. Nederland staat apart; de lijst bevat alleen de andere landen.
-bron: "Wereldbank, World Development Indicators, indicator SI.POV.GINI (Gini index), https://data.worldbank.org/indicator/SI.POV.GINI, opgehaald op 2026-11-18 (database bijgewerkt op 2026-11-11). Alleen landen, geen regio's. De Wereldbank gebruikt per land inkomen of consumptie, uit enquêtes."
-opgehaald: "2026-11-18"
-vanafJaar: 2014
+bron: "Wereldbank, World Development Indicators, indicator SI.POV.GINI (Gini index), https://data.worldbank.org/indicator/SI.POV.GINI, opgehaald op 2027-01-01 (database bijgewerkt op 2026-12-16). Alleen landen, geen regio's. De Wereldbank gebruikt per land inkomen of consumptie, uit enquêtes."
+opgehaald: "2027-01-01"
+vanafJaar: 2015
 nederland: { waarde: 25.7, jaar: 2021 }
 landen:
   - { code: IND, land: "India", waarde: 23, jaar: 2023 }
@@ -28,7 +28,6 @@ landen:
   - { code: BTN, land: "Bhutan", waarde: 28.5, jaar: 2022 }
   - { code: EGY, land: "Egypt, Arab Rep.", waarde: 28.5, jaar: 2021 }
   - { code: POL, land: "Poland", waarde: 28.5, jaar: 2023 }
-  - { code: TLS, land: "Timor-Leste", waarde: 28.7, jaar: 2014 }
   - { code: IRL, land: "Ireland", waarde: 29, jaar: 2023 }
   - { code: KAZ, land: "Kazakhstan", waarde: 29.2, jaar: 2021 }
   - { code: MDV, land: "Maldives", waarde: 29.3, jaar: 2019 }
@@ -80,7 +79,6 @@ landen:
   - { code: PRT, land: "Portugal", waarde: 33.9, jaar: 2023 }
   - { code: LVA, land: "Latvia", waarde: 34, jaar: 2023 }
   - { code: BRB, land: "Barbados", waarde: 34.1, jaar: 2016 }
-  - { code: SDN, land: "Sudan", waarde: 34.2, jaar: 2014 }
   - { code: ITA, land: "Italy", waarde: 34.3, jaar: 2023 }
   - { code: MNE, land: "Montenegro", waarde: 34.3, jaar: 2021 }
   - { code: BEN, land: "Benin", waarde: 34.4, jaar: 2021 }
@@ -100,7 +98,6 @@ landen:
   - { code: VNM, land: "Viet Nam", waarde: 36.1, jaar: 2022 }
   - { code: SEN, land: "Senegal", waarde: 36.2, jaar: 2021 }
   - { code: PSE, land: "West Bank and Gaza", waarde: 36.4, jaar: 2023 }
-  - { code: YEM, land: "Yemen, Rep.", waarde: 36.7, jaar: 2014 }
   - { code: MDG, land: "Madagascar", waarde: 36.8, jaar: 2021 }
   - { code: MUS, land: "Mauritius", waarde: 36.8, jaar: 2017 }
   - { code: BFA, land: "Burkina Faso", waarde: 37.4, jaar: 2021 }
@@ -150,7 +147,6 @@ landen:
   - { code: CRI, land: "Costa Rica", waarde: 45.5, jaar: 2025 }
   - { code: HND, land: "Honduras", waarde: 45.7, jaar: 2024 }
   - { code: ECU, land: "Ecuador", waarde: 45.9, jaar: 2025 }
-  - { code: NIC, land: "Nicaragua", waarde: 46.2, jaar: 2014 }
   - { code: MOZ, land: "Mozambique", waarde: 49.6, jaar: 2022 }
   - { code: PAN, land: "Panama", waarde: 49.7, jaar: 2024 }
   - { code: BRA, land: "Brazil", waarde: 50.3, jaar: 2024 }

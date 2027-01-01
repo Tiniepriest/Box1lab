@@ -49,9 +49,10 @@
     inLab?: boolean;
     /**
      * Basispad in volgend jaar (zoals het Belastingplan): eerst wat dat met jou doet ten opzichte van nu (stap 1),
-     * dan wat de partijen of routes daaraan veranderen (stap 2). D-064.
+     * dan wat de partijen of routes daaraan veranderen (stap 2). D-064. Met `terug` is het het plan van dit jaar,
+     * tegen de regels van vorig jaar (D-125).
      */
-    vooraf?: { huidig: Parameters; nogNiet: string[]; geraamd: string[] } | null;
+    vooraf?: { huidig: Parameters; terug?: boolean; nogNiet: string[]; geraamd: string[] } | null;
     /** De regels van nu en van het basispad naast elkaar, onder stap 1 (fase 41). */
     wijzigingen?: Wijzigingen | null;
   } = $props();
@@ -125,11 +126,13 @@
       params={vooraf.huidig}
       volgend={{ params, nogNiet: vooraf.nogNiet, geraamd: vooraf.geraamd }}
       {invoer}
-      titel={aangenomen
-        ? `Wat doet het plan met ${samen ? "jullie" : "jou"}?`
-        : `Stap 1: wat doet het plan van het kabinet met ${samen ? "jullie" : "jou"}?`}
+      titel={vooraf.terug
+        ? `Wat veranderde er voor ${samen ? "jullie" : "jou"}?`
+        : aangenomen
+          ? `Wat doet het plan met ${samen ? "jullie" : "jou"}?`
+          : `Stap 1: wat doet het plan van het kabinet met ${samen ? "jullie" : "jou"}?`}
     />
-    {#if wijzigingen}<RegelWijzigingen {wijzigingen} />{/if}
+    {#if wijzigingen}<RegelWijzigingen {wijzigingen} terug={vooraf.terug} />{/if}
     {#if !aangenomen}<h2 class="stapkop">Stap 2: wat veranderen de {W.meer} daaraan?</h2>{/if}
   {/if}
   {#if aangenomen}
@@ -472,7 +475,7 @@
   <!-- De achtergrond onderaan en dicht: eerst wat het voor jou betekent (fase 41). -->
   {#if verkiezing.uitleg || verkiezing.noot}
     <details class="kaart achtergrond">
-      <summary>Achtergrond: hoe {verkiezing.menu ?? verkiezing.naam} tot stand kwam</summary>
+      <summary>Achtergrond: hoe {verkiezing.naam} tot stand kwam</summary>
       {#if verkiezing.uitleg}<p>{verkiezing.uitleg}</p>{/if}
       {#if verkiezing.noot}
         <p class="noot"><strong>{verkiezing.noot.titel}</strong> {verkiezing.noot.tekst}</p>

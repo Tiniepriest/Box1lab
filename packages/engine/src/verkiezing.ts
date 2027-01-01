@@ -22,8 +22,11 @@ const cpbCijfers = z.strictObject({
 export const verkiezingSchema = z.strictObject({
   id: z.string().regex(/^[a-z0-9-]+$/),
   naam: z.string().min(1),
-  /** Korte naam voor het tabblad in het menu (standaard `naam`), bijvoorbeeld "Belastingplan 2027". */
-  menu: z.string().min(1).max(24).optional(),
+  /**
+   * Korte naam voor het tabblad in het menu (standaard `naam`), bijvoorbeeld "Belastingplan 2027" of "Wat veranderde
+   * er in 2027". Kort, zodat het menu op een telefoon past.
+   */
+  menu: z.string().min(1).max(26).optional(),
   /** Datum van de verkiezing. */
   datum,
   /** Parameterjaar van het basispad (HANDOFF §4.3). */

@@ -8,6 +8,18 @@
 
 - datum: 2027-01-01
   soort: cijfers
+  titel: "Cijfers van 2027"
+  tekst: >-
+    De site rekent nu met de regels van 2027: belastingen, toeslagen, premies, AOW en bijstand, op een nieuwe
+    nagebootste bevolking met de nieuwste cijfers van het CBS. Het tabblad Belastingplan 2027 heet nu "Wat veranderde
+    er in 2027" en zet 2026 naast 2027, voor jou en in de regels. De voorbeeldhuishoudens verdienen modaal van 2027
+    (€ 50.000). De pensioenregelingen in de rekenhulp zijn bijgewerkt; waar een fonds de cijfers van 2027 nog niet
+    heeft gepubliceerd, staat dat bij de regeling. De verkiezingen van 2025 rekenen nog met de regels en de bevolking
+    van 2026, ook in het Scenariolab. De plek van Nederland in de wereld bij de Gini gebruikt de nieuwste cijfers van
+    de Wereldbank. Een paar bedragen zijn nog geraamd; die vervangen we zodra ze officieel zijn.
+
+- datum: 2027-01-01
+  soort: cijfers
   titel: "Officiële bedragen 2027 voor kinderbijslag, kindgebonden budget en bijstand"
   tekst: >-
     De kinderbijslag per 1 januari 2027, het kindgebonden budget en de vermogensgrens van de bijstand zijn nu de

@@ -18,11 +18,30 @@ import { samenvatBasis, samenvatUitkomst } from "./samenvatting.ts";
 
 /**
  * De basis waartegen een scenario rekent, per sleutel: "nu" (het huidige jaar) en eventueel het basispad van een
- * verkiezing (fase 53, D-121). Allemaal op dezelfde nagebootste bevolking.
+ * verkiezing (fase 53, D-121). Dat basispad rekent op de bevolking van zijn eigen jaar als die een andere is dan
+ * die van de site (D-125); elke bevolking wordt één keer geladen.
  */
 const bases = new Map<string, Basis>();
+const bevolkingen = new Map<string, Promise<Populatie["huishoudens"]>>();
 let bevolking: Populatie["huishoudens"] | null = null;
 let ijking: Kalibratie | null = null;
+
+function laadBevolking(url: string): Promise<Populatie["huishoudens"]> {
+  let p = bevolkingen.get(url);
+  if (!p) {
+    p = (async () => {
+      const r = await fetch(url);
+      if (!r.ok) throw new Error(`Populatie laden mislukt (${r.status})`);
+      // Het bestand is tijdens de build en in CI al tegen het schema gecontroleerd.
+      const json = (await r.json()) as Populatie;
+      if (!Array.isArray(json?.huishoudens)) throw new Error("Populatiebestand heeft een onverwacht formaat");
+      return json.huishoudens;
+    })();
+    p.catch(() => bevolkingen.delete(url));
+    bevolkingen.set(url, p);
+  }
+  return p;
+}
 
 function stuur(b: Bericht) {
   (self as unknown as Worker).postMessage(b);
@@ -31,7 +50,14 @@ function stuur(b: Bericht) {
 self.onmessage = async (e: MessageEvent) => {
   const m = e.data as
     | { soort: "start"; url: string; params: Parameters; kalibratie: Kalibratie }
-    | { soort: "basis"; id: number; sleutel: string; params: Parameters }
+    | {
+        soort: "basis";
+        id: number;
+        sleutel: string;
+        params: Parameters;
+        url?: string;
+        kalibratie?: Kalibratie;
+      }
     | { soort: "simuleer"; id: number; sleutel: string; params: Parameters }
     | {
         soort: "neutraal";
@@ -42,12 +68,7 @@ self.onmessage = async (e: MessageEvent) => {
       };
   try {
     if (m.soort === "start") {
-      const r = await fetch(m.url);
-      if (!r.ok) throw new Error(`Populatie laden mislukt (${r.status})`);
-      // Het bestand is tijdens de build en in CI al tegen het schema gecontroleerd.
-      const json = (await r.json()) as Populatie;
-      if (!Array.isArray(json?.huishoudens)) throw new Error("Populatiebestand heeft een onverwacht formaat");
-      bevolking = json.huishoudens;
+      bevolking = await laadBevolking(m.url);
       ijking = m.kalibratie;
       const nu = maakBasis(m.params, bevolking, ijking);
       bases.set("nu", nu);
@@ -58,7 +79,10 @@ self.onmessage = async (e: MessageEvent) => {
     if (m.soort === "basis") {
       let b = bases.get(m.sleutel);
       if (!b) {
-        b = maakBasis(m.params, bevolking, ijking);
+        b =
+          m.url && m.kalibratie
+            ? maakBasis(m.params, await laadBevolking(m.url), m.kalibratie)
+            : maakBasis(m.params, bevolking, ijking);
         bases.set(m.sleutel, b);
       }
       stuur({ soort: "basis", id: m.id, basis: samenvatBasis(b) });
